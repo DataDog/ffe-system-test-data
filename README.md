@@ -53,6 +53,7 @@ behavior and does not need an update whenever a consumer ships support.
 | --- | --- | --- |
 | An SDK or backend that evaluates UFC rules | [`ufc-config.json`](ufc-config.json), [`evaluation-cases/`](evaluation-cases/), and [optional capabilities](#optional-capabilities) | Load the configuration through the real ingestion path and evaluate each case with the native evaluator. |
 | An SDK that consumes precomputed assignments | [Precomputed fixture guide](precomputed-assignments/README.md) and [schema](schemas/precomputed-assignment.schema.json) | Supply the mocked response, run the ordered evaluations, and check results and emitted events. |
+| An assignment signer or response verifier | [Response signing fixtures](response-signing/README.md) and [schema](schemas/response-signing-v1.schema.json) | Check exact request/response transcripts, certificate chains and acceptance results with the native implementation. |
 
 These families have different formats and runners. Passing one does not
 establish coverage of the other. When changing the contract, also read
@@ -60,18 +61,24 @@ establish coverage of the other. When changing the contract, also read
 
 ## Consumers
 
-Downstream projects include:
+The following repositories consume the corpus as a git submodule:
 
-- [system-tests](https://github.com/DataDog/system-tests) - Parametric tests
-- [dd-trace-py](https://github.com/DataDog/dd-trace-py) - Python tracer
-- [dd-trace-java](https://github.com/DataDog/dd-trace-java) - Java tracer
-- [dd-trace-dotnet](https://github.com/DataDog/dd-trace-dotnet) - .NET tracer
-- [dd-trace-go](https://github.com/DataDog/dd-trace-go) - Go tracer
-- [dd-trace-js](https://github.com/DataDog/dd-trace-js) - JavaScript tracer
-- [dd-trace-rb](https://github.com/DataDog/dd-trace-rb) - Ruby tracer
-- [dd-trace-php](https://github.com/DataDog/dd-trace-php) - PHP tracer
-- [libdatadog](https://github.com/DataDog/libdatadog) - Shared Rust FFE evaluator
-- [openfeature-js-client](https://github.com/DataDog/openfeature-js-client) - Datadog OpenFeature JavaScript clients
+- [openfeature-js-client](https://github.com/DataDog/openfeature-js-client)
+- [dd-trace-go](https://github.com/DataDog/dd-trace-go)
+- [dd-trace-java](https://github.com/DataDog/dd-trace-java)
+- [dd-trace-php](https://github.com/DataDog/dd-trace-php)
+- [libdatadog](https://github.com/DataDog/libdatadog)
+
+The following repositories maintain copied snapshots:
+
+- [dd-trace-py](https://github.com/DataDog/dd-trace-py), updated by `scripts/update-ffe-fixtures.py`
+- [dd-trace-dotnet](https://github.com/DataDog/dd-trace-dotnet), updated by `Build.FfeFixtures.cs`
+- [system-tests](https://github.com/DataDog/system-tests), maintained as checked-in parametric fixtures
+
+Additional consumption mechanisms:
+
+- [dd-source](https://github.com/DataDog/dd-source) uses a pinned Bazel `http_archive`.
+- Purpose-built compatibility branches for [dd-trace-js](https://github.com/DataDog/dd-trace-js) and [dd-trace-rb](https://github.com/DataDog/dd-trace-rb) use submodules to run the advisory downstream suite. The compatibility branches for Python and .NET also use submodules, independently of their default-branch copy workflows.
 
 ## Directory Structure
 
@@ -80,10 +87,25 @@ ffe-system-test-data/
 ├── ufc-config.json          # Shared rules-based configuration, including malformed test inputs
 ├── evaluation-cases/
 │   └── test-*.json          # Evaluation test case files
-├── evaluation-suites/       # Optional self-contained, explicitly activated feature suites
-│   └── dependent-flags/
-│       ├── ufc-config.json  # UFC containing only dependent-flag fixtures
-│       └── cases/           # Evaluation cases for this feature
+├── evaluation-suites/       # Optional self-contained, explicitly activated suites
+│   ├── dependent-flags/
+│   │   ├── ufc-config.json  # UFC containing only dependent-flag fixtures
+│   │   └── cases/           # Evaluation cases for this feature
+│   ├── flag-selection/
+│   │   ├── ufc-config.json  # Flags a server double narrows to the SDK's flag selection
+│   │   ├── flag-tags.json   # Tags of those flags, which UFC does not carry
+│   │   └── cases/           # One flag selection per case file
+│   ├── regex/
+│   │   ├── ufc-config.json  # One MATCHES or NOT_MATCHES flag for each pattern
+│   │   └── cases/           # Literal, dialect, backtracking, and unsupported-syntax cases
+│   ├── scale/
+│   │   ├── AGENTS.md        # How to generate the scale suites and add a dimension
+│   │   ├── ufc-config.json  # Targeting structure at large N and N × M (generated)
+│   │   └── cases/           # One case file for each dimension (generated)
+│   └── scale-json/
+│       ├── AGENTS.md        # Points to scale/AGENTS.md
+│       ├── ufc-config.json  # JSON variant values up to 4 MB (generated)
+│       └── cases/           # One case file for each dimension (generated)
 ├── precomputed-assignments/
 │   ├── README.md            # Precomputed assignment fixture format
 │   └── cases/               # Precomputed assignment fixtures, discovered recursively
@@ -152,6 +174,10 @@ results in a downstream copy.
 The legacy `core` suite uses root `ufc-config.json` and `evaluation-cases/`.
 Feature suites use `evaluation-suites/<suite>/ufc-config.json` and the adjacent
 `cases/` directory. Never parse the configuration of an unselected suite.
+For the `flag-selection` suite, step 6 serves the UFC through a server double
+instead of loading it, and step 7 starts the provider once per case file with
+that file's `providerOptions` instead of default options; see
+[flag selection suite](#flag-selection-suite).
 
 For backward-compatible core-only consumers, the equivalent minimum flow is:
 
@@ -166,6 +192,10 @@ For backward-compatible core-only consumers, the equivalent minimum flow is:
 The adapter may translate API names and native result containers. It must
 preserve the meaning and precision of the inputs and expected results, including
 `false`, `0`, empty values, and the distinction between absent and null fields.
+For JSON values, this includes numbers: preserve each number's value; where the
+platform has separate integer and floating-point types, return integers as
+integers; and integers above 2^53 stay exact where the SDK's value type can hold
+them.
 Use SDK-local tests for behavior outside these fixtures, such as concurrency,
 transport failures, and provider lifecycle.
 
@@ -224,6 +254,9 @@ Each evaluation case uses a universal schema with the following fields:
 | `result.doLog` | boolean | Optional expected selected allocation's logging decision |
 | `result.features` | object | Optional exact feature maps for `HOOK`, `EXPOSURE`, and `EVALUATION`; empty maps assert no features, omission leaves routing unspecified |
 | `capabilities` | object | Optional expected results when a named capability is enabled; uses the same result format |
+| `providerOptions.flagSelection` | object | Only in a suite with `flag-tags.json`. Optional raw flag selection, `{"tags": [...], "keyPatterns": [...]}`, passed untouched to the SDK's flag selection provider option. See [flag selection suite](#flag-selection-suite) |
+| `expectations.configurationRequest` | object | Required in a suite with `flag-tags.json`, not allowed elsewhere. The selection the SDK sends on its configuration request: canonical `selectedFlagTags` and `selectedFlagKeyPatterns` lists, or `{"flagSelection": null}` when it sends none |
+| `configurationResponse.flagSelectionIgnored` | string | Only in a suite with `flag-tags.json`. Optional reason the server double gives for ignoring the valid selection it receives |
 | `_skip` | array | Optional platforms that exclude this case |
 | `_include` | array | Optional exclusive list of platforms that include this case |
 
@@ -479,7 +512,9 @@ SDK sends, or the reason the SDK drops it. Validate them locally with
 `python3 ci/validate-flag-selection.py`.
 
 See [flag-selection/README.md](flag-selection/README.md) for the semantics and
-how to run the cases against each request form.
+how to run the cases against each request form. The
+[flag selection suite](#flag-selection-suite) runs selections through an SDK
+end to end.
 
 ## Automated Validation
 
@@ -489,6 +524,12 @@ object keys, malformed evaluation-case envelopes, mismatched flag or variation
 map keys, and references to unknown flags without a `FLAG_NOT_FOUND`
 expectation. Capability expectations may instead use `INVALID_CONTEXT` when
 context validation precedes flag lookup. The baseline still requires `FLAG_NOT_FOUND`.
+In a suite with `flag-tags.json`, it checks that the file names only the suite's
+flags, that every case carries `expectations.configurationRequest`, that the flag
+selection case fields have their documented shape and the same values across a
+file, and that a request sends a selection only when `providerOptions.flagSelection`
+is set. Other cases must not carry these fields. It does not recompute the
+canonical selection or expected results.
 
 The validator deliberately does not fully schema-check allocation internals.
 Some fixtures contain malformed flag fields on purpose to verify that consumers
@@ -539,6 +580,35 @@ fixture defining the intended behavior.
 
 ## Evaluation Cases
 
+### Time-bounded holdout evaluation
+
+`test-case-time-bounded-holdout-flag.json` exercises both groups of an active
+holdout-shaped allocation. Membership and group shards must both match, and the
+selected group reports `SPLIT` even when the allocation has start and end dates.
+A matching targeting override takes precedence and reports `TARGETING_MATCH`;
+subjects outside the holdout fall through to an unbounded rollout with `STATIC`.
+Every case also asserts the selected serial ID and `doLog` decision. The existing
+`test-case-start-and-end-date-flag.json` separately covers bounded, single-unsharded
+allocations returning `DEFAULT`. These are evaluator expectations, not proof of
+exposure delivery.
+
+The holdout admits half of 5,120,000 membership buckets and divides members equally
+across 10,000 group buckets. For its configured salts, the subject buckets are:
+
+| Subject | Membership bucket | Group bucket | Selection without targeting override |
+| --- | ---: | ---: | --- |
+| `frank` | 536823 | 3789 | `status-quo` |
+| `rupert` | 1703105 | 3308 | `status-quo` |
+| `dave` | 2022416 | 8425 | `shipped` holdout group |
+| `erin` | 649306 | 7166 | `shipped` holdout group |
+| `alice` | 2852227 | 2390 | `shipped` rollout |
+| `bob` | 3363725 | 738 | `shipped` rollout |
+
+The active window runs from October 31, 2022 through October 31, 2050 and retains
+`randomizationActivatedAt` on the holdout. The cases do not test exact clock
+boundaries. Adding `tier: internal` overrides either holdout group; the two
+targeting cases use `frank` and `dave`.
+
 | File | Description |
 |------|-------------|
 | `test-case-boolean-false-assignment.json` | Boolean flag with false assignment via targeting |
@@ -562,6 +632,7 @@ fixture defining the intended behavior.
 | `test-case-variant-type-mismatch.json` | A flag whose variant violates its declared type is removed without poisoning valid neighboring flags |
 | `test-case-microsecond-date-flag.json` | Flag with microsecond-precision date targeting |
 | `test-case-missing-split-shards-isolation.json` | A flag with a split missing required `shards` is removed without poisoning valid flags |
+| `test-case-mutually-exclusive-layer-allocations.json` | Shared layer sharding selects at most one experiment allocation across multiple flags, with an unallocated subject falling back in every flag |
 | `test-case-new-user-onboarding-flag.json` | Multi-allocation onboarding flag with sharding |
 | `test-case-no-allocations-flag.json` | Flag with no allocations (returns default) |
 | `test-case-null-operator-flag.json` | Flag using IS_NULL operator |
@@ -582,24 +653,143 @@ fixture defining the intended behavior.
 | `test-case-span-enrichment-inputs.json` | Selected IDs and logging decisions used by downstream span-enrichment tests |
 | `test-case-start-and-end-date-flag.json` | Flag with start/end date time bounds |
 | `test-case-split-features.json` | Selected-split feature routing, scalar/malformed inputs, first-valid-key handling, and logging decisions |
+| `test-case-time-bounded-holdout-flag.json` | Both time-bounded holdout groups, unbounded rollout fallback, and targeting precedence with reason, serial ID, and logging assertions |
 | `test-case-unknown-fields-tolerance.json` | Unknown UFC object fields are ignored |
 | `test-case-unknown-operator-isolation.json` | A flag with an unknown operator is removed without poisoning valid flags |
 | `test-flag-that-does-not-exist.json` | Non-existent flag returning the default value with `FLAG_NOT_FOUND` |
 | `test-json-config-flag.json` | JSON-typed flag returning object value |
+| `test-json-number-precision.json` | JSON values keep each number's value, including integers above 2^53 where the SDK's value type can hold them |
 | `test-no-allocations-flag.json` | Another no-allocations variant |
 | `test-special-characters.json` | Flag keys/values with special characters |
 | `test-string-with-special-characters.json` | String values with special characters |
 
 ## Feature Evaluation Suites
 
-Feature-specific UFC syntax is isolated from the shared root configuration in
+Feature-specific UFC syntax, and fixtures that are too large or slow for every
+core run, are isolated from the shared root configuration in
 self-contained `evaluation-suites/<suite>/` directories. Consumers explicitly
 activate the suites they support and use each suite's adjacent `ufc-config.json`
 and `cases/` directory.
 
 | Suite | Description |
 |-------|-------------|
-| `dependent-flags` | Direct and transitive dependencies, short-circuiting, repeated prerequisites, failure propagation, depth limiting, and cycles |
+| `dependent-flags` | Direct and transitive dependencies, short-circuiting, repeated prerequisites, failure propagation, depth limiting, cycles, and unknown-field tolerance |
+| `flag-selection` | SDK flag selection end to end: tags, key patterns, both, canonical form, a tag with interior whitespace, an empty selection, a selection that matches no flag, a selection at the tag-count and value-size limits with a long URL below the URL limit, which the SDK still sends, selections the SDK drops, and a selection the server ignores. Needs a server double; see below |
+| `regex` | MATCHES and NOT_MATCHES in the dialect of the Rust `regex` crate: literal patterns, dialect differences, inputs that make a backtracking engine slow, and syntax that the dialect rejects. See below |
+| `scale` | Standard UFC syntax at large N and N × M: lists of 10,000 entries and 500 × 100, small-integer lists, regex on 2 KB inputs and 1,000 distinct patterns, allocations × rules × conditions sweeps, SemVer and numeric ladders, time windows, rollouts and splits with shards, 1,000 variations, and 10,000 flags. See below |
+| `scale-json` | JSON variant values from 719 nodes to 4 MB, and shapes that stress JSON parsing: 100,000-number arrays, a 1 MB string, and escapes. See below |
+
+### Regex suite
+
+`evaluation-suites/regex/` checks MATCHES and NOT_MATCHES in the dialect of
+the Rust `regex` crate, which the libdatadog evaluator uses. Each flag has one
+condition on the `value` attribute. A case returns `match` when the condition
+holds, and the caller default `no-match` when it does not. Each pattern has its
+own flag, so cases cannot overlap under first-match semantics.
+
+| Case file | What it checks |
+|-----------|----------------|
+| `literals.json` | Patterns that are only text: anchors, escapes, a leading or trailing `.*`, and groups of literal alternatives |
+| `semantics.json` | Places where regex dialects differ: `$` before a final line feed, `.` and line feeds, the `m`, `s`, `i`, and `u` flags, POSIX classes, counted repetition, Unicode word boundaries, Unicode `\d` and `\s`, and NOT_MATCHES with a missing attribute |
+| `backtracking.json` | Nested quantifiers, overlapping alternatives, a leading `.*` on a 20,000-character input, and chains of `.*` |
+| `unsupported-syntax.json` | Lookahead, lookbehind, backreferences, and atomic groups. The Rust `regex` crate rejects them, so the flag has a parse error |
+
+CI evaluates every case with `ci/regex-conformance`, a small evaluator built on
+the Rust `regex` crate at 1.13.1, pinned by its `Cargo.lock`. It fails on a
+different value, reason, or error code, or on a different number of cases; add
+a case and update the count in `.github/workflows/validate-fixtures.yml`. The
+libdatadog rules-based evaluator also agreed with the 63 cases that predate the
+Unicode `\d` and `\s` cases. The six Unicode cases were checked only against the
+Rust `regex` crate. The
+backtracking results are the same in every regex engine, but the inputs are
+large enough that a backtracking engine can take seconds or more for one
+evaluation. The JDK `java.util.regex` engine, for example, does not finish the
+`.*` chain case. A linear-time engine finishes each case in microseconds.
+
+Enable this suite only for an evaluator that uses the Rust dialect and a
+linear-time engine. Other dialects differ on purpose in `semantics.json` and
+`unsupported-syntax.json`: for example, `java.util.regex`, JavaScript `RegExp`,
+and .NET `Regex` accept lookaround, and `java.util.regex` and .NET match `$`
+before a final line feed.
+
+### Scale suites
+
+The `scale` and `scale-json` suites use only syntax from the root
+configuration. They are separate suites because of their size (about 8 MB and
+16 MB), and because some regex cases are slow for backtracking regex engines. A
+consumer that does not enable them does not parse them. `scale` holds targeting
+structure with small values. `scale-json` holds large JSON values, so a
+benchmark of targeting does not parse them.
+
+The expected results are behavior only. The suites do not define time or memory
+limits, because those depend on the machine. A benchmark can load the same
+configuration and cases as its input. Sharded flags have results that the
+generator derives with the UFC hash. All values are synthetic.
+
+Compare JSON values by value, as the core cases do: a JSON integer may come back
+as an integer or as a float of equal value, and a float written as `5.0` may come
+back as either.
+
+Do not edit the suite files by hand. Change `ci/generate-scale-suite.py`, then
+regenerate the files with `python3 ci/generate-scale-suite.py --write`. CI runs
+`python3 ci/generate-scale-suite.py --check` and fails when the files differ, or
+when the generator's reference evaluator disagrees with an expected result.
+[`evaluation-suites/scale/AGENTS.md`](evaluation-suites/scale/AGENTS.md) lists
+every dimension and the rules for adding one.
+
+### Flag selection suite
+
+`evaluation-suites/flag-selection/` checks that an SDK sends its flag selection
+on the agentless configuration request and serves only the flags the server
+returns. Each case file is one provider start, so every case in a file carries
+the same `providerOptions`, `expectations.configurationRequest`, and
+`configurationResponse`; the validator enforces this.
+
+`flag-tags.json` holds the tags of the suite's flags as
+`{"flags": [{"key": "<flag key>", "tags": ["<tag>", ...]}]}`, the shape of
+`flags` in [`selection-vectors.json`](flag-selection/README.md#format). `flags`
+is non-empty, each key names a flag in the suite's `ufc-config.json` at most
+once, and each tag is a non-empty string.
+
+The runner cannot load the suite's `ufc-config.json` directly. It serves it
+through a server double that applies the selection in the request with the
+[flag selection semantics](flag-selection/README.md) and the tags in
+`flag-tags.json` (a flag that is not listed has no tags), and returns only the
+selected flags. For each case file:
+
+1. Configure the server double. When `configurationResponse.flagSelectionIgnored`
+   is set, it answers a valid selection with every flag and that reason in the
+   `DD-Flag-Selection-Ignored` header.
+2. Start the provider in agentless mode against the server double, passing
+   `providerOptions.flagSelection` untouched to the SDK's flag selection option.
+   Omit the option when the field is absent.
+3. Check the first configuration request: it carries each
+   `expectations.configurationRequest` value as a repeated `selected_flag_tags`
+   or `selected_flag_key_patterns` parameter, in order, with no parameter for an
+   empty list, or no selection parameter for `{"flagSelection": null}`.
+4. Evaluate the applicable cases as usual. A flag the server omitted evaluates
+   to the caller default with `ERROR` / `FLAG_NOT_FOUND`.
+
+An SDK sends no selection when the selection is empty after canonicalization,
+breaks a limit in [flag-selection/README.md](flag-selection/README.md#semantics),
+or would make the configuration request URL longer than 8192 bytes
+([Fastly's URL limit](https://docs.fastly.com/products/network-services-resource-limits)).
+The limit applies to the full URL, with scheme, host, path, and query, measured
+in UTF-8 bytes after percent-encoding.
+The long-URL case uses non-ASCII tags, so the URL is over that limit only once
+percent-encoded.
+The at-the-limits case has a percent-encoded URL of about 6.8 KB, which the SDK
+must still send. Its `&`, `+`, `#`, and `%` characters reach the server intact
+only when the SDK percent-encodes each value.
+
+In `dependent-flags`, when dependency evaluation fails (a reached prerequisite is
+missing or has no assignment, the depth limit is exceeded, or a cycle is found),
+the requested root returns the caller default with reason `ERROR` and error code
+`GENERAL`. A specific error code applies only to the flag where the failure
+originates: a missing prerequisite reports `FLAG_NOT_FOUND` in its evaluation
+event. The other failures have no more specific code and report `GENERAL`. Every
+configured flag that fails because of a failed prerequisite, including
+intermediate prerequisites and the requested root, reports `GENERAL`.
 
 ## Origin
 
@@ -609,7 +799,7 @@ it and are subject to the same conformance requirements.
 
 ## Downstream Updates
 
-Add shared evaluator behavior here, then update each consumer's
+Add shared evaluator behaviour here, then update each consumer's
 [pinned fixture revision](#pin-the-fixture-revision) and native test runner.
 See [Updating Downstream Repositories](CONTRIBUTING.md#updating-downstream-repositories)
 for the integration checklist.
