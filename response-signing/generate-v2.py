@@ -1,0 +1,1228 @@
+#!/usr/bin/env python3
+"""Generate the response-signing v2 (RFC 9421 profile) conformance vectors.
+
+This is the only way to regenerate response-signing/v2/corpus.json and
+response-signing/v2/manifest.json. It uses only the Python standard library.
+The credentials and roots come from response-signing/chain/. The generator makes
+no new keys and no new certificates. ECDSA uses RFC 6979 deterministic nonces
+with low-S normalization, so a rerun writes identical bytes.
+
+The generator never imports or calls a signer or verifier under test. Each
+expected result is set here from response-signing/v2/PROFILE.md and
+response-signing/v2/README.md. Run ci/verify-response-signing-v2-vectors.py to
+check every expectation with a separate verifier.
+
+Usage:
+  python3 response-signing/generate-v2.py          # write the files
+  python3 response-signing/generate-v2.py --check  # fail if a file differs
+"""
+import argparse
+import base64
+import copy
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+from urllib.parse import urlsplit
+
+HERE = Path(__file__).resolve().parent
+DIRECTORY = HERE / "v2"
+CHAIN = HERE / "chain"
+
+# The v1 generator holds the P-256 arithmetic, RFC 6979 and the DER helpers.
+_spec = importlib.util.spec_from_file_location("generate_v1", HERE / "generate-v1.py")
+v1 = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(v1)
+
+PREFIX = "x-datadog-feature-flags-"
+DIGEST = PREFIX + "content-digest"
+CERTIFICATE = PREFIX + "signing-certificate"
+SIGNING_CHAIN = PREFIX + "signing-chain"
+MINIMUM_LEAF = PREFIX + "minimum-leaf-not-before"
+IGNORED = "dd-flag-selection-ignored"
+TAG = "datadog.feature-flags.precomputed-assignments.v2"
+ALG = "ecdsa-p256-sha256"
+LABEL = "ffe"
+NOW = json.loads((CHAIN / "manifest.json").read_bytes())["now"]
+
+# Rule 2. Request components carry `;req`. The order is the signer order (README).
+ALLOWED_REQUEST = ["@method", "@authority", "@path", "@query", "content-digest", "dd-client-token",
+                   "authorization", "content-type", "dd-application-id", "dd-assignment-token",
+                   "dd-service", "x-rkyv", "x-dd-feature-flags-capabilities"]
+ALLOWED_RESPONSE = ["@status", "content-type", DIGEST, CERTIFICATE, SIGNING_CHAIN, MINIMUM_LEAF, IGNORED]
+REQUEST_HEADERS = [name for name in ALLOWED_REQUEST if not name.startswith("@")]
+ACT_ON = [MINIMUM_LEAF, IGNORED]
+CAPABILITIES = "x-dd-feature-flags-capabilities"
+
+
+def component(name, req=False, params=None):
+    """One covered component: a name and its parameters as an ordered list."""
+    return {"name": name, "params": params if params is not None else ([("req", True)] if req else [])}
+
+
+# The Accept-Signature list of the synthetic SDK (PROFILE.md "Request").
+REQUIRED = [component("@status"), component("content-type"), component(DIGEST), component(CERTIFICATE),
+            component(SIGNING_CHAIN), component("@method", True), component("@authority", True),
+            component("@path", True), component("@query", True), component("content-digest", True),
+            component("dd-client-token", True)]
+
+# SDK reason codes (README "Rule codes"). v1 chain codes keep their v1 mapping.
+SDK_REASONS = {
+    "accept-signature": "unsupported-request", "request-digest": "unsupported-request",
+    "duplicate-request-header": "unsupported-request", "request-header-not-ascii": "unsupported-request",
+    "combined-semantic-header": "unsupported-request", "response-status": "invalid-proof",
+    "signature-input-syntax": "invalid-proof", "signature-syntax": "invalid-proof",
+    "missing-proof": "missing-proof", "duplicate-proof": "invalid-proof",
+    "component-not-allowed": "invalid-proof", "component-duplicate": "invalid-proof",
+    "required-component-missing": "invalid-proof", "request-header-not-covered": "invalid-proof",
+    "parameter-alg": "invalid-proof", "parameter-tag": "invalid-proof", "parameter-nonce": "invalid-proof",
+    "parameter-keyid": "invalid-proof", "parameter-created": "invalid-proof",
+    "parameter-expires": "invalid-proof", "certificate-base64": "invalid-proof",
+    "certificate-size": "invalid-proof", "chain-count": "invalid-proof", "chain-encoding": "invalid-proof",
+    "covered-component-absent": "invalid-proof", "multiple-field-lines": "invalid-proof",
+    "header-value-not-ascii": "invalid-proof", "response-time": "expired-proof",
+    "response-digest-syntax": "invalid-proof", "response-digest": "invalid-signature",
+    "signature-length": "invalid-proof", "signature-encoding": "invalid-proof",
+    "signature-mismatch": "invalid-signature",
+    # v1 chain rules (rule 8).
+    "certificate-time": "expired-proof", "certificate-encoding": "invalid-certificate",
+    "chain-root": "invalid-certificate", "chain-link": "invalid-certificate",
+    "intermediate-path-length": "invalid-certificate", "leaf-eku": "invalid-certificate",
+    "root-eku": "invalid-certificate", "root-path-length": "invalid-certificate",
+}
+
+# ---------------------------------------------------------------------------
+# Credentials from response-signing/chain/.
+
+
+def encode(value):
+    return base64.b64encode(value).decode("ascii")
+
+
+def sha256(value):
+    return hashlib.sha256(value).digest()
+
+
+def pem_der(name):
+    lines = (CHAIN / name).read_text().strip().splitlines()
+    return base64.b64decode("".join(lines[1:-1]))
+
+
+class Credential:
+    """One chain/ credential file: the leaf key, the leaf and the intermediates."""
+
+    def __init__(self, name):
+        self.name = name
+        self.json = json.loads((CHAIN / name).read_bytes())
+        self.leaf = base64.b64decode(self.json["certificate_der_base64"])
+        self.chain = [base64.b64decode(item) for item in self.json["intermediates_der_base64"]]
+        key = base64.b64decode(self.json["private_key_pkcs8_der_base64"])
+        ec_private_key = v1.children(key)[2][2:]
+        self.secret = int.from_bytes(v1.children(ec_private_key)[1][2:], "big")
+        spki = v1.children(v1.children(self.leaf)[0])[6]
+        self.public = v1.children(spki)[1][3:]
+        validity = v1.children(v1.children(self.leaf)[0])[4]
+        self.not_before, self.not_after = (time_value(item) for item in v1.children(validity))
+        x, y = v1.point_multiply(self.secret, v1.GENERATOR)
+        assert self.public == b"\x04" + x.to_bytes(32, "big") + y.to_bytes(32, "big"), name
+
+
+def time_value(tlv):
+    text = tlv[2:].decode()
+    if tlv[0] == 0x17:
+        text = ("19" if int(text[:2]) >= 50 else "20") + text
+    return v1.timestamp(f"{text[:4]}-{text[4:6]}-{text[6:8]}T{text[8:10]}:{text[10:12]}:{text[12:14]}")
+
+
+CREDENTIALS = {name: Credential(name) for name in [
+    "one-intermediate.json", "two-intermediates.json", "rotated-lower-intermediate.json", "backup-root.json",
+    "other-product.json", "codesigning-leaf.json", "missing-upper-intermediate.json", "unrelated-root.json",
+    "root-eku-chain.json"]}
+ROOTS = {name: pem_der(name) for name in [
+    "root-a.pem", "root-b.pem", "root-eku-none.pem", "root-eku-ffe.pem", "root-eku-any.pem",
+    "root-eku-codesigning-ffe.pem", "root-eku-codesigning.pem", "root-pathlen-0.pem"]}
+
+
+def raw_sign(secret, message, high_s=False):
+    """ECDSA P-256 SHA-256 as raw r || s (RFC 9421 section 3.3.4)."""
+    digest_bytes = sha256(message)
+    e = int.from_bytes(digest_bytes, "big")
+    nonce = v1.rfc6979_nonce(secret, digest_bytes)
+    r = v1.point_multiply(nonce, v1.GENERATOR)[0] % v1.CURVE_N
+    s = pow(nonce, -1, v1.CURVE_N) * (e + r * secret) % v1.CURVE_N
+    if s > v1.CURVE_N // 2:
+        s = v1.CURVE_N - s
+    if high_s:
+        s = v1.CURVE_N - s
+    return r.to_bytes(32, "big") + s.to_bytes(32, "big")
+
+
+def raw_verify(public, message, signature):
+    r, s = int.from_bytes(signature[:32], "big"), int.from_bytes(signature[32:], "big")
+    return len(signature) == 64 and v1.ecdsa_verify(public, message, v1.sequence(v1.integer(r), v1.integer(s)))
+
+
+# ---------------------------------------------------------------------------
+# RFC 8941 serialization (section 4.1) of the values that this profile uses.
+
+def sf_string(value):
+    return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def sf_bare(value):
+    if value is True:
+        return "?1"
+    if value is False:
+        return "?0"
+    if isinstance(value, int):
+        return str(value)
+    if isinstance(value, bytes):
+        return ":" + encode(value) + ":"
+    if isinstance(value, Token):
+        return str(value)
+    return sf_string(value)
+
+
+class Token(str):
+    """An RFC 8941 token, serialized without quotes."""
+
+
+def sf_params(params):
+    return "".join(f";{key}" if value is True else f";{key}={sf_bare(value)}" for key, value in params)
+
+
+def deduplicated(params):
+    """RFC 8941 parsing: a repeated key keeps its first position and its last value."""
+    result = {}
+    for key, value in params:
+        result[key] = value
+    return list(result.items())
+
+
+def identifier(item):
+    return sf_string(item["name"]) + sf_params(item["params"])
+
+
+def inner_list(components, params):
+    return "(" + " ".join(identifier(item) for item in components) + ")" + sf_params(params)
+
+
+# ---------------------------------------------------------------------------
+# Requests, responses and the signature base.
+
+REQUEST_BODY = v1.REQUEST_BODY
+SELECTION_REQUEST_BODY = v1.SELECTION_REQUEST_BODY
+RESPONSE_BODY = v1.RESPONSE_BODY
+GZIP_RESPONSE_BODY = v1.GZIP_RESPONSE_BODY
+BASE_URL = v1.BASE_URL
+
+
+def nonce_for(case_id):
+    return hashlib.sha256(b"v2 nonce/" + case_id.encode()).hexdigest()[:32]
+
+
+def digest_value(body):
+    return "sha-256=:" + encode(sha256(body)) + ":"
+
+
+def accept_signature(nonce, components=None, tag=TAG, alg=ALG):
+    params = [("nonce", nonce), ("tag", tag), ("alg", alg)]
+    return LABEL + "=" + inner_list(REQUIRED if components is None else components, params)
+
+
+DEFAULT_HEADERS = [["content-type", "application/json"], ["dd-client-token", "synthetic-client-token"],
+                   ["dd-application-id", "synthetic-app"], ["x-use-cache", "true"],
+                   [CAPABILITIES, "synthetic-capability-a,synthetic-capability-b"]]
+
+
+def make_request(case_id, url=BASE_URL, headers=None, body=REQUEST_BODY, nonce=None, digest_body=None):
+    """The request that the SDK sends: its headers, Accept-Signature and Content-Digest."""
+    headers = copy.deepcopy(DEFAULT_HEADERS if headers is None else headers)
+    headers += [["accept-signature", accept_signature(nonce or nonce_for(case_id))],
+                ["content-digest", digest_value(body if digest_body is None else digest_body)]]
+    return {"method": "POST", "url": url, "headers": headers, "body_base64": encode(body)}
+
+
+def field_values(headers, name):
+    return [value for key, value in headers if key.lower() == name]
+
+
+def message_value(request, response, item):
+    """The RFC 9421 component value, or None when the component is absent."""
+    name = item["name"]
+    from_request = ("req", True) in item["params"]
+    if name == "@status":
+        return str(response["status"])
+    if name.startswith("@"):
+        url = urlsplit(request["url"])
+        host = url.hostname.lower()
+        authority = f"[{host}]" if ":" in host else host
+        if url.port is not None and url.port != {"https": 443, "http": 80}[url.scheme]:
+            authority += f":{url.port}"
+        return {"@method": request["method"], "@authority": authority, "@path": url.path or "/",
+                "@query": "?" + url.query, "@target-uri": request["url"],
+                "@scheme": url.scheme}.get(name, "")
+    found = field_values((request if from_request else response)["headers"], name)
+    if not found:
+        return None
+    return ", ".join(value.strip(" \t") for value in found)
+
+
+def allowed(item):
+    if item["params"] == [("req", True)]:
+        return item["name"] in ALLOWED_REQUEST
+    return not item["params"] and item["name"] in ALLOWED_RESPONSE
+
+
+def signature_base(request, response, components, member):
+    lines = []
+    for item in components:
+        value = message_value(request, response, item)
+        if value is None:
+            # Only a component outside the allowed set can be absent here. The
+            # verifier rejects it (rule 2) before it builds a base.
+            assert not allowed(item), item
+            value = ""
+        lines.append(f"{identifier(item)}: {value}")
+    lines.append(f'"@signature-params": {member}')
+    return "\n".join(lines)
+
+
+def accept_signature_components(request):
+    """The components that the request Accept-Signature member `ffe` lists (generated input only)."""
+    value = field_values(request["headers"], "accept-signature")[0]
+    inside = value[value.index("(") + 1:value.index(")")]
+    result = []
+    for text in inside.split(" "):
+        name, _, rest = text[1:].partition('"')
+        result.append(component(name, rest == ";req"))
+    return result
+
+
+def signer_components(request, response_headers):
+    """README "Signer rules": the components that the reference signer covers."""
+    components = accept_signature_components(request)
+    listed = {(item["name"], bool(item["params"])) for item in components}
+    for name in REQUEST_HEADERS:
+        if (name, True) not in listed and field_values(request["headers"], name):
+            components.append(component(name, True))
+    for name in ACT_ON:
+        if (name, False) not in listed and field_values(response_headers, name):
+            components.append(component(name))
+    return components
+
+
+def response_case(case_id, group, accept, reason, description, *, v1_case=None, credential="one-intermediate.json",
+                  anchor="root-a.pem", now=NOW, request=None, edge_request=None, created=None, expires=None,
+                  response_extra=(), components=None, params=None, input_lines=None, signature_lines=None,
+                  high_s=False, digest_body=None, wire=False, mutate=None, leaf_der=None, spec_reading=None,
+                  base_lines=None):
+    """Build one response that the edge signs, then apply `mutate` after signing.
+
+    `request` is the SDK's own copy. `edge_request` is what the edge received when
+    a MITM changed the request in flight. `params` maps the default parameter list
+    to the signed list. `input_lines` and `signature_lines` map the canonical
+    header values to the field lines that the response carries.
+    """
+    cred = CREDENTIALS[credential]
+    request = request or make_request(case_id)
+    edge = edge_request or request
+    created = now if created is None else created
+    expires = min(created + 300, cred.not_after) if expires is None else expires
+    leaf = cred.leaf if leaf_der is None else leaf_der
+    headers = [["content-type", "application/json"], ["cache-control", "no-store, no-transform"],
+               *[list(pair) for pair in response_extra],
+               [DIGEST, digest_value(RESPONSE_BODY if digest_body is None else digest_body)],
+               [CERTIFICATE, encode(leaf)], [SIGNING_CHAIN, ",".join(encode(item) for item in cred.chain)]]
+    response = {"status": 200, "headers": headers, "body_base64": encode(RESPONSE_BODY)}
+    covered = signer_components(edge, headers) if components is None else components(signer_components(edge, headers))
+    nonce = accept_signature_nonce(edge)
+    signed_params = [("created", created), ("expires", expires), ("nonce", nonce),
+                     ("keyid", sha256(leaf).hex()), ("alg", ALG), ("tag", TAG)]
+    if params is not None:
+        signed_params = params(signed_params)
+    member = inner_list(covered, signed_params)
+    base = signature_base(edge, response, covered, inner_list(covered, deduplicated(signed_params)))
+    if base_lines is not None:
+        base = "\n".join(base_lines(base.split("\n")))
+    signature = raw_sign(cred.secret, base.encode(), high_s)
+    assert raw_verify(cred.public, base.encode(), signature)
+    inputs = [f"{LABEL}={member}"] if input_lines is None else input_lines(member)
+    signatures = [f"{LABEL}=:{encode(signature)}:"] if signature_lines is None else signature_lines(signature)
+    headers += [["signature-input", value] for value in inputs] + [["signature", value] for value in signatures]
+    if wire:
+        headers.append(["content-encoding", "gzip"])
+        response["wire_body_base64"] = GZIP_RESPONSE_BODY
+    case = {"id": case_id, "group": group, "v1_case": v1_case, "description": description,
+            "credential": credential, "anchor": anchor, "now": now, "request": request, "response": response,
+            "expected_accept": accept, "rejection_reason": reason}
+    if not accept:
+        case["sdk_reason"] = SDK_REASONS[reason]
+    if anchor != "root-a.pem":
+        case["anchor_der_base64"] = encode(ROOTS[anchor])
+    if mutate is not None:
+        mutate(case)
+    if accept:
+        case["signature_base"] = base
+        case["verified_response_headers"] = {
+            item["name"]: (field_values(case["response"]["headers"], item["name"]) or [None])[0]
+            for item in covered if item["name"] in ACT_ON and not item["params"]}
+    if spec_reading is not None:
+        case["spec_reading"] = spec_reading
+    return case
+
+
+def accept_signature_nonce(request):
+    value = field_values(request["headers"], "accept-signature")[0]
+    return value.split(';nonce="')[1].split('"')[0]
+
+
+# ---------------------------------------------------------------------------
+# Changes after signing.
+
+def set_response(name, value):
+    """Change, add (when absent) or remove (value None) one response header."""
+    def transform(case):
+        headers = case["response"]["headers"]
+        names = [key.lower() for key, _ in headers]
+        if value is None:
+            case["response"]["headers"] = [pair for pair in headers if pair[0].lower() != name]
+        elif name in names:
+            headers[names.index(name)][1] = value
+        else:
+            headers.insert(2, [name, value])
+    return transform
+
+
+def append_response(name, value):
+    def transform(case):
+        case["response"]["headers"].append([name, value])
+    return transform
+
+
+def set_request(name, value):
+    """Change, add or remove (value None) one header of a request copy."""
+    def transform(request):
+        headers = request["headers"]
+        names = [key.lower() for key, _ in headers]
+        if value is None:
+            request["headers"] = [pair for pair in headers if pair[0].lower() != name]
+        elif name in names:
+            headers[names.index(name)][1] = value
+        else:
+            headers.insert(len(headers) - 2, [name, value])
+        return request
+    return transform
+
+
+def with_headers(case_id, extra, **options):
+    return make_request(case_id, headers=DEFAULT_HEADERS + extra, **options)
+
+
+def drop(*names):
+    """Remove covered components (by name and request flag) from the signer list."""
+    def transform(components):
+        return [item for item in components if (item["name"], bool(item["params"])) not in names]
+    return transform
+
+
+def add_components(*items):
+    def transform(components):
+        return components + list(items)
+    return transform
+
+
+def replace_param(key, value):
+    def transform(params):
+        if value is None:
+            return [(k, v) for k, v in params if k != key]
+        return [(k, value if k == key else v) for k, v in params]
+    return transform
+
+
+def signature_value(transform):
+    """A Signature header with the raw signature changed by `transform`."""
+    return lambda signature: [f"{LABEL}=:{encode(transform(signature))}:"]
+
+
+# Signature bytes for labels that the verifier ignores or rejects before it verifies.
+FILLER_A, FILLER_B = b"\x01" * 64, b"\x02" * 64
+
+
+def scalars(r, s):
+    return r.to_bytes(32, "big") + s.to_bytes(32, "big")
+
+
+# ---------------------------------------------------------------------------
+# Cases.
+
+def ported(cases):
+    """v1 cases that still apply to v2, with the v1 name where possible."""
+    add = cases.append
+    one, two = CREDENTIALS["one-intermediate.json"], CREDENTIALS["two-intermediates.json"]
+
+    # Accepted controls.
+    add(response_case("valid-current", "ported", True, None, "One intermediate under root A.",
+                      v1_case="valid-current"))
+    add(response_case("valid-two-intermediates", "ported", True, None, "Two intermediates under root A.",
+                      v1_case="valid-two-intermediates", credential="two-intermediates.json"))
+    add(response_case("valid-rotated-lower-intermediate-no-history", "ported", True, None,
+                      "A rotated lower intermediate under the same upper intermediate.",
+                      v1_case="valid-rotated-lower-intermediate-no-history",
+                      credential="rotated-lower-intermediate.json"))
+    add(response_case("valid-backup-root", "ported", True, None, "Two intermediates under the backup root B.",
+                      credential="backup-root.json", anchor="root-b.pem"))
+    for root, case_id in [("root-eku-none.pem", "valid-root-eku-none"), ("root-eku-ffe.pem", "valid-root-eku-ffe"),
+                          ("root-eku-any.pem", "valid-root-eku-any"),
+                          ("root-eku-codesigning-ffe.pem", "valid-root-eku-codesigning-ffe")]:
+        add(response_case(case_id, "ported", True, None, f"The root-eku-chain credential under {root}.",
+                          v1_case=case_id if case_id in ("valid-root-eku-ffe", "valid-root-eku-any") else None,
+                          credential="root-eku-chain.json", anchor=root))
+    headers = [["content-type", "application/json"], [CAPABILITIES, "synthetic-capability-a"],
+               ["dd-client-token", "synthetic-overridden-token"],
+               ["authorization", "Bearer synthetic-opaque-value"], ["dd-application-id", ""]]
+    authorized_request = make_request("valid-effective-token-and-authorization", headers=headers)
+    authorized = response_case("valid-effective-token-and-authorization", "ported", True, None,
+                               "An overridden token, `authorization`, and an empty `dd-application-id`. "
+                               "The signer covers each one with `;req`.",
+                               v1_case="valid-effective-token-and-authorization", request=authorized_request)
+    add(authorized)
+    add(response_case("valid-gzip-application-bytes", "ported", True, None,
+                      "gzip transport bytes. The content digest is over the decoded bytes.",
+                      v1_case="valid-gzip-application-bytes", wire=True))
+    headers = [["content-type", "application/json"], ["dd-client-token", "synthetic-client-token"]]
+    add(response_case("valid-ipv6-and-absent-optional-headers", "ported", True, None,
+                      "An IPv6 host with a port that is not the default, and no optional request headers.",
+                      v1_case="valid-ipv6-and-absent-optional-headers",
+                      request=make_request("valid-ipv6-and-absent-optional-headers",
+                                           url="https://[2001:db8::1]:8443/precompute/assignments",
+                                           headers=headers)))
+    add(response_case("valid-empty-query", "ported", True, None,
+                      "The URL ends in `?` with no query. `@query` is `?`.", v1_case="valid-empty-query",
+                      request=make_request("valid-empty-query",
+                                           "https://flags.example.test:443/precompute/assignments?")))
+    add(response_case("valid-no-query", "ported", True, None,
+                      "The URL has no `?`. `@query` is `?`, the same as an empty query. v1 signed an empty value.",
+                      request=make_request("valid-no-query", "https://flags.example.test/precompute/assignments")))
+    add(response_case("valid-uppercase-host", "ported", True, None,
+                      "The URL host is in uppercase. `@authority` is lowercase.",
+                      request=make_request("valid-uppercase-host",
+                                           "https://FLAGS.Example.TEST/precompute/assignments?dd_env=production")))
+    high_s = response_case("valid-high-s-signature", "ported", True, None,
+                           "A signature with s greater than n / 2. A verifier accepts it.",
+                           v1_case="valid-high-s-signature", high_s=True)
+    raw = base64.b64decode(field_values(high_s["response"]["headers"], "signature")[0][4:-1])
+    assert int.from_bytes(raw[32:], "big") > v1.CURVE_N // 2
+    add(high_s)
+    mixed = response_case("valid-mixed-case-header-names", "ported", True, None,
+                          "Request and response header names in mixed case. Component names stay lowercase.",
+                          v1_case="valid-mixed-case-header-names")
+    for message in (mixed["request"], mixed["response"]):
+        message["headers"] = [["-".join(part[:1].upper() + part[1:] for part in name.split("-")), value]
+                              for name, value in message["headers"]]
+    add(mixed)
+    add(response_case("valid-x-rkyv-present", "ported", True, None, "The SDK sends `x-rkyv`. It is covered.",
+                      v1_case="valid-x-rkyv-present",
+                      request=with_headers("valid-x-rkyv-present", [["x-rkyv", "true"]])))
+    gate = with_headers("valid-gate-and-telemetry-headers", [
+        ["dd-assignment-token", "synthetic-assignment-token"], ["dd-service", "synthetic-service"],
+        ["traceparent", "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01"]])
+    add(response_case("valid-gate-and-telemetry-headers", "ported", True, None,
+                      "`dd-assignment-token` and `dd-service` are covered (rule 3). `traceparent` is not in the "
+                      "allowed set and is not covered.",
+                      v1_case="valid-unlisted-gate-and-telemetry-headers", request=gate))
+    add(response_case("valid-unlisted-staging-header", "ported", True, None,
+                      "`x-use-cache` is not in the allowed set. It is not covered.",
+                      v1_case="valid-unlisted-staging-header"))
+
+    # Time rules (rule 9), with created and expires in place of issued-at and expires-at.
+    for case_id, created, accept in [("valid-issued-at-30-seconds-ahead", NOW + 30, True),
+                                     ("valid-issued-at-1-second-ahead", NOW + 1, True),
+                                     ("valid-proof-aged-299-seconds", NOW - 299, True),
+                                     ("future-issued-at", NOW + 31, False),
+                                     ("expired-response", NOW - 300, False)]:
+        add(response_case(case_id, "ported", accept, None if accept else "response-time",
+                          f"`created` is now {created - NOW:+d} seconds.", v1_case=case_id, created=created))
+    add(response_case("excess-response-lifetime", "ported", False, "response-time",
+                      "`expires - created` is 301.", v1_case="excess-response-lifetime", expires=NOW + 301))
+    add(response_case("issued-at-equals-expires-at", "ported", False, "response-time", "`created` equals `expires`.",
+                      v1_case="issued-at-equals-expires-at", created=NOW + 1, expires=NOW + 1))
+    add(response_case("expired-leaf", "ported", False, "certificate-time", "`now` is after the leaf `not_after`.",
+                      v1_case="expired-leaf", now=one.not_after + 10, expires=one.not_after + 310))
+    add(response_case("future-leaf", "ported", False, "certificate-time", "`now` is before the leaf `not_before`.",
+                      v1_case="future-leaf", now=one.not_before - 100))
+    add(response_case("leaf-not-before-after-issued-at", "ported", False, "certificate-time",
+                      "`created` is before the leaf `not_before`.", v1_case="leaf-not-before-after-issued-at",
+                      now=one.not_before + 20, created=one.not_before - 5))
+    for remaining in [300, 1]:
+        add(response_case(f"leaf-expires-in-{remaining}-seconds", "ported", True, None,
+                          f"The leaf has {remaining} seconds left. `expires` is the leaf `not_after`.",
+                          v1_case=f"leaf-expires-in-{remaining}-seconds", now=one.not_after - remaining))
+    add(response_case("proof-outlives-leaf-by-one-second", "ported", False, "certificate-time",
+                      "`expires` is one second after the leaf `not_after`.",
+                      v1_case="proof-outlives-leaf-by-one-second", now=one.not_after - 299,
+                      expires=one.not_after + 1))
+    add(response_case("at-leaf-and-proof-expiry", "ported", False, "response-time",
+                      "`now` equals `expires` and the leaf `not_after`.", v1_case="at-leaf-and-proof-expiry",
+                      now=one.not_after, created=one.not_after - 1, expires=one.not_after))
+
+    # Chain rules (rule 8).
+    for case_id, credential, anchor, reason, v1_name in [
+        ("leaf-eku-other-product-only", "other-product.json", "root-a.pem", "leaf-eku", "leaf-eku-other-product-only"),
+        ("leaf-wrong-eku", "codesigning-leaf.json", "root-a.pem", "leaf-eku", "leaf-wrong-eku"),
+        ("missing-middle-intermediate", "missing-upper-intermediate.json", "root-a.pem", "chain-root",
+         "missing-middle-intermediate"),
+        ("unrelated-root", "unrelated-root.json", "root-a.pem", "chain-root", "unrelated-root"),
+        ("root-eku-codesigning", "root-eku-chain.json", "root-eku-codesigning.pem", "root-eku", "root-eku-codesigning"),
+        ("root-pathlen-zero", "root-eku-chain.json", "root-pathlen-0.pem", "root-path-length", "root-pathlen-zero"),
+        ("two-intermediates-under-backup-root-pinned-a", "backup-root.json", "root-a.pem", "chain-root", None),
+    ]:
+        add(response_case(case_id, "ported", False, reason, f"The {credential} credential under {anchor}.",
+                          v1_case=v1_name, credential=credential, anchor=anchor))
+    lower, upper = (encode(item) for item in two.chain)
+
+    # The edge signs the chain header as sent, so only the chain rule fails.
+    for case_id, value, reason, v1_name in [
+        ("reversed-chain-order", f"{upper},{lower}", "intermediate-path-length", "reversed-chain-order"),
+        ("four-intermediates", f"{lower},{upper},{upper},{upper}", "chain-count", "four-intermediates"),
+        ("chain-empty-entry", f"{lower},,{upper}", "chain-encoding", "chain-empty-entry"),
+        ("chain-trailing-comma", f"{lower},{upper},", "chain-encoding", "chain-trailing-comma"),
+        ("chain-space-after-comma", f"{lower}, {upper}", "chain-encoding", "chain-space-after-comma"),
+        ("chain-entry-not-base64", f"{lower},not@base64", "chain-encoding", "chain-entry-not-base64"),
+        ("chain-entry-oversized", f"{lower},{'A' * 5464}", "certificate-size", "chain-entry-oversized"),
+    ]:
+        add(resigned(response_case, case_id, reason, value, v1_name))
+    add(response_case("legacy-intermediate-header-only", "ported", False, "missing-proof",
+                      "The chain is in the removed `x-datadog-feature-flags-signing-intermediate` header.",
+                      v1_case="legacy-intermediate-header-only", credential="two-intermediates.json",
+                      mutate=rename_chain_header))
+    add(response_case("missing-intermediate", "ported", False, "missing-proof", "The chain header is absent.",
+                      v1_case="missing-intermediate", mutate=set_response(SIGNING_CHAIN, None)))
+    add(response_case("duplicate-chain-header", "ported", False, "duplicate-proof",
+                      "A second chain header field line.", v1_case="duplicate-chain-header",
+                      credential="two-intermediates.json", mutate=append_response(SIGNING_CHAIN, f"{lower},{upper}")))
+    add(response_case("oversized-certificate", "ported", False, "certificate-size",
+                      "The leaf header holds 4097 bytes.", v1_case="oversized-certificate",
+                      leaf_der=b"\x00" * 4097))
+    add(response_case("malformed-certificate-base64", "ported", False, "certificate-base64",
+                      "The leaf header is not base64.", v1_case="malformed-certificate-base64",
+                      mutate=set_response(CERTIFICATE, "not@base64")))
+    add(response_case("certificate-trailing-der", "ported", False, "certificate-encoding",
+                      "The leaf DER has one extra byte. `keyid` is the SHA-256 of these bytes.",
+                      v1_case="certificate-trailing-der", leaf_der=one.leaf + b"\x00"))
+    add(response_case("certificate-id-mismatch", "ported", False, "parameter-keyid",
+                      "`keyid` is the SHA-256 of a different leaf.", v1_case="certificate-id-mismatch",
+                      params=replace_param("keyid", sha256(two.leaf).hex())))
+    add(response_case("certificate-id-uppercase", "ported", False, "parameter-keyid",
+                      "`keyid` is in uppercase hex.", v1_case="certificate-id-uppercase",
+                      params=replace_param("keyid", sha256(one.leaf).hex().upper())))
+    add(response_case("v1-proof-headers-only", "ported", False, "missing-proof",
+                      "The response has only v1 proof headers and no `Signature-Input` (downgrade).",
+                      v1_case="valid-current", mutate=v1_headers_only))
+
+    # One request field changed in flight. The edge signed its view; the SDK binds its own copy.
+    base_request = make_request("changed-request")
+    for case_id, change, v1_name in [
+        ("changed-request-path", lambda r: dict(r, url=BASE_URL.replace("/assignments", "/other")), "changed-request-path"),
+        ("changed-authority", lambda r: dict(r, url=BASE_URL.replace("flags.", "other.")), "changed-authority"),
+        ("changed-query-order", lambda r: dict(r, url=BASE_URL.replace(
+            "dd_env=production&marker=a%2Fb", "marker=a%2Fb&dd_env=production")), "changed-query-order"),
+        ("changed-effective-token", set_request("dd-client-token", "different-token"), "changed-effective-token"),
+        ("changed-content-type", set_request("content-type", "text/plain"), "changed-content-type"),
+        ("changed-application-id", set_request("dd-application-id", "synthetic-other-app"), "changed-application-id"),
+        ("changed-capabilities", set_request(CAPABILITIES, "synthetic-capability-a"), "changed-capabilities"),
+        ("changed-request-body", lambda r: dict(r, body_base64=encode(REQUEST_BODY + b" "), headers=set_request(
+            "content-digest", digest_value(REQUEST_BODY + b" "))(copy.deepcopy(r))["headers"]), "changed-request-body"),
+    ]:
+        request = copy.deepcopy(base_request)
+        edge = change(copy.deepcopy(base_request))
+        add(response_case(case_id, "ported", False, "signature-mismatch",
+                          "A MITM changed one request field. The edge signed the changed request.",
+                          v1_case=v1_name, request=request, edge_request=edge))
+    rkyv = with_headers("changed-x-rkyv", [["x-rkyv", "true"]])
+    add(response_case("changed-x-rkyv", "ported", False, "signature-mismatch", "A MITM changed `x-rkyv`.",
+                      v1_case="changed-x-rkyv", request=rkyv, edge_request=set_request("x-rkyv", "false")(
+                          copy.deepcopy(rkyv))))
+    add(response_case("changed-authorization", "ported", False, "signature-mismatch",
+                      "A MITM changed `authorization`.", v1_case="changed-authorization",
+                      request=authorized_request, edge_request=set_request(
+                          "authorization", "Bearer synthetic-other-value")(copy.deepcopy(authorized_request))))
+    add(response_case("changed-nonce", "ported", False, "parameter-nonce",
+                      "The edge signed a different nonce.", v1_case="changed-nonce",
+                      edge_request=make_request("changed-nonce", nonce="0" * 32)))
+    add(response_case("added-x-rkyv", "ported", False, "request-header-not-covered",
+                      "The SDK sent `x-rkyv`. The response does not cover it (rule 3).", v1_case="added-x-rkyv",
+                      request=with_headers("added-x-rkyv", [["x-rkyv", "true"]]),
+                      edge_request=make_request("added-x-rkyv")))
+    add(response_case("listed-request-header-removed-in-transit", "ported", False, "request-header-not-covered",
+                      "A proxy removed `x-rkyv`. The edge did not get it and did not cover it.",
+                      v1_case="listed-request-header-removed-in-transit",
+                      request=with_headers("listed-request-header-removed-in-transit", [["x-rkyv", "true"]]),
+                      edge_request=make_request("listed-request-header-removed-in-transit")))
+    add(response_case("duplicate-request-semantic-header", "ported", False, "duplicate-request-header",
+                      "The SDK request has two `dd-application-id` field lines.",
+                      v1_case="duplicate-request-semantic-header",
+                      request=with_headers("duplicate-request-semantic-header", [["dd-application-id", "synthetic-app"]])))
+    add(response_case("comma-in-single-value-header", "ported", False, "combined-semantic-header",
+                      "The SDK `content-type` contains a comma (rule 5).", v1_case="comma-in-single-value-header",
+                      request=make_request("comma-in-single-value-header", headers=[
+                          ["content-type", "application/json,text/plain"]] + DEFAULT_HEADERS[1:])))
+
+    # Response fields changed after signing.
+    add(response_case("changed-response-bytes", "ported", False, "response-digest",
+                      "The body changed after signing. The digest header did not.", v1_case="changed-response-bytes",
+                      mutate=lambda c: c["response"].update(body_base64=encode(RESPONSE_BODY + b" "))))
+    add(response_case("changed-http-status", "ported", False, "response-status", "The status changed to 201.",
+                      v1_case="changed-http-status", mutate=lambda c: c["response"].update(status=201)))
+    add(response_case("changed-listed-content-type", "ported", False, "signature-mismatch",
+                      "The covered response `content-type` changed after signing.",
+                      v1_case="changed-listed-content-type", mutate=set_response("content-type", "text/plain")))
+    add(response_case("cryptographic-signature-tampering", "ported", False, "signature-mismatch",
+                      "s + 1.", v1_case="cryptographic-signature-tampering",
+                      signature_lines=signature_value(lambda sig: sig[:32] + (int.from_bytes(sig[32:], "big") + 1)
+                                                      .to_bytes(32, "big"))))
+    for version in ["v1", "v3"]:
+        add(response_case(f"tag-{version}", "ported", False, "parameter-tag",
+                          f"`tag` names the {version} domain.",
+                          v1_case="draft-v3-domain" if version == "v3" else "unsupported-prototype-version-2",
+                          params=replace_param("tag", TAG[:-2] + version)))
+
+    # Flag selection (rules 3 and 4).
+    selection = make_request("valid-flag-selection-ignored-present", body=SELECTION_REQUEST_BODY)
+    present = response_case("valid-flag-selection-ignored-present", "ported", True, None,
+                            "The edge sends `dd-flag-selection-ignored` and covers it. The SDK acts on it.",
+                            v1_case="valid-flag-selection-ignored-present", request=selection,
+                            response_extra=[[IGNORED, "invalid_tag"]])
+    add(present)
+    add(response_case("valid-flag-selection-ignored-absent", "ported", True, None,
+                      "A request with a selection. The edge sends no `dd-flag-selection-ignored`.",
+                      v1_case="valid-flag-selection-ignored-absent",
+                      request=make_request("valid-flag-selection-ignored-absent", body=SELECTION_REQUEST_BODY)))
+    add(response_case("removed-flag-selection-ignored", "ported", False, "covered-component-absent",
+                      "A MITM removed the covered `dd-flag-selection-ignored`.",
+                      v1_case="removed-flag-selection-ignored", request=selection,
+                      response_extra=[[IGNORED, "invalid_tag"]], mutate=set_response(IGNORED, None)))
+    add(response_case("changed-flag-selection-ignored", "ported", False, "signature-mismatch",
+                      "A MITM changed the covered `dd-flag-selection-ignored`.",
+                      v1_case="changed-flag-selection-ignored", request=selection,
+                      response_extra=[[IGNORED, "invalid_tag"]], mutate=set_response(IGNORED, "too_many_values")))
+    add(response_case("added-flag-selection-ignored", "ported", True, None,
+                      "A MITM added `dd-flag-selection-ignored`. It is not covered, so the SDK does not act on it.",
+                      v1_case="added-flag-selection-ignored",
+                      request=make_request("added-flag-selection-ignored", body=SELECTION_REQUEST_BODY),
+                      mutate=set_response(IGNORED, "invalid_tag")))
+
+
+def resigned(build, case_id, reason, chain_value, v1_name):
+    """A two-intermediate response whose signed chain header is `chain_value`."""
+    case = build(case_id, "ported", False, reason, "The chain header is malformed. The edge signed it as sent.",
+                 v1_case=v1_name, credential="two-intermediates.json",
+                 mutate=None)
+    # Sign again over the malformed value, so that only the chain rule fails.
+    cred = CREDENTIALS["two-intermediates.json"]
+    headers = case["response"]["headers"]
+    for pair in headers:
+        if pair[0] == SIGNING_CHAIN:
+            pair[1] = chain_value
+    member = field_values(headers, "signature-input")[0][len(LABEL) + 1:]
+    covered = signer_components(case["request"], headers)
+    base = signature_base(case["request"], case["response"], covered, member)
+    signature = raw_sign(cred.secret, base.encode())
+    for pair in headers:
+        if pair[0] == "signature":
+            pair[1] = f"{LABEL}=:{encode(signature)}:"
+    return case
+
+
+def rename_chain_header(case):
+    for pair in case["response"]["headers"]:
+        if pair[0] == SIGNING_CHAIN:
+            pair[0] = PREFIX + "signing-intermediate"
+
+
+def v1_headers_only(case):
+    headers = [pair for pair in case["response"]["headers"] if pair[0] not in ("signature-input", "signature")]
+    headers += [[PREFIX + "signature-version", "1"], [PREFIX + "issued-at", str(case["now"])],
+                [PREFIX + "expires-at", str(case["now"] + 300)],
+                [PREFIX + "certificate-id", sha256(CREDENTIALS["one-intermediate.json"].leaf).hex()],
+                [PREFIX + "signature", "MEUCIQ" + "A" * 90]]
+    case["response"]["headers"] = headers
+
+
+def components_cases(cases):
+    """Rules 1 to 4: the allowed set, the required set, and the bound headers."""
+    add = cases.append
+    for case_id, item in [
+        ("component-not-allowed-response-cache-control", component("cache-control")),
+        ("component-not-allowed-request-traceparent", component("traceparent", True)),
+        ("component-not-allowed-target-uri", component("@target-uri", True)),
+        ("component-not-allowed-method-without-req", component("@method")),
+        ("component-not-allowed-status-with-req", component("@status", True)),
+        ("component-not-allowed-response-content-digest", component("content-digest")),
+        ("component-not-allowed-request-signing-certificate", component(CERTIFICATE, True)),
+    ]:
+        request = make_request(case_id, headers=DEFAULT_HEADERS + (
+            [["traceparent", "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01"]]
+            if item["name"] == "traceparent" else []))
+        extra = [["content-digest", digest_value(RESPONSE_BODY)]] if item["name"] == "content-digest" and \
+            not item["params"] else []
+        add(response_case(case_id, "components", False, "component-not-allowed",
+                          f"The signature covers {identifier(item)}, which is outside the allowed set (rule 2).",
+                          request=request, response_extra=extra, components=add_components(item)))
+    future = with_headers("listed-unknown-request-header", [["x-synthetic-future", "synthetic-value"]])
+    add(response_case("listed-unknown-request-header", "components", False, "component-not-allowed",
+                      "The signature covers an unknown request header. v1 allowed this; v2 rule 2 does not.",
+                      v1_case="valid-listed-unknown-request-header", request=future,
+                      components=add_components(component("x-synthetic-future", True))))
+    add(response_case("component-duplicate", "components", False, "component-duplicate",
+                      "`dd-client-token;req` occurs twice.",
+                      components=add_components(component("dd-client-token", True))))
+    for case_id, name, req in [("required-component-missing-client-token", "dd-client-token", True),
+                               ("required-component-missing-query", "@query", True),
+                               ("required-component-missing-chain", SIGNING_CHAIN, False),
+                               ("required-component-missing-content-digest", DIGEST, False),
+                               ("required-component-missing-status", "@status", False)]:
+        add(response_case(case_id, "components", False, "required-component-missing",
+                          f"The signature does not cover `{name}`, which `Accept-Signature` lists (rule 1).",
+                          components=drop((name, req))))
+    gate = [["dd-assignment-token", "synthetic-assignment-token"], ["dd-service", "synthetic-service"]]
+    for name in ["dd-assignment-token", "dd-service", "dd-application-id", "content-type", CAPABILITIES]:
+        case_id = f"request-header-not-covered-{name}"
+        add(response_case(case_id, "components", False, "request-header-not-covered",
+                          f"The SDK sent `{name}`. The response does not cover it (rule 3).",
+                          request=with_headers(case_id, gate), components=drop((name, True))))
+    add(response_case("request-header-not-covered-authorization", "components", False, "request-header-not-covered",
+                      "The SDK sent `authorization`. The response does not cover it (rule 3).",
+                      request=with_headers("request-header-not-covered-authorization",
+                                           [["authorization", "Bearer synthetic-opaque-value"]]),
+                      components=drop(("authorization", True))))
+    add(response_case("covered-request-header-added-in-transit", "components", False, "covered-component-absent",
+                      "A MITM added `dd-service`. The edge covered it. The SDK did not send it.",
+                      edge_request=with_headers("covered-request-header-added-in-transit-edge",
+                                                [["dd-service", "synthetic-service"]],
+                                                nonce=nonce_for("covered-request-header-added-in-transit"))))
+    add(response_case("valid-components-in-other-order", "components", True, None,
+                      "The covered components are in an order that differs from `Accept-Signature` (rule 1).",
+                      components=lambda items: list(reversed(items))))
+    selection = make_request("selection-ignored-not-covered", body=SELECTION_REQUEST_BODY)
+    add(response_case("selection-ignored-not-covered", "components", True, None,
+                      "`dd-flag-selection-ignored` is present and not covered. The SDK accepts the response and "
+                      "does not act on the header (rule 4).", v1_case="selection-ignored-not-listed",
+                      request=selection, response_extra=[[IGNORED, "invalid_tag"]], components=drop((IGNORED, False))))
+    add(response_case("minimum-leaf-not-before-not-covered", "components", True, None,
+                      "`x-datadog-feature-flags-minimum-leaf-not-before` is present and not covered. The SDK does "
+                      "not act on it (rule 4).", response_extra=[[MINIMUM_LEAF, str(NOW - 3600)]],
+                      components=drop((MINIMUM_LEAF, False))))
+    add(response_case("valid-minimum-leaf-not-before-covered", "components", True, None,
+                      "The edge covers `x-datadog-feature-flags-minimum-leaf-not-before`. The SDK acts on it.",
+                      response_extra=[[MINIMUM_LEAF, str(NOW - 3600)]]))
+    add(response_case("valid-both-act-on-headers-covered", "components", True, None,
+                      "The edge covers both act-on headers.",
+                      request=make_request("valid-both-act-on-headers-covered", body=SELECTION_REQUEST_BODY),
+                      response_extra=[[IGNORED, "invalid_tag"], [MINIMUM_LEAF, str(NOW - 3600)]]))
+
+
+def parameter_cases(cases):
+    """Rule 6."""
+    add = cases.append
+    one = CREDENTIALS["one-intermediate.json"]
+    for key, value, text in [
+        ("alg", "ecdsa-p384-sha384", "another algorithm"), ("alg", None, "absent"),
+        ("alg", Token(ALG), "a token, not a string"),
+        ("tag", None, "absent"), ("tag", "datadog.feature-flags.flagging.v2", "another product"),
+        ("nonce", None, "absent"), ("nonce", "0" * 32, "another nonce"),
+        ("keyid", None, "absent"), ("keyid", sha256(one.leaf).hex()[:63], "63 hex digits"),
+        ("created", None, "absent"), ("created", str(NOW), "a string"), ("created", -1, "negative"),
+        ("expires", None, "absent"), ("expires", str(NOW + 300), "a string"),
+    ]:
+        case_id = f"parameter-{key}-" + text.split(",")[0].replace(" ", "-")
+        add(response_case(case_id, "parameters", False, f"parameter-{key}", f"`{key}` is {text}.",
+                          params=replace_param(key, value)))
+    nonce = nonce_for("parameter-nonce-uppercase")
+    add(response_case("parameter-nonce-uppercase", "parameters", False, "parameter-nonce",
+                      "`nonce` is the sent nonce in uppercase.", params=replace_param("nonce", nonce.upper())))
+    add(response_case("valid-unknown-signature-parameter", "parameters", True, None,
+                      "The signature has an extra parameter that rule 6 does not name.",
+                      params=lambda params: params + [("synthetic", "value")],
+                      spec_reading="Unknown signature parameters are allowed and are part of @signature-params."))
+
+
+def label_cases(cases):
+    """Rule 7."""
+    add = cases.append
+    other_input = 'sig1=("@status");created=1;keyid="synthetic"'
+    other_signature = "sig1=:" + encode(b"\x01" * 64) + ":"
+    add(response_case("other-label-only", "labels", False, "missing-proof",
+                      "`Signature-Input` and `Signature` have only the label `sig1`.",
+                      input_lines=lambda member: [other_input], signature_lines=lambda sig: [other_signature]))
+    add(response_case("signature-input-other-label-only", "labels", False, "missing-proof",
+                      "`Signature-Input` has only `sig1`. `Signature` has `ffe`.",
+                      input_lines=lambda member: [other_input]))
+    add(response_case("signature-other-label-only", "labels", False, "missing-proof",
+                      "`Signature-Input` has `ffe`. `Signature` has only `sig1`.",
+                      signature_lines=lambda sig: [other_signature]))
+    add(response_case("valid-other-label-ignored", "labels", True, None,
+                      "Each header has `ffe` and another label `sig1`. The verifier ignores `sig1`.",
+                      input_lines=lambda member: [f"{other_input}, ffe={member}"],
+                      signature_lines=lambda sig: [f"{other_signature}, ffe=:{encode(sig)}:"]))
+    add(response_case("valid-other-label-on-second-line", "labels", True, None,
+                      "Each header has a second field line with only `sig1`.",
+                      input_lines=lambda member: [f"ffe={member}", other_input],
+                      signature_lines=lambda sig: [f"ffe=:{encode(sig)}:", other_signature],
+                      spec_reading="A field line with only other labels is ignored."))
+    early = lambda member: member.replace(f"created={NOW}", f"created={NOW - 5}")
+    add(response_case("two-ffe-labels-one-line", "labels", False, "duplicate-proof",
+                      "`Signature-Input` has `ffe` twice on one line. The second member is the signed one, so a "
+                      "parser that keeps the last value would accept.",
+                      input_lines=lambda member: [f"ffe={early(member)}, ffe={member}"],
+                      spec_reading="RFC 8941 keeps the last duplicate key. The profile rejects (rule 7)."))
+    add(response_case("two-ffe-labels-two-lines", "labels", False, "duplicate-proof",
+                      "`Signature-Input` has `ffe` on two field lines. The second one is the signed one.",
+                      input_lines=lambda member: [f"ffe={early(member)}", f"ffe={member}"],
+                      spec_reading="RFC 8941 keeps the last duplicate key. The profile rejects (rule 7)."))
+    add(response_case("two-ffe-signatures", "labels", False, "duplicate-proof",
+                      "`Signature` has `ffe` twice. The second value is the valid one.",
+                      signature_lines=lambda sig: [f"ffe=:{encode(FILLER_B)}:, ffe=:{encode(sig)}:"],
+                      spec_reading="RFC 8941 keeps the last duplicate key. The profile rejects (rule 7)."))
+    add(response_case("duplicate-signature-input-line", "labels", False, "duplicate-proof",
+                      "The same `Signature-Input` field line occurs twice.", v1_case="duplicate-proof-header",
+                      input_lines=lambda member: [f"ffe={member}", f"ffe={member}"]))
+    add(response_case("comma-combined-signature", "labels", False, "duplicate-proof",
+                      "One `Signature` field line holds the same `ffe` member twice.",
+                      v1_case="comma-combined-proof-header",
+                      signature_lines=lambda sig: [f"ffe=:{encode(sig)}:, ffe=:{encode(sig)}:"]))
+
+
+def signature_byte_cases(cases):
+    """Rule 11 and the ECDSA scalar range."""
+    add = cases.append
+    n = v1.CURVE_N
+    for case_id, transform, reason, text in [
+        ("signature-63-bytes", lambda sig: sig[:63], "signature-length", "The signature has 63 bytes."),
+        ("signature-65-bytes", lambda sig: sig + b"\x00", "signature-length",
+         "The signature has 65 bytes (one trailing byte)."),
+        ("signature-72-bytes", lambda sig: sig + b"\x00" * 8, "signature-length", "The signature has 72 bytes."),
+        ("signature-empty", lambda sig: b"", "signature-length", "The signature byte sequence is empty."),
+        ("signature-der-in-place-of-raw", lambda sig: v1.sequence(v1.integer(int.from_bytes(sig[:32], "big")),
+                                                                  v1.integer(int.from_bytes(sig[32:], "big"))),
+         "signature-length", "The signature is the DER form of the valid signature."),
+        ("signature-r-zero", lambda sig: scalars(0, int.from_bytes(sig[32:], "big")), "signature-encoding", "r is 0."),
+        ("signature-s-zero", lambda sig: scalars(int.from_bytes(sig[:32], "big"), 0), "signature-encoding", "s is 0."),
+        ("signature-r-equals-n", lambda sig: scalars(n, int.from_bytes(sig[32:], "big")), "signature-encoding",
+         "r is n."),
+        ("signature-s-equals-n", lambda sig: scalars(int.from_bytes(sig[:32], "big"), n), "signature-encoding",
+         "s is n."),
+        ("signature-s-all-ones", lambda sig: scalars(int.from_bytes(sig[:32], "big"), 2 ** 256 - 1),
+         "signature-encoding", "s is 2^256 - 1."),
+        ("signature-bit-flip", lambda sig: sig[:10] + bytes([sig[10] ^ 1]) + sig[11:], "signature-mismatch",
+         "One bit of r changed."),
+    ]:
+        add(response_case(case_id, "signature-bytes", False, reason, text, signature_lines=signature_value(transform)))
+    add(response_case("signature-not-byte-sequence", "signature-bytes", False, "signature-syntax",
+                      "The `Signature` member is a string, not a byte sequence.",
+                      signature_lines=lambda sig: [f'ffe="{encode(sig)}"']))
+    add(response_case("signature-bad-base64", "signature-bytes", False, "signature-syntax",
+                      "The `Signature` byte sequence has a character outside base64.",
+                      signature_lines=lambda sig: [f"ffe=:{encode(sig)[:-4]}!!!=:"]))
+
+
+def digest_cases(cases):
+    add = cases.append
+    add(response_case("response-digest-mismatch", "digests", False, "response-digest",
+                      "The edge signed a digest header that does not match the decoded body.",
+                      digest_body=RESPONSE_BODY + b"x"))
+    add(response_case("response-digest-of-wire-bytes", "digests", False, "response-digest",
+                      "The digest is over the gzip bytes, not the decoded bytes.", wire=True,
+                      digest_body=base64.b64decode(GZIP_RESPONSE_BODY)))
+    add(response_case("response-digest-missing", "digests", False, "missing-proof",
+                      "The digest header is absent.", mutate=set_response(DIGEST, None)))
+    add(response_case("response-digest-duplicate", "digests", False, "duplicate-proof",
+                      "The digest header has two field lines.",
+                      mutate=append_response(DIGEST, digest_value(RESPONSE_BODY))))
+    for case_id, value, text in [
+        ("response-digest-sha512-only", "sha-512=:" + encode(hashlib.sha512(RESPONSE_BODY).digest()) + ":",
+         "The digest header has only `sha-512`."),
+        ("response-digest-hex", "sha-256=" + sha256(RESPONSE_BODY).hex(), "The digest is a token of hex digits."),
+        ("response-digest-two-members", digest_value(RESPONSE_BODY) + ", sha-512=:" +
+         encode(hashlib.sha512(RESPONSE_BODY).digest()) + ":", "The digest header has `sha-256` and `sha-512`."),
+        ("response-digest-short", "sha-256=:" + encode(sha256(RESPONSE_BODY)[:31]) + ":",
+         "The digest byte sequence has 31 bytes."),
+    ]:
+        add(resign_digest(case_id, value, text))
+    add(response_case("request-digest-mismatch", "digests", False, "request-digest",
+                      "The SDK's own `Content-Digest` does not match its request body.",
+                      request=make_request("request-digest-mismatch", digest_body=REQUEST_BODY + b" ")))
+    add(response_case("request-digest-missing", "digests", False, "request-digest",
+                      "The SDK request has no `Content-Digest`.",
+                      request=set_request("content-digest", None)(make_request("request-digest-missing")),
+                      components=drop(("content-digest", True)), edge_request=make_request("request-digest-missing")))
+
+
+def resign_digest(case_id, value, text):
+    """A response whose signed digest header is `value`, so only the digest syntax rule fails."""
+    case = response_case(case_id, "digests", False, "response-digest-syntax", text,
+                         spec_reading="The digest header has exactly one member, sha-256, of 32 bytes.")
+    cred = CREDENTIALS["one-intermediate.json"]
+    headers = case["response"]["headers"]
+    for pair in headers:
+        if pair[0] == DIGEST:
+            pair[1] = value
+    member = field_values(headers, "signature-input")[0][len(LABEL) + 1:]
+    base = signature_base(case["request"], case["response"], signer_components(case["request"], headers), member)
+    for pair in headers:
+        if pair[0] == "signature":
+            pair[1] = f"{LABEL}=:{encode(raw_sign(cred.secret, base.encode()))}:"
+    return case
+
+
+def structured_field_cases(cases):
+    """RFC 8941 edge cases in Signature-Input."""
+    add = cases.append
+    reading = "The verifier serializes the parsed member again (RFC 8941 section 4.1). It does not copy raw bytes."
+
+    def spaced(member):
+        inside, params = member[1:].split(")", 1)
+        return [" ffe=(  " + "   ".join(inside.split(" ")) + "  )" + params.replace(";", "; ")]
+    add(response_case("valid-signature-input-extra-whitespace", "structured-fields", True, None,
+                      "`Signature-Input` has extra spaces where RFC 8941 allows them: before the member, inside the "
+                      "inner list, and after each `;`.", input_lines=spaced, spec_reading=reading))
+    add(response_case("valid-signature-input-other-member-whitespace", "structured-fields", True, None,
+                      "Spaces and a tab around the comma between two members.",
+                      input_lines=lambda member: [f'sig1=("@status");created=1 ,\t ffe={member}'],
+                      signature_lines=lambda sig: [f"sig1=:{encode(FILLER_A)}:, ffe=:{encode(sig)}:"],
+                      spec_reading=reading))
+    for case_id, transform, text in [
+        ("signature-input-space-before-parameter", lambda m: m.replace(";created", " ;created"),
+         "A space before `;created`. RFC 8941 does not allow it."),
+        ("signature-input-tab-in-inner-list", lambda m: m.replace('" "', '"\t"', 1),
+         "A tab between two inner-list items. RFC 8941 allows only spaces."),
+        ("signature-input-uppercase-parameter", lambda m: m.replace(";created=", ";Created="),
+         "The parameter name `Created` is in uppercase. RFC 8941 keys are lowercase."),
+        ("signature-input-uppercase-label", None, "The label is `FFE`. RFC 8941 keys are lowercase."),
+        ("signature-input-token-item", lambda m: m.replace('"@status"', "@status"),
+         "An inner-list item is a token, not a string."),
+        ("signature-input-not-inner-list", lambda m: '"@status"' + m[m.index(")") + 1:],
+         "The member is a string, not an inner list."),
+        ("signature-input-unterminated-string", lambda m: m.replace('"@status"', '"@status'),
+         "A component string is not closed."),
+        ("signature-input-duplicate-item-parameter", lambda m: m.replace('"@method";req', '"@method";req;req'),
+         "`;req` occurs twice on `@method`."),
+    ]:
+        if transform is None:
+            lines = lambda member: [f"FFE={member}"]
+        else:
+            lines = lambda member, t=transform: [f"ffe={t(member)}"]
+        add(response_case(case_id, "structured-fields", False, "signature-input-syntax", text, input_lines=lines,
+                          spec_reading=reading if "duplicate" in case_id else None))
+    add(response_case("signature-input-duplicate-parameter", "structured-fields", False, "signature-input-syntax",
+                      "`created` occurs twice with different values. The signature covers the last value, so a "
+                      "parser that keeps the last value would accept.",
+                      params=lambda params: [("created", NOW - 5)] + params,
+                      spec_reading="RFC 8941 keeps the last duplicate parameter. The profile rejects it."))
+    for case_id, item, text in [
+        ("inner-list-parameter-sf", component("content-type", params=[("sf", True)]), "`;sf` on `content-type`."),
+        ("inner-list-parameter-bs", component("dd-client-token", params=[("req", True), ("bs", True)]),
+         "`;bs` on `dd-client-token;req`."),
+        ("inner-list-parameter-req-false", component("dd-client-token", params=[("req", False)]),
+         "`;req=?0` on `dd-client-token`."),
+        ("inner-list-parameter-name", component("@query-param", params=[("req", True), ("name", "dd_env")]),
+         '`"@query-param";req;name="dd_env"`.'),
+        ("inner-list-parameter-key", component(CERTIFICATE, params=[("key", "a")]),
+         "`;key` on the certificate header."),
+    ]:
+        add(response_case(case_id, "structured-fields", False, "component-not-allowed",
+                          f"An inner-list item has a parameter other than the bare `;req`: {text}",
+                          components=add_components(item)))
+
+
+def value_cases(cases):
+    """Rule 5."""
+    add = cases.append
+    add(response_case("multiple-field-lines-content-type", "values", False, "multiple-field-lines",
+                      "The covered response `content-type` has two field lines.",
+                      mutate=append_response("content-type", "application/json")))
+    selection = make_request("multiple-field-lines-flag-selection-ignored", body=SELECTION_REQUEST_BODY)
+    add(response_case("multiple-field-lines-flag-selection-ignored", "values", False, "multiple-field-lines",
+                      "The covered `dd-flag-selection-ignored` has two field lines.", request=selection,
+                      response_extra=[[IGNORED, "invalid_tag"]], mutate=append_response(IGNORED, "invalid_tag")))
+    add(response_case("multiple-field-lines-request-dd-service", "values", False, "duplicate-request-header",
+                      "The SDK request has two `dd-service` field lines.",
+                      request=with_headers("multiple-field-lines-request-dd-service",
+                                           [["dd-service", "a"], ["dd-service", "b"]])))
+    add(response_case("non-ascii-response-content-type", "values", False, "header-value-not-ascii",
+                      "The covered response `content-type` has a character outside printable ASCII.",
+                      mutate=set_response("content-type", "application/json; x=café")))
+    add(response_case("tab-in-response-content-type", "values", False, "header-value-not-ascii",
+                      "The covered response `content-type` has a tab inside the value.",
+                      mutate=set_response("content-type", "application/json;\tcharset=utf-8")))
+    add(response_case("non-ascii-request-dd-service", "values", False, "request-header-not-ascii",
+                      "The SDK `dd-service` has a character outside printable ASCII.",
+                      request=with_headers("non-ascii-request-dd-service", [["dd-service", "café"]])))
+    add(response_case("comma-in-request-dd-service", "values", False, "combined-semantic-header",
+                      "The SDK `dd-service` contains a comma (rule 5).",
+                      request=with_headers("comma-in-request-dd-service", [["dd-service", "a,b"]])))
+    add(response_case("valid-capabilities-with-comma", "values", True, None,
+                      "`x-dd-feature-flags-capabilities` contains a comma. Rule 5 allows it.",
+                      request=with_headers("valid-capabilities-with-comma", [])))
+    add(response_case("valid-trimmed-header-value", "values", True, None,
+                      "The response `content-type` has a leading and a trailing space. The base has the trimmed value.",
+                      mutate=set_response("content-type", " application/json ")))
+    add(response_case("query-signed-as-empty-string", "values", False, "signature-mismatch",
+                      "The URL has no `?`. The edge signed `@query` as an empty value (the v1 rule), not `?`.",
+                      request=make_request("query-signed-as-empty-string",
+                                           "https://flags.example.test/precompute/assignments"),
+                      base_lines=lambda lines: [line[:-1] if line.startswith('"@query";req: ') else line
+                                                for line in lines]))
+
+
+def signing_cases(cases):
+    """README "Signer rules"."""
+    by_id = {case["id"]: case for case in cases}
+    result = []
+
+    def add(case_id, description, credential_names, expected, reason=None, request=None, origin_extra=(),
+            anchor=None, credential=None, source=None):
+        names = [credential_names] if isinstance(credential_names, str) else credential_names
+        cred = credential or CREDENTIALS[names[0]].json
+        request = request or make_request(case_id)
+        entry = {"id": case_id, "description": description, "credential": cred,
+                 "credential_source": source or names, "now": NOW, "request": request,
+                 "origin_response": {"status": 200, "headers": [["content-type", "application/json"],
+                                                                ["cache-control", "no-store, no-transform"],
+                                                                *[list(pair) for pair in origin_extra]],
+                                     "body_base64": encode(RESPONSE_BODY)},
+                 "expected_signing": expected, "refusal_reason": reason}
+        if anchor is not None:
+            entry["anchor_der_base64"] = encode(ROOTS[anchor])
+        if expected:
+            example = response_case(case_id, "signing", True, None, "", credential=names[0],
+                                    anchor=anchor or "root-a.pem", request=request, response_extra=origin_extra)
+            entry["example_response"] = example["response"]
+        result.append(entry)
+
+    add("signer-valid-key-pair", "One intermediate.", "one-intermediate.json", True)
+    add("signer-two-intermediates", "Two intermediates.", "two-intermediates.json", True)
+    add("signer-rotated-lower-intermediate", "A rotated lower intermediate.", "rotated-lower-intermediate.json", True)
+    add("signer-backup-root", "Two intermediates under root B.", "backup-root.json", True, anchor="root-b.pem")
+    add("signer-root-eku-ffe", "A root with the FFE EKU.", "root-eku-chain.json", True, anchor="root-eku-ffe.pem")
+    add("signer-flag-selection-ignored", "The origin sends `dd-flag-selection-ignored`. The signer covers it.",
+        "one-intermediate.json", True,
+        request=make_request("signer-flag-selection-ignored", body=SELECTION_REQUEST_BODY),
+        origin_extra=[[IGNORED, "invalid_tag"]])
+    add("signer-minimum-leaf-not-before", "The origin sends the leaf floor. The signer covers it.",
+        "one-intermediate.json", True, origin_extra=[[MINIMUM_LEAF, str(NOW - 3600)]])
+    add("signer-gate-headers", "The request has `authorization`, `dd-assignment-token`, `dd-service` and `x-rkyv`. "
+        "The signer covers each one (rule 3).", "one-intermediate.json", True,
+        request=with_headers("signer-gate-headers", [["authorization", "Bearer synthetic-opaque-value"],
+                                                     ["dd-assignment-token", "synthetic-assignment-token"],
+                                                     ["dd-service", "synthetic-service"], ["x-rkyv", "true"]]))
+    add("signer-ipv6", "An IPv6 host with a port.", "one-intermediate.json", True,
+        request=make_request("signer-ipv6", url="https://[2001:db8::1]:8443/precompute/assignments"))
+    add("signer-request-digest-mismatch", "The request `Content-Digest` does not match the body. A MITM changed the "
+        "body and kept the header. The signer must refuse.", "one-intermediate.json", False, "request-digest",
+        request=make_request("signer-request-digest-mismatch", digest_body=REQUEST_BODY + b" "))
+    add("signer-request-digest-missing", "The request has no `Content-Digest`.", "one-intermediate.json", False,
+        "request-digest", request=set_request("content-digest", None)(make_request("signer-request-digest-missing")))
+    add("signer-request-digest-sha512", "The request `Content-Digest` has only `sha-512`.",
+        "one-intermediate.json", False, "request-digest",
+        request=set_request("content-digest", "sha-512=:" + encode(hashlib.sha512(REQUEST_BODY).digest()) + ":")(
+            make_request("signer-request-digest-sha512")))
+    add("signer-accept-signature-missing", "The request has no `Accept-Signature`.", "one-intermediate.json", False,
+        "accept-signature",
+        request=set_request("accept-signature", None)(make_request("signer-accept-signature-missing")))
+    nonce = nonce_for("signer-accept-signature")
+    for case_id, value, text in [
+        ("signer-accept-signature-wrong-tag", accept_signature(nonce, tag=TAG[:-2] + "v1"), "the v1 tag"),
+        ("signer-accept-signature-wrong-alg", accept_signature(nonce, alg="ecdsa-p384-sha384"), "another `alg`"),
+        ("signer-accept-signature-bad-nonce", accept_signature(nonce.upper()), "an uppercase nonce"),
+        ("signer-accept-signature-other-label", accept_signature(nonce).replace("ffe=", "sig1=", 1),
+         "only the label `sig1`"),
+        ("signer-accept-signature-component-not-allowed",
+         accept_signature(nonce, REQUIRED + [component("traceparent", True)]), "a component outside the allowed set"),
+    ]:
+        add(case_id, f"`Accept-Signature` has {text}.", "one-intermediate.json", False, "accept-signature",
+            request=set_request("accept-signature", value)(make_request(case_id)))
+    add("signer-duplicate-request-header", "The request has two `dd-application-id` field lines.",
+        "one-intermediate.json", False, "duplicate-request-header",
+        request=with_headers("signer-duplicate-request-header", [["dd-application-id", "synthetic-app"]]))
+    add("signer-component-absent", "`Accept-Signature` lists `dd-client-token`. The request has none.",
+        "one-intermediate.json", False, "component-absent",
+        request=set_request("dd-client-token", None)(make_request("signer-component-absent")))
+    one, two = CREDENTIALS["one-intermediate.json"], CREDENTIALS["two-intermediates.json"]
+    add("signer-private-key-mismatch", "The leaf of one-intermediate.json with the key of two-intermediates.json.",
+        "one-intermediate.json", False, "key-mismatch",
+        credential=dict(one.json, private_key_pkcs8_der_base64=two.json["private_key_pkcs8_der_base64"]),
+        source=["one-intermediate.json", "two-intermediates.json"])
+    add("signer-leaf-without-ffe-eku", "The leaf has only `codeSigning`.", "codesigning-leaf.json", False, "credential")
+    add("signer-missing-middle-intermediate", "The chain lacks the upper intermediate.",
+        "missing-upper-intermediate.json", False, "credential")
+    add("signer-unrelated-root", "The chain is under a root that is not pinned.", "unrelated-root.json", False,
+        "credential")
+    add("signer-root-pathlen-below-chain-length", "The root path length is 0.", "root-eku-chain.json", False,
+        "credential", anchor="root-pathlen-0.pem")
+    add("signer-empty-intermediates", "The credential has no intermediates.", "one-intermediate.json", False,
+        "credential", credential=dict(one.json, intermediates_der_base64=[]))
+    legacy = {key: value for key, value in one.json.items() if key != "intermediates_der_base64"}
+    legacy["intermediate_der_base64"] = one.json["intermediates_der_base64"][0]
+    add("signer-legacy-intermediate-field", "The credential has the removed `intermediate_der_base64` field.",
+        "one-intermediate.json", False, "credential", credential=legacy)
+    for entry in result:
+        assert entry["expected_signing"] == ("example_response" in entry)
+    assert all(case["id"] not in by_id for case in result)
+    return result
+
+
+def corpus():
+    cases = []
+    ported(cases)
+    components_cases(cases)
+    parameter_cases(cases)
+    label_cases(cases)
+    signature_byte_cases(cases)
+    digest_cases(cases)
+    structured_field_cases(cases)
+    value_cases(cases)
+    ids = [case["id"] for case in cases]
+    assert len(ids) == len(set(ids)), [name for name in ids if ids.count(name) > 1]
+    return {"schema_version": 1, "profile": "response-signing/v2/PROFILE.md", "synthetic": True,
+            "now": NOW, "anchor": "root-a.pem", "anchor_der_base64": encode(ROOTS["root-a.pem"]),
+            "cases": cases, "signing_cases": signing_cases(cases)}
+
+
+def generate():
+    value = corpus()
+    raw = (json.dumps(value, indent=2) + "\n").encode()
+    groups = {}
+    for case in value["cases"]:
+        entry = groups.setdefault(case["group"], {"accepted": 0, "rejected": 0})
+        entry["accepted" if case["expected_accept"] else "rejected"] += 1
+    signers = value["signing_cases"]
+    manifest = {"schema_version": 1, "generator": "response-signing/generate-v2.py", "files": {"corpus.json": {
+        "sha256": hashlib.sha256(raw).hexdigest(), "response_cases": len(value["cases"]),
+        "accepted": sum(case["expected_accept"] for case in value["cases"]),
+        "spec_reading_cases": sum("spec_reading" in case for case in value["cases"]),
+        "signing_cases": len(signers), "signing_accepted": sum(case["expected_signing"] for case in signers),
+        "groups": dict(sorted(groups.items()))}},
+        "chain_manifest_sha256": hashlib.sha256((CHAIN / "manifest.json").read_bytes()).hexdigest()}
+    return {"corpus.json": raw, "manifest.json": (json.dumps(manifest, indent=2) + "\n").encode()}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--check", action="store_true", help="fail if a committed file differs from the output")
+    args = parser.parse_args()
+    differences = []
+    for name, raw in generate().items():
+        path = DIRECTORY / name
+        if args.check:
+            if not path.exists() or path.read_bytes() != raw:
+                differences.append(name)
+        else:
+            path.write_bytes(raw)
+        print(f"{name}: {'checked' if args.check else 'written'} ({len(raw)} bytes)")
+    if differences:
+        raise SystemExit("regeneration differs: " + ", ".join(differences))
+
+
+if __name__ == "__main__":
+    main()

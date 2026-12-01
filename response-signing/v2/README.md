@@ -1,0 +1,182 @@
+# Response signing v2 conformance vectors (draft)
+
+These files test signers and verifiers of the FFE profile of RFC 9421 in
+[PROFILE.md](PROFILE.md). They are test data for a prototype. Nothing in
+production uses v2.
+
+| File | Content |
+| --- | --- |
+| `corpus.json` | Response cases for verifiers, and signer cases for the edge |
+| `manifest.json` | SHA-256 and case counts of `corpus.json` |
+
+`response-signing/generate-v2.py` writes both files. The credentials and roots
+come from `../chain/`. The generator makes no new keys or certificates.
+
+## Running a verifier
+
+1. Use `now` of the case as the current Unix time in seconds. All cases use the
+   fixed time of `../chain/manifest.json` (2026-11-19T12:00:00Z), unless the case
+   has its own `now`.
+2. Use the file `anchor_der_base64` as the only trusted root. When a case has its
+   own `anchor_der_base64`, use that root for that case instead.
+3. `request` is the request that the SDK sent: the SDK's own copy. Build the
+   signature base from this copy and from `response`. Keep header order,
+   duplicate field lines and URL escaping.
+4. `response.body_base64` holds the application bytes after content decoding.
+   When `wire_body_base64` is present, transport tests serve those gzip bytes
+   with the `content-encoding` header. Direct verifier tests use `body_base64`.
+5. Assert `expected_accept`. For a rejected case, assert `sdk_reason` in each
+   SDK. `rejection_reason` is a rule code. It is not a required native error
+   string.
+6. For an accepted case, compare the signature base that you built with
+   `signature_base` (exact text, lines joined by `\n`, no final newline). Also
+   compare the values that you act on with `verified_response_headers`.
+
+A field `spec_reading` marks a case that depends on a reading of PROFILE.md that
+is not final. The text gives the reading. See [Spec readings](#spec-readings).
+
+## Case fields
+
+| Field | Content |
+| --- | --- |
+| `id` | Unique case name. A ported case keeps the v1 name where possible. |
+| `group` | `ported`, `components`, `parameters`, `labels`, `signature-bytes`, `digests`, `structured-fields`, `values` or `binding` |
+| `v1_case` | The v1 case that this case ports, or `null` |
+| `description` | What the case tests |
+| `credential` | The `../chain/` file whose key signed the response (information only) |
+| `anchor` | The `../chain/` root file of the trust anchor (information only) |
+| `now` | Unix time in seconds |
+| `request` | `method`, `url`, `headers` (list of `[name, value]`), `body_base64` |
+| `response` | `status`, `headers`, `body_base64`, optional `wire_body_base64` |
+| `expected_accept` | `true` or `false` |
+| `rejection_reason`, `sdk_reason` | Rule code and SDK reason code of a rejected case (see below) |
+| `signature_base` | Accepted cases: the exact signature base |
+| `verified_response_headers` | Accepted cases: the value of each covered act-on header (rule 4) |
+| `spec_reading` | Optional: the reading that the case depends on |
+
+`verified_response_headers` has one key for each of `dd-flag-selection-ignored`
+and `x-datadog-feature-flags-minimum-leaf-not-before` that the signature covers.
+A header that is present but not covered is not a key. The SDK does not act on it.
+
+## Signer cases
+
+Each entry of `signing_cases` gives a credential, a request and the origin
+response. The signer adds the proof headers. The edge test then gives the signed
+response to the reference verifier.
+
+| Field | Content |
+| --- | --- |
+| `id`, `description` | Case name and text |
+| `credential` | Credential object, the same shape as the `../chain/` JSON files |
+| `credential_source` | The `../chain/` file or files that the credential came from |
+| `anchor_der_base64` | Optional root override, as for response cases |
+| `now`, `request` | As for response cases. `request` is what the edge received. |
+| `origin_response` | `status`, `headers` (the headers before signing) and `body_base64` |
+| `expected_signing` | `true` when the signer must sign, `false` when it must refuse |
+| `refusal_reason` | Rule code when `expected_signing` is `false` |
+| `example_response` | When `expected_signing` is `true`: one signed response that the reference verifier accepts |
+
+A signer does not need to reproduce `example_response`. ECDSA signatures differ,
+and the signer can choose `created`, `expires` and extra covered components
+inside the rules. To check signer output, write a JSON object that maps each
+signer case `id` to the signed response (`status`, `headers`, `body_base64`), or
+to `null` for a refusal. Then run:
+
+```sh
+python3 ci/verify-response-signing-v2-vectors.py --signer-output output.json
+```
+
+### Signer rules
+
+The reference signer covers these components, in this order:
+
+1. Each component of the request `Accept-Signature` member `ffe`, in its order.
+2. Each request header of the rule 2 allowed set that the edge received and that
+   step 1 does not list, with `;req`, in the order of the rule 2 list.
+3. `dd-flag-selection-ignored` and
+   `x-datadog-feature-flags-minimum-leaf-not-before`, when the edge sends them.
+
+The parameters are `created`, `expires`, `nonce`, `keyid`, `alg` and `tag`, in
+this order. `nonce` is the value from `Accept-Signature`.
+
+The signer refuses, and the response has no `ffe` signature, when:
+
+| `refusal_reason` | Rule |
+| --- | --- |
+| `request-digest` | The request `Content-Digest` is absent, malformed, or does not match the request body. |
+| `accept-signature` | `Accept-Signature` is absent, malformed, has no member `ffe`, has the wrong `tag` or `alg`, has a malformed `nonce`, or lists a component outside the allowed set. |
+| `duplicate-request-header` | A request header of the allowed set has more than one field line. |
+| `component-absent` | `Accept-Signature` lists a request header that the request does not have. |
+| `credential` | The credential has the wrong shape, or the chain fails the v1 chain rules at `now`. |
+| `key-mismatch` | The private key does not match the leaf. |
+
+## Rule codes
+
+The verifier applies the checks in this order. Each rejected case breaks one rule.
+
+| Step | `rejection_reason` | `sdk_reason` | Check |
+| --- | --- | --- | --- |
+| 1 | `accept-signature` | `unsupported-request` | The SDK's own `Accept-Signature` is absent, has more than one field line, is malformed, or lists a component outside the allowed set. The nonce is 32 lowercase hex digits. |
+| 1 | `request-digest` | `unsupported-request` | The SDK's own `Content-Digest` is absent, has more than one field line, is not `sha-256=:<base64>:`, or does not match the request body. |
+| 1 | `duplicate-request-header` | `unsupported-request` | A request header of the allowed set has more than one field line. |
+| 1 | `request-header-not-ascii` | `unsupported-request` | A request header of the allowed set has a character outside 0x20 to 0x7E. |
+| 1 | `combined-semantic-header` | `unsupported-request` | A request header of the allowed set, other than `x-dd-feature-flags-capabilities`, contains a comma. |
+| 2 | `response-status` | `invalid-proof` | The status is not 200. |
+| 3 | `signature-input-syntax` | `invalid-proof` | A `Signature-Input` field line is not a valid RFC 8941 dictionary, the `ffe` member is not an inner list of strings, or a parameter key occurs twice. |
+| 3 | `signature-syntax` | `invalid-proof` | A `Signature` field line is not a valid RFC 8941 dictionary, or the `ffe` member is not a byte sequence. |
+| 3 | `missing-proof` | `missing-proof` | No `Signature-Input` member `ffe`, no `Signature` member `ffe`, or a proof header is absent (certificate, chain, content digest). |
+| 3 | `duplicate-proof` | `invalid-proof` | More than one member `ffe` in `Signature-Input` or `Signature` (on one line or on several lines), or more than one field line of a proof header. |
+| 4 | `component-not-allowed` | `invalid-proof` | A covered component is not in the rule 2 allowed set. Only the bare `;req` parameter is allowed, and only on request components. |
+| 4 | `component-duplicate` | `invalid-proof` | The same component occurs twice. |
+| 4 | `required-component-missing` | `invalid-proof` | Rule 1: a component of the SDK's `Accept-Signature` is not covered. |
+| 4 | `request-header-not-covered` | `invalid-proof` | Rule 3: the SDK sent a request header of the allowed set, and it is not covered with `;req`. |
+| 5 | `parameter-alg`, `parameter-tag`, `parameter-nonce`, `parameter-keyid`, `parameter-created`, `parameter-expires` | `invalid-proof` | Rule 6: the parameter is absent, has the wrong type, or has the wrong value. `keyid` is 64 lowercase hex digits. `created` and `expires` are integers of 0 or more. |
+| 6 | `certificate-base64`, `certificate-size` | `invalid-proof` | The leaf header is not canonical standard base64, or is too large. |
+| 6 | `chain-count`, `chain-encoding` | `invalid-proof` | The v1 chain header rules. |
+| 6 | `parameter-keyid` | `invalid-proof` | `keyid` is not the SHA-256 of the leaf DER. |
+| 7 | `covered-component-absent` | `invalid-proof` | A covered component is absent from the SDK's request or from the response. |
+| 7 | `multiple-field-lines` | `invalid-proof` | Rule 5: a covered response header has more than one field line. |
+| 7 | `header-value-not-ascii` | `invalid-proof` | Rule 5: a covered response header value has a character outside 0x20 to 0x7E. |
+| 8 | `response-time` | `expired-proof` | Rule 9 proof time rules. |
+| 9 | v1 chain codes | v1 `sdk_reason` | Rule 8. For example `chain-root`, `chain-link`, `leaf-eku`, `root-eku`, `root-path-length`, `certificate-time`, `certificate-encoding`. |
+| 10 | `response-digest-syntax` | `invalid-proof` | `x-datadog-feature-flags-content-digest` is not one `sha-256` member with a 32-byte byte sequence. |
+| 10 | `response-digest` | `invalid-signature` | The digest does not match the SHA-256 of `body_base64`. |
+| 11 | `signature-length` | `invalid-proof` | Rule 11: the signature is not 64 bytes. |
+| 11 | `signature-encoding` | `invalid-proof` | `r` or `s` is 0, or is `n` or more. |
+| 11 | `signature-mismatch` | `invalid-signature` | ECDSA P-256 SHA-256 verification of the signature base fails. |
+
+A high-S signature (`s > n / 2`) is valid, as in v1.
+
+## Spec readings
+
+These readings are not final in PROFILE.md. The parent session has the open
+questions. Each case that depends on a reading has `spec_reading`.
+
+- **Re-serialization.** The verifier parses `Signature-Input` and serializes the
+  `ffe` member again with RFC 8941 section 4.1 to build the `@signature-params`
+  line. It does not copy the received bytes. So extra whitespace that RFC 8941
+  allows does not change the base. Whitespace that RFC 8941 does not allow is a
+  syntax error.
+- **Duplicate keys.** RFC 8941 keeps the last value of a duplicate dictionary key
+  or parameter key. The profile rejects both: a second `ffe` member is
+  `duplicate-proof` (rule 7), and a second parameter key is
+  `signature-input-syntax`. A verifier needs a parser that reports duplicates.
+- **Unknown signature parameters.** A parameter that rule 6 does not name is
+  allowed. The `@signature-params` line includes it.
+- **Other labels.** A `Signature-Input` or `Signature` line that has only other
+  labels is ignored (rule 7). A syntax error in any line rejects the response.
+- **Content digest syntax.** The digest headers have exactly one member,
+  `sha-256`.
+
+## Validation
+
+```sh
+python3 response-signing/generate-v2.py --check
+python3 ci/verify-response-signing-v2-vectors.py
+python3 ci/validate-response-signing-v2.py
+```
+
+`ci/verify-response-signing-v2-vectors.py` is an independent verifier. It was
+written from PROFILE.md and RFC 9421 only. It does not import the generator. It
+uses the v1 verifier for the v1 chain and certificate rules (rule 8), because
+those rules do not change.
