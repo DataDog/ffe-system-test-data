@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "profile": "response-signing/v1s/PROFILE.md",
+  "profile": "response-signing/v1/PROFILE.md",
   "synthetic": true,
   "now": 1795089600,
   "anchor": "root-a.pem",
@@ -7234,7 +7234,7 @@
       "id": "listed-unknown-request-header",
       "group": "components",
       "v1_case": "valid-listed-unknown-request-header",
-      "description": "The signature covers an unknown request header. The custom-transcript v1 allowed this; v1s rule 2 does not.",
+      "description": "The signature covers an unknown request header. The custom-transcript design allowed this; v1 rule 2 does not.",
       "credential": "one-intermediate.json",
       "anchor": "root-a.pem",
       "now": 1795089600,
@@ -21286,7 +21286,7 @@
       },
       "expected_signing": false,
       "refusal_reason": "accept-signature",
-      "no_v1s_intent": true,
+      "no_v1_intent": true,
       "skip_reason": null
     },
     {
@@ -21356,7 +21356,7 @@
       },
       "expected_signing": false,
       "refusal_reason": "accept-signature",
-      "no_v1s_intent": true,
+      "no_v1_intent": true,
       "skip_reason": null
     },
     {
@@ -21426,7 +21426,7 @@
       },
       "expected_signing": false,
       "refusal_reason": "accept-signature",
-      "no_v1s_intent": false,
+      "no_v1_intent": false,
       "skip_reason": "invalid_request"
     },
     {
@@ -21496,7 +21496,7 @@
       },
       "expected_signing": false,
       "refusal_reason": "accept-signature",
-      "no_v1s_intent": false,
+      "no_v1_intent": false,
       "skip_reason": "invalid_request"
     },
     {
@@ -21566,7 +21566,7 @@
       },
       "expected_signing": false,
       "refusal_reason": "accept-signature",
-      "no_v1s_intent": true,
+      "no_v1_intent": true,
       "skip_reason": null
     },
     {
@@ -21636,7 +21636,7 @@
       },
       "expected_signing": false,
       "refusal_reason": "accept-signature",
-      "no_v1s_intent": false,
+      "no_v1_intent": false,
       "skip_reason": "invalid_request"
     },
     {
@@ -21706,7 +21706,7 @@
       },
       "expected_signing": false,
       "refusal_reason": "accept-signature",
-      "no_v1s_intent": false,
+      "no_v1_intent": false,
       "skip_reason": "invalid_request"
     },
     {
@@ -21776,7 +21776,7 @@
       },
       "expected_signing": false,
       "refusal_reason": "accept-signature",
-      "no_v1s_intent": false,
+      "no_v1_intent": false,
       "skip_reason": "invalid_request"
     },
     {
@@ -21846,7 +21846,7 @@
       },
       "expected_signing": false,
       "refusal_reason": "accept-signature",
-      "no_v1s_intent": false,
+      "no_v1_intent": false,
       "skip_reason": "invalid_request"
     },
     {
@@ -21916,7 +21916,7 @@
       },
       "expected_signing": false,
       "refusal_reason": "accept-signature",
-      "no_v1s_intent": false,
+      "no_v1_intent": false,
       "skip_reason": "invalid_request"
     },
     {
@@ -21986,7 +21986,7 @@
       },
       "expected_signing": false,
       "refusal_reason": "accept-signature",
-      "no_v1s_intent": true,
+      "no_v1_intent": true,
       "skip_reason": null
     },
     {
@@ -22056,7 +22056,7 @@
       },
       "expected_signing": false,
       "refusal_reason": "accept-signature",
-      "no_v1s_intent": false,
+      "no_v1_intent": false,
       "skip_reason": "invalid_request"
     },
     {
@@ -22126,7 +22126,7 @@
       },
       "expected_signing": false,
       "refusal_reason": "accept-signature",
-      "no_v1s_intent": false,
+      "no_v1_intent": false,
       "skip_reason": "invalid_request"
     },
     {
@@ -22196,7 +22196,7 @@
       },
       "expected_signing": false,
       "refusal_reason": "accept-signature",
-      "no_v1s_intent": false,
+      "no_v1_intent": false,
       "skip_reason": "invalid_request"
     },
     {
@@ -22266,7 +22266,7 @@
       },
       "expected_signing": false,
       "refusal_reason": "accept-signature",
-      "no_v1s_intent": false,
+      "no_v1_intent": false,
       "skip_reason": "invalid_request"
     },
     {
@@ -22336,7 +22336,7 @@
       },
       "expected_signing": false,
       "refusal_reason": "accept-signature",
-      "no_v1s_intent": true,
+      "no_v1_intent": true,
       "skip_reason": null
     },
     {
@@ -22406,7 +22406,7 @@
       },
       "expected_signing": false,
       "refusal_reason": "accept-signature",
-      "no_v1s_intent": false,
+      "no_v1_intent": false,
       "skip_reason": "invalid_request"
     },
     {
@@ -23465,7 +23465,7 @@
         ]
       },
       "credential_source": [
-        "response-signing/v1s_certificates.py"
+        "response-signing/v1_certificates.py"
       ],
       "now": 1793062800,
       "request": {
@@ -23572,7 +23572,7 @@
         ]
       },
       "credential_source": [
-        "response-signing/v1s_certificates.py"
+        "response-signing/v1_certificates.py"
       ],
       "now": 1793062800,
       "request": {
@@ -23643,7 +23643,7 @@
         ]
       },
       "credential_source": [
-        "response-signing/v1s_certificates.py"
+        "response-signing/v1_certificates.py"
       ],
       "now": 1793062800,
       "request": {
@@ -23713,7 +23713,7 @@
         ]
       },
       "credential_source": [
-        "response-signing/v1s_certificates.py"
+        "response-signing/v1_certificates.py"
       ],
       "now": 1793332800,
       "request": {
@@ -23817,7 +23817,7 @@
         ]
       },
       "credential_source": [
-        "response-signing/v1s_certificates.py"
+        "response-signing/v1_certificates.py"
       ],
       "now": 1793332800,
       "request": {
@@ -23887,7 +23887,7 @@
         ]
       },
       "credential_source": [
-        "response-signing/v1s_certificates.py"
+        "response-signing/v1_certificates.py"
       ],
       "now": 1793332800,
       "request": {
@@ -23957,7 +23957,7 @@
         ]
       },
       "credential_source": [
-        "response-signing/v1s_certificates.py"
+        "response-signing/v1_certificates.py"
       ],
       "now": 1793332800,
       "request": {
@@ -24027,7 +24027,7 @@
         ]
       },
       "credential_source": [
-        "response-signing/v1s_certificates.py"
+        "response-signing/v1_certificates.py"
       ],
       "now": 1793332800,
       "request": {
@@ -24131,7 +24131,7 @@
         ]
       },
       "credential_source": [
-        "response-signing/v1s_certificates.py"
+        "response-signing/v1_certificates.py"
       ],
       "now": 1793332800,
       "request": {
@@ -24201,7 +24201,7 @@
         ]
       },
       "credential_source": [
-        "response-signing/v1s_certificates.py"
+        "response-signing/v1_certificates.py"
       ],
       "now": 1793062800,
       "request": {
@@ -24305,7 +24305,7 @@
         ]
       },
       "credential_source": [
-        "response-signing/v1s_certificates.py"
+        "response-signing/v1_certificates.py"
       ],
       "now": 1793062800,
       "request": {
@@ -24375,7 +24375,7 @@
         ]
       },
       "credential_source": [
-        "response-signing/v1s_certificates.py"
+        "response-signing/v1_certificates.py"
       ],
       "now": 1793062800,
       "request": {
@@ -24479,7 +24479,7 @@
         ]
       },
       "credential_source": [
-        "response-signing/v1s_certificates.py"
+        "response-signing/v1_certificates.py"
       ],
       "now": 1793062800,
       "request": {
@@ -24549,7 +24549,7 @@
         ]
       },
       "credential_source": [
-        "response-signing/v1s_certificates.py"
+        "response-signing/v1_certificates.py"
       ],
       "now": 1793062800,
       "request": {
@@ -24619,7 +24619,7 @@
         ]
       },
       "credential_source": [
-        "response-signing/v1s_certificates.py"
+        "response-signing/v1_certificates.py"
       ],
       "now": 1793062800,
       "request": {
@@ -24689,7 +24689,7 @@
         ]
       },
       "credential_source": [
-        "response-signing/v1s_certificates.py"
+        "response-signing/v1_certificates.py"
       ],
       "now": 1793062800,
       "request": {
@@ -24759,7 +24759,7 @@
         ]
       },
       "credential_source": [
-        "response-signing/v1s_certificates.py"
+        "response-signing/v1_certificates.py"
       ],
       "now": 1793062800,
       "request": {
@@ -24863,7 +24863,7 @@
         ]
       },
       "credential_source": [
-        "response-signing/v1s_certificates.py"
+        "response-signing/v1_certificates.py"
       ],
       "now": 1793318099,
       "request": {
@@ -24967,7 +24967,7 @@
         ]
       },
       "credential_source": [
-        "response-signing/v1s_certificates.py"
+        "response-signing/v1_certificates.py"
       ],
       "now": 1793318100,
       "request": {
@@ -25071,7 +25071,7 @@
         ]
       },
       "credential_source": [
-        "response-signing/v1s_certificates.py"
+        "response-signing/v1_certificates.py"
       ],
       "now": 1793318101,
       "request": {
@@ -25175,7 +25175,7 @@
         ]
       },
       "credential_source": [
-        "response-signing/v1s_certificates.py"
+        "response-signing/v1_certificates.py"
       ],
       "now": 1793318399,
       "request": {
@@ -25279,7 +25279,7 @@
         ]
       },
       "credential_source": [
-        "response-signing/v1s_certificates.py"
+        "response-signing/v1_certificates.py"
       ],
       "now": 1793318400,
       "request": {

@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Response signing v1s (RFC 9421 profile, public name v1) conformance corpus",
+  "title": "Response signing v1 (RFC 9421 profile) conformance corpus",
   "type": "object",
   "additionalProperties": false,
   "properties": {
     "schema_version": {"const": 1},
-    "profile": {"const": "response-signing/v1s/PROFILE.md"},
+    "profile": {"const": "response-signing/v1/PROFILE.md"},
     "synthetic": {"const": true},
     "now": {"type": "integer", "minimum": 0},
     "anchor": {"type": "string", "description": "The ../chain/ file of the default root."},
@@ -64,7 +64,7 @@
                            "structured-fields", "values", "certificates"]},
         "v1_case": {"type": ["string", "null"]},
         "description": {"type": "string", "minLength": 1},
-        "credential": {"type": ["string", "null"], "description": "The chain/ credential file, or null for a certificates case built by v1s_certificates.py."},
+        "credential": {"type": ["string", "null"], "description": "The chain/ credential file, or null for a certificates case built by v1_certificates.py."},
         "anchor": {"type": ["string", "null"], "description": "The chain/ root file, or null when anchor_der_base64 holds a built root."},
         "anchor_der_base64": {"type": "string"},
         "now": {"type": "integer", "minimum": 0},
@@ -101,8 +101,8 @@
         "example_response": {"$ref": "#/$defs/response"},
         "skip_reason": {"enum": [null, "request_digest_missing", "request_digest_mismatch", "invalid_request",
                                  "signing_unavailable"],
-                        "description": "The x-datadog-feature-flags-signing-skipped value on a refusal. null: the signer signs, or the request shows no v1s intent and the edge sends no skip header."},
-        "no_v1s_intent": {"type": "boolean", "description": "On an accept-signature refusal: true when the request shows no v1s intent, so the custom-transcript v1 rules apply."}
+                        "description": "The x-datadog-feature-flags-signing-skipped value on a refusal. null: the signer signs, or the request shows no v1 intent and the edge sends no skip header."},
+        "no_v1_intent": {"type": "boolean", "description": "On an accept-signature refusal: true when the request shows no v1 intent, so the custom-transcript design rules apply."}
       },
       "required": ["id", "description", "credential", "credential_source", "now", "request", "origin_response",
                    "expected_signing", "refusal_reason", "skip_reason"]

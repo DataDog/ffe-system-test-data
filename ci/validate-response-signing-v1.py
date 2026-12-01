@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Validate the shape and pinned bytes of the response-signing v1s (RFC 9421 profile, public name v1) conformance data.
+"""Validate the shape and pinned bytes of the response-signing v1 (RFC 9421 profile) conformance data.
 
 Structural validation does not prove cryptographic correctness. Run
-ci/verify-response-signing-v1s-vectors.py for that.
+ci/verify-response-signing-v1-vectors.py for that.
 """
 
 import base64
@@ -88,14 +88,14 @@ def validate_chain(root):
 
 
 def validate(root):
-    directory = root / "response-signing/v1s"
+    directory = root / "response-signing/v1"
     chain = root / "response-signing/chain"
-    schema = json.loads((root / "schemas/response-signing-v1s.schema.json").read_text(),
+    schema = json.loads((root / "schemas/response-signing-v1.schema.json").read_text(),
                         object_pairs_hook=reject_duplicate_keys)
     jsonschema.Draft202012Validator.check_schema(schema)
     manifest = load(directory / "manifest.json")
     assert manifest["schema_version"] == 1
-    assert manifest["generator"] == "response-signing/generate-v1s.py"
+    assert manifest["generator"] == "response-signing/generate-v1.py"
     assert set(manifest["files"]) == {"corpus.json"}
     assert hashlib.sha256((chain / "manifest.json").read_bytes()).hexdigest() == manifest["chain_manifest_sha256"]
     chain_files = set(load(chain / "manifest.json")["files"])
@@ -120,7 +120,7 @@ def validate(root):
         entry = groups.setdefault(case["group"], {"accepted": 0, "rejected": 0})
         entry["accepted" if case["expected_accept"] else "rejected"] += 1
         if case["group"] == "certificates":
-            # Built by response-signing/v1s_certificates.py, with its own root.
+            # Built by response-signing/v1_certificates.py, with its own root.
             assert case["credential"] is None and case["anchor"] is None and "anchor_der_base64" in case, label
         else:
             assert case["credential"] in chain_files and case["anchor"] in chain_files, label
@@ -147,12 +147,12 @@ def validate(root):
     assert sum(case["expected_signing"] for case in signers) == expected["signing_accepted"]
     for case in signers:
         label = case["id"]
-        assert set(case["credential_source"]) <= chain_files | {"response-signing/v1s_certificates.py"}, label
+        assert set(case["credential_source"]) <= chain_files | {"response-signing/v1_certificates.py"}, label
         check_messages(case, label, "origin_response")
         assert case["expected_signing"] == ("example_response" in case), label
         assert case["expected_signing"] == (case["refusal_reason"] is None), label
-        assert ("no_v1s_intent" in case) == (case["refusal_reason"] == "accept-signature"), label
-        if case["expected_signing"] or case.get("no_v1s_intent"):
+        assert ("no_v1_intent" in case) == (case["refusal_reason"] == "accept-signature"), label
+        if case["expected_signing"] or case.get("no_v1_intent"):
             assert case["skip_reason"] is None, label
         else:
             assert case["skip_reason"] is not None, label
@@ -162,7 +162,7 @@ def validate(root):
         if case["expected_signing"]:
             decode(case["example_response"]["body_base64"], label)
             assert case["example_response"]["body_base64"] == case["origin_response"]["body_base64"], label
-    print(f"v1s/corpus.json: {len(cases)} response cases ({expected['accepted']} accepted), "
+    print(f"v1/corpus.json: {len(cases)} response cases ({expected['accepted']} accepted), "
           f"{len(signers)} signer cases validated")
 
 

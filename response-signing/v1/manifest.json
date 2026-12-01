@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generator": "response-signing/generate-v1s.py",
+  "generator": "response-signing/generate-v1.py",
   "files": {
     "corpus.json": {
-      "sha256": "8f3b586d1ea70f6ebe9490bbf74d7b8acede10fcf7836bf92a114a8c74061d53",
+      "sha256": "92ca5e0460270d6eaea16bbd48a92888eeb5127484b5dcd2c3fa9e87b2f044df",
       "response_cases": 245,
       "accepted": 56,
       "spec_reading_cases": 0,

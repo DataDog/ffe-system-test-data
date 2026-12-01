@@ -1,7 +1,7 @@
 """X.509 chain and certificate rules of FFE response signing (PROFILE.md rule 8).
 
-The custom-transcript v1 verifier had these rules. v1s keeps them unchanged, so
-the independent v1s verifier imports this module. It does not import the
+The custom-transcript design verifier had these rules. v1 keeps them unchanged, so
+the independent v1 verifier imports this module. It does not import the
 generator. It has its own strict DER reader, certificate profile and chain rules.
 The OpenSSL command line tool verifies each ECDSA signature and derives public
 keys from private keys.

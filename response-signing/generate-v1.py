@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""Generate the response-signing v1s (RFC 9421 profile, public name v1) conformance vectors.
+"""Generate the response-signing v1 (RFC 9421 profile) conformance vectors.
 
-This is the only way to regenerate response-signing/v1s/corpus.json and
-response-signing/v1s/manifest.json. It uses only the Python standard library.
+This is the only way to regenerate response-signing/v1/corpus.json and
+response-signing/v1/manifest.json. It uses only the Python standard library.
 The credentials and roots come from response-signing/chain/. The generator makes
 no new keys and no new certificates. ECDSA uses RFC 6979 deterministic nonces
 with low-S normalization, so a rerun writes identical bytes.
 
 The generator never imports or calls a signer or verifier under test. Each
-expected result is set here from response-signing/v1s/PROFILE.md and
-response-signing/v1s/README.md. Run ci/verify-response-signing-v1s-vectors.py to
+expected result is set here from response-signing/v1/PROFILE.md and
+response-signing/v1/README.md. Run ci/verify-response-signing-v1-vectors.py to
 check every expectation with a separate verifier.
 
 Usage:
-  python3 response-signing/generate-v1s.py          # write the files
-  python3 response-signing/generate-v1s.py --check  # fail if a file differs
+  python3 response-signing/generate-v1.py          # write the files
+  python3 response-signing/generate-v1.py --check  # fail if a file differs
 """
 import argparse
 import base64
@@ -27,10 +27,10 @@ from urllib.parse import urlsplit
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import v1s_certificates as pki  # noqa: E402
-from v1s_certificates import (  # noqa: E402
+import v1_certificates as pki  # noqa: E402
+from v1_certificates import (  # noqa: E402
     CURVE_N, GENERATOR, children, ecdsa_verify, integer, point_multiply, rfc6979_nonce, sequence, timestamp)
-DIRECTORY = HERE / "v1s"
+DIRECTORY = HERE / "v1"
 CHAIN = HERE / "chain"
 
 
@@ -134,7 +134,7 @@ class Credential:
 
 
 class Material:
-    """Built certificates (v1s_certificates.py) in the shape of a Credential."""
+    """Built certificates (v1_certificates.py) in the shape of a Credential."""
 
     def __init__(self, leaf, chain, key=None):
         key = key or leaf.key
@@ -257,8 +257,12 @@ GZIP_RESPONSE_BODY = ("H4sIAAAAAAACAyXMwQnDMAxG4V3+c3Lo1WN0A9WVEoFqg+UYgvFAnaOLx
 BASE_URL = "https://flags.example.test:443/precompute/assignments?dd_env=production&marker=a%2Fb"
 
 
+# The fixed nonce seed of the corpus. Another seed changes every signature.
+NONCE_SEED = bytes.fromhex("763173206e6f6e63652f")
+
+
 def nonce_for(case_id):
-    return hashlib.sha256(b"v1s nonce/" + case_id.encode()).hexdigest()[:32]
+    return hashlib.sha256(NONCE_SEED + case_id.encode()).hexdigest()[:32]
 
 
 def digest_value(body):
@@ -525,7 +529,7 @@ def scalars(r, s):
 # Cases.
 
 def ported(cases):
-    """Custom-transcript v1 cases that still apply to v1s, with the v1 name where possible."""
+    """Custom-transcript design cases that still apply to v1, with the v1 name where possible."""
     add = cases.append
     one, two = CREDENTIALS["one-intermediate.json"], CREDENTIALS["two-intermediates.json"]
 
@@ -841,7 +845,7 @@ def components_cases(cases):
                           request=request, response_extra=extra, components=add_components(item)))
     future = with_headers("listed-unknown-request-header", [["x-synthetic-future", "synthetic-value"]])
     add(response_case("listed-unknown-request-header", "components", False, "component-not-allowed",
-                      "The signature covers an unknown request header. The custom-transcript v1 allowed this; v1s rule 2 does not.",
+                      "The signature covers an unknown request header. The custom-transcript design allowed this; v1 rule 2 does not.",
                       v1_case="valid-listed-unknown-request-header", request=future,
                       components=add_components(component("x-synthetic-future", True))))
     add(response_case("component-duplicate", "components", False, "component-duplicate",
@@ -1229,7 +1233,7 @@ def value_cases(cases):
                                                 for line in lines]))
 
 
-NO_V1S_INTENT = {"signer-accept-signature-missing", "signer-accept-signature-wrong-tag",
+NO_V1_INTENT = {"signer-accept-signature-missing", "signer-accept-signature-wrong-tag",
                 "signer-accept-signature-other-label", "signer-accept-signature-without-tag",
                 "signer-accept-signature-not-rfc8941"}
 
@@ -1237,7 +1241,7 @@ NO_V1S_INTENT = {"signer-accept-signature-missing", "signer-accept-signature-wro
 def skip_reason(entry):
     """PROFILE.md "Skip reason": the `x-datadog-feature-flags-signing-skipped` value, or None."""
     reason = entry["refusal_reason"]
-    if reason is None or entry.get("no_v1s_intent"):
+    if reason is None or entry.get("no_v1_intent"):
         return None
     if reason == "request-digest":
         missing = not field_values(entry["request"]["headers"], "content-digest")
@@ -1377,28 +1381,28 @@ def signing_cases(cases):
     legacy["intermediate_der_base64"] = one.json["intermediates_der_base64"][0]
     add("signer-legacy-intermediate-field", "The credential has the removed `intermediate_der_base64` field.",
         "one-intermediate.json", False, "credential", credential=legacy)
-    # Rule 8 signer cases with built certificates (v1s_certificates.py).
+    # Rule 8 signer cases with built certificates (v1_certificates.py).
     _, certificate_signers = certificate_specs()
     for item in certificate_signers:
         material = Material(item["leaf"], item["chain"])
         material.json["generation"] = item["case_id"]
         add(item["case_id"], item["text"], "one-intermediate.json", item["expected"],
             None if item["expected"] else "credential", material=material, anchor_der=item["anchor"].der,
-            now=item["now"], source=["response-signing/v1s_certificates.py"])
+            now=item["now"], source=["response-signing/v1_certificates.py"])
     for entry in result:
         assert entry["expected_signing"] == ("example_response" in entry)
         if entry["refusal_reason"] == "accept-signature":
             # PROFILE.md "Request": an unparsable Accept-Signature, or one without an
-            # `ffe` member that has the v1s tag, shows no v1s intent (custom-transcript v1 rules apply).
-            entry["no_v1s_intent"] = entry["id"] in NO_V1S_INTENT
+            # `ffe` member that has the v1 tag, shows no v1 intent (custom-transcript design rules apply).
+            entry["no_v1_intent"] = entry["id"] in NO_V1_INTENT
         entry["skip_reason"] = skip_reason(entry)
     assert all(case["id"] not in by_id for case in result)
     return result
 
 
 # ---------------------------------------------------------------------------
-# Rule 8 cases with their own certificates (v1s_certificates.py). They port the
-# custom-transcript v1 chain and certificate cases and its five supplements.
+# Rule 8 cases with their own certificates (v1_certificates.py). They port the
+# custom-transcript design chain and certificate cases and its five supplements.
 
 PKI_NOW = pki.timestamp("2026-10-27T01:00:00")
 ROOT_NAME = "SYNTHETIC RESPONSE SIGNING V1 TEST ROOT - NOT FOR PRODUCTION"
@@ -1662,7 +1666,7 @@ def corpus():
             case["rule_code_informative"] = True
     ids = [case["id"] for case in cases]
     assert len(ids) == len(set(ids)), [name for name in ids if ids.count(name) > 1]
-    return {"schema_version": 1, "profile": "response-signing/v1s/PROFILE.md", "synthetic": True,
+    return {"schema_version": 1, "profile": "response-signing/v1/PROFILE.md", "synthetic": True,
             "now": NOW, "anchor": "root-a.pem", "anchor_der_base64": encode(ROOTS["root-a.pem"]),
             "cases": cases, "signing_cases": signing_cases(cases)}
 
@@ -1675,7 +1679,7 @@ def generate():
         entry = groups.setdefault(case["group"], {"accepted": 0, "rejected": 0})
         entry["accepted" if case["expected_accept"] else "rejected"] += 1
     signers = value["signing_cases"]
-    manifest = {"schema_version": 1, "generator": "response-signing/generate-v1s.py", "files": {"corpus.json": {
+    manifest = {"schema_version": 1, "generator": "response-signing/generate-v1.py", "files": {"corpus.json": {
         "sha256": hashlib.sha256(raw).hexdigest(), "response_cases": len(value["cases"]),
         "accepted": sum(case["expected_accept"] for case in value["cases"]),
         "spec_reading_cases": sum("spec_reading" in case for case in value["cases"]),

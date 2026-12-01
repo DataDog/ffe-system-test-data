@@ -1,20 +1,19 @@
-# Response signing v1s conformance vectors (draft)
+# Response signing v1 conformance vectors (draft)
 
 These files test signers and verifiers of the FFE profile of RFC 9421 in
-[PROFILE.md](PROFILE.md). The public name of this protocol is "v1". Its internal
-name is "v1s". "Custom-transcript v1" means the earlier, unreleased protocol that
-v1s replaces. Its corpus is removed. The applicable cases are ported here. They are
-test data for a prototype.
+[PROFILE.md](PROFILE.md): response signing v1. "Custom-transcript design" means
+the earlier, unreleased protocol that v1 replaces. Its corpus is removed. The
+applicable cases are ported here. They are test data for a prototype.
 
 | File | Content |
 | --- | --- |
 | `corpus.json` | Response cases for verifiers, and signer cases for the edge |
 | `manifest.json` | SHA-256 and case counts of `corpus.json` |
 
-`response-signing/generate-v1s.py` writes both files. Most cases use the
+`response-signing/generate-v1.py` writes both files. Most cases use the
 credentials and roots in `../chain/`. The `certificates` group uses certificates
-that `response-signing/v1s_certificates.py` builds from fixed key labels. These
-are the same certificates as in the custom-transcript v1 corpus.
+that `response-signing/v1_certificates.py` builds from fixed key labels. These
+are the same certificates as in the custom-transcript design corpus.
 
 ## Running a verifier
 
@@ -43,9 +42,9 @@ that is not final. See [Spec readings](#spec-readings).
 
 | Field | Content |
 | --- | --- |
-| `id` | Unique case name. A ported case keeps the custom-transcript v1 name where possible. |
+| `id` | Unique case name. A ported case keeps the custom-transcript design name where possible. |
 | `group` | `ported`, `components`, `parameters`, `labels`, `signature-bytes`, `digests`, `structured-fields`, `values` or `certificates` |
-| `v1_case` | The custom-transcript v1 case that this case ports, or `null` |
+| `v1_case` | The custom-transcript design case that this case ports, or `null` |
 | `description` | What the case tests |
 | `credential` | The `../chain/` file whose key signed the response, or `null` for a `certificates` case (information only) |
 | `anchor` | The `../chain/` root file of the trust anchor, or `null` for a `certificates` case (information only). A `certificates` case always has `anchor_der_base64`. |
@@ -74,15 +73,15 @@ response to the reference verifier.
 | --- | --- |
 | `id`, `description` | Case name and text |
 | `credential` | Credential object, the same shape as the `../chain/` JSON files |
-| `credential_source` | The `../chain/` file or files that the credential came from, or `response-signing/v1s_certificates.py` |
+| `credential_source` | The `../chain/` file or files that the credential came from, or `response-signing/v1_certificates.py` |
 | `anchor_der_base64` | Optional root override, as for response cases |
 | `now`, `request` | As for response cases. `request` is what the edge received. |
 | `origin_response` | `status`, `headers` (the headers before signing) and `body_base64` |
 | `expected_signing` | `true` when the signer must sign, `false` when it must refuse |
 | `refusal_reason` | Rule code when `expected_signing` is `false` |
 | `example_response` | When `expected_signing` is `true`: one signed response that the reference verifier accepts |
-| `no_v1s_intent` | On an `accept-signature` refusal: `true` when `Accept-Signature` cannot be parsed as RFC 8941 or has no `ffe` member with the v1s `tag`. The request then shows no v1s intent. The edge returns the response unsigned, with no skip header. `false` for a v1s `invalid_request`. |
-| `skip_reason` | The value of `x-datadog-feature-flags-signing-skipped` that the edge sends on a refusal (PROFILE.md "Skip reason"). `null` when the signer signs, or when `no_v1s_intent` is `true` (no skip header). |
+| `no_v1_intent` | On an `accept-signature` refusal: `true` when `Accept-Signature` cannot be parsed as RFC 8941 or has no `ffe` member with the v1 `tag`. The request then shows no v1 intent. The edge returns the response unsigned, with no skip header. `false` for a v1 `invalid_request`. |
+| `skip_reason` | The value of `x-datadog-feature-flags-signing-skipped` that the edge sends on a refusal (PROFILE.md "Skip reason"). `null` when the signer signs, or when `no_v1_intent` is `true` (no skip header). |
 
 A signer does not need to reproduce `example_response`. ECDSA signatures differ,
 and the signer can choose `created`, `expires` and extra covered components
@@ -93,7 +92,7 @@ response, the verifier also checks its `x-datadog-feature-flags-signing-skipped`
 header against `skip_reason`. Then run:
 
 ```sh
-python3 ci/verify-response-signing-v1s-vectors.py --signer-output output.json
+python3 ci/verify-response-signing-v1-vectors.py --signer-output output.json
 ```
 
 ### Signer rules
@@ -132,8 +131,8 @@ case breaks exactly one rule.
 | --- | --- |
 | `request-digest`, no `Content-Digest` field line | `request_digest_missing` |
 | `request-digest`, any other digest failure | `request_digest_mismatch` |
-| `accept-signature` with `no_v1s_intent: true` | `null` (no skip header) |
-| `accept-signature` with `no_v1s_intent: false`, `duplicate-request-header`, `request-header-value`, `component-absent` | `invalid_request` |
+| `accept-signature` with `no_v1_intent: true` | `null` (no skip header) |
+| `accept-signature` with `no_v1_intent: false`, `duplicate-request-header`, `request-header-value`, `component-absent` | `invalid_request` |
 | `credential`, `key-mismatch` | `signing_unavailable` |
 
 ## Rule codes
@@ -176,7 +175,7 @@ The verifier applies the checks in this order. Each rejected case breaks one rul
 | 11 | `signature-mismatch` | `invalid-signature` | ECDSA P-256 SHA-256 verification of the signature base fails. |
 
 A high-s signature (`s > n / 2`) causes a reject (`signature-high-s`). This is a
-change from the custom-transcript v1, which accepts it.
+change from the custom-transcript design, which accepts it.
 
 ## Spec readings
 
@@ -228,7 +227,7 @@ repeated lines still accepts when the lines are joined.
 
 ## Counts
 
-`response-signing/v1s/manifest.json` has the counts by group. At this revision:
+`response-signing/v1/manifest.json` has the counts by group. At this revision:
 245 response cases (56 accepted, 189 rejected, 16 with
 `rule_code_informative`, 1 with `platform_dependent`) and 65 signer cases (18 sign, 47 refuse).
 
@@ -246,39 +245,39 @@ repeated lines still accepts when the lines are joined.
 
 Rule 10 (client state) and the stale-age rule have no cases.
 
-## Ported custom-transcript v1 cases
+## Ported custom-transcript design cases
 
-`v1_case` names the custom-transcript v1 case that a case ports. The
+`v1_case` names the custom-transcript design case that a case ports. The
 `certificates` group ports the rule 8 chain and certificate cases and the five
 supplements (isolated certificate rules, subject DER, extension profile, nested
 DER and near expiry). Its response cases keep the v1 names. Its signer cases add
 the prefix `signer-`.
 
-These custom-transcript v1 cases are not ported:
+These custom-transcript design cases are not ported:
 
 | v1 cases | Reason |
 | --- | --- |
-| `legacy-v1-transcript-tail`, `previous-v1-header-layout` | They test the binary transcript layout. v1s has no transcript. |
-| `chain-v2-prototype-domain`, `unsupported-prototype-version-3` | They test the transcript domain and the version header. `tag-v2` and `tag-v3` test the v1s tag. |
-| `noncanonical-issued-at` | v1s `created` is an RFC 8941 Integer. The `parameter-created-*` cases test it. |
-| `signature-trailing-der` | v1s signatures are raw `r \|\| s`, not DER. The `signature-bytes` group tests the length and the scalars. |
-| `changed-semantic-header` | It tests a transcript slot. In v1s, `request-header-not-covered` and the `changed-*` cases test a changed bound header. |
-| Every `signed-headers-*`, `response-headers-*` and `*-signed-*-headers` case, `signed-header-absent`, `unlisted-bound-header`, `duplicate-listed-response-header`, `valid-signed-headers-at-limits`, `valid-response-list-content-type-only`, `valid-response-list-extra-names`, `valid-unlisted-response-header-not-verified`, and the signer cases `signer-listed-header-absent`, `signer-unlisted-bound-header`, `signer-signed-headers-unsorted` | They test the signed header list headers. v1s replaces these lists with the covered component list. The `components` group and rules 1 to 4 test it. |
-| `valid-top-level-flag-selection-not-selection` | It tests how the edge reads a flag selection from the body. A v1s SDK acts on `dd-flag-selection-ignored` only when it is covered (rule 4). It does not read the request body. |
+| `legacy-v1-transcript-tail`, `previous-v1-header-layout` | They test the binary transcript layout. v1 has no transcript. |
+| `chain-v2-prototype-domain`, `unsupported-prototype-version-3` | They test the transcript domain and the version header. `tag-v2` and `tag-v3` test the v1 tag. |
+| `noncanonical-issued-at` | v1 `created` is an RFC 8941 Integer. The `parameter-created-*` cases test it. |
+| `signature-trailing-der` | v1 signatures are raw `r \|\| s`, not DER. The `signature-bytes` group tests the length and the scalars. |
+| `changed-semantic-header` | It tests a transcript slot. In v1, `request-header-not-covered` and the `changed-*` cases test a changed bound header. |
+| Every `signed-headers-*`, `response-headers-*` and `*-signed-*-headers` case, `signed-header-absent`, `unlisted-bound-header`, `duplicate-listed-response-header`, `valid-signed-headers-at-limits`, `valid-response-list-content-type-only`, `valid-response-list-extra-names`, `valid-unlisted-response-header-not-verified`, and the signer cases `signer-listed-header-absent`, `signer-unlisted-bound-header`, `signer-signed-headers-unsorted` | They test the signed header list headers. v1 replaces these lists with the covered component list. The `components` group and rules 1 to 4 test it. |
+| `valid-top-level-flag-selection-not-selection` | It tests how the edge reads a flag selection from the body. A v1 SDK acts on `dd-flag-selection-ignored` only when it is covered (rule 4). It does not read the request body. |
 | The near-expiry signer case `proof-outlives-leaf-by-one-second` | It signs at the same time as `signer-leaf-expires-in-299-seconds`, so it adds no test. |
 
 ## Validation
 
 ```sh
-python3 response-signing/generate-v1s.py --check
-python3 ci/verify-response-signing-v1s-vectors.py
-python3 ci/validate-response-signing-v1s.py
+python3 response-signing/generate-v1.py --check
+python3 ci/verify-response-signing-v1-vectors.py
+python3 ci/validate-response-signing-v1.py
 ```
 
-`ci/verify-response-signing-v1s-vectors.py` is an independent verifier. It was
+`ci/verify-response-signing-v1-vectors.py` is an independent verifier. It was
 written from PROFILE.md and RFC 9421 only. It does not import the generator. It
 uses `ci/response_signing_certificates.py` for the chain and certificate rules
-(rule 8). That module came from the custom-transcript v1 verifier. It also checks
+(rule 8). That module came from the custom-transcript design verifier. It also checks
 each expected result in `../chain/manifest.json`. The validator also checks the
 `../chain/` hashes and credential shapes.
 

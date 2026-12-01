@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Independent reference verifier for FFE response signing v1s (RFC 9421 profile).
+"""Independent reference verifier for FFE response signing v1 (RFC 9421 profile).
 
-Sources: response-signing/v1s/PROFILE.md, response-signing/v1s/README.md,
+Sources: response-signing/v1/PROFILE.md, response-signing/v1/README.md,
 RFC 9421 and RFC 8941. This script does not import or read the generator.
 It has its own strict RFC 8941 parser and serializer, its own signature base
 builder and its own verifier and signer rules. It imports
@@ -9,7 +9,7 @@ ci/response_signing_certificates.py only for the unchanged chain and certificate
 rules (profile rule 8).
 
 Usage:
-    python3 ci/verify-response-signing-v1s-vectors.py [--corpus FILE] [--signer-output FILE]
+    python3 ci/verify-response-signing-v1-vectors.py [--corpus FILE] [--signer-output FILE]
 """
 import argparse
 import base64
@@ -23,7 +23,7 @@ import sys
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-CORPUS = ROOT / "response-signing/v1s/corpus.json"
+CORPUS = ROOT / "response-signing/v1/corpus.json"
 CHAIN_MANIFEST = ROOT / "response-signing/chain/manifest.json"
 
 _spec = importlib.util.spec_from_file_location("certificates", ROOT / "ci/response_signing_certificates.py")
@@ -683,9 +683,9 @@ def signer_decision(case, anchor_der):
     return None
 
 
-def no_v1s_intent(headers):
+def no_v1_intent(headers):
     """PROFILE.md "Request": Accept-Signature cannot be parsed as RFC 8941, or has no
-    `ffe` member with the v1s tag. The request then shows no v1s intent."""
+    `ffe` member with the v1 tag. The request then shows no v1 intent."""
     for line in field_values(headers, "accept-signature"):
         try:
             members = _top(line, "dictionary")
@@ -699,7 +699,7 @@ def no_v1s_intent(headers):
 
 def skip_reason(case, decision):
     """PROFILE.md "Skip reason": the expected `x-datadog-feature-flags-signing-skipped` value."""
-    if decision is None or (decision == "accept-signature" and no_v1s_intent(case["request"]["headers"])):
+    if decision is None or (decision == "accept-signature" and no_v1_intent(case["request"]["headers"])):
         return None
     if decision == "request-digest":
         if not field_values(case["request"]["headers"], "content-digest"):
@@ -813,8 +813,8 @@ def main():
                       f"{'sign' if decision is None else 'refuse ' + decision}")
         elif decision is not None and decision != case.get("refusal_reason"):
             fail(cid, f"expected refusal_reason {case.get('refusal_reason')}, got {decision}")
-        if decision == "accept-signature" and case.get("no_v1s_intent") != no_v1s_intent(case["request"]["headers"]):
-            fail(cid, f"no_v1s_intent must be {no_v1s_intent(case['request']['headers'])}")
+        if decision == "accept-signature" and case.get("no_v1_intent") != no_v1_intent(case["request"]["headers"]):
+            fail(cid, f"no_v1_intent must be {no_v1_intent(case['request']['headers'])}")
         if case.get("skip_reason") != skip_reason(case, decision):
             fail(cid, f"skip_reason must be {skip_reason(case, decision)}")
         if case["expected_signing"]:
@@ -865,7 +865,7 @@ def main():
         print(line)
     group_text = ", ".join(f"{name} {count}" for name, count in sorted(groups.items()))
     extra = f", {signer_checked} signer outputs" if args.signer_output else ""
-    print(f"v1s independent verifier: {sum(groups.values())} response cases ({group_text}), "
+    print(f"v1 independent verifier: {sum(groups.values())} response cases ({group_text}), "
           f"{len(signing)} signer cases{extra}, {chain_count} chain cases, {len(failures)} failures")
     return 1 if failures else 0
 

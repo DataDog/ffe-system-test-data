@@ -1,9 +1,9 @@
-"""Certificate builder for the response-signing v1s chain and certificate cases.
+"""Certificate builder for the response-signing v1 chain and certificate cases.
 
-The custom-transcript v1 generator had this code. generate-v1s.py uses it for the
+The custom-transcript design generator had this code. generate-v1.py uses it for the
 rule 8 cases that need their own certificates, and for the P-256 arithmetic and
 DER helpers. The key labels and serial seeds are unchanged, so each certificate
-has the same bytes as in the custom-transcript v1 corpus.
+has the same bytes as in the custom-transcript design corpus.
 """
 import calendar
 import hashlib

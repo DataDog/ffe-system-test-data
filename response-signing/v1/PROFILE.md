@@ -4,22 +4,21 @@ Status: draft for a prototype.
 
 ## Names
 
-- This profile is the only response-signing protocol. Its public name is **v1**.
-- Its internal name is **v1s**. This repository uses "v1s" for this profile, and
-  "custom-transcript v1" for the earlier, unreleased protocol that it replaces.
+- This profile is response signing **v1**. It is the only response-signing protocol.
+- It replaces an earlier, unreleased custom-transcript design, whose corpus is
+  removed. The chain, certificate and time rules of that design continue here.
+  See "Chain and certificate rules".
 - The `tag` is `datadog.feature-flags.precomputed-assignments.v1`. The label is `ffe`.
-- The custom-transcript v1 is retired, and its corpus is removed. Its chain,
-  certificate and time rules continue in v1s. See "Chain and certificate rules".
 
-v1s carries the custom-transcript v1 security properties in the standard format of
-[RFC 9421 HTTP Message Signatures](https://www.rfc-editor.org/rfc/rfc9421).
+v1 carries the security properties of the custom-transcript design in the
+standard format of [RFC 9421 HTTP Message Signatures](https://www.rfc-editor.org/rfc/rfc9421).
 The edge signs each assignment response. The signature also covers the request
 that the SDK sent. The X.509 chain rules, the time rules and the client state
-(high-water mark and leaf floor) do not change from the custom-transcript v1.
+(high-water mark and leaf floor) do not change from the custom-transcript design.
 
-## What changes from the custom-transcript v1
+## What changes from the custom-transcript design
 
-| Custom-transcript v1 | v1s |
+| Custom-transcript design | v1 |
 | --- | --- |
 | Custom binary transcript with `lp()` fields | RFC 9421 signature base (text lines) |
 | Domain `datadog.feature-flags.precomputed-assignments.v1\0` (binary transcript) | `tag="datadog.feature-flags.precomputed-assignments.v1"` |
@@ -42,13 +41,13 @@ Accept-Signature: ffe=("@status" "content-type" "x-datadog-feature-flags-content
 Content-Digest: sha-256=:<base64 SHA-256 of the request body>:
 ```
 
-- The label is `ffe`. A response signature with another label is not a v1s proof.
+- The label is `ffe`. A response signature with another label is not a v1 proof.
 - `<nonce>` is 32 lowercase hex digits from a CSPRNG (16 bytes). It is a new value for each request.
 - The list in `Accept-Signature` is exactly the required set (rule 1), each component once, with no extra components. The edge adds the other components that rule 3 needs.
 - `Accept-Signature` has exactly one member, label `ffe`. Its parameters are exactly `nonce`, `tag` and `alg`, each once, and all three are required. `tag` and `alg` have the profile values. Any other parameter, including `created`, `expires` and `keyid`, means the edge does not sign.
 - The edge returns the response unsigned in two cases, and logs them differently:
-  - `Accept-Signature` cannot be parsed as RFC 8941, or has no `ffe` member with the v1s `tag`. The request shows no v1s intent. The edge sends no skip header.
-  - The `ffe` member has the v1s `tag`, but breaks another rule here: a bad nonce, `alg` or parameter, a duplicate component, a second `ffe` member, or a component outside the allowed set. This is a v1s `invalid_request`.
+  - `Accept-Signature` cannot be parsed as RFC 8941, or has no `ffe` member with the v1 `tag`. The request shows no v1 intent. The edge sends no skip header.
+  - The `ffe` member has the v1 `tag`, but breaks another rule here: a bad nonce, `alg` or parameter, a duplicate component, a second `ffe` member, or a component outside the allowed set. This is a v1 `invalid_request`.
   In both cases a `required` SDK rejects the unsigned response.
 - Some staging-only headers are deliberately unbound. See "Unbound staging headers".
 - The edge never emits `x-datadog-feature-flags-minimum-leaf-not-before` in this prototype. It covers `dd-flag-selection-ignored` every time it emits it.
@@ -65,7 +64,7 @@ x-datadog-feature-flags-signing-chain: <int[0]>,<int[1]>
 ```
 
 `keyid` is the SHA-256 of the leaf DER, in lowercase hex. It replaces the
-custom-transcript v1 `certificate-id` header.
+custom-transcript design `certificate-id` header.
 
 ## Byte Sequences
 
@@ -94,7 +93,7 @@ has no parameters. Any other member or form causes a reject.
 
 - **Response:** the edge sends `x-datadog-feature-flags-content-digest`. It has the
   RFC 9530 syntax (`sha-256=:...:`), but it is over the application bytes after
-  content decoding. This is the same body rule as the custom-transcript v1. The verifier computes the
+  content decoding. This is the same body rule as the custom-transcript design. The verifier computes the
   digest of the bytes it got, and compares it with the header before it builds
   the signature base.
 - **Request:** the SDK sends a standard `Content-Digest`, because it does not
@@ -168,12 +167,12 @@ the response it received. It never uses a base that the server sends.
    certificate rules".
 10. **Client state.** The SDK keeps a high-water mark of `created` and the leaf
     floor (`x-datadog-feature-flags-minimum-leaf-not-before`), as the
-    custom-transcript v1 did with `issued-at`. The stale-age rule below also applies.
+    custom-transcript design did with `issued-at`. The stale-age rule below also applies.
 11. **Signature.** Verify `ecdsa-p256-sha256` over the signature base with the leaf
     key. A signature that is not 64 bytes causes a reject. The signature must be
     low-s: `s <= n / 2`, where `n` is the P-256 group order. A high-s signature
     causes a reject (`signature-high-s`), also when it is otherwise valid. This is
-    a change from the custom-transcript v1, which accepts high-s.
+    a change from the custom-transcript design, which accepts high-s.
 12. **Body.** The SDK parses the same bytes that it hashed, and only after all
     checks pass.
 
@@ -193,7 +192,7 @@ This rule applies to an SDK in `required` mode.
 
 ## Chain and certificate rules
 
-These rules came from the custom-transcript v1 and do not change. The rule codes
+These rules came from the custom-transcript design and do not change. The rule codes
 are in `README.md`.
 
 - `x-datadog-feature-flags-signing-chain` holds 1 to 3 intermediate certificates.
@@ -231,7 +230,7 @@ are in `README.md`.
 
 The FFE EKU in the fixtures is the placeholder `1.3.6.1.4.1.99999.1.1`. This arc
 does not belong to Datadog. Datadog must assign the production OID before release.
-Then change `FFE_EKU` in `response-signing/v1s_certificates.py` and
+Then change `FFE_EKU` in `response-signing/v1_certificates.py` and
 `ci/response_signing_certificates.py`, and regenerate the `chain/` credentials and
 the corpus.
 
@@ -250,7 +249,7 @@ Sequences.
 
 ### Skip reason
 
-When a request shows v1s intent but the edge returns no proof, the edge adds this
+When a request shows v1 intent but the edge returns no proof, the edge adds this
 response header:
 
 ```
@@ -261,10 +260,10 @@ x-datadog-feature-flags-signing-skipped: <reason>
 | --- | --- |
 | `request_digest_missing` | The request has no `Content-Digest`. |
 | `request_digest_mismatch` | Any other `Content-Digest` failure: a malformed value, a parameter, a non-canonical Byte Sequence, more than one field line, or a digest that does not match the body. |
-| `invalid_request` | `Accept-Signature` has the v1s `tag` but breaks a "Request" rule, or a request header that rule 3 needs breaks rule 5 or is absent. |
+| `invalid_request` | `Accept-Signature` has the v1 `tag` but breaks a "Request" rule, or a request header that rule 3 needs breaks rule 5 or is absent. |
 | `signing_unavailable` | The edge cannot sign: its credential or key fails a check. |
 
-- A request that shows no v1s intent gets no skip header.
+- A request that shows no v1 intent gets no skip header.
 - The header is informative only. It is for logs and support.
 - The SDK never trusts it. The SDK does not cover it, does not act on it, and
   does not change its decision because of it. A `required` SDK rejects an
@@ -293,10 +292,10 @@ The base follows RFC 9421 section 2.5. Example for a POST with no query:
 ```
 
 - `@authority` is lowercase. An IPv6 host is in brackets. A port is present only
-  when it is not the default for the scheme. This is the custom-transcript v1 rule.
+  when it is not the default for the scheme. This is the custom-transcript design rule.
 - `@path` keeps the request escaping. `@query` is `?` plus the raw query, and `?`
   alone when the query is empty or absent (RFC 9421 section 2.2.7). This differs
-  from the custom-transcript v1, which signs `lp("")` when the URL has no `?`.
+  from the custom-transcript design, which signs `lp("")` when the URL has no `?`.
 - Header values are trimmed of leading and trailing whitespace (RFC 9421 section 2.1).
 - The `@signature-params` line is the parsed `ffe` member serialized again
   (RFC 8941 section 4.1). It is not a copy of the raw `Signature-Input` bytes. So
@@ -328,16 +327,12 @@ lists them. The edge sends these lists in its CORS responses.
 - `x-datadog-feature-flags-signing-skipped`
 - `DD-Flag-Selection-Ignored`
 
-Add the v1s names above. Keep the custom-transcript v1 names in both lists until
-the custom-transcript v1 is retired, because a custom-transcript v1 SDK can still
-call the edge. These names include `x-datadog-feature-flags-signature-version`,
-`x-datadog-feature-flags-request-nonce`, `x-datadog-feature-flags-signature`,
-`x-datadog-feature-flags-issued-at`, `x-datadog-feature-flags-expires-at`,
-`x-datadog-feature-flags-certificate-id`, `x-datadog-feature-flags-signed-response-headers`
+The edge drops the header names of the custom-transcript design from both lists:
+`x-datadog-feature-flags-signature-version`, `x-datadog-feature-flags-request-nonce`,
+`x-datadog-feature-flags-signature`, `x-datadog-feature-flags-issued-at`,
+`x-datadog-feature-flags-expires-at`, `x-datadog-feature-flags-certificate-id`,
+`x-datadog-feature-flags-signed-headers`, `x-datadog-feature-flags-signed-response-headers`
 and `x-datadog-feature-flags-signing-intermediate`.
-
-The allow list must also have `x-datadog-feature-flags-signed-headers` (red-team
-F1). A custom-transcript v1 SDK sends this request header.
 
 ## Unbound staging headers
 
@@ -370,7 +365,7 @@ The rows refer to the black-box red-team report of 2026-11-21.
 | Unsigned response header (5f) | rule 4 |
 | Signature from another product or version | rule 6 (`tag`, `alg`) |
 
-Not changed by v1s: local device control (9), the leaf lifetime and revocation
+Not changed by v1: local device control (9), the leaf lifetime and revocation
 (D1), and the edge signing data that it got from a stale cache (D4).
 
 ## Open questions
