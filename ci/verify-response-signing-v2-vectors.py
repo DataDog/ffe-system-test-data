@@ -467,13 +467,32 @@ def has_repeated_lines(headers):
     return len(names) != len(set(names))
 
 
-def joined(headers):
-    """Headers as browser fetch or iOS HTTPURLResponse show them: one value per name, joined with ", "."""
+def joined(headers, separator):
+    """Headers as a joining stack shows them: one value per name, with leading and
+    trailing SP and HTAB trimmed. iOS URLRequest joins request lines with ",";
+    HTTPURLResponse and browser fetch join response lines with ", "."""
     result = {}
     for name, value in headers:
-        key = name.lower()
-        result[key] = result[key] + ", " + value if key in result else value
+        key, value = name.lower(), value.strip(" \t")
+        result[key] = result[key] + separator + value if key in result else value
     return [[name, value] for name, value in result.items()]
+
+
+PROOF_HEADERS = ["signature-input", "signature", RESPONSE_DIGEST, CERTIFICATE, CHAIN]
+
+
+def informative(case):
+    """PROFILE.md rule 6 (1238228): cases whose rule code is informative."""
+    request, response = case["request"]["headers"], case["response"]["headers"]
+    if has_repeated_lines(request) or has_repeated_lines(response):
+        return True
+    # A single request value with "," can be two lines that iOS URLRequest joined.
+    if any(name.lower() in REQUEST_HEADERS and name.lower() != CAPABILITIES and "," in value
+           for name, value in request):
+        return True
+    # ", " in a proof header can be two response lines that a stack joined.
+    # The chain separates its entries with "," and no space.
+    return any(name.lower() in PROOF_HEADERS and ", " in value for name, value in response)
 
 
 def verify(request, response, now, anchor_der):
@@ -724,6 +743,13 @@ def main():
                 fail(cid, f"signature base differs at line {diff}: expected "
                           f"{expected[diff] if diff is not None and diff < len(expected) else None!r}, got "
                           f"{got[diff] if diff is not None and diff < len(got) else None!r}")
+            if has_repeated_lines(case["request"]["headers"]) or has_repeated_lines(case["response"]["headers"]):
+                # A joining stack must accept an accepted case too.
+                try:
+                    verify(dict(case["request"], headers=joined(case["request"]["headers"], ",")),
+                           dict(case["response"], headers=joined(case["response"]["headers"], ", ")), now, anchor)
+                except Reject as rejection:
+                    fail(cid, f"rejected with joined field lines: {rejection.reason}")
             if verified != case.get("verified_response_headers"):
                 fail(cid, f"verified_response_headers: expected {case.get('verified_response_headers')}, "
                           f"got {verified}")
@@ -736,16 +762,20 @@ def main():
                           f"({expected_sdk}) for {case.get('rejection_reason')}")
             # PROFILE.md rule 6: with repeated field lines, sdk_reason is normative.
             # Verify again as a stack that joins repeated lines with ", " does.
-            repeated = any(has_repeated_lines(message["headers"]) for message in (case["request"], case["response"]))
+            repeated = informative(case)
             if repeated != bool(case.get("rule_code_informative")):
                 fail(cid, f"rule_code_informative must be {repeated}")
+            if case.get("platform_dependent") and not repeated:
+                fail(cid, "platform_dependent case must have rule_code_informative")
             if repeated:
                 try:
-                    verify(dict(case["request"], headers=joined(case["request"]["headers"])),
-                           dict(case["response"], headers=joined(case["response"]["headers"])), now, anchor)
+                    verify(dict(case["request"], headers=joined(case["request"]["headers"], ",")),
+                           dict(case["response"], headers=joined(case["response"]["headers"], ", ")), now, anchor)
                     fail(cid, "accepted after joining repeated field lines")
                 except Reject as rejection:
-                    if SDK_REASON.get(rejection.reason) != case.get("sdk_reason"):
+                    # A platform-dependent case must reject on both stacks, with any reason.
+                    if not case.get("platform_dependent") and \
+                            SDK_REASON.get(rejection.reason) != case.get("sdk_reason"):
                         fail(cid, f"joined field lines give {rejection.reason} "
                                   f"({SDK_REASON.get(rejection.reason)}), not sdk_reason {case.get('sdk_reason')}")
 

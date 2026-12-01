@@ -53,7 +53,8 @@ that is not final. See [Spec readings](#spec-readings).
 | `signature_base` | Accepted cases: the exact signature base |
 | `verified_response_headers` | Accepted cases: the value of each covered act-on header (rule 4) |
 | `spec_reading` | Optional: the reading that the case depends on |
-| `rule_code_informative` | `true` on a rejected case with a repeated field line. `sdk_reason` is normative, and `rejection_reason` is informative (PROFILE.md rule 6). |
+| `rule_code_informative` | `true` on a rejected case whose bytes a joining stack can change (see [Repeated field lines](#repeated-field-lines)). `sdk_reason` is normative, and `rejection_reason` is informative (PROFILE.md rule 6). |
+| `platform_dependent` | `true` when even `sdk_reason` depends on the stack. Every stack must reject. |
 
 `verified_response_headers` has one key for each of `dd-flag-selection-ignored`
 and `x-datadog-feature-flags-minimum-leaf-not-before` that the signature covers.
@@ -174,19 +175,37 @@ decisions:
 
 ## Repeated field lines
 
-Browser `fetch` and iOS `HTTPURLResponse` join repeated field lines with `, `
-before the SDK sees them. So a rejected case with a repeated field line has
-`rule_code_informative: true`. Assert its `sdk_reason`. The rule code can differ
-on such a stack. For example, a joined `content-type` fails as
-`combined-response-header`, not as `multiple-field-lines`. The reference verifier
-verifies each of these cases a second time with joined lines, and requires the
-same `sdk_reason`.
+Some stacks join repeated field lines before the SDK sees them. Browser `fetch`
+and iOS `HTTPURLResponse` join response lines with `, `. iOS `URLRequest` joins
+request lines with `,`. The stacks also trim SP and HTAB at each end of a value.
+So `rule_code_informative: true` is on each rejected case that has one of these:
+
+- A repeated field line in the request or the response.
+- A `,` in a request header of the allowed set, other than
+  `x-dd-feature-flags-capabilities`.
+- `, ` in a proof header: `Signature-Input`, `Signature`, a digest header, the
+  certificate or the chain. The chain separates its entries with `,` and no
+  space, so only `, ` counts.
+
+Assert `sdk_reason` on these cases. The rule code can differ on a joining stack.
+For example, a joined `content-type` fails as `combined-response-header`, not as
+`multiple-field-lines`.
+
+`repeated-capabilities-request-lines` also has `platform_dependent: true`. The
+capabilities value can hold commas, so a joining stack cannot see the second
+line. It builds another value, and the signature fails (`invalid-signature`). A
+stack that sees two lines rejects with `duplicate-request-header`. Both reject.
+
+The reference verifier checks each informative case twice: as sent, and with
+joined lines. It requires the same `sdk_reason`, except for a platform-dependent
+case, which must only reject. It also checks that each accepted case with
+repeated lines still accepts when the lines are joined.
 
 ## Counts
 
 `response-signing/v2/manifest.json` has the counts by group. At this revision:
-192 response cases (39 accepted, 153 rejected, 8 with
-`rule_code_informative`) and 39 signer cases (8 sign, 31 refuse).
+193 response cases (39 accepted, 154 rejected, 16 with
+`rule_code_informative`, 1 with `platform_dependent`) and 39 signer cases (8 sign, 31 refuse).
 
 | Group | Accepted | Rejected |
 | --- | --- | --- |
@@ -197,7 +216,7 @@ same `sdk_reason`.
 | `signature-bytes` | 0 | 13 |
 | `digests` | 0 | 10 |
 | `structured-fields` | 2 | 14 |
-| `values` | 2 | 11 |
+| `values` | 2 | 12 |
 
 The v1 certificate-profile cases (for example `leaf-ca-true` and
 `leaf-lifetime-over-limit`) are not ported. They need new keys or new
@@ -217,6 +236,6 @@ written from PROFILE.md and RFC 9421 only. It does not import the generator. It
 uses the v1 verifier for the v1 chain and certificate rules (rule 8), because
 those rules do not change.
 
-The rules of PROFILE.md commits `bd4ea68`, `537cd48` and `3d518bc`, and the
-joined-line check, came after the first independent version. The generator author added them to the
+The rules of PROFILE.md commits `bd4ea68`, `537cd48`, `3d518bc` and `1238228`,
+and the joined-line check, came after the first independent version. The generator author added them to the
 verifier. Each one is a small, separate check that follows the profile text.

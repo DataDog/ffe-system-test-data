@@ -99,9 +99,8 @@ def validate(root):
                 "dd-flag-selection-ignored", "x-datadog-feature-flags-minimum-leaf-not-before"}, label
         else:
             assert case["rejection_reason"] and case.get("sdk_reason"), label
-            repeated = any(len({k.lower() for k, _ in m["headers"]}) != len(m["headers"])
-                           for m in (case["request"], case["response"]))
-            assert repeated == case.get("rule_code_informative", False), label
+            if case.get("platform_dependent"):
+                assert case.get("rule_code_informative"), label
             assert "signature_base" not in case and "verified_response_headers" not in case, label
     assert groups == expected["groups"], groups
 

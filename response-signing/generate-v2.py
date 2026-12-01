@@ -370,19 +370,28 @@ def response_case(case_id, group, accept, reason, description, *, v1_case=None, 
             for item in covered if item["name"] in ACT_ON and not item["params"]}
     if spec_reading is not None:
         case["spec_reading"] = spec_reading
-    if not accept and repeated_lines(case):
-        # PROFILE.md rule 6: stacks that join repeated lines can report another
-        # rule code. sdk_reason stays normative.
-        case["rule_code_informative"] = True
     return case
 
 
+PROOF_HEADERS = ["signature-input", "signature", DIGEST, CERTIFICATE, SIGNING_CHAIN]
+
+
 def repeated_lines(case):
+    """PROFILE.md rule 6 (1238228): the rule code is informative for these cases.
+
+    A repeated field line in the request or the response, a comma in an allowed
+    request header (an iOS URLRequest joins request lines with ","), or ", " in a
+    proof header (HTTPURLResponse and fetch join response lines with ", "). The
+    chain header separates its entries with ",", so only ", " counts there.
+    """
     for message in (case["request"], case["response"]):
         names = [key.lower() for key, _ in message["headers"]]
         if len(names) != len(set(names)):
             return True
-    return False
+    for key, value in case["request"]["headers"]:
+        if key.lower() in REQUEST_HEADERS and key.lower() != CAPABILITIES and "," in value:
+            return True
+    return any(key.lower() in PROOF_HEADERS and ", " in value for key, value in case["response"]["headers"])
 
 
 def accept_signature_nonce(request):
@@ -1088,6 +1097,16 @@ def value_cases(cases):
     add(response_case("multiple-field-lines-flag-selection-ignored", "values", False, "multiple-field-lines",
                       "The covered `dd-flag-selection-ignored` has two field lines.", request=selection,
                       response_extra=[[IGNORED, "invalid_tag"]], mutate=append_response(IGNORED, "invalid_tag")))
+    sent = with_headers("repeated-capabilities-request-lines", [[CAPABILITIES, "synthetic-capability-c"]])
+    edge = set_request(CAPABILITIES, None)(copy.deepcopy(sent))
+    set_request(CAPABILITIES, ", ".join(field_values(sent["headers"], CAPABILITIES)))(edge)
+    case = response_case("repeated-capabilities-request-lines", "values", False, "duplicate-request-header",
+                         "The SDK request has two `x-dd-feature-flags-capabilities` lines. A proxy joined them with "
+                         "\", \", and the edge signed that value. A stack that sees two lines rejects with "
+                         "`duplicate-request-header`. A stack that joins them with \",\" builds another value, and "
+                         "the signature fails. Both are rejects.", request=sent, edge_request=edge)
+    case["platform_dependent"] = True
+    add(case)
     add(response_case("multiple-field-lines-request-dd-service", "values", False, "duplicate-request-header",
                       "The SDK request has two `dd-service` field lines.",
                       request=with_headers("multiple-field-lines-request-dd-service",
@@ -1269,6 +1288,11 @@ def corpus():
     digest_cases(cases)
     structured_field_cases(cases)
     value_cases(cases)
+    for case in cases:
+        # PROFILE.md rule 6: stacks that join repeated lines can report another
+        # rule code. sdk_reason stays normative. Set after every change to the bytes.
+        if not case["expected_accept"] and repeated_lines(case):
+            case["rule_code_informative"] = True
     ids = [case["id"] for case in cases]
     assert len(ids) == len(set(ids)), [name for name in ids if ids.count(name) > 1]
     return {"schema_version": 1, "profile": "response-signing/v2/PROFILE.md", "synthetic": True,
