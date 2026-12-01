@@ -35,7 +35,8 @@ Content-Digest: sha-256=:<base64 SHA-256 of the request body>:
 
 - The label is `ffe`. A response signature with another label is not a v2 proof.
 - `<nonce>` is 32 lowercase hex digits from a CSPRNG (16 bytes). It is a new value for each request.
-- The list in `Accept-Signature` is the required set (rule 1). The edge can cover more components from the allowed set (rule 2).
+- The list in `Accept-Signature` is exactly the required set (rule 1), each component once, with no extra components. The edge adds the other components that rule 3 needs.
+- `Accept-Signature` has exactly one member, label `ffe`, with the profile `tag` and `alg`. The edge does not sign when `Accept-Signature` is malformed, has a duplicate component or a second `ffe` member, or names a component outside the allowed set.
 - The SDK sends `Content-Digest` over the exact request body bytes that it sends. The SDK does not compress the request body.
 
 ## Response
@@ -57,6 +58,10 @@ RFC 9530 `Content-Digest` is over the content as sent, after content coding
 (gzip, br). iOS `URLSession`, Android OkHttp and browser `fetch` decode the
 content before the SDK sees it. So the SDK cannot compute the RFC 9530 value of a
 compressed response.
+
+Both digest headers are an RFC 8941 Dictionary with exactly one member, `sha-256`.
+Its value is a Byte Sequence of exactly 32 bytes, with no parameters. Any other
+member or form causes a reject.
 
 - **Response:** the edge sends `x-datadog-feature-flags-content-digest`. It has the
   RFC 9530 syntax (`sha-256=:...:`), but it is over the application bytes after
@@ -102,17 +107,24 @@ the response it received. It never uses a base that the server sends.
    response header value, except in `x-datadog-feature-flags-signing-chain`. So a
    stack that joins two field lines into one value fails as `invalid-proof`, not
    as `invalid-signature`, on every platform.
-6. **Parameters.** `alg` must be `ecdsa-p256-sha256`. `tag` must be
-   `datadog.feature-flags.precomputed-assignments.v2`. `nonce` must equal the nonce
-   that the SDK sent. `keyid` must equal the SHA-256 of the leaf DER. `created`
-   and `expires` must be present.
    Some HTTP stacks (browser `fetch` `Headers`, iOS `HTTPURLResponse`) join
    repeated field lines with `, ` before the SDK sees them. So for cases with
    repeated field lines, the corpus `sdk_reason` is normative and the rule code is
    informative. A verifier must reject these cases, but it can report a different
    rule code.
+6. **Parameters.** `alg` must be `ecdsa-p256-sha256`. `tag` must be
+   `datadog.feature-flags.precomputed-assignments.v2`. `nonce` must equal the nonce
+   that the SDK sent. `keyid` must equal the SHA-256 of the leaf DER. `created`
+   and `expires` must be present. No other signature parameter is allowed, and an
+   unknown one causes a reject. Each parameter appears at most once. The
+   `Signature` member has no parameters. A component parameter other than `req`
+   causes a reject. `;req` and `;req=?1` have the same parsed value (Boolean true),
+   so both are accepted.
 7. **One signature.** The response must have exactly one `Signature-Input` label
-   `ffe` and one `Signature` label `ffe`. Other labels are ignored.
+   `ffe` and one `Signature` label `ffe`. Other labels are ignored. A second `ffe`
+   member causes a reject, in the same field line or in another one. RFC 8941
+   keeps the last value of a duplicate key, so the SDK must use a parser that
+   reports duplicate dictionary keys and duplicate parameter keys.
 8. **Chain.** The v1 chain rules apply to the leaf and the intermediates, under the
    pinned root. They do not change.
 9. **Time.** The v1 time rules apply, with `issued_at = created` and
@@ -124,6 +136,19 @@ the response it received. It never uses a base that the server sends.
     key. A signature that is not 64 bytes causes a reject.
 12. **Body.** The SDK parses the same bytes that it hashed, and only after all
     checks pass.
+
+## Signer rules
+
+The edge refuses to sign, and returns the response unsigned, when any of these is
+true:
+
+- `Content-Digest` is missing, malformed, or does not match the request body.
+- `Accept-Signature` breaks a rule in the "Request" section.
+- A request header that rule 3 needs has more than one field line, or a value that
+  rule 5 rejects.
+
+When a request breaks more than one rule, any refusal code is valid. Each corpus
+signer case breaks exactly one rule.
 
 ## Signature base
 
@@ -150,6 +175,9 @@ The base follows RFC 9421 section 2.5. Example for a POST with no query:
   alone when the query is empty or absent (RFC 9421 section 2.2.7). This differs
   from v1, which signs `lp("")` when the URL has no `?`.
 - Header values are trimmed of leading and trailing whitespace (RFC 9421 section 2.1).
+- The `@signature-params` line is the parsed `ffe` member serialized again
+  (RFC 8941 section 4.1). It is not a copy of the raw `Signature-Input` bytes. So
+  extra whitespace that RFC 8941 allows does not change the base.
 - The SDK must not log the signature base, because it contains the client token
   and `authorization` in clear text.
 
