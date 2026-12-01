@@ -4,6 +4,10 @@ version = "0.1.0"
 edition = "2024"
 publish = false
 
+[lib]
+name = "rcvectors"
+path = "src/lib.rs"
+
 [[bin]]
 name = "pki-gen"
 path = "src/main.rs"
@@ -25,3 +29,10 @@ aws-lc-rs = { version = "1", default-features = false, features = ["non-fips", "
 rc-x509-trust = { git = "https://github.com/DataDog/libdd-rc", rev = "15f78ce43f64ec0cd1e7582cdd3c29c0d8eaddfb", default-features = false, features = ["non-fips"] }
 rc-x509-roots = { git = "https://github.com/DataDog/libdd-rc", rev = "15f78ce43f64ec0cd1e7582cdd3c29c0d8eaddfb", default-features = false, features = ["non-fips"] }
 rc-crypto = { git = "https://github.com/DataDog/libdd-rc", rev = "15f78ce43f64ec0cd1e7582cdd3c29c0d8eaddfb", default-features = false, features = ["non-fips"] }
+rc-x509-proto = { git = "https://github.com/DataDog/libdd-rc", rev = "15f78ce43f64ec0cd1e7582cdd3c29c0d8eaddfb" }
+prost = "0.14"
+# The patched copy in `vendor/` lets `vector-check` fix the clock.
+rustls-pki-types = { version = "1.16", features = ["std"] }
+
+[patch.crates-io]
+rustls-pki-types = { path = "vendor/rustls-pki-types" }
