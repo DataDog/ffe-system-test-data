@@ -16,6 +16,7 @@ use rcvectors::{
 fn main() {
     let dir: PathBuf = std::env::args().nth(1).unwrap_or_else(|| "fixtures".into()).into();
     let quiet = std::env::args().any(|a| a == "--quiet");
+    let verbose = std::env::args().any(|a| a == "--verbose");
     let mut cases: Vec<Loaded> = load_core(&dir);
     cases.extend(load_groups(&dir));
 
@@ -42,7 +43,7 @@ fn main() {
             e.1 += 1;
         }
         if !ok || !quiet {
-            if !ok && !got.detail.is_empty() {
+            if (!ok || verbose) && !got.detail.is_empty() {
                 eprintln!("  {}/{}: {}", c.group, c.name, got.detail);
             }
             println!(

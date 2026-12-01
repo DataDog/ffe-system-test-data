@@ -143,15 +143,40 @@ fn verify<const N: usize>(
     endpoint: &EndpointHostname,
 ) -> Outcome {
     let store = TrustStore::new(roots, MemoryCertCache::new(1 << 20));
-    // A certificate that libdd-rc cannot parse never enters the cache.
-    store.add(input.certs.iter().filter_map(|d| UntrustedCert::from_der(d.clone()).ok()));
+    // A certificate that libdd-rc cannot parse never enters the cache. A
+    // panic in the parser is recorded as the outcome.
+    let mut parsed = vec![];
+    for (i, d) in input.certs.iter().enumerate() {
+        match catch(|| UntrustedCert::from_der(d.clone())) {
+            Ok(Ok(c)) => parsed.push(c),
+            Ok(Err(_)) => {}
+            Err(msg) => return Outcome::reject("Panic:UntrustedCert::from_der", format!("cert {i}: {msg}")),
+        }
+    }
+    store.add(parsed.into_iter());
     rustls_pki_types::set_fixed_now_for_vectors(Some(input.verification_time_unix));
-    let r = store.verify(cert_id, signature, &input.payload, endpoint);
+    let r = catch(|| store.verify(cert_id, signature, &input.payload, endpoint));
     rustls_pki_types::set_fixed_now_for_vectors(None);
     match r {
-        Ok(()) => Outcome::accept(),
-        Err(e) => Outcome::reject(error_kind(&e), e.to_string()),
+        Ok(Ok(())) => Outcome::accept(),
+        Ok(Err(e)) => Outcome::reject(error_kind(&e), e.to_string()),
+        Err(msg) => Outcome::reject("Panic:TrustStore::verify", msg),
     }
+}
+
+/// Runs `f` and turns a panic into its message. The panic hook is silenced
+/// while `f` runs.
+fn catch<T>(f: impl FnOnce() -> T) -> Result<T, String> {
+    let hook = std::panic::take_hook();
+    std::panic::set_hook(Box::new(|_| {}));
+    let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(f));
+    std::panic::set_hook(hook);
+    r.map_err(|p| {
+        p.downcast_ref::<String>()
+            .cloned()
+            .or_else(|| p.downcast_ref::<&str>().map(|s| s.to_string()))
+            .unwrap_or_else(|| "panic".into())
+    })
 }
 
 /// True if libdd-rc can load `der` into its certificate cache.

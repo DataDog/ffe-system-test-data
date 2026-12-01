@@ -1,0 +1,1638 @@
+{
+  "group": "edge-der",
+  "description": "DER length encodings in the leaf certificate and in the payload signature (long form, indefinite, past end).",
+  "mode": "verify",
+  "defaults": {
+    "trusted_roots": [
+      "certs/root.der"
+    ],
+    "endpoint_hostname": "config.datadoghq.com",
+    "verification_time_unix": 1796083200
+  },
+  "cases": [
+    {
+      "name": "cert_tbs_length_long_form_1",
+      "description": "The leaf tbs uses a long form 1 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICOjCB4qADAgECAhAH6e6K1A4x/T1eyH4Zf4ENMAoGCCqGSM49BAMCMF4xKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEwMC4GA1UEAwwnU3Bpa2UgVGVzdCBJbnRlcm1lZGlhdGUgKGRhdGFkb2docS5jb20pMB4XDTI1MDEwMTAwMDAwMFoXDTM0MDEwMTAwMDAwMFowSDEqMCgGA1UECgwhbGliZGQtcmMgbW9iaWxlIHNwaWtlIChURVNUIE9OTFkpMRowGAYDVQQDDBFGRkUgc2lnbmVyIChlZGdlKTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABGCJRVsBKLbsc/fviObGOWQToxYLcEa0eO3LkQ2S1o/AtoAB4yXQidcgm2zrJ+gIJQWoQTdIYsBmq/IkbHhtPpijgZcwgZQwDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwHwYDVR0RBBgwFoIUY29uZmlnLmRhdGFkb2docS5jb20wHQYDVR0OBBYEFF+JJ9z5OSUw6lh75B2+IzwCh6qaMB8GA1UdIwQYMBaAFP/9jho4cwMyLCJl4mCJkX3I35QAMAoGCCqGSM49BAMCA0cAMEQCIBCqOf6nakpOIBP4ljzZwwYaX9m+vTcPLslKBJoqMZqiAiBGVU21nZySgA7EDyRA5oUmAGplrp61HQ3L/O3aSwTFXQ=="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIFs2sWwANj3ZyeK1gFINRI0n/+nRtgQVL2zFzW5WMaUnAiEA9G7Hx+MfSR1hiy134x9otc8KdNITx7hQvg5LWAPv8+M=",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "LongForm(1)"
+    },
+    {
+      "name": "cert_tbs_length_long_form_2",
+      "description": "The leaf tbs uses a long form 2 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICOzCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNHADBEAiA4EKF+IjnycXgL9z9Xqp2PIHpCpbsAijptf8L5/sk1/QIgTTBArJkUl4xZ8ig8VCwLR1gc5DEHOGMkqldVwN7TyGw="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJGMEQCIG0RxipAyJoMT+PCFfqa/S7YwzfL6YjeKu2BUIm3UiogAiA/lV9DhyqKduSWoZA0Z7ceODo8+jN5GfDmktw2FqCzxw==",
+      "expected": "accept",
+      "libdd_rc_error": null,
+      "length_encoding": "LongForm(2)"
+    },
+    {
+      "name": "cert_tbs_length_long_form_3",
+      "description": "The leaf tbs uses a long form 3 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPjCDAAHioAMCAQICEAfp7orUDjH9PV7Ifhl/gQ0wCgYIKoZIzj0EAwIwXjEqMCgGA1UECgwhbGliZGQtcmMgbW9iaWxlIHNwaWtlIChURVNUIE9OTFkpMTAwLgYDVQQDDCdTcGlrZSBUZXN0IEludGVybWVkaWF0ZSAoZGF0YWRvZ2hxLmNvbSkwHhcNMjUwMTAxMDAwMDAwWhcNMzQwMTAxMDAwMDAwWjBIMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxGjAYBgNVBAMMEUZGRSBzaWduZXIgKGVkZ2UpMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEYIlFWwEotuxz9++I5sY5ZBOjFgtwRrR47cuRDZLWj8C2gAHjJdCJ1yCbbOsn6AglBahBN0hiwGar8iRseG0+mKOBlzCBlDAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAzAfBgNVHREEGDAWghRjb25maWcuZGF0YWRvZ2hxLmNvbTAdBgNVHQ4EFgQUX4kn3Pk5JTDqWHvkHb4jPAKHqpowHwYDVR0jBBgwFoAU//2OGjhzAzIsImXiYImRfcjflAAwCgYIKoZIzj0EAwIDSQAwRgIhAIMouc4LMfp9W6acrodkd+sIi9AwrQBYT3WHHpgvVsYSAiEApZdRzAV5kVO+cZ9QNj3vPR+CiVcLuQRqWgzyYmp6+Jo="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIGz8OwRMn38Wzh4otilJ+JGkZYEBkebUXS8nhKmTirYlAiEAklLZQg2mA9d5sHA64DnxOAGdDr+1TGj91MJBqxJ3tzE=",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(3)"
+    },
+    {
+      "name": "cert_tbs_length_long_form_4",
+      "description": "The leaf tbs uses a long form 4 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPTCEAAAB4qADAgECAhAH6e6K1A4x/T1eyH4Zf4ENMAoGCCqGSM49BAMCMF4xKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEwMC4GA1UEAwwnU3Bpa2UgVGVzdCBJbnRlcm1lZGlhdGUgKGRhdGFkb2docS5jb20pMB4XDTI1MDEwMTAwMDAwMFoXDTM0MDEwMTAwMDAwMFowSDEqMCgGA1UECgwhbGliZGQtcmMgbW9iaWxlIHNwaWtlIChURVNUIE9OTFkpMRowGAYDVQQDDBFGRkUgc2lnbmVyIChlZGdlKTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABGCJRVsBKLbsc/fviObGOWQToxYLcEa0eO3LkQ2S1o/AtoAB4yXQidcgm2zrJ+gIJQWoQTdIYsBmq/IkbHhtPpijgZcwgZQwDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwHwYDVR0RBBgwFoIUY29uZmlnLmRhdGFkb2docS5jb20wHQYDVR0OBBYEFF+JJ9z5OSUw6lh75B2+IzwCh6qaMB8GA1UdIwQYMBaAFP/9jho4cwMyLCJl4mCJkX3I35QAMAoGCCqGSM49BAMCA0cAMEQCIGGyeV8xAot9cEo9GcIQeJMv15pX0QgI1rmZ1C6M5B65AiBk0QcyqGpXdTG9YhOiLRrG9wQYUeRCfgfRsy2Y7DxhTA=="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIQCZoFmnxmpx6r+LjfEIIO5OiMhibaAUlFLeSj8W1Rs7GAIgcmaKSaLk4TU5d5u3W6T+jUp8P21xP6sMtAzT5uSQFCQ=",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(4)"
+    },
+    {
+      "name": "cert_tbs_length_long_form_5",
+      "description": "The leaf tbs uses a long form 5 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPjCFAAAAAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNHADBEAiAomdvm0mup5CRwGavtvXz0rRyTPLFfP8RBLBRzcYdETgIgAwK/DLJpWdbbSPzOp+fD5NMSno8f3I1CDNC6Krb7VV0="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIBOELrTHDSUSpTQ00xdpKm0UgZsgIeFU10paZ3xrYIw5AiEA0pu/UA0S9EefTYN2VqzXXTRT4RM8IGmPiTWcW7apqwo=",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(5)"
+    },
+    {
+      "name": "cert_tbs_length_long_form_8",
+      "description": "The leaf tbs uses a long form 8 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICQTCIAAAAAAAAAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNHADBEAiA8M+OulNALTW05pRfWv5avWum+xd7y1ODhzttxZeTzuQIgSP4dXjuoUIInlcfrPy7V8s7TRwXEzC+BbnsDCLrDCxU="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIAOYn9UVzc2s6u18wGOPEvufGjMrco5mSGUAe7DjZbyUAiEA6clN71ap/j2Rx8DysemnzdD5fs4iHfzClP742TmwnfA=",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(8)"
+    },
+    {
+      "name": "cert_tbs_length_long_form_9",
+      "description": "The leaf tbs uses a long form 9 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICQjCJAAAAAAAAAAHioAMCAQICEAfp7orUDjH9PV7Ifhl/gQ0wCgYIKoZIzj0EAwIwXjEqMCgGA1UECgwhbGliZGQtcmMgbW9iaWxlIHNwaWtlIChURVNUIE9OTFkpMTAwLgYDVQQDDCdTcGlrZSBUZXN0IEludGVybWVkaWF0ZSAoZGF0YWRvZ2hxLmNvbSkwHhcNMjUwMTAxMDAwMDAwWhcNMzQwMTAxMDAwMDAwWjBIMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxGjAYBgNVBAMMEUZGRSBzaWduZXIgKGVkZ2UpMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEYIlFWwEotuxz9++I5sY5ZBOjFgtwRrR47cuRDZLWj8C2gAHjJdCJ1yCbbOsn6AglBahBN0hiwGar8iRseG0+mKOBlzCBlDAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAzAfBgNVHREEGDAWghRjb25maWcuZGF0YWRvZ2hxLmNvbTAdBgNVHQ4EFgQUX4kn3Pk5JTDqWHvkHb4jPAKHqpowHwYDVR0jBBgwFoAU//2OGjhzAzIsImXiYImRfcjflAAwCgYIKoZIzj0EAwIDRwAwRAIgAm+rbCZBynOHtySQkTpbbmGPswIrFm/pa1W2gCa0FHQCIHbW1tyymfCJiHx0AkBgxec68JDm87uW5jcoseIsRXQQ"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCICtvTdP47QXR+Ul5jjj/PcgoBzpzHjsYwf9DTr2lxh1xAiEApbCkZfwF7tyQiHa4HUDatF6JHJjj2a0TBcebHhp10Ug=",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(9)"
+    },
+    {
+      "name": "cert_tbs_length_long_form_0",
+      "description": "The leaf tbs uses a long form 0 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICOTD/oAMCAQICEAfp7orUDjH9PV7Ifhl/gQ0wCgYIKoZIzj0EAwIwXjEqMCgGA1UECgwhbGliZGQtcmMgbW9iaWxlIHNwaWtlIChURVNUIE9OTFkpMTAwLgYDVQQDDCdTcGlrZSBUZXN0IEludGVybWVkaWF0ZSAoZGF0YWRvZ2hxLmNvbSkwHhcNMjUwMTAxMDAwMDAwWhcNMzQwMTAxMDAwMDAwWjBIMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxGjAYBgNVBAMMEUZGRSBzaWduZXIgKGVkZ2UpMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEYIlFWwEotuxz9++I5sY5ZBOjFgtwRrR47cuRDZLWj8C2gAHjJdCJ1yCbbOsn6AglBahBN0hiwGar8iRseG0+mKOBlzCBlDAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAzAfBgNVHREEGDAWghRjb25maWcuZGF0YWRvZ2hxLmNvbTAdBgNVHQ4EFgQUX4kn3Pk5JTDqWHvkHb4jPAKHqpowHwYDVR0jBBgwFoAU//2OGjhzAzIsImXiYImRfcjflAAwCgYIKoZIzj0EAwIDRwAwRAIgdUnvogvxO4MxOWlZTcRGN7ZVCewRblQ+In1F6fSMwsACIBdzzbQiwHWQHWNWjuEySw1aIvDxCdwkoJPVpIjMzRkN"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMEYCIQDe6+yFBoUMSENzMrnGuW80WIDXTAhUmkBfm1fAQS+A8gIhANbkSfphAxC98v0HFUFSQkxISzi4VOdfjUHycANsib+v",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "Raw([255])"
+    },
+    {
+      "name": "cert_tbs_length_indefinite",
+      "description": "The leaf tbs uses a indefinite length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCAoAMCAQICEAfp7orUDjH9PV7Ifhl/gQ0wCgYIKoZIzj0EAwIwXjEqMCgGA1UECgwhbGliZGQtcmMgbW9iaWxlIHNwaWtlIChURVNUIE9OTFkpMTAwLgYDVQQDDCdTcGlrZSBUZXN0IEludGVybWVkaWF0ZSAoZGF0YWRvZ2hxLmNvbSkwHhcNMjUwMTAxMDAwMDAwWhcNMzQwMTAxMDAwMDAwWjBIMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxGjAYBgNVBAMMEUZGRSBzaWduZXIgKGVkZ2UpMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEYIlFWwEotuxz9++I5sY5ZBOjFgtwRrR47cuRDZLWj8C2gAHjJdCJ1yCbbOsn6AglBahBN0hiwGar8iRseG0+mKOBlzCBlDAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAzAfBgNVHREEGDAWghRjb25maWcuZGF0YWRvZ2hxLmNvbTAdBgNVHQ4EFgQUX4kn3Pk5JTDqWHvkHb4jPAKHqpowHwYDVR0jBBgwFoAU//2OGjhzAzIsImXiYImRfcjflAAAADAKBggqhkjOPQQDAgNIADBFAiEA65Z/QxSOhTUcmRZ8zQ4lbmp1WFLXpBc5u3EimvC5sp8CIGdeH+Donr5B9vAa2z3gszIbzr/ms+umrbu/0eVeemap"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIQDkgJ3Ks+IkiHFAovZTKYenFvSks2xm60VrHJ/YZ5kgfAIgfJp6s+B0/rMziHPZMPFtUTmcibkos2WHwcxqtBixotY=",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "Indefinite"
+    },
+    {
+      "name": "cert_tbs_length_indefinite_no_eoc",
+      "description": "The leaf tbs uses a indefinite no eoc length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICOjCAoAMCAQICEAfp7orUDjH9PV7Ifhl/gQ0wCgYIKoZIzj0EAwIwXjEqMCgGA1UECgwhbGliZGQtcmMgbW9iaWxlIHNwaWtlIChURVNUIE9OTFkpMTAwLgYDVQQDDCdTcGlrZSBUZXN0IEludGVybWVkaWF0ZSAoZGF0YWRvZ2hxLmNvbSkwHhcNMjUwMTAxMDAwMDAwWhcNMzQwMTAxMDAwMDAwWjBIMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxGjAYBgNVBAMMEUZGRSBzaWduZXIgKGVkZ2UpMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEYIlFWwEotuxz9++I5sY5ZBOjFgtwRrR47cuRDZLWj8C2gAHjJdCJ1yCbbOsn6AglBahBN0hiwGar8iRseG0+mKOBlzCBlDAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAzAfBgNVHREEGDAWghRjb25maWcuZGF0YWRvZ2hxLmNvbTAdBgNVHQ4EFgQUX4kn3Pk5JTDqWHvkHb4jPAKHqpowHwYDVR0jBBgwFoAU//2OGjhzAzIsImXiYImRfcjflAAwCgYIKoZIzj0EAwIDSAAwRQIhALd2ZAOsh2oh9HVpSV5liYpEWOtoLOcucCOIms7IfBxsAiAB/FYIIzLph7C3u1T6x0nofwp+6im9Oi2wiipO5wsgqA=="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJGMEQCIAMtFEaLNv+U9aziwKlAMsujj6qCO0ARfx38SAb3fe9XAiAOFe/y7Mrwh7dFnFxqwfwHodnfm7dgRDPAfgP37KH5QQ==",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "IndefiniteNoEoc"
+    },
+    {
+      "name": "cert_tbs_length_past_end",
+      "description": "The leaf tbs uses a past end length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICOzCCAeOgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNHADBEAiBTasql422r0AxsLEJ56VRFH0EhuF+r9ue4j9O9BB3rggIgHttdRWcE+ye5YYMbpjJ3rKndAA4pGCDnjjMOsWkBBpY="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIQCX7WpoOjG2XjQShjF+doJWuIoTJuBd0ZAOKv26q3MgyQIgdDqFPwOX3dVnnxUCxA/yQM3j7rNH33Zk8SGSEOYs5lk=",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "Delta(1)"
+    },
+    {
+      "name": "cert_tbs_length_short_by_one",
+      "description": "The leaf tbs uses a short by one length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPTCCAeGgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNJADBGAiEAiBMr4TBKLVeYcFH5OuJcg4dVJP0HE4WLyXPVbBlQCMgCIQDgyx32mfUAv1UBquq6RG7fz9KcVEMLMDg6MUTJlog3fQ=="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMEYCIQDSR3PGFXPLej0DI5P7DYMaY1GWXpaHYtCcXMK8EiIcyQIhAL7ZUKiMyOympQEgv889/oHU+Q9sdGTZpaBhTMKMyARX",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "Delta(-1)"
+    },
+    {
+      "name": "cert_serial_length_long_form_1",
+      "description": "The leaf serial uses a long form 1 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPTCCAeOgAwIBAgKBEAfp7orUDjH9PV7Ifhl/gQ0wCgYIKoZIzj0EAwIwXjEqMCgGA1UECgwhbGliZGQtcmMgbW9iaWxlIHNwaWtlIChURVNUIE9OTFkpMTAwLgYDVQQDDCdTcGlrZSBUZXN0IEludGVybWVkaWF0ZSAoZGF0YWRvZ2hxLmNvbSkwHhcNMjUwMTAxMDAwMDAwWhcNMzQwMTAxMDAwMDAwWjBIMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxGjAYBgNVBAMMEUZGRSBzaWduZXIgKGVkZ2UpMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEYIlFWwEotuxz9++I5sY5ZBOjFgtwRrR47cuRDZLWj8C2gAHjJdCJ1yCbbOsn6AglBahBN0hiwGar8iRseG0+mKOBlzCBlDAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAzAfBgNVHREEGDAWghRjb25maWcuZGF0YWRvZ2hxLmNvbTAdBgNVHQ4EFgQUX4kn3Pk5JTDqWHvkHb4jPAKHqpowHwYDVR0jBBgwFoAU//2OGjhzAzIsImXiYImRfcjflAAwCgYIKoZIzj0EAwIDSAAwRQIgNJhrco1xebk+1ZzwqdwuPsR+ghmxBvgQ29yx4QM6MF0CIQDdr0rdLU7oGhY+tlijZ0czoptuDTequG7qVEBKWrfioQ=="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIAuCraTVaAFBWNwzzFsBeXixls0oCI9EVGdV9UhymmEAAiEAwdc21r0269mu7pNqaglRbX5EMqVr2tzqINqReEt2oGk=",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(1)"
+    },
+    {
+      "name": "cert_serial_length_long_form_2",
+      "description": "The leaf serial uses a long form 2 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPzCCAeSgAwIBAgKCABAH6e6K1A4x/T1eyH4Zf4ENMAoGCCqGSM49BAMCMF4xKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEwMC4GA1UEAwwnU3Bpa2UgVGVzdCBJbnRlcm1lZGlhdGUgKGRhdGFkb2docS5jb20pMB4XDTI1MDEwMTAwMDAwMFoXDTM0MDEwMTAwMDAwMFowSDEqMCgGA1UECgwhbGliZGQtcmMgbW9iaWxlIHNwaWtlIChURVNUIE9OTFkpMRowGAYDVQQDDBFGRkUgc2lnbmVyIChlZGdlKTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABGCJRVsBKLbsc/fviObGOWQToxYLcEa0eO3LkQ2S1o/AtoAB4yXQidcgm2zrJ+gIJQWoQTdIYsBmq/IkbHhtPpijgZcwgZQwDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwHwYDVR0RBBgwFoIUY29uZmlnLmRhdGFkb2docS5jb20wHQYDVR0OBBYEFF+JJ9z5OSUw6lh75B2+IzwCh6qaMB8GA1UdIwQYMBaAFP/9jho4cwMyLCJl4mCJkX3I35QAMAoGCCqGSM49BAMCA0kAMEYCIQC6VmtIwoRszzKtVh7xJKn1+PclknfDAeuESeJsbdfoEwIhAKvFb8f6/OMGAEdAi7+EMGODpkFCVdnGUV5pEkQpm4ir"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMEYCIQDAkdETKH7RVAgi11czJXas/horRerPwz4OiocSF5TrSgIhAI557TbRuYJJOJnix2QN2EentIuVV3pcdOTqJdTKJKMy",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(2)"
+    },
+    {
+      "name": "cert_serial_length_long_form_3",
+      "description": "The leaf serial uses a long form 3 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICQDCCAeWgAwIBAgKDAAAQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNJADBGAiEAjsbQFTa5ejJXfDi3B/EHgLzjUhs+HNk1FQ2zSfRs0RACIQDGHlr7VuXNSd/rW8Pne6XsQbbhwqj+RREwhK+eaGCojw=="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJGMEQCICHGLSefvy0RORtFMOlA7zNk9LxHYYI2bGipaUKH+Us/AiBbW7U8aNPEGcRCYsV+vSXAhex4hTIlarZHxXz7/GyNFA==",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(3)"
+    },
+    {
+      "name": "cert_serial_length_long_form_4",
+      "description": "The leaf serial uses a long form 4 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPzCCAeagAwIBAgKEAAAAEAfp7orUDjH9PV7Ifhl/gQ0wCgYIKoZIzj0EAwIwXjEqMCgGA1UECgwhbGliZGQtcmMgbW9iaWxlIHNwaWtlIChURVNUIE9OTFkpMTAwLgYDVQQDDCdTcGlrZSBUZXN0IEludGVybWVkaWF0ZSAoZGF0YWRvZ2hxLmNvbSkwHhcNMjUwMTAxMDAwMDAwWhcNMzQwMTAxMDAwMDAwWjBIMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxGjAYBgNVBAMMEUZGRSBzaWduZXIgKGVkZ2UpMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEYIlFWwEotuxz9++I5sY5ZBOjFgtwRrR47cuRDZLWj8C2gAHjJdCJ1yCbbOsn6AglBahBN0hiwGar8iRseG0+mKOBlzCBlDAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAzAfBgNVHREEGDAWghRjb25maWcuZGF0YWRvZ2hxLmNvbTAdBgNVHQ4EFgQUX4kn3Pk5JTDqWHvkHb4jPAKHqpowHwYDVR0jBBgwFoAU//2OGjhzAzIsImXiYImRfcjflAAwCgYIKoZIzj0EAwIDRwAwRAIgRWKrKUwFE0xGsDZG08lxZMG3fmq/sPS8YnQ/LKBBPR4CIDS49BajbueMJAFW5dgeOYnadXuPjWYOl9fXTwGO6W+Q"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIQDDqGzTbYX5oOH3cZ5yJRNZM52PbPcEmSsSI4iKiK1X/wIgek4TTTIfDCe9Ys60Dd71JdNJXu1YrYwoLTxAF3dqvFg=",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(4)"
+    },
+    {
+      "name": "cert_serial_length_long_form_5",
+      "description": "The leaf serial uses a long form 5 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICQTCCAeegAwIBAgKFAAAAABAH6e6K1A4x/T1eyH4Zf4ENMAoGCCqGSM49BAMCMF4xKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEwMC4GA1UEAwwnU3Bpa2UgVGVzdCBJbnRlcm1lZGlhdGUgKGRhdGFkb2docS5jb20pMB4XDTI1MDEwMTAwMDAwMFoXDTM0MDEwMTAwMDAwMFowSDEqMCgGA1UECgwhbGliZGQtcmMgbW9iaWxlIHNwaWtlIChURVNUIE9OTFkpMRowGAYDVQQDDBFGRkUgc2lnbmVyIChlZGdlKTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABGCJRVsBKLbsc/fviObGOWQToxYLcEa0eO3LkQ2S1o/AtoAB4yXQidcgm2zrJ+gIJQWoQTdIYsBmq/IkbHhtPpijgZcwgZQwDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwHwYDVR0RBBgwFoIUY29uZmlnLmRhdGFkb2docS5jb20wHQYDVR0OBBYEFF+JJ9z5OSUw6lh75B2+IzwCh6qaMB8GA1UdIwQYMBaAFP/9jho4cwMyLCJl4mCJkX3I35QAMAoGCCqGSM49BAMCA0gAMEUCIE7UbTEjdnkjjf46huI/iEV0UcVjksRNmFOOWSbElrTEAiEAl13g8i4sEaGOXGZp3k/DT2Z8+rUxCirbCnyO81TgMbw="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJGMEQCIF2Qz6AXNtwLsJrnT0vZaZBNOcmLhIQ4pA+en5iNJ61aAiAsAG2kHU3JxVKlVmphPIJM42yxkbYoofvt8LmHg73sXw==",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(5)"
+    },
+    {
+      "name": "cert_serial_length_long_form_8",
+      "description": "The leaf serial uses a long form 8 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICRTCCAeqgAwIBAgKIAAAAAAAAABAH6e6K1A4x/T1eyH4Zf4ENMAoGCCqGSM49BAMCMF4xKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEwMC4GA1UEAwwnU3Bpa2UgVGVzdCBJbnRlcm1lZGlhdGUgKGRhdGFkb2docS5jb20pMB4XDTI1MDEwMTAwMDAwMFoXDTM0MDEwMTAwMDAwMFowSDEqMCgGA1UECgwhbGliZGQtcmMgbW9iaWxlIHNwaWtlIChURVNUIE9OTFkpMRowGAYDVQQDDBFGRkUgc2lnbmVyIChlZGdlKTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABGCJRVsBKLbsc/fviObGOWQToxYLcEa0eO3LkQ2S1o/AtoAB4yXQidcgm2zrJ+gIJQWoQTdIYsBmq/IkbHhtPpijgZcwgZQwDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwHwYDVR0RBBgwFoIUY29uZmlnLmRhdGFkb2docS5jb20wHQYDVR0OBBYEFF+JJ9z5OSUw6lh75B2+IzwCh6qaMB8GA1UdIwQYMBaAFP/9jho4cwMyLCJl4mCJkX3I35QAMAoGCCqGSM49BAMCA0kAMEYCIQDCsFcgPjdO+cPPMGKE2fpzrMS3ezU78ivGu4PqR6tooAIhAL/yeI2OKeCTGkNWmnyT4jNeXfcnuRc/n+frFUSxhta8"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJGMEQCIHSBL4TfUbaHgMaCNyl63FHwfbC5wi4BMDNfY52jDw2uAiA/KZBP7O83ydqXLdR27grBrr+ALtL3dmkW8hByMfR8Ag==",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(8)"
+    },
+    {
+      "name": "cert_serial_length_long_form_9",
+      "description": "The leaf serial uses a long form 9 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICRTCCAeugAwIBAgKJAAAAAAAAAAAQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiEA2S4/VyckEI5NaBmegUb6XSyJyEm2BjUV5jguN2dIO18CICYpX20BWR7ond0JOccymm9oG462YBTVVcwdy84pC8Uf"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJGMEQCIEA+e3am7XQE0PDDN46gKxIBGdjyalfok6mWTDUzYHcEAiBhcYv3NzH8yhAlIpC6XqdbrGw4qFs8nS4woXm/8UWkSg==",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(9)"
+    },
+    {
+      "name": "cert_serial_length_long_form_0",
+      "description": "The leaf serial uses a long form 0 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgL/B+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiEAgdMmDzapZwtf7JWCgc+Rf5dBqGX2s4otCEvehKAE5LECIEBblI5LZw8r661IZ8Nk6IE8iEqnDLeDA3/oJfpnBYzy"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCID09Wg7mnF6MKxz1aXMAc8j/4M/gL/rK9UHa/Q+6VoP4AiEAmMBeqq4/MCFIrYEgA2wk6R6JRm8ZXMBP5a2JpIQFQEk=",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "Raw([255])"
+    },
+    {
+      "name": "cert_serial_length_indefinite",
+      "description": "The leaf serial uses a indefinite length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPjCCAeSgAwIBAgKAB+nuitQOMf09Xsh+GX+BDQAAMAoGCCqGSM49BAMCMF4xKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEwMC4GA1UEAwwnU3Bpa2UgVGVzdCBJbnRlcm1lZGlhdGUgKGRhdGFkb2docS5jb20pMB4XDTI1MDEwMTAwMDAwMFoXDTM0MDEwMTAwMDAwMFowSDEqMCgGA1UECgwhbGliZGQtcmMgbW9iaWxlIHNwaWtlIChURVNUIE9OTFkpMRowGAYDVQQDDBFGRkUgc2lnbmVyIChlZGdlKTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABGCJRVsBKLbsc/fviObGOWQToxYLcEa0eO3LkQ2S1o/AtoAB4yXQidcgm2zrJ+gIJQWoQTdIYsBmq/IkbHhtPpijgZcwgZQwDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwHwYDVR0RBBgwFoIUY29uZmlnLmRhdGFkb2docS5jb20wHQYDVR0OBBYEFF+JJ9z5OSUw6lh75B2+IzwCh6qaMB8GA1UdIwQYMBaAFP/9jho4cwMyLCJl4mCJkX3I35QAMAoGCCqGSM49BAMCA0gAMEUCIQCwWmvVXjVmNpBD2eo/se0Qn3jIlBCZQ6vOFTu6ZaRWJQIgdsuCNTrCxCE4yh94l6/YLK+KPGVb32pybrGorbAE4pI="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJGMEQCH3tgmnjVOWQ/Xm9Ub4Duch72f0x93lhOf6I8GMi9OV0CIQDudlZs3ZbHHZp7unFEq+CtNriya20UVnnjvw/1rV54Dg==",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "Indefinite"
+    },
+    {
+      "name": "cert_serial_length_indefinite_no_eoc",
+      "description": "The leaf serial uses a indefinite no eoc length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgKAB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiAydLSv05NZYWHtJXL8RioxvK2AF52llQUBYf2Xr1egpQIhALqVPzc9l/LzwnjxxeCrejmKAYuTzhWJ24XhYYIonvqL"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIQD4L1CgfjFPuQUYCidLw9/cQ5iMqXJRF/keHyA3m/AVPAIgSevMcu7GhdyL48Ufwcnud04hmlPfKsehqqbKhh7Hg/k=",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "IndefiniteNoEoc"
+    },
+    {
+      "name": "cert_serial_length_past_end",
+      "description": "The leaf serial uses a past end length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPTCCAeKgAwIBAgIRB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNJADBGAiEA8fdhjpJ6Pv4op/4WugyilmkkdZGb1AryoRfrub5A6TYCIQDmtLg9X058KO3oIUqVJVjGiHNpiaNkUoTJyYQux4NJgg=="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCID0Z3k7mMwfEwAJKYISX97WRl9evA+4FFMeaYXB/OXtwAiEA68WCw6BpUM2mPylWg+pizhBlG48gYAX0s1HQ0HWxut8=",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "Delta(1)"
+    },
+    {
+      "name": "cert_serial_length_short_by_one",
+      "description": "The leaf serial uses a short by one length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPTCCAeKgAwIBAgIPB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNJADBGAiEA6/q8neuQB+W5WbBtu+ZrT94vjpAugcAuBcuAGYEgvNoCIQDhj9rdGnosk7klVGgqL3ki8/h1Fok70FIqpGOkP4EGqw=="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIQC/+oB4loIq0Z5lPD81fTLJcZbvPXz8dslJWyGzCIEGEQIgVceZdf7P9/zx8oYzW1QPaI63cwW+jGmcsN1J1uRQ1E8=",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "Delta(-1)"
+    },
+    {
+      "name": "cert_validity_length_long_form_1",
+      "description": "The leaf validity uses a long form 1 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPTCCAeOgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTCBHhcNMjUwMTAxMDAwMDAwWhcNMzQwMTAxMDAwMDAwWjBIMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxGjAYBgNVBAMMEUZGRSBzaWduZXIgKGVkZ2UpMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEYIlFWwEotuxz9++I5sY5ZBOjFgtwRrR47cuRDZLWj8C2gAHjJdCJ1yCbbOsn6AglBahBN0hiwGar8iRseG0+mKOBlzCBlDAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAzAfBgNVHREEGDAWghRjb25maWcuZGF0YWRvZ2hxLmNvbTAdBgNVHQ4EFgQUX4kn3Pk5JTDqWHvkHb4jPAKHqpowHwYDVR0jBBgwFoAU//2OGjhzAzIsImXiYImRfcjflAAwCgYIKoZIzj0EAwIDSAAwRQIhAM561gsBoXN5pQSdPCdGfo1NiZ/eCpRU/Px4g4GXnC37AiAe40yIaNkHZVgcpElRdBFPQ1cJYPR9gZ3dYWm0XnrgHg=="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJGMEQCIBeFcgXoAUHdy3kvHaKmratkehxyxVtcWheEc2foCJZzAiABXsnrxbPyChdzcB4FpZJUGNOJz6JIJpdZLsN0zlTVHQ==",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(1)"
+    },
+    {
+      "name": "cert_validity_length_long_form_2",
+      "description": "The leaf validity uses a long form 2 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPzCCAeSgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTCCAB4XDTI1MDEwMTAwMDAwMFoXDTM0MDEwMTAwMDAwMFowSDEqMCgGA1UECgwhbGliZGQtcmMgbW9iaWxlIHNwaWtlIChURVNUIE9OTFkpMRowGAYDVQQDDBFGRkUgc2lnbmVyIChlZGdlKTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABGCJRVsBKLbsc/fviObGOWQToxYLcEa0eO3LkQ2S1o/AtoAB4yXQidcgm2zrJ+gIJQWoQTdIYsBmq/IkbHhtPpijgZcwgZQwDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwHwYDVR0RBBgwFoIUY29uZmlnLmRhdGFkb2docS5jb20wHQYDVR0OBBYEFF+JJ9z5OSUw6lh75B2+IzwCh6qaMB8GA1UdIwQYMBaAFP/9jho4cwMyLCJl4mCJkX3I35QAMAoGCCqGSM49BAMCA0kAMEYCIQCtBasOfEfvGD5fRhU5aiOd58GrxzQxVjDOkfUwWEbktwIhAK1WWYdGLaGhgeFopNa42tO4d2pNst0Mg/9hgNbrxJON"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMEYCIQCXQiGhGXBwbLJ3tfR8mj9ceGKQEIroN35piG/5VYhNhAIhAIqHAoyRweXAt0vI9G9fEYwQnF4rkGSLBc2+wNS817Ly",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(2)"
+    },
+    {
+      "name": "cert_validity_length_long_form_3",
+      "description": "The leaf validity uses a long form 3 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPzCCAeWgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTCDAAAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiEAklJICwWVA5unPF4TFRfrRvsgVyyS+QpaMQkH11rjJ2QCIG71yTacXfKDXvMU4LTgkw6yWZ8TEIlsEDLojqEi0d6X"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIDhOzEXSUJguagsUxrfH/Hf32INubRDEsyfpvRpcb1OdAiEA2RksrqoRIAU3rinoMCDjMmDsGiSWaYBm8eg0rjN3UoM=",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(3)"
+    },
+    {
+      "name": "cert_validity_length_long_form_4",
+      "description": "The leaf validity uses a long form 4 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPzCCAeagAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTCEAAAAHhcNMjUwMTAxMDAwMDAwWhcNMzQwMTAxMDAwMDAwWjBIMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxGjAYBgNVBAMMEUZGRSBzaWduZXIgKGVkZ2UpMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEYIlFWwEotuxz9++I5sY5ZBOjFgtwRrR47cuRDZLWj8C2gAHjJdCJ1yCbbOsn6AglBahBN0hiwGar8iRseG0+mKOBlzCBlDAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAzAfBgNVHREEGDAWghRjb25maWcuZGF0YWRvZ2hxLmNvbTAdBgNVHQ4EFgQUX4kn3Pk5JTDqWHvkHb4jPAKHqpowHwYDVR0jBBgwFoAU//2OGjhzAzIsImXiYImRfcjflAAwCgYIKoZIzj0EAwIDRwAwRAIgct8ksG/3y4dTeQ9XMIfGNCdyqOhBIXpYRVWJisAoougCIDaqWDfyUsxlPUXm+xhRULtoE9oOXgTxnru3PxJ6E2kS"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJGMEQCIEAEGUHeWulGi8hZLdtRRmYNtu3nVdNYhHr+Gd9S7M9/AiBReMo9JuLaOR9KqWOn1Kb6EvmmIf6b3Xf44aatUdd/TA==",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(4)"
+    },
+    {
+      "name": "cert_validity_length_long_form_5",
+      "description": "The leaf validity uses a long form 5 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICQTCCAeegAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTCFAAAAAB4XDTI1MDEwMTAwMDAwMFoXDTM0MDEwMTAwMDAwMFowSDEqMCgGA1UECgwhbGliZGQtcmMgbW9iaWxlIHNwaWtlIChURVNUIE9OTFkpMRowGAYDVQQDDBFGRkUgc2lnbmVyIChlZGdlKTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABGCJRVsBKLbsc/fviObGOWQToxYLcEa0eO3LkQ2S1o/AtoAB4yXQidcgm2zrJ+gIJQWoQTdIYsBmq/IkbHhtPpijgZcwgZQwDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwHwYDVR0RBBgwFoIUY29uZmlnLmRhdGFkb2docS5jb20wHQYDVR0OBBYEFF+JJ9z5OSUw6lh75B2+IzwCh6qaMB8GA1UdIwQYMBaAFP/9jho4cwMyLCJl4mCJkX3I35QAMAoGCCqGSM49BAMCA0gAMEUCIDHSNegZ0X2h4Ri5RDSrVF7zhPXEL60OafPiKWydjqQpAiEA1/JTLIZXN+Vs315f7mDHFlmEMrrjw2MbJISubVTcaE0="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIQDjevp3w5voYCxUBIv4r64W3pHIaopVVwBy7qpmjwKntwIgNZOyvPTHg8wp6U6lYDPpugVVpVF8ZNefNkMP9KdfHPo=",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(5)"
+    },
+    {
+      "name": "cert_validity_length_long_form_8",
+      "description": "The leaf validity uses a long form 8 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICRTCCAeqgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTCIAAAAAAAAAB4XDTI1MDEwMTAwMDAwMFoXDTM0MDEwMTAwMDAwMFowSDEqMCgGA1UECgwhbGliZGQtcmMgbW9iaWxlIHNwaWtlIChURVNUIE9OTFkpMRowGAYDVQQDDBFGRkUgc2lnbmVyIChlZGdlKTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABGCJRVsBKLbsc/fviObGOWQToxYLcEa0eO3LkQ2S1o/AtoAB4yXQidcgm2zrJ+gIJQWoQTdIYsBmq/IkbHhtPpijgZcwgZQwDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwHwYDVR0RBBgwFoIUY29uZmlnLmRhdGFkb2docS5jb20wHQYDVR0OBBYEFF+JJ9z5OSUw6lh75B2+IzwCh6qaMB8GA1UdIwQYMBaAFP/9jho4cwMyLCJl4mCJkX3I35QAMAoGCCqGSM49BAMCA0kAMEYCIQCsKuqnDCoVDw0DSDqEhu1s20fY506smkk2YyrGm+2sSgIhAL9ivtptfuR0MfUu1VAZzSeb7f/vYyCtrwc6EZelTEty"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMEYCIQDDzrdv+PKAg3C4qWhFdG0fpQ3TiOpPvW7dHKVDm6AnWgIhAKR8LXpUYjQSWx3p8t4covswMZ1ay1m6gIGOEyZzr7Nm",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(8)"
+    },
+    {
+      "name": "cert_validity_length_long_form_9",
+      "description": "The leaf validity uses a long form 9 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICRTCCAeugAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTCJAAAAAAAAAAAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiEA2yj5cZyDwVqh+9dD9pzcU5SNNRon7F3RgncECMg1+pgCIESpQDjWlYw55CvUB+XD+c6P1YkfPBRX0M9AJx96tLxg"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJGMEQCICe0OtdOO3CTMca3UO6Pno4a6B7wV5sW5VGCWe2p1PlLAiAJUtcNs9pxHBGpBx9NRn9E/b/MbaFX0gwTMQDiQglAyg==",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(9)"
+    },
+    {
+      "name": "cert_validity_length_long_form_0",
+      "description": "The leaf validity uses a long form 0 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTD/Fw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiEA3pXdnxl6KE4dsei6MetUHJDbhMQmf55EQprsiP+zF4YCIEiymM20w/jx9m4csqJ/dstVBIr4x/wZMkzYDhRvyZHt"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIEAQMs7XkVaqrEVKAgvG6+vRQK64mwBkCHuvPtTIm6I3AiEAlSOOdgYm03m6Cr+qyoX+rSQHeqyfPDqGxvfg+okszbE=",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "Raw([255])"
+    },
+    {
+      "name": "cert_validity_length_indefinite",
+      "description": "The leaf validity uses a indefinite length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPjCCAeSgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTCAFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaAAAwSDEqMCgGA1UECgwhbGliZGQtcmMgbW9iaWxlIHNwaWtlIChURVNUIE9OTFkpMRowGAYDVQQDDBFGRkUgc2lnbmVyIChlZGdlKTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABGCJRVsBKLbsc/fviObGOWQToxYLcEa0eO3LkQ2S1o/AtoAB4yXQidcgm2zrJ+gIJQWoQTdIYsBmq/IkbHhtPpijgZcwgZQwDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwHwYDVR0RBBgwFoIUY29uZmlnLmRhdGFkb2docS5jb20wHQYDVR0OBBYEFF+JJ9z5OSUw6lh75B2+IzwCh6qaMB8GA1UdIwQYMBaAFP/9jho4cwMyLCJl4mCJkX3I35QAMAoGCCqGSM49BAMCA0gAMEUCIQD4/sqRHDYEZrxJBSh5I7TacLyU40u8r0D4xVJ6dfUt3QIgVak0/+iTerJNjdz3lTL0Fn8Up68cYrlADfSUQNtf8BQ="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIB0GoVB3gYTr5rZkFSEeXcDlBn9yevCshA1skGqqvi3HAiEA5esUgoeSmPpfRCtcyI8oIfSG2F3mc9jbj9tAEElndZs=",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "Indefinite"
+    },
+    {
+      "name": "cert_validity_length_indefinite_no_eoc",
+      "description": "The leaf validity uses a indefinite no eoc length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTCAFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiEAzsdAwqEalBtMMCPphZE0hSCnrnzx2xKT8KneinWzlJ8CICmw1knMI0ITsVb1VZSr5b81CTbZGkHnVOnjmLN7T2tm"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIQD+SjtDu0r63BaIPzUJ4S6QnhwpNcGG8XolY3izCmU7/QIgXJbpRq/xeg9gLPjuI7kc5Qln5a0iGNWnf2uCqfHawdM=",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "IndefiniteNoEoc"
+    },
+    {
+      "name": "cert_validity_length_past_end",
+      "description": "The leaf validity uses a past end length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPTCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAfFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNJADBGAiEA95iynvsgZDvPRnomKHeI7rcmeP/9D2RXmlujE58/ZcECIQCGi19/ZlSej+fyYgukbYK+dG1yUWwdXhUHu147TJmq5Q=="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIBAoRDooQClrTj1upgnE4AKl296b3Kd1mhv5GxRFZnSFAiEAymo5Vrfm1RILlpMmOtHr3AjWUXAN2UoYVEmHcNGAzhw=",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "Delta(1)"
+    },
+    {
+      "name": "cert_validity_length_short_by_one",
+      "description": "The leaf validity uses a short by one length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICOzCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAdFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNHADBEAh98PVFQvXB20f9glSm7/8vOeNX5oUT7FnC/d5eIV1FiAiEAiX5rSypUxlHDFCSyUux07ESUIOleekbu4od8eTbs8w0="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIQCiMAUEw70LKpSEE1jGkw9fv5MHKaX3I9xxFy2SNw62EgIgHUGaYR3bdNmsD5oChQWHyYMQOxWPz1GELD7i/ZsrmIs=",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "Delta(-1)"
+    },
+    {
+      "name": "cert_subject_length_long_form_1",
+      "description": "The leaf subject uses a long form 1 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPjCCAeOgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMIFIMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxGjAYBgNVBAMMEUZGRSBzaWduZXIgKGVkZ2UpMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEYIlFWwEotuxz9++I5sY5ZBOjFgtwRrR47cuRDZLWj8C2gAHjJdCJ1yCbbOsn6AglBahBN0hiwGar8iRseG0+mKOBlzCBlDAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAzAfBgNVHREEGDAWghRjb25maWcuZGF0YWRvZ2hxLmNvbTAdBgNVHQ4EFgQUX4kn3Pk5JTDqWHvkHb4jPAKHqpowHwYDVR0jBBgwFoAU//2OGjhzAzIsImXiYImRfcjflAAwCgYIKoZIzj0EAwIDSQAwRgIhAOkO86mmigYhDH0uxiwPuw0x3mYnMr66QCfvjHM7YnX9AiEAqm6bY77FQLgLpiCS+DVw1z+vuWr5zj5z3C37hQKP8zc="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJGMEQCIHTf0prmjRWeQAcdU2MB4rlUzhakJ1AbOvQGlvsqYJW8AiB7uS08v41oSCJ0RtVo0zxLlE7s6U5Xvh+n2F1Hdhx4aQ==",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(1)"
+    },
+    {
+      "name": "cert_subject_length_long_form_2",
+      "description": "The leaf subject uses a long form 2 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPjCCAeSgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMIIASDEqMCgGA1UECgwhbGliZGQtcmMgbW9iaWxlIHNwaWtlIChURVNUIE9OTFkpMRowGAYDVQQDDBFGRkUgc2lnbmVyIChlZGdlKTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABGCJRVsBKLbsc/fviObGOWQToxYLcEa0eO3LkQ2S1o/AtoAB4yXQidcgm2zrJ+gIJQWoQTdIYsBmq/IkbHhtPpijgZcwgZQwDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwHwYDVR0RBBgwFoIUY29uZmlnLmRhdGFkb2docS5jb20wHQYDVR0OBBYEFF+JJ9z5OSUw6lh75B2+IzwCh6qaMB8GA1UdIwQYMBaAFP/9jho4cwMyLCJl4mCJkX3I35QAMAoGCCqGSM49BAMCA0gAMEUCID1Y7nXNj/f6bJRQ8NAajpRCZ0ojcaExqtbJ6MW+Bm+lAiEA2FMuQ7hAzkHxbykQdwqXTj8VijcoWJ+CTh/lKTmy23I="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMEYCIQD0jTaohwEipuv4t5o66hC0+fYO0pBb8baCwkEBKthXNwIhAL2COmeZLliN8H3zYYv4N6A79byDBruFl7Aoe6JYxnbd",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(2)"
+    },
+    {
+      "name": "cert_subject_length_long_form_3",
+      "description": "The leaf subject uses a long form 3 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPzCCAeWgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMIMAAEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiA6vIyc0hlsPkGWS6hLfInLnDu2lTgcGWvx9Q9gtzS4mwIhAMJblNLMSnLhTA9w0L8TS5/FOrzotjTn79bnj3hzQdAG"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJGMEQCIE9R7GayrhlqICS4VIcc0fQxei9ZXXhiSfa0MuVoGpeqAiBaTn+zVVejFCCJmAGGvoget9Am5BERPVosfG8pVjaw6g==",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(3)"
+    },
+    {
+      "name": "cert_subject_length_long_form_4",
+      "description": "The leaf subject uses a long form 4 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICQDCCAeagAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMIQAAABIMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxGjAYBgNVBAMMEUZGRSBzaWduZXIgKGVkZ2UpMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEYIlFWwEotuxz9++I5sY5ZBOjFgtwRrR47cuRDZLWj8C2gAHjJdCJ1yCbbOsn6AglBahBN0hiwGar8iRseG0+mKOBlzCBlDAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAzAfBgNVHREEGDAWghRjb25maWcuZGF0YWRvZ2hxLmNvbTAdBgNVHQ4EFgQUX4kn3Pk5JTDqWHvkHb4jPAKHqpowHwYDVR0jBBgwFoAU//2OGjhzAzIsImXiYImRfcjflAAwCgYIKoZIzj0EAwIDSAAwRQIgQ3unt+r4N9meU1vBa6kQl4e9Kad4P5nzigzhywM0I94CIQCGZqQvyXzFy1n724RCbD5kxHeCnQKajRhHHqQmPT+uuQ=="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMEYCIQD0HGAP9JRHm1u9n61nDn1jpzbx320SNXoA+CQXLYL3WAIhAP07BfZjg6mwVK22+21ixPTA7Uv9sTKfzGe98ePRuCOB",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(4)"
+    },
+    {
+      "name": "cert_subject_length_long_form_5",
+      "description": "The leaf subject uses a long form 5 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICQTCCAeegAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMIUAAAAASDEqMCgGA1UECgwhbGliZGQtcmMgbW9iaWxlIHNwaWtlIChURVNUIE9OTFkpMRowGAYDVQQDDBFGRkUgc2lnbmVyIChlZGdlKTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABGCJRVsBKLbsc/fviObGOWQToxYLcEa0eO3LkQ2S1o/AtoAB4yXQidcgm2zrJ+gIJQWoQTdIYsBmq/IkbHhtPpijgZcwgZQwDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwHwYDVR0RBBgwFoIUY29uZmlnLmRhdGFkb2docS5jb20wHQYDVR0OBBYEFF+JJ9z5OSUw6lh75B2+IzwCh6qaMB8GA1UdIwQYMBaAFP/9jho4cwMyLCJl4mCJkX3I35QAMAoGCCqGSM49BAMCA0gAMEUCIQClHI5NDdq2ikUlcG+VmUQJtNrFDj/CM4YVc1aIKWRrVQIgA8kMcGIdhCqBcNEOt7PbsXJDIK2UfYsfyvZSfdvf4q4="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJGMEQCIDEipAMm2lhcblF+mJszuDOgc9o2c3PMLpe47RKhrBjDAiA9bqi1VIsNe3Hge6oorj3Xpjy/dsxJefFlrHzGPysfOQ==",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(5)"
+    },
+    {
+      "name": "cert_subject_length_long_form_8",
+      "description": "The leaf subject uses a long form 8 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICQzCCAeqgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMIgAAAAAAAAASDEqMCgGA1UECgwhbGliZGQtcmMgbW9iaWxlIHNwaWtlIChURVNUIE9OTFkpMRowGAYDVQQDDBFGRkUgc2lnbmVyIChlZGdlKTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABGCJRVsBKLbsc/fviObGOWQToxYLcEa0eO3LkQ2S1o/AtoAB4yXQidcgm2zrJ+gIJQWoQTdIYsBmq/IkbHhtPpijgZcwgZQwDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwHwYDVR0RBBgwFoIUY29uZmlnLmRhdGFkb2docS5jb20wHQYDVR0OBBYEFF+JJ9z5OSUw6lh75B2+IzwCh6qaMB8GA1UdIwQYMBaAFP/9jho4cwMyLCJl4mCJkX3I35QAMAoGCCqGSM49BAMCA0cAMEQCIH4dmV4E8XG2LsMURiqz7xmV2tJMf8A26k1Phz0pxwfAAiAea1CJpfqlcCxLYlvLx51FskeXPJYFuL2jCf3pItf5Zg=="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJGMEQCIA9ZJ+kZsbAI6yYUhaknGIwhsz3bvuBl28nI+vmf94CFAiBr0qiBxZ26xZBBPQJbsV+ujoeywxmq5y4ESM4J78tCow==",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(8)"
+    },
+    {
+      "name": "cert_subject_length_long_form_9",
+      "description": "The leaf subject uses a long form 9 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICRTCCAeugAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMIkAAAAAAAAAAEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiBERfGUTKkRoHVfM1j4Cjjfr7TrrmaDJRQTK3TzBEEMtQIhAP65icG0+6GOiLO9ZIi2IhsZ9RIt+iI44JKFOMFVSWO7"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIH2PRXB9e5JzKPEfWsPwomr3i6ykQEW4SWqb+kHxEvjkAiEAnPutDDvO8BV1939K3v9VI6srY85hYJU2KmsMlmnPVJs=",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(9)"
+    },
+    {
+      "name": "cert_subject_length_long_form_0",
+      "description": "The leaf subject uses a long form 0 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICOzCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMP8xKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNHADBEAiARx/3l1cH4bxY5bkkCJIyGcOhlDLII8a5zNoNF+pOBSgIgCsDU8hOz+4RARRRo/cKDoMKtUg8G4ccfl79RE/PRbwE="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJGMEQCIH35mwf5vKLRSXSmB+RY/gO2HfFIP8m9SsOfTe0rirK1AiAQnyb9YWx4dvv6YICpGuDF6k1lOtDue82INCXyGt3bKg==",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "Raw([255])"
+    },
+    {
+      "name": "cert_subject_length_indefinite",
+      "description": "The leaf subject uses a indefinite length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPjCCAeSgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMIAxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkAADBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABGCJRVsBKLbsc/fviObGOWQToxYLcEa0eO3LkQ2S1o/AtoAB4yXQidcgm2zrJ+gIJQWoQTdIYsBmq/IkbHhtPpijgZcwgZQwDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwHwYDVR0RBBgwFoIUY29uZmlnLmRhdGFkb2docS5jb20wHQYDVR0OBBYEFF+JJ9z5OSUw6lh75B2+IzwCh6qaMB8GA1UdIwQYMBaAFP/9jho4cwMyLCJl4mCJkX3I35QAMAoGCCqGSM49BAMCA0gAMEUCIHP0zrD0c2+3hKF/n+kPF3fNzjF5umybuRBtn+t87zMnAiEA7TeZkmJpR3IhFZ4MW+6XgqMd1WFj02pGU4qz3Qvl4oI="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMEYCIQDzdH/zbKM/qJrvVx8gtZMVDalaGiJwLYZiMaeIONCB8wIhANzwklwCxv8krt3mxa7O5X8Dk/Dwkor1FdwQsZHY5Z9O",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "Indefinite"
+    },
+    {
+      "name": "cert_subject_length_indefinite_no_eoc",
+      "description": "The leaf subject uses a indefinite no eoc length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICOzCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMIAxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNHADBEAiActDSkHBPNv751FUl/UeVH8NddTnBjjYdezVGOQ/vytQIgDi/4iE6w7HQr1ysB0ttLPLF4Mq35F85YU8QoXUeu3D8="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIBV8MwqY95cbRCvpLUO5IIBefAIK/NPctJm1GGN/clJPAiEA1jLWUBDIA3Es6j+G+2FTZDva4uYZ7Y8Logl5N5Z5Nlo=",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "IndefiniteNoEoc"
+    },
+    {
+      "name": "cert_subject_length_past_end",
+      "description": "The leaf subject uses a past end length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICOzCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEkxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNHADBEAiBFhLMuxgTmPWRO/SEPU1EWB7fogL/lIbY3k1a9xTf+4wIgRaMtM3UYDWav81deYB/OLkwzmIGRosZummL5sommlsI="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIQD5a+XdWOen9Thxe46rHufikWy5dcKqQEP94QEohIrvMgIgcFJTFsJmp73Rinp2Tg70ckGRSQj67qiHyBFZudRHOXE=",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "Delta(1)"
+    },
+    {
+      "name": "cert_subject_length_short_by_one",
+      "description": "The leaf subject uses a short by one length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPTCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEcxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNJADBGAiEA1W/cpB+dgmul6o75qRmqvEv8GS9DFjMsLHGVbggt7XsCIQDDjfWhiKd4IdXYD+pF1fqQTf0Sb2M9nyHd1qHrwy6NAA=="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIHHY5J4R8Ay0ouO36uiR0VLi/jfPWZn0rfEXDEYrL3SYAiEAiUlKs8kOVLcPh46/Gv1rxymytujK0yZejIVxIKS9L3g=",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "Delta(-1)"
+    },
+    {
+      "name": "cert_extensions_length_long_form_1",
+      "description": "The leaf extensions uses a long form 1 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICOzCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNHADBEAiAQB50cNtk7zI6/aAKiVkVI7sRiOBJpKsm0UjWvYKtEeAIgUX+MgDkkvqDKKFKKtnlVV83lH9SJ9kqB7isBiqDXH0Y="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIBYxXiUk9jWT+HdsytMhq/CGzEP9jB9BucqZGwZykwb+AiEA5Jf8gmL6BoXCZD8NX+sVUrPHV1hEaURcNc+jPFqkLfU=",
+      "expected": "accept",
+      "libdd_rc_error": null,
+      "length_encoding": "LongForm(1)"
+    },
+    {
+      "name": "cert_extensions_length_long_form_2",
+      "description": "The leaf extensions uses a long form 2 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPjCCAeOgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4IAlzCBlDAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAzAfBgNVHREEGDAWghRjb25maWcuZGF0YWRvZ2hxLmNvbTAdBgNVHQ4EFgQUX4kn3Pk5JTDqWHvkHb4jPAKHqpowHwYDVR0jBBgwFoAU//2OGjhzAzIsImXiYImRfcjflAAwCgYIKoZIzj0EAwIDSQAwRgIhAIFGwnXg8fS6ylOqyTnOD2W96dCKVW9gYKMfMFjPefb3AiEA8E3eLKMK4kC5J1+JLNf+kJiKKST2Qf3a9l/vtpHBRMw="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMEYCIQDKXIefpjdMOfQ2xG83W2W0CDzhuysQtypaQCV0FjKVsQIhAK4SmdHM3OnDqlM+Aay3AOyDzr6Ld1Qa0fB19xB0RFD3",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(2)"
+    },
+    {
+      "name": "cert_extensions_length_long_form_3",
+      "description": "The leaf extensions uses a long form 3 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPjCCAeSgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4MAAJcwgZQwDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwHwYDVR0RBBgwFoIUY29uZmlnLmRhdGFkb2docS5jb20wHQYDVR0OBBYEFF+JJ9z5OSUw6lh75B2+IzwCh6qaMB8GA1UdIwQYMBaAFP/9jho4cwMyLCJl4mCJkX3I35QAMAoGCCqGSM49BAMCA0gAMEUCIBaI+r0YaL8QdKcfsP5yFwLhgY0cjgXvoOCP/OZvGJm/AiEAj0UoJRkA5ZJl+idVRft12i/h/E2gj76ncq8DJGTfr3Y="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJGMEQCIA2xcJbO14acvI0LoAMmVKz9kMWwI8nAYRd88DtXcUqQAiB1EX8Q+NMnSbu2HhFgcYX/QvaPx6wQluf2N3JTWUQwgA==",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(3)"
+    },
+    {
+      "name": "cert_extensions_length_long_form_4",
+      "description": "The leaf extensions uses a long form 4 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPzCCAeWgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4QAAACXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiEAsHXXs0lxsutsVLvMbwHtT2Yu5dIc1bYygjR6ZlwMm6gCIGMYsYJ97iL/KG2PDTwC8TFgC6CXys/M6ZNE5O9UHFKu"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJGMEQCICSnji8EYSe+eRxocwjkBvZ4CHLxVM5c5o2R4hZ+boD5AiBGp3Whl5b1Z8fsY5p3S6RwaCDYgJ0nwvQQQumvQOcBLg==",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(4)"
+    },
+    {
+      "name": "cert_extensions_length_long_form_5",
+      "description": "The leaf extensions uses a long form 5 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICQDCCAeagAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4UAAAAAlzCBlDAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAzAfBgNVHREEGDAWghRjb25maWcuZGF0YWRvZ2hxLmNvbTAdBgNVHQ4EFgQUX4kn3Pk5JTDqWHvkHb4jPAKHqpowHwYDVR0jBBgwFoAU//2OGjhzAzIsImXiYImRfcjflAAwCgYIKoZIzj0EAwIDSAAwRQIhAI1pz6ayGmr3dnXrVdKVjrbKQ3/3IL5VUpicIqxUShqPAiAcn3YhmUhgnirK/zDG8+l/aS7nbm0soSEjVOYTeA+Jtw=="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJGMEQCIAiTzzKKYwt4R5qBw1Otzujo5/ro1YZD5aOyLL3FIa7aAiBHYgA2Wr7q95px5uZ1HsXOsfHYk7/AeTaGapLIbrj3NQ==",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(5)"
+    },
+    {
+      "name": "cert_extensions_length_long_form_8",
+      "description": "The leaf extensions uses a long form 8 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICQzCCAemgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4gAAAAAAAAAlzCBlDAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAzAfBgNVHREEGDAWghRjb25maWcuZGF0YWRvZ2hxLmNvbTAdBgNVHQ4EFgQUX4kn3Pk5JTDqWHvkHb4jPAKHqpowHwYDVR0jBBgwFoAU//2OGjhzAzIsImXiYImRfcjflAAwCgYIKoZIzj0EAwIDSAAwRQIhAM2xc7iiEF4oilyrWcF7E5rcV+RPsL8HYdv6vFt81AlqAiApHeJOOokZuzty7P9C0Qv9588AvrDVjt3E9p4P8GsR2Q=="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIQCs03ez1+ZMkpslR7RCq2pc33KtBI7oZmparNrnjLyPAAIgOBU5Jm8qM4EzrwT9hXRmv5vx8vylJffhnyLguDQc0cg=",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(8)"
+    },
+    {
+      "name": "cert_extensions_length_long_form_9",
+      "description": "The leaf extensions uses a long form 9 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICQzCCAeqgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4kAAAAAAAAAAJcwgZQwDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwHwYDVR0RBBgwFoIUY29uZmlnLmRhdGFkb2docS5jb20wHQYDVR0OBBYEFF+JJ9z5OSUw6lh75B2+IzwCh6qaMB8GA1UdIwQYMBaAFP/9jho4cwMyLCJl4mCJkX3I35QAMAoGCCqGSM49BAMCA0cAMEQCIEvVHIPt0zj3kyfcbCu+8KVDJ2AStKkbDNuu2a0nQGK7AiBJwekqhdZitCd/Ubc05lHQJ1OgxREdti9sjLNBBK79dw=="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMEYCIQChwyyK7GOuwuN6J68v7dhPyLGPr7sZgAVYu+MGHwBZkQIhALxwg1te7g1DR5GRXmDUYwyuv+O/NK4r2KBnonAUQvbq",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(9)"
+    },
+    {
+      "name": "cert_extensions_length_long_form_0",
+      "description": "The leaf extensions uses a long form 0 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICOjCCAeGgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo/8wgZQwDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwHwYDVR0RBBgwFoIUY29uZmlnLmRhdGFkb2docS5jb20wHQYDVR0OBBYEFF+JJ9z5OSUw6lh75B2+IzwCh6qaMB8GA1UdIwQYMBaAFP/9jho4cwMyLCJl4mCJkX3I35QAMAoGCCqGSM49BAMCA0cAMEQCICOubzmaYaeN7+mbekkm/jalgoWI1LYBRfYtzxKqdzI2AiB3KTyxCrPJUAsnV+sV/N3gtIYbGdbAU34b8siPHzhrkQ=="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMEYCIQDnoIQbkNQspnh+r+maIZSJBLHd7JzpaoFSr9iBJNs/hgIhAInseKwjuYUuWRvJ4gMeK9y/+lnWnVl/q9RGa7/LG0pd",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "Raw([255])"
+    },
+    {
+      "name": "cert_extensions_length_indefinite",
+      "description": "The leaf extensions uses a indefinite length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeOgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4AwgZQwDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwHwYDVR0RBBgwFoIUY29uZmlnLmRhdGFkb2docS5jb20wHQYDVR0OBBYEFF+JJ9z5OSUw6lh75B2+IzwCh6qaMB8GA1UdIwQYMBaAFP/9jho4cwMyLCJl4mCJkX3I35QAAAAwCgYIKoZIzj0EAwIDRwAwRAIgbjD30yQCwX+UGb0xwV6ks5o5KHSt+DsBbYoOpiQagKACIBxBT3+D3QAsW4bKUD5rJ+Uw6vgyuNAzI/ba9a4/Pzu+"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMEYCIQCaNnSyLrDT4czDiXUXAYAcGOSrvKQLVm4foY/WFnrzcgIhAIzsEohel3nQUaVN4ZLD2HMbDm0D9TIg6klob8eIf+LI",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "Indefinite"
+    },
+    {
+      "name": "cert_extensions_length_indefinite_no_eoc",
+      "description": "The leaf extensions uses a indefinite no eoc length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeGgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4AwgZQwDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwHwYDVR0RBBgwFoIUY29uZmlnLmRhdGFkb2docS5jb20wHQYDVR0OBBYEFF+JJ9z5OSUw6lh75B2+IzwCh6qaMB8GA1UdIwQYMBaAFP/9jho4cwMyLCJl4mCJkX3I35QAMAoGCCqGSM49BAMCA0kAMEYCIQCM8qNjLr8DC7AsgBEr5txBKVgc2kw/GguPco2f01kvTgIhAPmLkX+1zu51ywe/rhRIyPj87Gen/lOdvrgGoTzohcEW"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMEYCIQDRFp9VKOyhn8APS0Gq83Nr6TCrOVMth0RW41k0MHU1ZwIhALgOyNAQI7YADLxI6I0GpYevV419PpgHEfsuEpxTDjYT",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "IndefiniteNoEoc"
+    },
+    {
+      "name": "cert_extensions_length_past_end",
+      "description": "The leaf extensions uses a past end length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GYMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiBb86AbACQuc+55nAKXshjYGiT7tHFPA/jQqSjLQ8vmiQIhAIInVpm1GH67TL3ko0OiQnveSxwv+rfew5/iyNEqTy30"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMEYCIQC88RZzZWTdu954oeHsXDpQpV5i/JUzV987L5eC4SH2KgIhAObNtAfvSnfMIjuiExrQxJaPJcU9yyM3qV5Grnx6qSyR",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "Delta(1)"
+    },
+    {
+      "name": "cert_extensions_length_short_by_one",
+      "description": "The leaf extensions uses a short by one length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GWMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiBAqBJkmBiyBWw2S8NgWM3g4yMKye+zklIEguuBaZxpHAIhAOSbQkJ0CD1vmwCRVPtN6ZRyYznmoG5zMJkNLgHt0O3D"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMEYCIQDlpWjqguQQuFADY9Mp36U2g8gQ/uf75R8YD25soydXOwIhAN0Z+FhnmkfDH5AY6yxMwqISQpfha9OzeltzEyNqQwKk",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "Delta(-1)"
+    },
+    {
+      "name": "cert_san_extension_length_long_form_1",
+      "description": "The leaf san_extension uses a long form 1 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeOgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GYMIGVMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMIEfBgNVHREEGDAWghRjb25maWcuZGF0YWRvZ2hxLmNvbTAdBgNVHQ4EFgQUX4kn3Pk5JTDqWHvkHb4jPAKHqpowHwYDVR0jBBgwFoAU//2OGjhzAzIsImXiYImRfcjflAAwCgYIKoZIzj0EAwIDRwAwRAIgKKq/R+o8aRL6JKIHHQbp+3HYn/j04rnTcRslNEZ6KTcCIAgX4d7fWDyxPFaVuu+U90GytmGTgRn3TO9AJQKVNrAI"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIAdxgMNMneOgzeXChwa7OQd2B2dKvdyyDu4EW/yRE2BwAiEAmqvUuVJue70Zvvy5yjd7sYHdY3aLNEc0+Oo8zaA+97o=",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(1)"
+    },
+    {
+      "name": "cert_san_extension_length_long_form_2",
+      "description": "The leaf san_extension uses a long form 2 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPjCCAeSgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GZMIGWMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMIIAHwYDVR0RBBgwFoIUY29uZmlnLmRhdGFkb2docS5jb20wHQYDVR0OBBYEFF+JJ9z5OSUw6lh75B2+IzwCh6qaMB8GA1UdIwQYMBaAFP/9jho4cwMyLCJl4mCJkX3I35QAMAoGCCqGSM49BAMCA0gAMEUCIQDYBXKLMdRigbwQpQMFPtgc8Hobsg4GR4k7as5ZTR2SUwIgQPO2xwiC7XHM3t2N2f5WFgoueYQvHnColZbdh9JYZug="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMEYCIQCXJiqkrGyOYip+cjf60omkzI/uThSeu1KBml1R04L6pAIhAPYpao2uzFJ1ywv9B2VnT5InK+9oF2ywHilWPHTZ/5f6",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(2)"
+    },
+    {
+      "name": "cert_san_extension_length_long_form_3",
+      "description": "The leaf san_extension uses a long form 3 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPjCCAeWgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GaMIGXMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMIMAAB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNHADBEAiAevzhuy9JinQ8n7uFnvjI6praXfC2dzwpM5+TQNcR9AgIgJGU9Lhq9wTDsyeDY5CguS3wd2reFgGyKtzgcmZWH0wM="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIA+P6xJhrCWTlEdFfAaV6LF9o2wlz0OsOv6kmg+VM+eOAiEA9UcVN5coHn/iUBDK7djaED5crQElY6/1Ll82zEQsTLo=",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(3)"
+    },
+    {
+      "name": "cert_san_extension_length_long_form_4",
+      "description": "The leaf san_extension uses a long form 4 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPzCCAeagAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GbMIGYMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMIQAAAAfBgNVHREEGDAWghRjb25maWcuZGF0YWRvZ2hxLmNvbTAdBgNVHQ4EFgQUX4kn3Pk5JTDqWHvkHb4jPAKHqpowHwYDVR0jBBgwFoAU//2OGjhzAzIsImXiYImRfcjflAAwCgYIKoZIzj0EAwIDRwAwRAIgEOSEH602Bu+LtzWcyiVdDHyAoUHfCj7Y0yZPPpOXJUcCIG8Y6jEyt2qCHk/XjOYSYZzExZQdvOIEU11OZRd30TkS"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIQDOg10UUoWYJ7RF54amYK6JcxWb9Ax0QvsLWqE+Prg8zQIgaigFdXmbYI/8eVngnjXHRuZ0KtoIK/cCXrTNdvblKaA=",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(4)"
+    },
+    {
+      "name": "cert_san_extension_length_long_form_5",
+      "description": "The leaf san_extension uses a long form 5 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICQTCCAeegAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GcMIGZMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMIUAAAAAHwYDVR0RBBgwFoIUY29uZmlnLmRhdGFkb2docS5jb20wHQYDVR0OBBYEFF+JJ9z5OSUw6lh75B2+IzwCh6qaMB8GA1UdIwQYMBaAFP/9jho4cwMyLCJl4mCJkX3I35QAMAoGCCqGSM49BAMCA0gAMEUCIQCN/9nYpoZioLrYelZOXOfIiN6CvZY7ylrnU9N4urZoQgIgYuSseKhx/fB9UriiyT55REi+IA2TmmzF6qZMS2EZsZo="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMEYCIQDrxgCXIH5bKyYO3mMXMhLLTDBAEM2BoX1FapoO7GZcLwIhAJhz7dZtbohdx2b/DUsDX6rrHnG1JDubQb+S1vXNNzHo",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(5)"
+    },
+    {
+      "name": "cert_san_extension_length_long_form_8",
+      "description": "The leaf san_extension uses a long form 8 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICRTCCAeqgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GfMIGcMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMIgAAAAAAAAAHwYDVR0RBBgwFoIUY29uZmlnLmRhdGFkb2docS5jb20wHQYDVR0OBBYEFF+JJ9z5OSUw6lh75B2+IzwCh6qaMB8GA1UdIwQYMBaAFP/9jho4cwMyLCJl4mCJkX3I35QAMAoGCCqGSM49BAMCA0kAMEYCIQCMPALWZYuOX8TVeaqr7oxXjfP2wxZ3fZPbc7xKEpt8HwIhAPeumcUYauD8gzi/tNxFv7/+EUkpPEFAUK7Baucgf6eG"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIE2qZSaKH/5DpXVvYuTE+Loh/l2aFBruXCEHpmtVcx/tAiEAnZMAUJneYFpcJR/tjACaR5Vo+iBWBs2OtvlvOtEGrnY=",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(8)"
+    },
+    {
+      "name": "cert_san_extension_length_long_form_9",
+      "description": "The leaf san_extension uses a long form 9 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICRTCCAeugAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GgMIGdMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMIkAAAAAAAAAAB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiBOdW0TfWO4IS6spbXFntPuzDsnnnBYLZZXz77iUwRkrwIhAMrsHMEXQxS8SmpNdh+YimcJ4n9RGmv9GBwCl5UrgBJW"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJGMEQCIEoVjLolvg2u2DYm2uIKkDu9hAXPOxRdF8+daMLqnwB5AiBR1RuSKJuJwiElyq8I6RjwhqVvNDL4IRWJnVS6ZbF1Vw==",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(9)"
+    },
+    {
+      "name": "cert_san_extension_length_long_form_0",
+      "description": "The leaf san_extension uses a long form 0 length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMP8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiEAidmE59xQ8WcquBMDZaNxtTPSyOGZytQgrJt5+6LhwHACIGislz6DG+wDTCq5x3zSFgHC0kqx+KptgyjhemamnQR/"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMEYCIQDaAYXYNeUFy4owGcpSNFTRnDtf3unfSvFO7YtfY3dfDwIhAKH6NVJA+CGAzXlzf7PVW6tzWVsz5ot1z8ZRaymp/hN7",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "Raw([255])"
+    },
+    {
+      "name": "cert_san_extension_length_indefinite",
+      "description": "The leaf san_extension uses a indefinite length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPTCCAeSgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GZMIGWMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMIAGA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tAAAwHQYDVR0OBBYEFF+JJ9z5OSUw6lh75B2+IzwCh6qaMB8GA1UdIwQYMBaAFP/9jho4cwMyLCJl4mCJkX3I35QAMAoGCCqGSM49BAMCA0cAMEQCIHIgaPhZpJXiZXbMNFabg/JNylYZlSEAbGmfktKXfz0dAiBypF4uP/Mi8+t6jacypcctubLn5UntzDIlSvHcLN0YPA=="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMEYCIQDDPgUD1XJKZKR6gxf/FYsthbUmoPMBdiLJtCiYqK1qcQIhAO+xaQ3eW5YOdVb5AAonRC/poEp9ETb4yDAgKfM68gCl",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "Indefinite"
+    },
+    {
+      "name": "cert_san_extension_length_indefinite_no_eoc",
+      "description": "The leaf san_extension uses a indefinite no eoc length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMIAGA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiEA4laLeVsas5DZje9PhD+Q2i3iMsYgdvhEVa4ZSwqCcrcCIH5F1kNDXqx3cIIapoWSsPyKsUhNImkfSrG/nBKGITCT"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJGMEQCIHhJnXHWJMsBV5Iz3GCC4CJqTo8r+jICY5rOYjQaHJqDAiBQlBYt3XsWkRjUicwljeSvGbBZzUMax5MHz61bWd735A==",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "IndefiniteNoEoc"
+    },
+    {
+      "name": "cert_san_extension_length_past_end",
+      "description": "The leaf san_extension uses a past end length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMCAGA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiBD2q9aCLfA8wBiEFOTdUfo1YzJCAIiI7RTXLcETLbfvQIhAPtyJz8IrsITkysc/Zt2iJQ5TolpsHocC+nZDZLZB8MQ"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIGxW5qsquHCk957fkiOOmqxyGLsIzzv6+XhYWYYKIr3lAiEAz7Hm/cQ1OnXX4+hdirNGppEa14LjjaWAp1zhwxRpR6s=",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "Delta(1)"
+    },
+    {
+      "name": "cert_san_extension_length_short_by_one",
+      "description": "The leaf san_extension uses a short by one length. The issuer signs the changed TBS bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB4GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiAgYbLOkWAXlwcm66scJnD68nnu/PZUxwg9z0imuTayvAIhALSYfsGsgyI+oz0904mFN0EyTb7NJXNb6VakeAn78AZr"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIQCIqRnhSdwoPMbDxvN0vYG0FF34XAP9tTaZn8bvlHlljAIgKkVeBpd6X41d8D1hbWUogK1FnqGKymaB+NO381/LdFA=",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "Delta(-1)"
+    },
+    {
+      "name": "cert_outer_length_long_form_1",
+      "description": "The outer certificate SEQUENCE uses a long form 1 length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIE8MIIB4qADAgECAhAH6e6K1A4x/T1eyH4Zf4ENMAoGCCqGSM49BAMCMF4xKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEwMC4GA1UEAwwnU3Bpa2UgVGVzdCBJbnRlcm1lZGlhdGUgKGRhdGFkb2docS5jb20pMB4XDTI1MDEwMTAwMDAwMFoXDTM0MDEwMTAwMDAwMFowSDEqMCgGA1UECgwhbGliZGQtcmMgbW9iaWxlIHNwaWtlIChURVNUIE9OTFkpMRowGAYDVQQDDBFGRkUgc2lnbmVyIChlZGdlKTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABGCJRVsBKLbsc/fviObGOWQToxYLcEa0eO3LkQ2S1o/AtoAB4yXQidcgm2zrJ+gIJQWoQTdIYsBmq/IkbHhtPpijgZcwgZQwDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwHwYDVR0RBBgwFoIUY29uZmlnLmRhdGFkb2docS5jb20wHQYDVR0OBBYEFF+JJ9z5OSUw6lh75B2+IzwCh6qaMB8GA1UdIwQYMBaAFP/9jho4cwMyLCJl4mCJkX3I35QAMAoGCCqGSM49BAMCA0gAMEUCIQC7xCekTtBXXAN+lc6K2jqzP19jwGSlIkR4YQBU7TsqVQIgFBSCizYMs+xYuexnB9f+lIjONb0Xm2li7CW7nlAFuX4="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIGncNtPgR8YQArizX9afQDRVkAcpj7iTvsqHxxscMiKbAiEArc3zigTzcX8KxIWolQamslMSQ02xPu69u+EzR/B1mmk=",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "LongForm(1)"
+    },
+    {
+      "name": "cert_outer_length_long_form_2",
+      "description": "The outer certificate SEQUENCE uses a long form 2 length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiEA/Y929bwQox6lKKBxAiB1o+PoxJYGpqASSRWW2MhjpisCIE5DiKPBWm+yBzLdMH9ZUEYy47i2wb53knHSgnWCDSFI"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMEYCIQCYbSddup5fowC47Be7mwMNQEw5EY+FCRC6UFF0eDSGSAIhAKFHy0OxKA2jbLtc18y8NLpWjY/YqQED4jFFP3/gVcR7",
+      "expected": "accept",
+      "libdd_rc_error": null,
+      "length_encoding": "LongForm(2)"
+    },
+    {
+      "name": "cert_outer_length_long_form_3",
+      "description": "The outer certificate SEQUENCE uses a long form 3 length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIMAAjwwggHioAMCAQICEAfp7orUDjH9PV7Ifhl/gQ0wCgYIKoZIzj0EAwIwXjEqMCgGA1UECgwhbGliZGQtcmMgbW9iaWxlIHNwaWtlIChURVNUIE9OTFkpMTAwLgYDVQQDDCdTcGlrZSBUZXN0IEludGVybWVkaWF0ZSAoZGF0YWRvZ2hxLmNvbSkwHhcNMjUwMTAxMDAwMDAwWhcNMzQwMTAxMDAwMDAwWjBIMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxGjAYBgNVBAMMEUZGRSBzaWduZXIgKGVkZ2UpMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEYIlFWwEotuxz9++I5sY5ZBOjFgtwRrR47cuRDZLWj8C2gAHjJdCJ1yCbbOsn6AglBahBN0hiwGar8iRseG0+mKOBlzCBlDAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAzAfBgNVHREEGDAWghRjb25maWcuZGF0YWRvZ2hxLmNvbTAdBgNVHQ4EFgQUX4kn3Pk5JTDqWHvkHb4jPAKHqpowHwYDVR0jBBgwFoAU//2OGjhzAzIsImXiYImRfcjflAAwCgYIKoZIzj0EAwIDSAAwRQIhAJ53By2leGFfJdKAb9MCGZXV/kjbm1gXdTmvxGukYtl4AiAuwl67HqHmL9P8jsvoENeX6szZa1qK1/Mwha+Y6AWmfA=="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIAxAzpEe7RT/xToB/cazF1um/blOLfCinbCWrn5ZKJLSAiEA+/3bkrNEKpofUAzIpnLEpFssV5cqwi7WQ2gkkouZgwc=",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(3)"
+    },
+    {
+      "name": "cert_outer_length_long_form_4",
+      "description": "The outer certificate SEQUENCE uses a long form 4 length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIQAAAI8MIIB4qADAgECAhAH6e6K1A4x/T1eyH4Zf4ENMAoGCCqGSM49BAMCMF4xKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEwMC4GA1UEAwwnU3Bpa2UgVGVzdCBJbnRlcm1lZGlhdGUgKGRhdGFkb2docS5jb20pMB4XDTI1MDEwMTAwMDAwMFoXDTM0MDEwMTAwMDAwMFowSDEqMCgGA1UECgwhbGliZGQtcmMgbW9iaWxlIHNwaWtlIChURVNUIE9OTFkpMRowGAYDVQQDDBFGRkUgc2lnbmVyIChlZGdlKTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABGCJRVsBKLbsc/fviObGOWQToxYLcEa0eO3LkQ2S1o/AtoAB4yXQidcgm2zrJ+gIJQWoQTdIYsBmq/IkbHhtPpijgZcwgZQwDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwHwYDVR0RBBgwFoIUY29uZmlnLmRhdGFkb2docS5jb20wHQYDVR0OBBYEFF+JJ9z5OSUw6lh75B2+IzwCh6qaMB8GA1UdIwQYMBaAFP/9jho4cwMyLCJl4mCJkX3I35QAMAoGCCqGSM49BAMCA0gAMEUCICE1dOAGdHWKWiTCvT6/fABczmGHjEqJz1vNaEYmfdDIAiEA6E40+DIFO9JA8Gwp7h5BcNLKdj6sSH4RJWjmVWms8Wg="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMEYCIQC9AflovH9TYkPxn46EKW1lQBxIlHg7rvgxAafhfe/ixAIhAOUQZSpS5+p7mXlPlMts+4jX4sgMzp9x1nZJxcehqkur",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(4)"
+    },
+    {
+      "name": "cert_outer_length_long_form_5",
+      "description": "The outer certificate SEQUENCE uses a long form 5 length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIUAAAACPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiEAlfx+dqqSXPFC0e3upCbKAxscqJ0NPIdFE6x6OwvblwYCIFFFVnruQ4Nri0Rqku+fA6X3AHaqtygxdprfmOmcVqRN"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMEYCIQCqvzkyx47tHq6WHSPAhzVcNcbbGn0BqUIq4MizuNIfkgIhALWy4JDOZbd1InSJxx/gQ1OGwi91fx/oD0zqt1oiP1xt",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(5)"
+    },
+    {
+      "name": "cert_outer_length_long_form_8",
+      "description": "The outer certificate SEQUENCE uses a long form 8 length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIgAAAAAAAACPTCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNJADBGAiEAowqjLhgIvEEuz+zqGDpByn0+l5juw9nPC366mxP4mSYCIQCuTU2X19TitylEn70IUI/jut4MjPcoCW+daUr8BgQ34w=="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIBbRjSO2k1l42ixCloOeWP5SoVZTM0v1S22gMBId9DohAiEAsSM7kIlA+2TA7fqB8XVRRECdmFgf/x6TqsAqXX9csAw=",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(8)"
+    },
+    {
+      "name": "cert_outer_length_long_form_9",
+      "description": "The outer certificate SEQUENCE uses a long form 9 length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIkAAAAAAAAAAjswggHioAMCAQICEAfp7orUDjH9PV7Ifhl/gQ0wCgYIKoZIzj0EAwIwXjEqMCgGA1UECgwhbGliZGQtcmMgbW9iaWxlIHNwaWtlIChURVNUIE9OTFkpMTAwLgYDVQQDDCdTcGlrZSBUZXN0IEludGVybWVkaWF0ZSAoZGF0YWRvZ2hxLmNvbSkwHhcNMjUwMTAxMDAwMDAwWhcNMzQwMTAxMDAwMDAwWjBIMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxGjAYBgNVBAMMEUZGRSBzaWduZXIgKGVkZ2UpMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEYIlFWwEotuxz9++I5sY5ZBOjFgtwRrR47cuRDZLWj8C2gAHjJdCJ1yCbbOsn6AglBahBN0hiwGar8iRseG0+mKOBlzCBlDAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAzAfBgNVHREEGDAWghRjb25maWcuZGF0YWRvZ2hxLmNvbTAdBgNVHQ4EFgQUX4kn3Pk5JTDqWHvkHb4jPAKHqpowHwYDVR0jBBgwFoAU//2OGjhzAzIsImXiYImRfcjflAAwCgYIKoZIzj0EAwIDRwAwRAIgcArybwg/drgPKDmrjpcpLRzb6bJCkjHV3794e/QXIjkCID/5T0GkK5lGzwfQA/yzQZJ9ds177f98oEhgzsijZuOZ"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIEFfMboD6QNStSHEVm5EOWeC1UDnOdCchH5gTiJJMNeDAiEA+L77qJ1I2gqa61I2ceW/osaMgsNT/ouE8u7OxC5m558=",
+      "expected": "reject",
+      "libdd_rc_error": "ChainVerify:CertMalformed",
+      "length_encoding": "LongForm(9)"
+    },
+    {
+      "name": "cert_outer_length_long_form_0",
+      "description": "The outer certificate SEQUENCE uses a long form 0 length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MP8wggHioAMCAQICEAfp7orUDjH9PV7Ifhl/gQ0wCgYIKoZIzj0EAwIwXjEqMCgGA1UECgwhbGliZGQtcmMgbW9iaWxlIHNwaWtlIChURVNUIE9OTFkpMTAwLgYDVQQDDCdTcGlrZSBUZXN0IEludGVybWVkaWF0ZSAoZGF0YWRvZ2hxLmNvbSkwHhcNMjUwMTAxMDAwMDAwWhcNMzQwMTAxMDAwMDAwWjBIMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxGjAYBgNVBAMMEUZGRSBzaWduZXIgKGVkZ2UpMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEYIlFWwEotuxz9++I5sY5ZBOjFgtwRrR47cuRDZLWj8C2gAHjJdCJ1yCbbOsn6AglBahBN0hiwGar8iRseG0+mKOBlzCBlDAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAzAfBgNVHREEGDAWghRjb25maWcuZGF0YWRvZ2hxLmNvbTAdBgNVHQ4EFgQUX4kn3Pk5JTDqWHvkHb4jPAKHqpowHwYDVR0jBBgwFoAU//2OGjhzAzIsImXiYImRfcjflAAwCgYIKoZIzj0EAwIDSQAwRgIhAO6vCE7zn6Pgp2CT1Jx07vka8OBTsMlMjBQPXPY9WjbmAiEAuCF04RjFo5HyM6DGxgjzsN3erzJOyLhls5F8myn6V3c="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMEYCIQDSttdw5ax1LKduuNN7TudFbzGPBSpXhv2OQVmY9BzQoQIhAKvSo0uY3H0konm/0p+rHRAC53IyJCAm/FJcrtO68r8Z",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "Raw([255])"
+    },
+    {
+      "name": "cert_outer_length_indefinite",
+      "description": "The outer certificate SEQUENCE uses a indefinite length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIAwggHioAMCAQICEAfp7orUDjH9PV7Ifhl/gQ0wCgYIKoZIzj0EAwIwXjEqMCgGA1UECgwhbGliZGQtcmMgbW9iaWxlIHNwaWtlIChURVNUIE9OTFkpMTAwLgYDVQQDDCdTcGlrZSBUZXN0IEludGVybWVkaWF0ZSAoZGF0YWRvZ2hxLmNvbSkwHhcNMjUwMTAxMDAwMDAwWhcNMzQwMTAxMDAwMDAwWjBIMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxGjAYBgNVBAMMEUZGRSBzaWduZXIgKGVkZ2UpMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEYIlFWwEotuxz9++I5sY5ZBOjFgtwRrR47cuRDZLWj8C2gAHjJdCJ1yCbbOsn6AglBahBN0hiwGar8iRseG0+mKOBlzCBlDAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAzAfBgNVHREEGDAWghRjb25maWcuZGF0YWRvZ2hxLmNvbTAdBgNVHQ4EFgQUX4kn3Pk5JTDqWHvkHb4jPAKHqpowHwYDVR0jBBgwFoAU//2OGjhzAzIsImXiYImRfcjflAAwCgYIKoZIzj0EAwIDSAAwRQIgBF+qGIZhIJ2dYSOTGyGa7TvOzj/eSqr0nfa48wjCcVoCIQCyQzQD6RtcAugoUONvFJeSRYigeH+tGTHVUUNcm7lOPAAA"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIQDM9QAqKWRUkRCxLuToWrsduCm7TiF45mIuhQaCNdXqPAIgJx0sE08c6tJvAopDTJyP3WgSAgJ7r/EMzNjXBZ98T2c=",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "Indefinite"
+    },
+    {
+      "name": "cert_outer_length_indefinite_no_eoc",
+      "description": "The outer certificate SEQUENCE uses a indefinite no eoc length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIAwggHioAMCAQICEAfp7orUDjH9PV7Ifhl/gQ0wCgYIKoZIzj0EAwIwXjEqMCgGA1UECgwhbGliZGQtcmMgbW9iaWxlIHNwaWtlIChURVNUIE9OTFkpMTAwLgYDVQQDDCdTcGlrZSBUZXN0IEludGVybWVkaWF0ZSAoZGF0YWRvZ2hxLmNvbSkwHhcNMjUwMTAxMDAwMDAwWhcNMzQwMTAxMDAwMDAwWjBIMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxGjAYBgNVBAMMEUZGRSBzaWduZXIgKGVkZ2UpMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEYIlFWwEotuxz9++I5sY5ZBOjFgtwRrR47cuRDZLWj8C2gAHjJdCJ1yCbbOsn6AglBahBN0hiwGar8iRseG0+mKOBlzCBlDAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAzAfBgNVHREEGDAWghRjb25maWcuZGF0YWRvZ2hxLmNvbTAdBgNVHQ4EFgQUX4kn3Pk5JTDqWHvkHb4jPAKHqpowHwYDVR0jBBgwFoAU//2OGjhzAzIsImXiYImRfcjflAAwCgYIKoZIzj0EAwIDSAAwRQIgOewHzITbycJHKSGrxng4YsOOyx+02ykDCIsjHsQASJ4CIQCKSlcRJBrf99QHECcKk8a00/Vg4WSMc4SJUlHJ2aQ9Gw=="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMEYCIQCjyvNOFtKTDnpQKvkeuUn4hKocQfCZTqlu6KgdoLcvYQIhAKiFiXEcWI4c0Kx2x/O717ZopClK3/WTfDX7D5EwNp6X",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "IndefiniteNoEoc"
+    },
+    {
+      "name": "cert_outer_length_past_end",
+      "description": "The outer certificate SEQUENCE uses a past end length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPTCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiEA8rK6zujNAZZZgirlclFOXnyr6vA0/Yc4o8OmZIZaRKICIFyIIT/1BNBql+38Oqwi+c/tPIdBJ6jnPBKvvCyasMvD"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIQDEBYUXmdT4ZBUfgKpxOB73VDQoucG8ZgozUIC2u/mRlwIgVPzDp4RKGasoDdbj6V8PaHcgjUDSMUd2Vtmrjxo+A0Y=",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "Delta(1)"
+    },
+    {
+      "name": "cert_outer_length_short_by_one",
+      "description": "The outer certificate SEQUENCE uses a short by one length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNJADBGAiEA4CbM5YGHHY+pOM+7/FxsHLNh/ZyRjL4oQQ7gxquSsuMCIQCr48/BlQ7YmGL8ijyeV90KScQTRATeoHJYmuu8X3y6wA=="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIDrR7uYw1ERJPe3VDy65R1pp5cZNKqFGZYsl/vs0hglRAiEA4oC2p1zWJJlJQIvAU79nxccbmGJmcJGaO+6i6Acj5EA=",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert",
+      "length_encoding": "Delta(-1)"
+    },
+    {
+      "name": "cert_trailing_zero_byte",
+      "description": "One 0x00 byte after the leaf certificate.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiAjwbVT5yyLqridO1Lvq3hdRQnJlUhRcXwOYWjGw3kgxgIhAPSQjzPEjqWOOtrMGHc7V6n63ivWtdYYE5DIpsqpK/hYAA=="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIQC8S2fIxoQDm/ONncq0zVHGPx5GmekVq0sRIwhZaRiG6wIgVFhhj/uBtzgi3bs8zROvAeZxMoAFHYykDHz6LB+igrg=",
+      "expected": "reject",
+      "libdd_rc_error": "MissingLeafCert"
+    },
+    {
+      "name": "cert_baseline",
+      "description": "The edge leaf with DER lengths. It must be accepted.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiAjwbVT5yyLqridO1Lvq3hdRQnJlUhRcXwOYWjGw3kgxgIhAPSQjzPEjqWOOtrMGHc7V6n63ivWtdYYE5DIpsqpK/hY"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJGMEQCIEo5USGMkX3wPvPPy8wlwHShdtcnDHYNMhIyVzbRKZtNAiBH7gMfFzVVk0cPT3FDdDDyidGEOywVIBUFofuFOwHg8w==",
+      "expected": "accept",
+      "libdd_rc_error": null
+    },
+    {
+      "name": "sig_outer_length_long_form_1",
+      "description": "The payload signature SEQUENCE uses a long form 1 length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICOzCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNHADBEAiB+QUrc12nwFfFtMWD2JZ/tmzjx1DzdDvxi00ubjTk8iQIgOahSwibvgIWYaB/DltuKIObTqbWVprFsmFEh78QYpNU="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMIFEAiArshzX0aV0SLmzxN56zz4guAmMB6Vds9PaEwAH4wfMnwIgDWWZ9oDv9B9CqAShY24SThquMwP1W8UVBec8HjF8FV4=",
+      "expected": "reject",
+      "libdd_rc_error": "Signature"
+    },
+    {
+      "name": "sig_r_length_long_form_1",
+      "description": "The INTEGER r of the payload signature uses a long form 1 length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICOzCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNHADBEAiB+l3j7jgRTAlO4zNaaRceagjm/wm5Ybqw4AGhXhGc3HgIgJ/JCn5bbiwz/+foQ+HpBqrzK6xKwnSqw8elNmoSwS6Q="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCgSArshzX0aV0SLmzxN56zz4guAmMB6Vds9PaEwAH4wfMnwIgDWWZ9oDv9B9CqAShY24SThquMwP1W8UVBec8HjF8FV4=",
+      "expected": "reject",
+      "libdd_rc_error": "Signature"
+    },
+    {
+      "name": "sig_outer_length_long_form_2",
+      "description": "The payload signature SEQUENCE uses a long form 2 length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICOzCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNHADBEAiB+iFSsjfBTs72RkBE6kwXQqLFjXCZeLFrquy2Kgx2TugIgQimzrR+IjkGCO0QcMdHi/AjWXkPwuiyOOQ3fMrgZIy4="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMIIARAIgK7Ic19GldEi5s8Tees8+ILgJjAelXbPT2hMAB+MHzJ8CIA1lmfaA7/QfQqgEoWNuEk4arjMD9VvFFQXnPB4xfBVe",
+      "expected": "reject",
+      "libdd_rc_error": "Signature"
+    },
+    {
+      "name": "sig_r_length_long_form_2",
+      "description": "The INTEGER r of the payload signature uses a long form 2 length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICOzCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNHADBEAiAZCBmAQABH9RvYT6GPC0Yq5HETtjS/vBmOWbSLK8tb2AIgX3BNzQXGugV07bTK0I7WizUhzutFcf4bGWdnSO1K2gE="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMEYCggAgK7Ic19GldEi5s8Tees8+ILgJjAelXbPT2hMAB+MHzJ8CIA1lmfaA7/QfQqgEoWNuEk4arjMD9VvFFQXnPB4xfBVe",
+      "expected": "reject",
+      "libdd_rc_error": "Signature"
+    },
+    {
+      "name": "sig_outer_length_long_form_3",
+      "description": "The payload signature SEQUENCE uses a long form 3 length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiBfwqzVuEPPuGi95uNtVAiU7h9c2DMXhigwx+nlcGoswAIhAPvnhWliwo0rG2Euq+LaXksYdXF5djY1z33UKiawwJQt"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJJMIMAAEQCICuyHNfRpXRIubPE3nrPPiC4CYwHpV2z09oTAAfjB8yfAiANZZn2gO/0H0KoBKFjbhJOGq4zA/VbxRUF5zweMXwVXg==",
+      "expected": "reject",
+      "libdd_rc_error": "Signature"
+    },
+    {
+      "name": "sig_r_length_long_form_3",
+      "description": "The INTEGER r of the payload signature uses a long form 3 length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPTCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNJADBGAiEAmYCq4WNCMmCjtccXLVCfSLU/PZZSakWUOcy/Rbm+BWgCIQDNY8ekWs17wJIDy0W4GIIACskXJZITDrxiRiFXO/EbPw=="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJJMEcCgwAAICuyHNfRpXRIubPE3nrPPiC4CYwHpV2z09oTAAfjB8yfAiANZZn2gO/0H0KoBKFjbhJOGq4zA/VbxRUF5zweMXwVXg==",
+      "expected": "reject",
+      "libdd_rc_error": "Signature"
+    },
+    {
+      "name": "sig_outer_length_long_form_4",
+      "description": "The payload signature SEQUENCE uses a long form 4 length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiEAocMc5qXDJI08b/lh8epy5w88HbAM6xq39k0fjGmSgWUCIAPjhXqEqKgPrlQEoe9FqTlr6u3XQO8F0DRyo8Qiitv6"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJKMIQAAABEAiArshzX0aV0SLmzxN56zz4guAmMB6Vds9PaEwAH4wfMnwIgDWWZ9oDv9B9CqAShY24SThquMwP1W8UVBec8HjF8FV4=",
+      "expected": "reject",
+      "libdd_rc_error": "Signature"
+    },
+    {
+      "name": "sig_r_length_long_form_4",
+      "description": "The INTEGER r of the payload signature uses a long form 4 length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiEAtrTqm8oKByoy914YhmcE1EVL3O47Kw/tujTAbJdXBQQCIHd4Qfx4M6gclQFghngA1vGC0dlJU8dsf9K3sfnWwHIl"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJKMEgChAAAACArshzX0aV0SLmzxN56zz4guAmMB6Vds9PaEwAH4wfMnwIgDWWZ9oDv9B9CqAShY24SThquMwP1W8UVBec8HjF8FV4=",
+      "expected": "reject",
+      "libdd_rc_error": "Signature"
+    },
+    {
+      "name": "sig_outer_length_long_form_5",
+      "description": "The payload signature SEQUENCE uses a long form 5 length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiARfiqO8bVnDg5gGy4hxE28ItdXpy7lw8Px7v/njIQzVQIhANmwIaHLD5XB8hQ+U1gXcC6eUQL4R+dJhiobx8YyVo/d"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJLMIUAAAAARAIgK7Ic19GldEi5s8Tees8+ILgJjAelXbPT2hMAB+MHzJ8CIA1lmfaA7/QfQqgEoWNuEk4arjMD9VvFFQXnPB4xfBVe",
+      "expected": "reject",
+      "libdd_rc_error": "Signature"
+    },
+    {
+      "name": "sig_r_length_long_form_5",
+      "description": "The INTEGER r of the payload signature uses a long form 5 length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPTCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNJADBGAiEAgE4cwbQX0h9p6bBCQyVOGpJdSdEjP0dAiTWdX5i2KXICIQCOcnExsP5XzlJJG28J0xoyY8gImkZaV/rFOszJ5yte8A=="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJLMEkChQAAAAAgK7Ic19GldEi5s8Tees8+ILgJjAelXbPT2hMAB+MHzJ8CIA1lmfaA7/QfQqgEoWNuEk4arjMD9VvFFQXnPB4xfBVe",
+      "expected": "reject",
+      "libdd_rc_error": "Signature"
+    },
+    {
+      "name": "sig_outer_length_long_form_8",
+      "description": "The payload signature SEQUENCE uses a long form 8 length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPTCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNJADBGAiEA8zbb4bNRtSnX6qCJLNPzS6AbrYKMMBJzGOKsp0N4MMQCIQCKh5IHV2q0dxwCKAv0xKqxiUEBIMi0vPDs4Kk79RV3kA=="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJOMIgAAAAAAAAARAIgK7Ic19GldEi5s8Tees8+ILgJjAelXbPT2hMAB+MHzJ8CIA1lmfaA7/QfQqgEoWNuEk4arjMD9VvFFQXnPB4xfBVe",
+      "expected": "reject",
+      "libdd_rc_error": "Signature"
+    },
+    {
+      "name": "sig_r_length_long_form_8",
+      "description": "The INTEGER r of the payload signature uses a long form 8 length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiBMjyonrYfuFS1lYJcctR0jBzmb/cACQypXqxU53RcXVAIhAJu5dzlcutszv+aMWPyy8tzTtSxxSHMaTJx1CkGWyMhl"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJOMEwCiAAAAAAAAAAgK7Ic19GldEi5s8Tees8+ILgJjAelXbPT2hMAB+MHzJ8CIA1lmfaA7/QfQqgEoWNuEk4arjMD9VvFFQXnPB4xfBVe",
+      "expected": "reject",
+      "libdd_rc_error": "Signature"
+    },
+    {
+      "name": "sig_outer_length_long_form_9",
+      "description": "The payload signature SEQUENCE uses a long form 9 length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPTCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNJADBGAiEAx2Y+tJV6dl281hhJuKeC3E9gCohy6iaN4S4wkbvzcKMCIQD1luOOATLS8LuYjLnFxCNn81ncDurYEjb+oKdPigtu5A=="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJPMIkAAAAAAAAAAEQCICuyHNfRpXRIubPE3nrPPiC4CYwHpV2z09oTAAfjB8yfAiANZZn2gO/0H0KoBKFjbhJOGq4zA/VbxRUF5zweMXwVXg==",
+      "expected": "reject",
+      "libdd_rc_error": "Signature"
+    },
+    {
+      "name": "sig_r_length_long_form_9",
+      "description": "The INTEGER r of the payload signature uses a long form 9 length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiBxSJPf/g21wTpG3N1di4tXwQLuF3hab3YU/LG9WJSvrwIhAOCz95fhCa4boGekCJqA1hzUuVZUJrGd8YO8TdpyBAj6"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJPME0CiQAAAAAAAAAAICuyHNfRpXRIubPE3nrPPiC4CYwHpV2z09oTAAfjB8yfAiANZZn2gO/0H0KoBKFjbhJOGq4zA/VbxRUF5zweMXwVXg==",
+      "expected": "reject",
+      "libdd_rc_error": "Signature"
+    },
+    {
+      "name": "sig_outer_length_long_form_0",
+      "description": "The payload signature SEQUENCE uses a long form 0 length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiEA3TpkkZf915O7G1TqUIWimIwfoQNqleGkuJ4FzmkYK0sCIEfOxmunPvqLrjTeG2UILuI74xFkqcqhX31ysDArGg8o"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJGMP8CICuyHNfRpXRIubPE3nrPPiC4CYwHpV2z09oTAAfjB8yfAiANZZn2gO/0H0KoBKFjbhJOGq4zA/VbxRUF5zweMXwVXg==",
+      "expected": "reject",
+      "libdd_rc_error": "Signature"
+    },
+    {
+      "name": "sig_r_length_long_form_0",
+      "description": "The INTEGER r of the payload signature uses a long form 0 length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiAmOg64Zm4vkw1Hl0KZwtf2ra5hQFNFm9SbqBR3l2iO4QIhALiuxMh/NwkaWCgmYI4gqFWhAjirmzsF5izJ4XBQkNJk"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJGMEQC/yuyHNfRpXRIubPE3nrPPiC4CYwHpV2z09oTAAfjB8yfAiANZZn2gO/0H0KoBKFjbhJOGq4zA/VbxRUF5zweMXwVXg==",
+      "expected": "reject",
+      "libdd_rc_error": "Signature"
+    },
+    {
+      "name": "sig_outer_length_indefinite",
+      "description": "The payload signature SEQUENCE uses a indefinite length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiEAnQqXKePum4Y+0+TbtT17E7b3HuXA1PAW6N07C/q5AhUCIHHC6YvIok20VTNSwiCA0oz4g/0GLdbRXTrUVwIrI31E"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMIACICuyHNfRpXRIubPE3nrPPiC4CYwHpV2z09oTAAfjB8yfAiANZZn2gO/0H0KoBKFjbhJOGq4zA/VbxRUF5zweMXwVXgAA",
+      "expected": "reject",
+      "libdd_rc_error": "Signature"
+    },
+    {
+      "name": "sig_r_length_indefinite",
+      "description": "The INTEGER r of the payload signature uses a indefinite length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiAB+Y8H5D5DvK5iplsyObzXVr4t8r+rYCVGxMvEOrkBvQIhAKgpv5rGMIQk5BBRxHITUWlnpZQd1yRomvBqF1FVtiIY"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMEYCgCuyHNfRpXRIubPE3nrPPiC4CYwHpV2z09oTAAfjB8yfAAACIA1lmfaA7/QfQqgEoWNuEk4arjMD9VvFFQXnPB4xfBVe",
+      "expected": "reject",
+      "libdd_rc_error": "Signature"
+    },
+    {
+      "name": "sig_outer_length_indefinite_no_eoc",
+      "description": "The payload signature SEQUENCE uses a indefinite no eoc length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPTCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNJADBGAiEAhcjMt6jqKFixull0BlHAO+teQEnC/dp42ff1Ehltt44CIQDh1BrXfGAXeIdJAH1fI0v1/GzFi/F8ss/f/gtTrRP0gQ=="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJGMIACICuyHNfRpXRIubPE3nrPPiC4CYwHpV2z09oTAAfjB8yfAiANZZn2gO/0H0KoBKFjbhJOGq4zA/VbxRUF5zweMXwVXg==",
+      "expected": "reject",
+      "libdd_rc_error": "Signature"
+    },
+    {
+      "name": "sig_r_length_indefinite_no_eoc",
+      "description": "The INTEGER r of the payload signature uses a indefinite no eoc length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPTCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNJADBGAiEA2HVdey5bP5jBSoYeAy1QCCpUxGgUnQWRTjOcGt0mg2ICIQCNr6nbj3PhwAO6oUpL0N9A31h0gxjy486UXuP2enCc9g=="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJGMEQCgCuyHNfRpXRIubPE3nrPPiC4CYwHpV2z09oTAAfjB8yfAiANZZn2gO/0H0KoBKFjbhJOGq4zA/VbxRUF5zweMXwVXg==",
+      "expected": "reject",
+      "libdd_rc_error": "Signature"
+    },
+    {
+      "name": "sig_outer_length_past_end",
+      "description": "The payload signature SEQUENCE uses a past end length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiEA7Ly/Ruf6162yapAlXYM50Myyv1WN1UjocXFJ6VkKRNACIGO7zRm6ay2xG7XfHEfe5ReWqY18Vu58oMSMOyKSTISj"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJGMEUCICuyHNfRpXRIubPE3nrPPiC4CYwHpV2z09oTAAfjB8yfAiANZZn2gO/0H0KoBKFjbhJOGq4zA/VbxRUF5zweMXwVXg==",
+      "expected": "reject",
+      "libdd_rc_error": "Signature"
+    },
+    {
+      "name": "sig_r_length_past_end",
+      "description": "The INTEGER r of the payload signature uses a past end length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPTCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNJADBGAiEAqVuBzRtyeKex5fc1fEfxxuPul2cD5L5xXy9/kaHAFR0CIQD4N/x0OAkAIAgC4dLOBYKy7oEpFyFRD+jUN7qimqBv7Q=="
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJGMEQCISuyHNfRpXRIubPE3nrPPiC4CYwHpV2z09oTAAfjB8yfAiANZZn2gO/0H0KoBKFjbhJOGq4zA/VbxRUF5zweMXwVXg==",
+      "expected": "reject",
+      "libdd_rc_error": "Signature"
+    },
+    {
+      "name": "sig_outer_length_short_by_one",
+      "description": "The payload signature SEQUENCE uses a short by one length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiAgnlmbdWnHQZvIYOAbLKvU1IUCEa8wsKB4wzgNUE9pLwIhAOVRY/sS7HUmrhxBI/q/q3uUTerqFFEfPc2Qog9wduOl"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJGMEMCICuyHNfRpXRIubPE3nrPPiC4CYwHpV2z09oTAAfjB8yfAiANZZn2gO/0H0KoBKFjbhJOGq4zA/VbxRUF5zweMXwVXg==",
+      "expected": "reject",
+      "libdd_rc_error": "Signature"
+    },
+    {
+      "name": "sig_r_length_short_by_one",
+      "description": "The INTEGER r of the payload signature uses a short by one length.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiEA7rkBPdpbpXPTrNs//Vo7Q2vVr85l3lzXnweqxN4yee4CIGDABkhV2WtSqJCFJxXFSrrQZbXULO5JnkRVNCui34k4"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJGMEQCHyuyHNfRpXRIubPE3nrPPiC4CYwHpV2z09oTAAfjB8yfAiANZZn2gO/0H0KoBKFjbhJOGq4zA/VbxRUF5zweMXwVXg==",
+      "expected": "reject",
+      "libdd_rc_error": "Signature"
+    }
+  ]
+}
