@@ -949,6 +949,13 @@ def digest_cases(cases):
          "The digest byte sequence has 31 bytes."),
     ]:
         add(resign_digest(case_id, value, text))
+    partial = REQUIRED[:-1]
+    add(response_case("accept-signature-partial-list", "components", False, "accept-signature",
+                      "The SDK's `Accept-Signature` omits `dd-client-token;req`. Rule 1 fixes the required set, so "
+                      "the SDK rejects its own configuration. The edge covered the full set.",
+                      request=set_request("accept-signature", accept_signature(
+                          nonce_for("accept-signature-partial-list"), partial))(
+                          make_request("accept-signature-partial-list"))))
     add(response_case("request-digest-mismatch", "digests", False, "request-digest",
                       "The SDK's own `Content-Digest` does not match its request body.",
                       request=make_request("request-digest-mismatch", digest_body=REQUEST_BODY + b" ")))
@@ -1038,12 +1045,15 @@ def structured_field_cases(cases):
 def value_cases(cases):
     """Rule 5."""
     add = cases.append
+    joined = ("Rule 5 code. A stack that joins repeated field lines with \", \" sees one value that differs "
+              "from the signed value. It then reports a signature mismatch (invalid-signature), not invalid-proof.")
     add(response_case("multiple-field-lines-content-type", "values", False, "multiple-field-lines",
-                      "The covered response `content-type` has two field lines.",
+                      "The covered response `content-type` has two field lines.", spec_reading=joined,
                       mutate=append_response("content-type", "application/json")))
     selection = make_request("multiple-field-lines-flag-selection-ignored", body=SELECTION_REQUEST_BODY)
     add(response_case("multiple-field-lines-flag-selection-ignored", "values", False, "multiple-field-lines",
                       "The covered `dd-flag-selection-ignored` has two field lines.", request=selection,
+                      spec_reading=joined,
                       response_extra=[[IGNORED, "invalid_tag"]], mutate=append_response(IGNORED, "invalid_tag")))
     add(response_case("multiple-field-lines-request-dd-service", "values", False, "duplicate-request-header",
                       "The SDK request has two `dd-service` field lines.",

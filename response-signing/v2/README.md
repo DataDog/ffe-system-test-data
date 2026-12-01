@@ -40,7 +40,7 @@ is not final. The text gives the reading. See [Spec readings](#spec-readings).
 | Field | Content |
 | --- | --- |
 | `id` | Unique case name. A ported case keeps the v1 name where possible. |
-| `group` | `ported`, `components`, `parameters`, `labels`, `signature-bytes`, `digests`, `structured-fields`, `values` or `binding` |
+| `group` | `ported`, `components`, `parameters`, `labels`, `signature-bytes`, `digests`, `structured-fields` or `values` |
 | `v1_case` | The v1 case that this case ports, or `null` |
 | `description` | What the case tests |
 | `credential` | The `../chain/` file whose key signed the response (information only) |
@@ -93,8 +93,8 @@ The reference signer covers these components, in this order:
 1. Each component of the request `Accept-Signature` member `ffe`, in its order.
 2. Each request header of the rule 2 allowed set that the edge received and that
    step 1 does not list, with `;req`, in the order of the rule 2 list.
-3. `dd-flag-selection-ignored` and
-   `x-datadog-feature-flags-minimum-leaf-not-before`, when the edge sends them.
+3. `x-datadog-feature-flags-minimum-leaf-not-before` and
+   `dd-flag-selection-ignored`, when the edge sends them.
 
 The parameters are `created`, `expires`, `nonce`, `keyid`, `alg` and `tag`, in
 this order. `nonce` is the value from `Accept-Signature`.
@@ -116,7 +116,7 @@ The verifier applies the checks in this order. Each rejected case breaks one rul
 
 | Step | `rejection_reason` | `sdk_reason` | Check |
 | --- | --- | --- | --- |
-| 1 | `accept-signature` | `unsupported-request` | The SDK's own `Accept-Signature` is absent, has more than one field line, is malformed, or lists a component outside the allowed set. The nonce is 32 lowercase hex digits. |
+| 1 | `accept-signature` | `unsupported-request` | The SDK's own `Accept-Signature` is absent, has more than one field line, is malformed, lists less than the rule 1 required set, or lists a component outside the allowed set. The nonce is 32 lowercase hex digits. `tag` and `alg` have the profile values. |
 | 1 | `request-digest` | `unsupported-request` | The SDK's own `Content-Digest` is absent, has more than one field line, is not `sha-256=:<base64>:`, or does not match the request body. |
 | 1 | `duplicate-request-header` | `unsupported-request` | A request header of the allowed set has more than one field line. |
 | 1 | `request-header-not-ascii` | `unsupported-request` | A request header of the allowed set has a character outside 0x20 to 0x7E. |
@@ -166,7 +166,34 @@ questions. Each case that depends on a reading has `spec_reading`.
 - **Other labels.** A `Signature-Input` or `Signature` line that has only other
   labels is ignored (rule 7). A syntax error in any line rejects the response.
 - **Content digest syntax.** The digest headers have exactly one member,
-  `sha-256`.
+  `sha-256`, with no parameters.
+- **Joined field lines.** PROFILE.md rule 6 says that `sdk_reason` is normative
+  for repeated field lines. A stack that joins two lines of a covered response
+  header with `, ` sees a value that differs from the signed value, so it reports
+  `invalid-signature`, not `invalid-proof`. The two `multiple-field-lines-*`
+  cases mark this. The parent session has a proposed fix.
+
+## Counts
+
+`response-signing/v2/manifest.json` has the counts by group. At this revision:
+184 response cases (39 accepted, 145 rejected, 15 with `spec_reading`) and 27
+signer cases (9 sign, 18 refuse).
+
+| Group | Accepted | Rejected |
+| --- | --- | --- |
+| `ported` | 27 | 55 |
+| `components` | 5 | 22 |
+| `parameters` | 1 | 15 |
+| `labels` | 2 | 8 |
+| `signature-bytes` | 0 | 13 |
+| `digests` | 0 | 10 |
+| `structured-fields` | 2 | 14 |
+| `values` | 2 | 8 |
+
+The v1 certificate-profile cases (for example `leaf-ca-true` and
+`leaf-lifetime-over-limit`) are not ported. They need new keys or new
+certificates, and rule 8 does not change the v1 rules. The v1 corpus tests them.
+Rule 10 (client state) has no cases, as in v1.
 
 ## Validation
 
