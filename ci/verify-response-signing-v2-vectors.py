@@ -403,7 +403,8 @@ def parse_accept_signature(headers, reason="accept-signature"):
     except SFError:
         raise Reject(reason)
     ffe = [value for key, value in members if key == LABEL]
-    # PROFILE.md "Request": exactly one member `ffe`.
+    # PROFILE.md "Request": exactly one member, label `ffe`. Another label is a reject.
+    require(len(members) == 1, reason)
     require(len(ffe) == 1 and isinstance(ffe[0], InnerList), reason)
     inner = ffe[0]
     required = [component_key(name, params, reason) for name, params in components(inner, reason)]

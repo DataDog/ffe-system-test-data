@@ -108,7 +108,7 @@ The signer refuses, and the response has no `ffe` signature, when:
 | `refusal_reason` | Rule |
 | --- | --- |
 | `request-digest` | The request `Content-Digest` is absent, malformed, or does not match the request body. |
-| `accept-signature` | `Accept-Signature` breaks a rule of the PROFILE.md "Request" section: it is absent or malformed, it does not have exactly one member `ffe`, its list is not exactly the required set, its parameters are not exactly `nonce`, `tag` and `alg`, or a value is wrong. |
+| `accept-signature` | `Accept-Signature` breaks a rule of the PROFILE.md "Request" section: it is absent or malformed, it does not have exactly one member (label `ffe`), its list is not exactly the required set, its parameters are not exactly `nonce`, `tag` and `alg`, or a value is wrong. |
 | `duplicate-request-header` | A request header of the allowed set has more than one field line. |
 | `request-header-value` | A request header of the allowed set has a value that rule 5 rejects (a character outside 0x20 to 0x7E, or a comma outside `x-dd-feature-flags-capabilities`). |
 | `component-absent` | `Accept-Signature` lists a request header that the request does not have. |
@@ -205,7 +205,7 @@ repeated lines still accepts when the lines are joined.
 
 `response-signing/v2/manifest.json` has the counts by group. At this revision:
 193 response cases (39 accepted, 154 rejected, 16 with
-`rule_code_informative`, 1 with `platform_dependent`) and 39 signer cases (8 sign, 31 refuse).
+`rule_code_informative`, 1 with `platform_dependent`) and 40 signer cases (8 sign, 32 refuse).
 
 | Group | Accepted | Rejected |
 | --- | --- | --- |

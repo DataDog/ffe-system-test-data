@@ -1227,6 +1227,8 @@ def signing_cases(cases):
          accept_signature(nonce, REQUIRED + [component("dd-application-id", True)]), "an extra allowed component"),
         ("signer-accept-signature-duplicate-component",
          accept_signature(nonce, REQUIRED + [component("dd-client-token", True)]), "a duplicate component"),
+        ("signer-accept-signature-second-label", accept_signature(nonce) + ', sig1=("@status");nonce="' + nonce + '"',
+         "a second member with another label"),
         ("signer-accept-signature-second-ffe-member", accept_signature(nonce) + ", " + accept_signature(nonce),
          "a second `ffe` member"),
         ("signer-accept-signature-without-tag", accept_signature(nonce).replace(f';tag="{TAG}"', ""), "no `tag`"),

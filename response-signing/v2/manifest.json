@@ -3,11 +3,11 @@
   "generator": "response-signing/generate-v2.py",
   "files": {
     "corpus.json": {
-      "sha256": "e8b770c27c153f1c7d95238e721680c4f7f851e0471877908be6e69f93b7e7eb",
+      "sha256": "9b40df9b91600c1fa1051368d40a16d78b0d990eacb22688f53268be7b299603",
       "response_cases": 193,
       "accepted": 39,
       "spec_reading_cases": 0,
-      "signing_cases": 39,
+      "signing_cases": 40,
       "signing_accepted": 8,
       "groups": {
         "components": {
