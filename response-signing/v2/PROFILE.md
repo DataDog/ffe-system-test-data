@@ -98,7 +98,10 @@ the response it received. It never uses a base that the server sends.
 5. **Single values only.** A covered header that has more than one field line, or
    a value with a character outside printable ASCII (0x20 to 0x7E), causes a reject.
    The SDK rejects a comma in a covered request header that it set, except in
-   `x-dd-feature-flags-capabilities`.
+   `x-dd-feature-flags-capabilities`. The SDK also rejects a comma in a covered
+   response header value, except in `x-datadog-feature-flags-signing-chain`. So a
+   stack that joins two field lines into one value fails as `invalid-proof`, not
+   as `invalid-signature`, on every platform.
 6. **Parameters.** `alg` must be `ecdsa-p256-sha256`. `tag` must be
    `datadog.feature-flags.precomputed-assignments.v2`. `nonce` must equal the nonce
    that the SDK sent. `keyid` must equal the SHA-256 of the leaf DER. `created`
