@@ -1,0 +1,6 @@
+.gradle/
+build/
+.build/
+.swiftpm/
+Package.resolved
+.kotlin/
