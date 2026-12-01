@@ -76,7 +76,8 @@
                                 "invalid-certificate", "expired-proof"]},
         "signature_base": {"type": "string"},
         "verified_response_headers": {"type": "object", "additionalProperties": {"type": ["string", "null"]}},
-        "spec_reading": {"type": "string"}
+        "spec_reading": {"type": "string"},
+        "rule_code_informative": {"const": true, "description": "A rejected case with a repeated field line. sdk_reason is normative; rejection_reason is informative (PROFILE.md rule 6)."}
       },
       "required": ["id", "group", "v1_case", "description", "credential", "anchor", "now", "request", "response",
                    "expected_accept", "rejection_reason"]

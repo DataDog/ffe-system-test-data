@@ -68,6 +68,7 @@ SDK_REASON = {
         "request-header-not-covered", "parameter-alg", "parameter-tag", "parameter-nonce", "parameter-keyid",
         "parameter-created", "parameter-expires", "certificate-base64", "certificate-size", "chain-count",
         "chain-encoding", "covered-component-absent", "multiple-field-lines", "header-value-not-ascii",
+        "combined-response-header",
         "response-digest-syntax", "signature-length", "signature-encoding"]},
     "missing-proof": "missing-proof",
     "response-time": "expired-proof",
@@ -467,6 +468,20 @@ def ffe_members(lines, reason):
 
 # ---------------------------------------------------------------- verifier
 
+def has_repeated_lines(headers):
+    names = [name.lower() for name, _ in headers]
+    return len(names) != len(set(names))
+
+
+def joined(headers):
+    """Headers as browser fetch or iOS HTTPURLResponse show them: one value per name, joined with ", "."""
+    result = {}
+    for name, value in headers:
+        key = name.lower()
+        result[key] = result[key] + ", " + value if key in result else value
+    return [[name, value] for name, value in result.items()]
+
+
 def verify(request, response, now, anchor_der):
     """Verify as the SDK does. Return (signature base text, verified response headers)."""
     rheaders, sheaders = request["headers"], response["headers"]
@@ -552,6 +567,10 @@ def verify(request, response, now, anchor_der):
         require(len(found) == 1, "multiple-field-lines")
     for name, found in response_values.items():
         require(printable(found[0]), "header-value-not-ascii")
+    for name, found in response_values.items():
+        # Rule 5 (PROFILE.md bd4ea68): a comma in a covered response value is a
+        # reject, except in the chain header. A joined pair of field lines fails here.
+        require(name == CHAIN or "," not in found[0], "combined-response-header")
     for name, req in covered:
         if name.startswith("@"):
             value = derived_value(name, request, response)
@@ -701,6 +720,20 @@ def main():
             if case.get("sdk_reason") != expected_sdk:
                 fail(cid, f"sdk_reason {case.get('sdk_reason')} does not match the README table "
                           f"({expected_sdk}) for {case.get('rejection_reason')}")
+            # PROFILE.md rule 6: with repeated field lines, sdk_reason is normative.
+            # Verify again as a stack that joins repeated lines with ", " does.
+            repeated = any(has_repeated_lines(message["headers"]) for message in (case["request"], case["response"]))
+            if repeated != bool(case.get("rule_code_informative")):
+                fail(cid, f"rule_code_informative must be {repeated}")
+            if repeated:
+                try:
+                    verify(dict(case["request"], headers=joined(case["request"]["headers"])),
+                           dict(case["response"], headers=joined(case["response"]["headers"])), now, anchor)
+                    fail(cid, "accepted after joining repeated field lines")
+                except Reject as rejection:
+                    if SDK_REASON.get(rejection.reason) != case.get("sdk_reason"):
+                        fail(cid, f"joined field lines give {rejection.reason} "
+                                  f"({SDK_REASON.get(rejection.reason)}), not sdk_reason {case.get('sdk_reason')}")
 
     signing = corpus.get("signing_cases", [])
     must_sign = {}

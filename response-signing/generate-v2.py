@@ -80,7 +80,8 @@ SDK_REASONS = {
     "parameter-expires": "invalid-proof", "certificate-base64": "invalid-proof",
     "certificate-size": "invalid-proof", "chain-count": "invalid-proof", "chain-encoding": "invalid-proof",
     "covered-component-absent": "invalid-proof", "multiple-field-lines": "invalid-proof",
-    "header-value-not-ascii": "invalid-proof", "response-time": "expired-proof",
+    "header-value-not-ascii": "invalid-proof", "combined-response-header": "invalid-proof",
+    "response-time": "expired-proof",
     "response-digest-syntax": "invalid-proof", "response-digest": "invalid-signature",
     "signature-length": "invalid-proof", "signature-encoding": "invalid-proof",
     "signature-mismatch": "invalid-signature",
@@ -316,7 +317,7 @@ def response_case(case_id, group, accept, reason, description, *, v1_case=None, 
                   anchor="root-a.pem", now=NOW, request=None, edge_request=None, created=None, expires=None,
                   response_extra=(), components=None, params=None, input_lines=None, signature_lines=None,
                   high_s=False, digest_body=None, wire=False, mutate=None, leaf_der=None, spec_reading=None,
-                  base_lines=None):
+                  base_lines=None, content_type="application/json"):
     """Build one response that the edge signs, then apply `mutate` after signing.
 
     `request` is the SDK's own copy. `edge_request` is what the edge received when
@@ -330,7 +331,7 @@ def response_case(case_id, group, accept, reason, description, *, v1_case=None, 
     created = now if created is None else created
     expires = min(created + 300, cred.not_after) if expires is None else expires
     leaf = cred.leaf if leaf_der is None else leaf_der
-    headers = [["content-type", "application/json"], ["cache-control", "no-store, no-transform"],
+    headers = [["content-type", content_type], ["cache-control", "no-store, no-transform"],
                *[list(pair) for pair in response_extra],
                [DIGEST, digest_value(RESPONSE_BODY if digest_body is None else digest_body)],
                [CERTIFICATE, encode(leaf)], [SIGNING_CHAIN, ",".join(encode(item) for item in cred.chain)]]
@@ -369,7 +370,19 @@ def response_case(case_id, group, accept, reason, description, *, v1_case=None, 
             for item in covered if item["name"] in ACT_ON and not item["params"]}
     if spec_reading is not None:
         case["spec_reading"] = spec_reading
+    if not accept and repeated_lines(case):
+        # PROFILE.md rule 6: stacks that join repeated lines can report another
+        # rule code. sdk_reason stays normative.
+        case["rule_code_informative"] = True
     return case
+
+
+def repeated_lines(case):
+    for message in (case["request"], case["response"]):
+        names = [key.lower() for key, _ in message["headers"]]
+        if len(names) != len(set(names)):
+            return True
+    return False
 
 
 def accept_signature_nonce(request):
@@ -956,6 +969,14 @@ def digest_cases(cases):
                       request=set_request("accept-signature", accept_signature(
                           nonce_for("accept-signature-partial-list"), partial))(
                           make_request("accept-signature-partial-list"))))
+    short = [item for item in REQUIRED if item["name"] != DIGEST]
+    add(response_case("short-list-without-response-digest", "components", False, "accept-signature",
+                      "The SDK configuration sends an `Accept-Signature` without "
+                      "`x-datadog-feature-flags-content-digest`. The edge covers only that short list. The "
+                      "verifier checks the fixed profile list (rule 1) and rejects.",
+                      request=set_request("accept-signature", accept_signature(
+                          nonce_for("short-list-without-response-digest"), short))(
+                          make_request("short-list-without-response-digest"))))
     add(response_case("request-digest-mismatch", "digests", False, "request-digest",
                       "The SDK's own `Content-Digest` does not match its request body.",
                       request=make_request("request-digest-mismatch", digest_body=REQUEST_BODY + b" ")))
@@ -966,8 +987,12 @@ def digest_cases(cases):
 
 
 def resign_digest(case_id, value, text):
-    """A response whose signed digest header is `value`, so only the digest syntax rule fails."""
-    case = response_case(case_id, "digests", False, "response-digest-syntax", text,
+    """A response whose signed digest header is `value`, so only the digest syntax rule fails.
+
+    A value with a comma fails the rule 5 comma check (step 7) before the digest syntax (step 10).
+    """
+    reason = "combined-response-header" if "," in value else "response-digest-syntax"
+    case = response_case(case_id, "digests", False, reason, text,
                          spec_reading="The digest header has exactly one member, sha-256, of 32 bytes.")
     cred = CREDENTIALS["one-intermediate.json"]
     headers = case["response"]["headers"]
@@ -1045,20 +1070,28 @@ def structured_field_cases(cases):
 def value_cases(cases):
     """Rule 5."""
     add = cases.append
-    joined = ("Rule 5 code. A stack that joins repeated field lines with \", \" sees one value that differs "
-              "from the signed value. It then reports a signature mismatch (invalid-signature), not invalid-proof.")
     add(response_case("multiple-field-lines-content-type", "values", False, "multiple-field-lines",
-                      "The covered response `content-type` has two field lines.", spec_reading=joined,
+                      "The covered response `content-type` has two field lines.",
                       mutate=append_response("content-type", "application/json")))
     selection = make_request("multiple-field-lines-flag-selection-ignored", body=SELECTION_REQUEST_BODY)
     add(response_case("multiple-field-lines-flag-selection-ignored", "values", False, "multiple-field-lines",
                       "The covered `dd-flag-selection-ignored` has two field lines.", request=selection,
-                      spec_reading=joined,
                       response_extra=[[IGNORED, "invalid_tag"]], mutate=append_response(IGNORED, "invalid_tag")))
     add(response_case("multiple-field-lines-request-dd-service", "values", False, "duplicate-request-header",
                       "The SDK request has two `dd-service` field lines.",
                       request=with_headers("multiple-field-lines-request-dd-service",
                                            [["dd-service", "a"], ["dd-service", "b"]])))
+    add(response_case("joined-content-type-field-lines", "values", False, "combined-response-header",
+                      "The covered `content-type` is one value of two field lines joined with \", \", as browser "
+                      "`fetch` and iOS `HTTPURLResponse` show it (rule 5).",
+                      mutate=set_response("content-type", "application/json, application/json")))
+    add(response_case("comma-in-response-content-type", "values", False, "combined-response-header",
+                      "The edge signed a covered `content-type` that contains a comma (rule 5).",
+                      content_type="application/json,text/plain"))
+    add(response_case("comma-in-flag-selection-ignored", "values", False, "combined-response-header",
+                      "The edge signed a covered `dd-flag-selection-ignored` that contains a comma (rule 5).",
+                      request=make_request("comma-in-flag-selection-ignored", body=SELECTION_REQUEST_BODY),
+                      response_extra=[[IGNORED, "invalid_tag,too_many_values"]]))
     add(response_case("non-ascii-response-content-type", "values", False, "header-value-not-ascii",
                       "The covered response `content-type` has a character outside printable ASCII.",
                       mutate=set_response("content-type", "application/json; x=café")))

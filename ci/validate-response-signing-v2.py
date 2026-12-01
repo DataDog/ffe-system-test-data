@@ -92,12 +92,16 @@ def validate(root):
         check_messages(case, label)
         if case["expected_accept"]:
             assert case["rejection_reason"] is None and "sdk_reason" not in case, label
+            assert "rule_code_informative" not in case, label
             base = case["signature_base"]
             assert not base.endswith("\n") and base.split("\n")[-1].startswith(SIGNATURE_PARAMS), label
             assert set(case["verified_response_headers"]) <= {
                 "dd-flag-selection-ignored", "x-datadog-feature-flags-minimum-leaf-not-before"}, label
         else:
             assert case["rejection_reason"] and case.get("sdk_reason"), label
+            repeated = any(len({k.lower() for k, _ in m["headers"]}) != len(m["headers"])
+                           for m in (case["request"], case["response"]))
+            assert repeated == case.get("rule_code_informative", False), label
             assert "signature_base" not in case and "verified_response_headers" not in case, label
     assert groups == expected["groups"], groups
 

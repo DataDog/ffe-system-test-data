@@ -53,6 +53,7 @@ is not final. The text gives the reading. See [Spec readings](#spec-readings).
 | `signature_base` | Accepted cases: the exact signature base |
 | `verified_response_headers` | Accepted cases: the value of each covered act-on header (rule 4) |
 | `spec_reading` | Optional: the reading that the case depends on |
+| `rule_code_informative` | `true` on a rejected case with a repeated field line. `sdk_reason` is normative, and `rejection_reason` is informative (PROFILE.md rule 6). |
 
 `verified_response_headers` has one key for each of `dd-flag-selection-ignored`
 and `x-datadog-feature-flags-minimum-leaf-not-before` that the signature covers.
@@ -137,6 +138,7 @@ The verifier applies the checks in this order. Each rejected case breaks one rul
 | 7 | `covered-component-absent` | `invalid-proof` | A covered component is absent from the SDK's request or from the response. |
 | 7 | `multiple-field-lines` | `invalid-proof` | Rule 5: a covered response header has more than one field line. |
 | 7 | `header-value-not-ascii` | `invalid-proof` | Rule 5: a covered response header value has a character outside 0x20 to 0x7E. |
+| 7 | `combined-response-header` | `invalid-proof` | Rule 5: a covered response header value, other than `x-datadog-feature-flags-signing-chain`, contains a comma. Two field lines that a stack joins with `, ` fail here. |
 | 8 | `response-time` | `expired-proof` | Rule 9 proof time rules. |
 | 9 | v1 chain codes | v1 `sdk_reason` | Rule 8. For example `chain-root`, `chain-link`, `leaf-eku`, `root-eku`, `root-path-length`, `certificate-time`, `certificate-encoding`. |
 | 10 | `response-digest-syntax` | `invalid-proof` | `x-datadog-feature-flags-content-digest` is not one `sha-256` member with a 32-byte byte sequence. |
@@ -167,28 +169,33 @@ questions. Each case that depends on a reading has `spec_reading`.
   labels is ignored (rule 7). A syntax error in any line rejects the response.
 - **Content digest syntax.** The digest headers have exactly one member,
   `sha-256`, with no parameters.
-- **Joined field lines.** PROFILE.md rule 6 says that `sdk_reason` is normative
-  for repeated field lines. A stack that joins two lines of a covered response
-  header with `, ` sees a value that differs from the signed value, so it reports
-  `invalid-signature`, not `invalid-proof`. The two `multiple-field-lines-*`
-  cases mark this. The parent session has a proposed fix.
+
+## Repeated field lines
+
+Browser `fetch` and iOS `HTTPURLResponse` join repeated field lines with `, `
+before the SDK sees them. So a rejected case with a repeated field line has
+`rule_code_informative: true`. Assert its `sdk_reason`. The rule code can differ
+on such a stack. For example, a joined `content-type` fails as
+`combined-response-header`, not as `multiple-field-lines`. The reference verifier
+verifies each of these cases a second time with joined lines, and requires the
+same `sdk_reason`.
 
 ## Counts
 
 `response-signing/v2/manifest.json` has the counts by group. At this revision:
-184 response cases (39 accepted, 145 rejected, 15 with `spec_reading`) and 27
-signer cases (9 sign, 18 refuse).
+188 response cases (39 accepted, 149 rejected, 13 with `spec_reading`, 8 with
+`rule_code_informative`) and 27 signer cases (9 sign, 18 refuse).
 
 | Group | Accepted | Rejected |
 | --- | --- | --- |
 | `ported` | 27 | 55 |
-| `components` | 5 | 22 |
+| `components` | 5 | 23 |
 | `parameters` | 1 | 15 |
 | `labels` | 2 | 8 |
 | `signature-bytes` | 0 | 13 |
 | `digests` | 0 | 10 |
 | `structured-fields` | 2 | 14 |
-| `values` | 2 | 8 |
+| `values` | 2 | 11 |
 
 The v1 certificate-profile cases (for example `leaf-ca-true` and
 `leaf-lifetime-over-limit`) are not ported. They need new keys or new
@@ -207,3 +214,7 @@ python3 ci/validate-response-signing-v2.py
 written from PROFILE.md and RFC 9421 only. It does not import the generator. It
 uses the v1 verifier for the v1 chain and certificate rules (rule 8), because
 those rules do not change.
+
+The comma rule of PROFILE.md commit `bd4ea68` and the joined-line check came
+after the first independent version. The generator author added them to the
+verifier. Each one is a small, separate check that follows the profile text.
