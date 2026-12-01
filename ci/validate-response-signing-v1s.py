@@ -55,6 +55,38 @@ def check_messages(case, label, response_key="response"):
         decode(case["anchor_der_base64"], label)
 
 
+MAX_INTERMEDIATES = 3
+
+
+def check_credential(credential, label):
+    assert credential["version"] == 1, label
+    intermediates = credential["intermediates_der_base64"]
+    assert 1 <= len(intermediates) <= MAX_INTERMEDIATES, label
+    for value in [credential["certificate_der_base64"], credential["private_key_pkcs8_der_base64"], *intermediates]:
+        base64.b64decode(value, validate=True)
+
+
+def validate_chain(root):
+    directory = root / "response-signing/chain"
+    manifest = load(directory / "manifest.json")
+    assert manifest["schema_version"] == 1
+    on_disk = {p.name for p in directory.iterdir()} - {"manifest.json", "README.md"}
+    assert set(manifest["files"]) == on_disk, sorted(on_disk ^ set(manifest["files"]))
+    for name, expected in manifest["files"].items():
+        raw = (directory / name).read_bytes()
+        assert hashlib.sha256(raw).hexdigest() == expected["sha256"], name
+        if name.endswith(".json"):
+            check_credential(json.loads(raw, object_pairs_hook=reject_duplicate_keys), name)
+        elif name.endswith(".pem"):
+            lines = raw.decode().strip().splitlines()
+            assert lines[0] == "-----BEGIN CERTIFICATE-----" and lines[-1] == "-----END CERTIFICATE-----", name
+            base64.b64decode("".join(lines[1:-1]), validate=True)
+        for key in ("anchor", "credential"):
+            if key in expected:
+                assert expected[key] in manifest["files"], (name, expected[key])
+    print(f"chain: {len(manifest['files'])} files validated")
+
+
 def validate(root):
     directory = root / "response-signing/v1s"
     chain = root / "response-signing/chain"
@@ -87,8 +119,12 @@ def validate(root):
         label = case["id"]
         entry = groups.setdefault(case["group"], {"accepted": 0, "rejected": 0})
         entry["accepted" if case["expected_accept"] else "rejected"] += 1
-        assert case["credential"] in chain_files and case["anchor"] in chain_files, label
-        assert ("anchor_der_base64" in case) == (case["anchor"] != corpus["anchor"]), label
+        if case["group"] == "certificates":
+            # Built by response-signing/v1s_certificates.py, with its own root.
+            assert case["credential"] is None and case["anchor"] is None and "anchor_der_base64" in case, label
+        else:
+            assert case["credential"] in chain_files and case["anchor"] in chain_files, label
+            assert ("anchor_der_base64" in case) == (case["anchor"] != corpus["anchor"]), label
         check_messages(case, label)
         if case["expected_accept"]:
             assert case["rejection_reason"] is None and "sdk_reason" not in case, label
@@ -111,7 +147,7 @@ def validate(root):
     assert sum(case["expected_signing"] for case in signers) == expected["signing_accepted"]
     for case in signers:
         label = case["id"]
-        assert set(case["credential_source"]) <= chain_files, label
+        assert set(case["credential_source"]) <= chain_files | {"response-signing/v1s_certificates.py"}, label
         check_messages(case, label, "origin_response")
         assert case["expected_signing"] == ("example_response" in case), label
         assert case["expected_signing"] == (case["refusal_reason"] is None), label
@@ -132,3 +168,4 @@ def validate(root):
 
 if __name__ == "__main__":
     validate(Path(__file__).resolve().parents[1])
+    validate_chain(Path(__file__).resolve().parents[1])

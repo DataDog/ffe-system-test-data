@@ -1,16 +1,17 @@
-# Response signing v1 certificate-chain credentials
+# Response signing certificate-chain credentials
 
-These files test how a client verifier builds and checks a v1 certificate chain.
+These files test how a client verifier builds and checks a certificate chain
+(PROFILE.md rule 8 in `../v1s/`).
 They are test data only. Never trust these keys or certificates outside tests.
 
 Before this folder existed, the iOS, Android and browser SDKs each kept a copy of these
 files. The copies were byte-identical. SDKs now take them from this folder at a pinned
-commit, together with `../v1/`.
+commit, together with `../v1s/`.
 
 `manifest.json` records the SHA-256 of each file and the expected result. Each
-rejected entry also has a `rejection_reason` rule code, the same codes as `../v1/`.
-`ci/validate-response-signing.py` checks the hashes and the credential shape.
-`ci/verify-response-signing-vectors.py` checks each expected result at the fixed
+rejected entry also has a `rejection_reason` rule code, the same codes as `../v1s/`.
+`ci/validate-response-signing-v1s.py` checks the hashes and the credential shape.
+`ci/verify-response-signing-v1s-vectors.py` checks each expected result at the fixed
 time `now` in `manifest.json` (2026-11-19T12:00:00Z).
 
 ## Credentials

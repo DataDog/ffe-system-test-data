@@ -20,19 +20,19 @@ import argparse
 import base64
 import copy
 import hashlib
-import importlib.util
 import json
 from pathlib import Path
+import sys
 from urllib.parse import urlsplit
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import v1s_certificates as pki  # noqa: E402
+from v1s_certificates import (  # noqa: E402
+    CURVE_N, GENERATOR, children, ecdsa_verify, integer, point_multiply, rfc6979_nonce, sequence, timestamp)
 DIRECTORY = HERE / "v1s"
 CHAIN = HERE / "chain"
 
-# The v1 generator holds the P-256 arithmetic, RFC 6979 and the DER helpers.
-_spec = importlib.util.spec_from_file_location("generate_v1", HERE / "generate-v1.py")
-v1 = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(v1)
 
 PREFIX = "x-datadog-feature-flags-"
 DIGEST = PREFIX + "content-digest"
@@ -91,6 +91,10 @@ SDK_REASONS = {
     "chain-root": "invalid-certificate", "chain-link": "invalid-certificate",
     "intermediate-path-length": "invalid-certificate", "leaf-eku": "invalid-certificate",
     "root-eku": "invalid-certificate", "root-path-length": "invalid-certificate",
+    **{code: "invalid-certificate" for code in [
+        "chain-name", "leaf-basic-constraints", "leaf-key-usage", "intermediate-basic-constraints",
+        "intermediate-key-usage", "intermediate-eku", "key-identifier", "validity-containment",
+        "critical-extension", "unsupported-constraint", "leaf-lifetime"]},
 }
 
 # ---------------------------------------------------------------------------
@@ -119,21 +123,35 @@ class Credential:
         self.leaf = base64.b64decode(self.json["certificate_der_base64"])
         self.chain = [base64.b64decode(item) for item in self.json["intermediates_der_base64"]]
         key = base64.b64decode(self.json["private_key_pkcs8_der_base64"])
-        ec_private_key = v1.children(key)[2][2:]
-        self.secret = int.from_bytes(v1.children(ec_private_key)[1][2:], "big")
-        spki = v1.children(v1.children(self.leaf)[0])[6]
-        self.public = v1.children(spki)[1][3:]
-        validity = v1.children(v1.children(self.leaf)[0])[4]
-        self.not_before, self.not_after = (time_value(item) for item in v1.children(validity))
-        x, y = v1.point_multiply(self.secret, v1.GENERATOR)
+        ec_private_key = children(key)[2][2:]
+        self.secret = int.from_bytes(children(ec_private_key)[1][2:], "big")
+        spki = children(children(self.leaf)[0])[6]
+        self.public = children(spki)[1][3:]
+        validity = children(children(self.leaf)[0])[4]
+        self.not_before, self.not_after = (time_value(item) for item in children(validity))
+        x, y = point_multiply(self.secret, GENERATOR)
         assert self.public == b"\x04" + x.to_bytes(32, "big") + y.to_bytes(32, "big"), name
+
+
+class Material:
+    """Built certificates (v1s_certificates.py) in the shape of a Credential."""
+
+    def __init__(self, leaf, chain, key=None):
+        key = key or leaf.key
+        self.leaf, self.chain = leaf.der, [node.der for node in chain]
+        self.secret, self.public = key.secret, key.public
+        self.not_before, self.not_after = leaf.not_before, leaf.not_after
+        self.json = {"version": 1, "generation": "synthetic",
+                     "private_key_pkcs8_der_base64": encode(key.pkcs8()),
+                     "certificate_der_base64": encode(leaf.der),
+                     "intermediates_der_base64": [encode(node.der) for node in chain]}
 
 
 def time_value(tlv):
     text = tlv[2:].decode()
     if tlv[0] == 0x17:
         text = ("19" if int(text[:2]) >= 50 else "20") + text
-    return v1.timestamp(f"{text[:4]}-{text[4:6]}-{text[6:8]}T{text[8:10]}:{text[10:12]}:{text[12:14]}")
+    return timestamp(f"{text[:4]}-{text[4:6]}-{text[6:8]}T{text[8:10]}:{text[10:12]}:{text[12:14]}")
 
 
 CREDENTIALS = {name: Credential(name) for name in [
@@ -149,13 +167,13 @@ def raw_sign(secret, message, high_s=False):
     """ECDSA P-256 SHA-256 as raw r || s (RFC 9421 section 3.3.4)."""
     digest_bytes = sha256(message)
     e = int.from_bytes(digest_bytes, "big")
-    nonce = v1.rfc6979_nonce(secret, digest_bytes)
-    r = v1.point_multiply(nonce, v1.GENERATOR)[0] % v1.CURVE_N
-    s = pow(nonce, -1, v1.CURVE_N) * (e + r * secret) % v1.CURVE_N
-    if s > v1.CURVE_N // 2:
-        s = v1.CURVE_N - s
+    nonce = rfc6979_nonce(secret, digest_bytes)
+    r = point_multiply(nonce, GENERATOR)[0] % CURVE_N
+    s = pow(nonce, -1, CURVE_N) * (e + r * secret) % CURVE_N
+    if s > CURVE_N // 2:
+        s = CURVE_N - s
     if high_s:
-        s = v1.CURVE_N - s
+        s = CURVE_N - s
     return r.to_bytes(32, "big") + s.to_bytes(32, "big")
 
 
@@ -177,7 +195,7 @@ def pad_bits(value):
 
 def raw_verify(public, message, signature):
     r, s = int.from_bytes(signature[:32], "big"), int.from_bytes(signature[32:], "big")
-    return len(signature) == 64 and v1.ecdsa_verify(public, message, v1.sequence(v1.integer(r), v1.integer(s)))
+    return len(signature) == 64 and ecdsa_verify(public, message, sequence(integer(r), integer(s)))
 
 
 # ---------------------------------------------------------------------------
@@ -228,11 +246,15 @@ def inner_list(components, params):
 # ---------------------------------------------------------------------------
 # Requests, responses and the signature base.
 
-REQUEST_BODY = v1.REQUEST_BODY
-SELECTION_REQUEST_BODY = v1.SELECTION_REQUEST_BODY
-RESPONSE_BODY = v1.RESPONSE_BODY
-GZIP_RESPONSE_BODY = v1.GZIP_RESPONSE_BODY
-BASE_URL = v1.BASE_URL
+REQUEST_BODY = b'{"subject":{"id":"synthetic-user","country":"US"},"dd_env":"production"}'
+SELECTION_REQUEST_BODY = (b'{"data":{"type":"precompute-assignments-request","attributes":{'
+                          b'"subject":{"id":"synthetic-user","country":"US"},"dd_env":"production",'
+                          b'"flag_selection":{"tags":["team:payments"],"key_patterns":null}}}}')
+RESPONSE_BODY = (b'{"flags":{"critical-demo":{"variation":"off","value":false}},'
+                 b'"rulesRevision":"synthetic-r1","label":"caf\xc3\xa9"}')
+GZIP_RESPONSE_BODY = ("H4sIAAAAAAACAyXMwQnDMAxG4V3+c3Lo1WN0A9WVEoFqg+UYgvFAnaOLxSXXj8frEKPNETpi0aqRbH3zJ/+hUVGqmhMC"
+                      "sgiWKXYwgpA5j7GgHMb+5KZ+V36muvO8rOUxc6MX2+RI8vtiXPbTAXRsAAAA")
+BASE_URL = "https://flags.example.test:443/precompute/assignments?dd_env=production&marker=a%2Fb"
 
 
 def nonce_for(case_id):
@@ -334,15 +356,16 @@ def response_case(case_id, group, accept, reason, description, *, v1_case=None, 
                   anchor="root-a.pem", now=NOW, request=None, edge_request=None, created=None, expires=None,
                   response_extra=(), components=None, params=None, input_lines=None, signature_lines=None,
                   high_s=False, digest_body=None, wire=False, mutate=None, leaf_der=None, spec_reading=None,
-                  base_lines=None, content_type="application/json"):
+                  base_lines=None, content_type="application/json", material=None, anchor_der=None):
     """Build one response that the edge signs, then apply `mutate` after signing.
 
     `request` is the SDK's own copy. `edge_request` is what the edge received when
     a MITM changed the request in flight. `params` maps the default parameter list
     to the signed list. `input_lines` and `signature_lines` map the canonical
-    header values to the field lines that the response carries.
+    header values to the field lines that the response carries. `material` and
+    `anchor_der` replace the chain/ credential and root with built certificates.
     """
-    cred = CREDENTIALS[credential]
+    cred = material or CREDENTIALS[credential]
     request = request or make_request(case_id)
     edge = edge_request or request
     created = now if created is None else created
@@ -376,7 +399,12 @@ def response_case(case_id, group, accept, reason, description, *, v1_case=None, 
             "expected_accept": accept, "rejection_reason": reason}
     if not accept:
         case["sdk_reason"] = SDK_REASONS[reason]
-    if anchor != "root-a.pem":
+    if material is not None:
+        case["credential"] = None
+    if anchor_der is not None:
+        case["anchor"] = None
+        case["anchor_der_base64"] = encode(anchor_der)
+    elif anchor != "root-a.pem":
         case["anchor_der_base64"] = encode(ROOTS[anchor])
     if mutate is not None:
         mutate(case)
@@ -586,7 +614,7 @@ def ported(cases):
                       v1_case="expired-leaf", now=one.not_after + 10, expires=one.not_after + 310))
     # The intermediate and the root start 2 and 4 seconds before the leaf. Use a time
     # inside both windows, so that only the leaf window fails.
-    chain_start = max(time_value(v1.children(v1.children(v1.children(der)[0])[4])[0])
+    chain_start = max(time_value(children(children(children(der)[0])[4])[0])
                       for der in one.chain + [ROOTS["root-a.pem"]])
     assert chain_start <= one.not_before - 1
     add(response_case("future-leaf", "ported", False, "certificate-time",
@@ -952,15 +980,15 @@ def label_cases(cases):
 def signature_byte_cases(cases):
     """Rule 11 and the ECDSA scalar range."""
     add = cases.append
-    n = v1.CURVE_N
+    n = CURVE_N
     for case_id, transform, reason, text in [
         ("signature-63-bytes", lambda sig: sig[:63], "signature-length", "The signature has 63 bytes."),
         ("signature-65-bytes", lambda sig: sig + b"\x00", "signature-length",
          "The signature has 65 bytes (one trailing byte)."),
         ("signature-72-bytes", lambda sig: sig + b"\x00" * 8, "signature-length", "The signature has 72 bytes."),
         ("signature-empty", lambda sig: b"", "signature-length", "The signature byte sequence is empty."),
-        ("signature-der-in-place-of-raw", lambda sig: v1.sequence(v1.integer(int.from_bytes(sig[:32], "big")),
-                                                                  v1.integer(int.from_bytes(sig[32:], "big"))),
+        ("signature-der-in-place-of-raw", lambda sig: sequence(integer(int.from_bytes(sig[:32], "big")),
+                                                                  integer(int.from_bytes(sig[32:], "big"))),
          "signature-length", "The signature is the DER form of the valid signature."),
         ("signature-r-zero", lambda sig: scalars(0, int.from_bytes(sig[32:], "big")), "signature-encoding", "r is 0."),
         ("signature-s-zero", lambda sig: scalars(int.from_bytes(sig[:32], "big"), 0), "signature-encoding", "s is 0."),
@@ -994,7 +1022,7 @@ def signature_byte_cases(cases):
                            "A valid signature with s greater than n / 2 (the other form of the same signature).",
                            v1_case="valid-high-s-signature", high_s=True)
     raw = base64.b64decode(field_values(high_s["response"]["headers"], "signature")[0][4:-1])
-    assert int.from_bytes(raw[32:], "big") > v1.CURVE_N // 2
+    assert int.from_bytes(raw[32:], "big") > CURVE_N // 2
     add(high_s)
 
 
@@ -1225,22 +1253,25 @@ def signing_cases(cases):
     result = []
 
     def add(case_id, description, credential_names, expected, reason=None, request=None, origin_extra=(),
-            anchor=None, credential=None, source=None):
+            anchor=None, credential=None, source=None, material=None, anchor_der=None, now=NOW):
         names = [credential_names] if isinstance(credential_names, str) else credential_names
-        cred = credential or CREDENTIALS[names[0]].json
+        cred = credential or (material.json if material else CREDENTIALS[names[0]].json)
         request = request or make_request(case_id)
         entry = {"id": case_id, "description": description, "credential": cred,
-                 "credential_source": source or names, "now": NOW, "request": request,
+                 "credential_source": source or names, "now": now, "request": request,
                  "origin_response": {"status": 200, "headers": [["content-type", "application/json"],
                                                                 ["cache-control", "no-store, no-transform"],
                                                                 *[list(pair) for pair in origin_extra]],
                                      "body_base64": encode(RESPONSE_BODY)},
                  "expected_signing": expected, "refusal_reason": reason}
-        if anchor is not None:
+        if anchor_der is not None:
+            entry["anchor_der_base64"] = encode(anchor_der)
+        elif anchor is not None:
             entry["anchor_der_base64"] = encode(ROOTS[anchor])
         if expected:
             example = response_case(case_id, "signing", True, None, "", credential=names[0],
-                                    anchor=anchor or "root-a.pem", request=request, response_extra=origin_extra)
+                                    anchor=anchor or "root-a.pem", request=request, response_extra=origin_extra,
+                                    now=now, material=material, anchor_der=anchor_der)
             entry["example_response"] = example["response"]
         result.append(entry)
 
@@ -1346,6 +1377,14 @@ def signing_cases(cases):
     legacy["intermediate_der_base64"] = one.json["intermediates_der_base64"][0]
     add("signer-legacy-intermediate-field", "The credential has the removed `intermediate_der_base64` field.",
         "one-intermediate.json", False, "credential", credential=legacy)
+    # Rule 8 signer cases with built certificates (v1s_certificates.py).
+    _, certificate_signers = certificate_specs()
+    for item in certificate_signers:
+        material = Material(item["leaf"], item["chain"])
+        material.json["generation"] = item["case_id"]
+        add(item["case_id"], item["text"], "one-intermediate.json", item["expected"],
+            None if item["expected"] else "credential", material=material, anchor_der=item["anchor"].der,
+            now=item["now"], source=["response-signing/v1s_certificates.py"])
     for entry in result:
         assert entry["expected_signing"] == ("example_response" in entry)
         if entry["refusal_reason"] == "accept-signature":
@@ -1355,6 +1394,254 @@ def signing_cases(cases):
         entry["skip_reason"] = skip_reason(entry)
     assert all(case["id"] not in by_id for case in result)
     return result
+
+
+# ---------------------------------------------------------------------------
+# Rule 8 cases with their own certificates (v1s_certificates.py). They port the
+# custom-transcript v1 chain and certificate cases and its five supplements.
+
+PKI_NOW = pki.timestamp("2026-10-27T01:00:00")
+ROOT_NAME = "SYNTHETIC RESPONSE SIGNING V1 TEST ROOT - NOT FOR PRODUCTION"
+PKI_ROOT = pki.make_root("root", ROOT_NAME)
+PKI_INTERMEDIATE = pki.make_ca("intermediate-2026", "Synthetic Intermediate 2026", PKI_ROOT,
+                               "2026-10-01T00:00:00", "2027-10-01T00:00:00", path_length=0)
+PKI_LEAF = pki.make_leaf("leaf-2026", PKI_INTERMEDIATE)
+PKI_UPPER = pki.make_ca("upper-2026", "Synthetic Upper Intermediate 2026", PKI_ROOT,
+                        "2026-09-15T00:00:00", "2028-09-15T00:00:00", path_length=1)
+PKI_LOWER = pki.make_ca("lower-2026", "Synthetic Lower Intermediate 2026", PKI_UPPER,
+                        "2026-10-01T00:00:00", "2027-04-01T00:00:00", path_length=0)
+PKI_LOWER_LEAF = pki.make_leaf("leaf-lower-2026", PKI_LOWER)
+
+
+def certificate_specs():
+    """Return (response specs, signer specs). Each spec is a dict of response_case inputs."""
+    root, intermediate, upper, lower_two = PKI_ROOT, PKI_INTERMEDIATE, PKI_UPPER, PKI_LOWER
+    make_ca, make_leaf, make_root = pki.make_ca, pki.make_leaf, pki.make_root
+    specs, signers = [], []
+
+    def spec(case_id, leaf, chain, accept, reason, text, anchor=root, now=PKI_NOW, **extra):
+        specs.append(dict(case_id=case_id, leaf=leaf, chain=chain, accept=accept, reason=reason, text=text,
+                          anchor=anchor, now=now, **extra))
+
+    def signer(case_id, leaf, chain, expected, text, anchor=root, now=PKI_NOW, key=None):
+        signers.append(dict(case_id=case_id, leaf=leaf, chain=chain, expected=expected, text=text,
+                            anchor=anchor, now=now, key=key))
+
+    # Accepted chains.
+    rotated = make_leaf("leaf-2026-rotated", intermediate, "2026-10-28T00:00:00", "2026-10-31T00:00:00")
+    spec("valid-rotated-leaf", rotated, [intermediate], True, None, "A rotated leaf under the same intermediate.",
+         now=pki.timestamp("2026-10-28T01:00:00"))
+    later = make_ca("intermediate-2032", "Synthetic Intermediate 2032", root,
+                    "2032-08-01T00:00:00", "2033-08-01T00:00:00", path_length=0)
+    later_leaf = make_leaf("leaf-2032", later, "2032-10-27T00:00:00", "2032-10-30T00:00:00")
+    spec("valid-2032-rotated-intermediate-no-history", later_leaf, [later], True, None,
+         "A 2032 intermediate and leaf. The verifier needs no history of earlier intermediates.",
+         now=pki.timestamp("2032-10-27T01:00:00"))
+    top = make_ca("three-top", "Synthetic Three Level Top", root,
+                  "2026-09-15T00:00:00", "2028-09-15T00:00:00", path_length=2)
+    middle = make_ca("three-middle", "Synthetic Three Level Middle", top,
+                     "2026-09-20T00:00:00", "2028-03-20T00:00:00", path_length=1)
+    lower = make_ca("three-lower", "Synthetic Three Level Lower", middle,
+                    "2026-10-01T00:00:00", "2027-04-01T00:00:00", path_length=0)
+    three_leaf = make_leaf("leaf-three", lower)
+    spec("valid-three-intermediates", three_leaf, [lower, middle, top], True, None, "Three intermediates.")
+    signer("signer-three-intermediates", three_leaf, [lower, middle, top], True, "Three intermediates.")
+    leaf = make_leaf("valid-leaf-eku-ffe-and-other-oids", intermediate,
+                     purposes=(pki.CODE_SIGNING_EKU, pki.FFE_EKU, pki.OTHER_PRODUCT_EKU))
+    spec("valid-leaf-eku-ffe-and-other-oids", leaf, [intermediate], True, None,
+         "The leaf EKU has the FFE EKU and other OIDs.")
+    for case_id, purposes, text in [("valid-intermediate-eku-ffe", (pki.FFE_EKU,), "the FFE EKU"),
+                                    ("valid-intermediate-eku-any", (pki.ANY_EKU,), "anyExtendedKeyUsage")]:
+        parent = make_ca(case_id, case_id, root, "2026-10-01T00:00:00", "2027-10-01T00:00:00", purposes=purposes)
+        spec(case_id, make_leaf(case_id + "-leaf", parent), [parent], True, None, f"The intermediate EKU is {text}.")
+    parent = make_ca("intermediate-pathlen-one", "intermediate-pathlen-one", root,
+                     "2026-10-01T00:00:00", "2027-10-01T00:00:00", path_length=1)
+    spec("intermediate-pathlen-one", make_leaf("intermediate-pathlen-one-leaf", parent), [parent], True, None,
+         "The only intermediate has path length 1.")
+    spec("valid-root-pathlen-equals-chain-length", PKI_LOWER_LEAF, [lower_two, upper], True, None,
+         "The root path length is 2, the chain length.",
+         anchor=make_root("root-pathlen-2", ROOT_NAME, root.key, path_length=2))
+    lower_direct = make_ca("lower-2026-direct", "Synthetic Lower Intermediate 2026", root,
+                           "2026-10-01T00:00:00", "2027-04-01T00:00:00", key=lower_two.key)
+    spec("valid-cross-issued-lower-intermediate", PKI_LOWER_LEAF, [lower_direct], True, None,
+         "The same lower key and name, issued directly by the root, is a second valid path.")
+    spec("valid-leaf-lifetime-at-limit",
+         make_leaf("valid-leaf-lifetime-at-limit", intermediate, not_after="2026-11-01T00:05:00"),
+         [intermediate], True, None, "The leaf spans exactly 432300 seconds.")
+
+    # Certificate-profile rejections.
+    spec("direct-leaf-under-root", make_leaf("direct-leaf", root), [intermediate], False, "chain-link",
+         "The root issued the leaf, but the chain names an intermediate.")
+    for case_id, options, reason, text in [
+        ("leaf-ca-true", dict(basic=pki.ca_basic_constraints(0), usage=pki.CA_KEY_USAGE), "leaf-basic-constraints",
+         "The leaf is a CA."),
+        ("leaf-wrong-key-usage", dict(usage=b"\x03\x02\x05\xa0"), "leaf-key-usage",
+         "The leaf key usage is not digitalSignature only."),
+        ("leaf-eku-any-extended-key-usage", dict(purposes=(pki.FFE_EKU, pki.ANY_EKU)), "leaf-eku",
+         "The leaf EKU has anyExtendedKeyUsage."),
+        ("leaf-eku-missing", dict(purposes=None), "leaf-eku", "The leaf has no EKU."),
+        ("leaf-unknown-critical-extension",
+         dict(extra=[pki.extension(pki.oid("1.2.3.4.5.6.7"), b"\x05\x00", True)]), "critical-extension",
+         "The leaf has an unknown critical extension."),
+        ("leaf-issuer-name-mismatch", dict(issuer_name=pki.utf8_name("Different Issuer Name")), "chain-name",
+         "The leaf issuer name is not the intermediate subject."),
+        ("leaf-aki-mismatch", dict(authority=b"\x42" * 20), "key-identifier",
+         "The leaf authority key identifier does not match the intermediate."),
+        ("leaf-outlives-intermediate", dict(not_after="2027-10-01T00:00:01"), "validity-containment",
+         "The leaf ends after the intermediate."),
+        ("leaf-unsupported-name-constraints",
+         dict(extra=[pki.extension(pki.oid("2.5.29.30"),
+                                   bytes.fromhex("3015a0133011820f726573747269637465642e74657374"), True)]),
+         "unsupported-constraint", "The leaf has name constraints."),
+    ]:
+        spec(case_id, make_leaf(case_id, intermediate, **options), [intermediate], False, reason, text)
+    spec("leaf-lifetime-over-limit",
+         make_leaf("leaf-lifetime-over-limit", intermediate, not_after="2026-11-01T00:05:01"),
+         [intermediate], False, "leaf-lifetime", "The leaf spans 432301 seconds.")
+    early = make_leaf("leaf-starts-before-intermediate", intermediate, "2026-09-30T00:00:00", "2026-10-30T00:00:00")
+    spec("leaf-starts-before-intermediate", early, [intermediate], False, "validity-containment",
+         "The leaf starts before the intermediate.")
+    for case_id, options, reason, text in [
+        ("intermediate-ca-false", dict(basic=b"\x30\x00"), "intermediate-basic-constraints",
+         "The intermediate is not a CA."),
+        ("intermediate-pathlen-absent", dict(path_length=None), "intermediate-path-length",
+         "The intermediate has no path length."),
+        ("intermediate-ku-missing-crl-sign", dict(usage=b"\x03\x02\x02\x04"), "intermediate-key-usage",
+         "The intermediate key usage lacks cRLSign."),
+        ("intermediate-wrong-eku", dict(purposes=(pki.CODE_SIGNING_EKU,)), "intermediate-eku",
+         "The intermediate EKU is codeSigning only."),
+    ]:
+        parent = make_ca(case_id, case_id, root, "2026-10-01T00:00:00", "2027-10-01T00:00:00", **options)
+        spec(case_id, make_leaf(case_id + "-leaf", parent), [parent], False, reason, text)
+    short_upper = make_ca("upper-pathlen-zero", "Synthetic Upper Intermediate 2026", root,
+                          "2026-09-15T00:00:00", "2028-09-15T00:00:00", path_length=0, key=upper.key)
+    spec("intermediate-pathlen-too-small-at-index-1", PKI_LOWER_LEAF, [lower_two, short_upper], False,
+         "intermediate-path-length", "The upper intermediate has path length 0 at index 1.")
+    spec("root-pathlen-below-chain-length", PKI_LOWER_LEAF, [lower_two, upper], False, "root-path-length",
+         "The root path length is 1, below the chain length.",
+         anchor=make_root("root-pathlen-1", ROOT_NAME, root.key, path_length=1))
+    # The signature covers the chain [lower, upper]. The response carries the other
+    # valid path, so the chain is valid but the signature base differs.
+    other_chain = encode(lower_direct.der)
+    spec("chain-differs-from-signed-chain", PKI_LOWER_LEAF, [lower_two, upper], False, "signature-mismatch",
+         "The chain header changed after signing to another valid path.",
+         mutate=set_response(SIGNING_CHAIN, other_chain))
+    q1 = make_ca("four-1", "Synthetic Four Level 1", root, "2026-09-15T00:00:00", "2028-09-15T00:00:00",
+                 path_length=3)
+    q2 = make_ca("four-2", "Synthetic Four Level 2", q1, "2026-09-16T00:00:00", "2028-09-14T00:00:00",
+                 path_length=2)
+    q3 = make_ca("four-3", "Synthetic Four Level 3", q2, "2026-09-17T00:00:00", "2028-09-13T00:00:00",
+                 path_length=1)
+    q4 = make_ca("four-4", "Synthetic Four Level 4", q3, "2026-10-01T00:00:00", "2027-04-01T00:00:00")
+    signer("signer-four-intermediates", make_leaf("leaf-four", q4), [q4, q3, q2, q1], False,
+           "Four intermediates.")
+    signer("signer-reversed-chain", PKI_LOWER_LEAF, [upper, lower_two], False, "The chain is in reverse order.")
+
+    # Supplement: isolated certificate rules.
+    small_root = pki.small_root("isolated", "SYNTHETIC ISOLATED ROOT")
+    small_intermediate = pki.small_ca("isolated-intermediate", small_root, "SYNTHETIC ISOLATED INTERMEDIATE")
+    no_ca_flag = pki.small_ca("isolated-intermediate-ca-false", small_root, "SYNTHETIC ISOLATED INTERMEDIATE",
+                              basic=b"\x30\x03\x02\x01\x00")
+    key = pki.Key("isolated-leaf")
+    name = "SYNTHETIC ISOLATED LEAF"
+    padding = pki.extension(pki.oid("1.2.3.4"), pki.octet(b"\x00" * 3840))
+    for case_id, leaf, parent, reason, text in [
+        ("isolated-valid", pki.small_leaf("isolated-valid", key, small_intermediate, name), small_intermediate,
+         None, "The control of the isolated certificate rules."),
+        ("isolated-oversized-certificate",
+         pki.small_leaf("isolated-oversized-certificate", key, small_intermediate, name, extra=[padding]),
+         small_intermediate, "certificate-size", "A noncritical extension pads the leaf past 4096 bytes."),
+        ("isolated-leaf-ca-true",
+         pki.small_leaf("isolated-leaf-ca-true", key, small_intermediate, name, basic=b"\x30\x03\x01\x01\xff"),
+         small_intermediate, "leaf-basic-constraints", "Only the leaf CA flag changes."),
+        ("isolated-intermediate-ca-false", pki.small_leaf("isolated-intermediate-ca-false", key, no_ca_flag, name),
+         no_ca_flag, "intermediate-basic-constraints",
+         "The intermediate omits the CA flag. It keeps CA key usage and path length 0."),
+    ]:
+        assert reason != "certificate-size" or len(leaf.der) > 4096
+        spec(case_id, leaf, [parent], reason is None, reason, text, anchor=small_root, now=pki.SUPPLEMENT_NOW)
+        signer("signer-" + case_id, leaf, [parent], reason is None, text, anchor=small_root,
+               now=pki.SUPPLEMENT_NOW)
+
+    # Supplement: nested DER.
+    nested_root = pki.small_root("nested-der", "SYNTHETIC NESTED DER ROOT")
+    nested_intermediate = pki.small_ca("nested-der-intermediate", nested_root, "SYNTHETIC NESTED DER INTERMEDIATE")
+    key = pki.Key("nested-der-leaf")
+    for case_id, value, accept, text in [
+        ("valid-nested-integer", b"\x30\x03\x02\x01\x01", True, "A canonical INTEGER in an extension."),
+        ("nonminimal-nested-integer", b"\x30\x04\x02\x02\x00\x01", False,
+         "A nonminimal INTEGER in an extension.")]:
+        leaf = pki.small_leaf(case_id, key, nested_intermediate, "SYNTHETIC NESTED DER LEAF",
+                              extra=[pki.extension(pki.oid("1.2.3.4"), value)])
+        spec(case_id, leaf, [nested_intermediate], accept, None if accept else "certificate-encoding", text,
+             anchor=nested_root, now=pki.SUPPLEMENT_NOW)
+        signer("signer-" + case_id, leaf, [nested_intermediate], accept, text, anchor=nested_root,
+               now=pki.SUPPLEMENT_NOW)
+
+    # Supplements: subject DER and extension profile. The root and intermediate use the leaf key.
+    shared = PKI_LEAF.key
+    shared_root = make_root("root", ROOT_NAME, key=shared)
+    shared_intermediate = make_ca("intermediate-2026", "Synthetic Intermediate 2026", shared_root,
+                                  "2026-10-01T00:00:00", "2027-10-01T00:00:00", path_length=0, key=shared)
+    leaf_base = [pki.extension(pki.BASIC_CONSTRAINTS, b"\x30\x00", True),
+                 pki.extension(pki.KEY_USAGE, pki.LEAF_KEY_USAGE, True)]
+    ski = pki.extension(pki.SUBJECT_KEY_ID, pki.octet(shared.identifier))
+    aki = pki.extension(pki.AUTHORITY_KEY_ID, pki.sequence(pki.tlv(0x80, shared_intermediate.key.identifier)))
+    eku = pki.extension(pki.EXTENDED_KEY_USAGE, pki.eku_value([pki.FFE_EKU]))
+    for case_id, value, accept, text in [
+        ("canonical-subject-integer", b"\x01", True, "The leaf subject has a canonical INTEGER attribute."),
+        ("nonminimal-subject-integer", b"\x00\x01", False, "The leaf subject has a nonminimal INTEGER attribute.")]:
+        name = pki.sequence(pki.tlv(0x31, pki.sequence(pki.oid("1.2.3.4"), pki.tlv(0x02, value))))
+        leaf = pki.issue("leaf-2026", shared, name, shared_intermediate.key, shared_intermediate.name,
+                         "2026-10-27T00:00:00", "2026-10-30T00:00:00", leaf_base + [ski, aki, eku])
+        spec(case_id, leaf, [shared_intermediate], accept, None if accept else "certificate-encoding", text,
+             anchor=shared_root)
+        signer("signer-" + case_id, leaf, [shared_intermediate], accept, text, anchor=shared_root)
+    for case_id, ski_value, aki_value, extra, accept, text in [
+        ("extension-profile-valid", ski, aki, [], True, "The control of the extension profile."),
+        ("noncritical-policy-mappings", ski, aki,
+         [pki.extension(pki.oid("2.5.29.33"), bytes.fromhex("300c300a06032a030406032a0305"))], False,
+         "The leaf has noncritical policy mappings."),
+        ("empty-authority-key-identifier", ski, pki.extension(pki.AUTHORITY_KEY_ID, b"\x30\x00"), [], False,
+         "The authority key identifier is empty."),
+        ("empty-authority-key-value", ski, pki.extension(pki.AUTHORITY_KEY_ID, b"\x30\x02\x80\x00"), [], False,
+         "The authority key identifier value is empty."),
+        ("empty-subject-key-identifier", pki.extension(pki.SUBJECT_KEY_ID, b"\x04\x00"), aki, [], False,
+         "The subject key identifier is empty."),
+        ("absent-optional-key-identifiers", None, None, [], True, "The leaf has no SKI and no AKI."),
+    ]:
+        extensions = leaf_base + [item for item in (ski_value, aki_value) if item is not None] + [eku] + extra
+        leaf = pki.issue("leaf-2026", shared, PKI_LEAF.name, shared_intermediate.key, shared_intermediate.name,
+                         "2026-10-27T00:00:00", "2026-10-30T00:00:00", extensions)
+        reason = None if accept else ("unsupported-constraint" if extra else "key-identifier")
+        spec(case_id, leaf, [shared_intermediate], accept, reason, text, anchor=shared_root)
+        signer("signer-" + case_id, leaf, [shared_intermediate], accept, text, anchor=shared_root)
+
+    # Supplement: near expiry, with the corpus PKI.
+    end = PKI_LEAF.not_after
+    for remaining in [301, 299]:
+        spec(f"leaf-expires-in-{remaining}-seconds", PKI_LEAF, [intermediate], True, None,
+             f"The leaf has {remaining} seconds left. The proof expires at min(created + 300, leaf end).",
+             now=end - remaining)
+    for case_id, now, expected, text in [
+        ("signer-leaf-expires-in-301-seconds", end - 301, True, "The leaf has 301 seconds left."),
+        ("signer-leaf-expires-in-300-seconds", end - 300, True, "The leaf has 300 seconds left."),
+        ("signer-leaf-expires-in-299-seconds", end - 299, True,
+         "The leaf has 299 seconds left. The signer clips the proof to the leaf end."),
+        ("signer-leaf-expires-in-1-seconds", end - 1, True, "The leaf has 1 second left."),
+        ("signer-at-leaf-expiry", end, False, "The leaf expires now. The signer must refuse."),
+    ]:
+        signer(case_id, PKI_LEAF, [intermediate], expected, text, now=now)
+    return specs, signers
+
+
+def certificate_cases(cases):
+    specs, _ = certificate_specs()
+    for item in specs:
+        cases.append(response_case(item["case_id"], "certificates", item["accept"], item["reason"], item["text"],
+                                   v1_case=item["case_id"], now=item["now"],
+                                   material=Material(item["leaf"], item["chain"]),
+                                   anchor_der=item["anchor"].der, mutate=item.get("mutate")))
 
 
 def corpus():
@@ -1367,6 +1654,7 @@ def corpus():
     digest_cases(cases)
     structured_field_cases(cases)
     value_cases(cases)
+    certificate_cases(cases)
     for case in cases:
         # PROFILE.md rule 6: stacks that join repeated lines can report another
         # rule code. sdk_reason stays normative. Set after every change to the bytes.

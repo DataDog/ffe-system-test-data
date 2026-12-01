@@ -2,16 +2,19 @@
 
 These files test signers and verifiers of the FFE profile of RFC 9421 in
 [PROFILE.md](PROFILE.md). The public name of this protocol is "v1". Its internal
-name is "v1s". In this repository, "v1" alone means the custom-transcript protocol
-in `../v1/`, which v1s replaces. They are test data for a prototype.
+name is "v1s". "Custom-transcript v1" means the earlier, unreleased protocol that
+v1s replaces. Its corpus is removed. The applicable cases are ported here. They are
+test data for a prototype.
 
 | File | Content |
 | --- | --- |
 | `corpus.json` | Response cases for verifiers, and signer cases for the edge |
 | `manifest.json` | SHA-256 and case counts of `corpus.json` |
 
-`response-signing/generate-v1s.py` writes both files. The credentials and roots
-come from `../chain/`. The generator makes no new keys or certificates.
+`response-signing/generate-v1s.py` writes both files. Most cases use the
+credentials and roots in `../chain/`. The `certificates` group uses certificates
+that `response-signing/v1s_certificates.py` builds from fixed key labels. These
+are the same certificates as in the custom-transcript v1 corpus.
 
 ## Running a verifier
 
@@ -41,11 +44,11 @@ that is not final. See [Spec readings](#spec-readings).
 | Field | Content |
 | --- | --- |
 | `id` | Unique case name. A ported case keeps the custom-transcript v1 name where possible. |
-| `group` | `ported`, `components`, `parameters`, `labels`, `signature-bytes`, `digests`, `structured-fields` or `values` |
+| `group` | `ported`, `components`, `parameters`, `labels`, `signature-bytes`, `digests`, `structured-fields`, `values` or `certificates` |
 | `v1_case` | The custom-transcript v1 case that this case ports, or `null` |
 | `description` | What the case tests |
-| `credential` | The `../chain/` file whose key signed the response (information only) |
-| `anchor` | The `../chain/` root file of the trust anchor (information only) |
+| `credential` | The `../chain/` file whose key signed the response, or `null` for a `certificates` case (information only) |
+| `anchor` | The `../chain/` root file of the trust anchor, or `null` for a `certificates` case (information only). A `certificates` case always has `anchor_der_base64`. |
 | `now` | Unix time in seconds |
 | `request` | `method`, `url`, `headers` (list of `[name, value]`), `body_base64` |
 | `response` | `status`, `headers`, `body_base64`, optional `wire_body_base64` |
@@ -71,14 +74,14 @@ response to the reference verifier.
 | --- | --- |
 | `id`, `description` | Case name and text |
 | `credential` | Credential object, the same shape as the `../chain/` JSON files |
-| `credential_source` | The `../chain/` file or files that the credential came from |
+| `credential_source` | The `../chain/` file or files that the credential came from, or `response-signing/v1s_certificates.py` |
 | `anchor_der_base64` | Optional root override, as for response cases |
 | `now`, `request` | As for response cases. `request` is what the edge received. |
 | `origin_response` | `status`, `headers` (the headers before signing) and `body_base64` |
 | `expected_signing` | `true` when the signer must sign, `false` when it must refuse |
 | `refusal_reason` | Rule code when `expected_signing` is `false` |
 | `example_response` | When `expected_signing` is `true`: one signed response that the reference verifier accepts |
-| `no_v1s_intent` | On an `accept-signature` refusal: `true` when `Accept-Signature` cannot be parsed as RFC 8941 or has no `ffe` member with the v1s `tag`. The request then shows no v1s intent, and the custom-transcript v1 rules apply. `false` for a v1s `invalid_request`. |
+| `no_v1s_intent` | On an `accept-signature` refusal: `true` when `Accept-Signature` cannot be parsed as RFC 8941 or has no `ffe` member with the v1s `tag`. The request then shows no v1s intent. The edge returns the response unsigned, with no skip header. `false` for a v1s `invalid_request`. |
 | `skip_reason` | The value of `x-datadog-feature-flags-signing-skipped` that the edge sends on a refusal (PROFILE.md "Skip reason"). `null` when the signer signs, or when `no_v1s_intent` is `true` (no skip header). |
 
 A signer does not need to reproduce `example_response`. ECDSA signatures differ,
@@ -117,7 +120,7 @@ The signer refuses, and the response has no `ffe` signature, when:
 | `duplicate-request-header` | A request header of the allowed set has more than one field line. |
 | `request-header-value` | A request header of the allowed set has a value that rule 5 rejects (a character outside 0x20 to 0x7E, or a comma outside `x-dd-feature-flags-capabilities`). |
 | `component-absent` | `Accept-Signature` lists a request header that the request does not have. |
-| `credential` | The credential has the wrong shape, or the chain fails the v1 chain rules at `now`. |
+| `credential` | The credential has the wrong shape, or the chain fails the PROFILE.md "Chain and certificate rules" at `now`. |
 | `key-mismatch` | The private key does not match the leaf. |
 
 When a request breaks more than one rule, any refusal code is valid. Each signer
@@ -156,14 +159,15 @@ The verifier applies the checks in this order. Each rejected case breaks one rul
 | 5 | `parameter-alg`, `parameter-tag`, `parameter-nonce`, `parameter-keyid`, `parameter-created`, `parameter-expires` | `invalid-proof` | Rule 6: the parameter is absent, has the wrong type, or has the wrong value. `keyid` is 64 lowercase hex digits. `created` and `expires` are integers of 0 or more. |
 | 5 | `parameter-unknown` | `invalid-proof` | Rule 6: a signature parameter other than these six. |
 | 6 | `certificate-base64`, `certificate-size` | `invalid-proof` | The leaf header is not canonical standard base64, or is too large. |
-| 6 | `chain-count`, `chain-encoding` | `invalid-proof` | The v1 chain header rules. |
+| 6 | `chain-count`, `chain-encoding` | `invalid-proof` | The chain header has 1 to 3 entries, each canonical base64 without spaces. |
 | 6 | `parameter-keyid` | `invalid-proof` | `keyid` is not the SHA-256 of the leaf DER. |
 | 7 | `covered-component-absent` | `invalid-proof` | A covered component is absent from the SDK's request or from the response. |
 | 7 | `multiple-field-lines` | `invalid-proof` | Rule 5: a covered response header has more than one field line. |
 | 7 | `header-value-not-ascii` | `invalid-proof` | Rule 5: a covered response header value has a character outside 0x20 to 0x7E. |
 | 7 | `combined-response-header` | `invalid-proof` | Rule 5: a covered response header value, other than `x-datadog-feature-flags-signing-chain`, contains a comma. Two field lines that a stack joins with `, ` fail here. |
 | 8 | `response-time` | `expired-proof` | Rule 9 proof time rules. |
-| 9 | v1 chain codes | v1 `sdk_reason` | Rule 8. For example `chain-root`, `chain-link`, `leaf-eku`, `root-eku`, `root-path-length`, `certificate-time`, `certificate-encoding`. |
+| 9 | `chain-root`, `chain-link`, `chain-name`, `key-identifier`, `validity-containment`, `certificate-encoding`, `critical-extension`, `unsupported-constraint`, `leaf-basic-constraints`, `leaf-key-usage`, `leaf-eku`, `leaf-lifetime`, `intermediate-basic-constraints`, `intermediate-path-length`, `intermediate-key-usage`, `intermediate-eku`, `root-eku`, `root-path-length` | `invalid-certificate` | Rule 8: PROFILE.md "Chain and certificate rules". |
+| 9 | `certificate-time` | `expired-proof` | Rule 9: a certificate window does not contain `now`, `created` or `expires`. |
 | 10 | `response-digest-syntax` | `invalid-proof` | `x-datadog-feature-flags-content-digest` is not one `sha-256` member without parameters, with a 32-byte byte sequence in canonical base64 with padding. |
 | 10 | `response-digest` | `invalid-signature` | The digest does not match the SHA-256 of `body_base64`. |
 | 11 | `signature-length` | `invalid-proof` | Rule 11: the signature is not 64 bytes. |
@@ -225,8 +229,8 @@ repeated lines still accepts when the lines are joined.
 ## Counts
 
 `response-signing/v1s/manifest.json` has the counts by group. At this revision:
-200 response cases (39 accepted, 161 rejected, 16 with
-`rule_code_informative`, 1 with `platform_dependent`) and 43 signer cases (8 sign, 35 refuse).
+245 response cases (56 accepted, 189 rejected, 16 with
+`rule_code_informative`, 1 with `platform_dependent`) and 65 signer cases (18 sign, 47 refuse).
 
 | Group | Accepted | Rejected |
 | --- | --- | --- |
@@ -238,12 +242,30 @@ repeated lines still accepts when the lines are joined.
 | `digests` | 0 | 13 |
 | `structured-fields` | 2 | 14 |
 | `values` | 2 | 12 |
+| `certificates` | 17 | 28 |
 
-The v1 certificate-profile cases (for example `leaf-ca-true` and
-`leaf-lifetime-over-limit`) are not ported. They need new keys or new
-certificates, and rule 8 does not change the v1 rules. The custom-transcript v1
-corpus tests them. Rule 10 (client state) and the stale-age rule have no cases,
-as in v1.
+Rule 10 (client state) and the stale-age rule have no cases.
+
+## Ported custom-transcript v1 cases
+
+`v1_case` names the custom-transcript v1 case that a case ports. The
+`certificates` group ports the rule 8 chain and certificate cases and the five
+supplements (isolated certificate rules, subject DER, extension profile, nested
+DER and near expiry). Its response cases keep the v1 names. Its signer cases add
+the prefix `signer-`.
+
+These custom-transcript v1 cases are not ported:
+
+| v1 cases | Reason |
+| --- | --- |
+| `legacy-v1-transcript-tail`, `previous-v1-header-layout` | They test the binary transcript layout. v1s has no transcript. |
+| `chain-v2-prototype-domain`, `unsupported-prototype-version-3` | They test the transcript domain and the version header. `tag-v2` and `tag-v3` test the v1s tag. |
+| `noncanonical-issued-at` | v1s `created` is an RFC 8941 Integer. The `parameter-created-*` cases test it. |
+| `signature-trailing-der` | v1s signatures are raw `r \|\| s`, not DER. The `signature-bytes` group tests the length and the scalars. |
+| `changed-semantic-header` | It tests a transcript slot. In v1s, `request-header-not-covered` and the `changed-*` cases test a changed bound header. |
+| Every `signed-headers-*`, `response-headers-*` and `*-signed-*-headers` case, `signed-header-absent`, `unlisted-bound-header`, `duplicate-listed-response-header`, `valid-signed-headers-at-limits`, `valid-response-list-content-type-only`, `valid-response-list-extra-names`, `valid-unlisted-response-header-not-verified`, and the signer cases `signer-listed-header-absent`, `signer-unlisted-bound-header`, `signer-signed-headers-unsorted` | They test the signed header list headers. v1s replaces these lists with the covered component list. The `components` group and rules 1 to 4 test it. |
+| `valid-top-level-flag-selection-not-selection` | It tests how the edge reads a flag selection from the body. A v1s SDK acts on `dd-flag-selection-ignored` only when it is covered (rule 4). It does not read the request body. |
+| The near-expiry signer case `proof-outlives-leaf-by-one-second` | It signs at the same time as `signer-leaf-expires-in-299-seconds`, so it adds no test. |
 
 ## Validation
 
@@ -255,8 +277,10 @@ python3 ci/validate-response-signing-v1s.py
 
 `ci/verify-response-signing-v1s-vectors.py` is an independent verifier. It was
 written from PROFILE.md and RFC 9421 only. It does not import the generator. It
-uses the custom-transcript v1 verifier for the chain and certificate rules
-(rule 8), because those rules do not change.
+uses `ci/response_signing_certificates.py` for the chain and certificate rules
+(rule 8). That module came from the custom-transcript v1 verifier. It also checks
+each expected result in `../chain/manifest.json`. The validator also checks the
+`../chain/` hashes and credential shapes.
 
 The rules of PROFILE.md commits `bd4ea68`, `537cd48`, `3d518bc` and `1238228`,
 the red-team rules (low-s, canonical base64, skip reason), and the joined-line

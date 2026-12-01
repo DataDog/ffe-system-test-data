@@ -4,8 +4,9 @@
 Sources: response-signing/v1s/PROFILE.md, response-signing/v1s/README.md,
 RFC 9421 and RFC 8941. This script does not import or read the generator.
 It has its own strict RFC 8941 parser and serializer, its own signature base
-builder and its own verifier and signer rules. It imports the v1 verifier only
-for the unchanged v1 chain and certificate rules (profile rule 8).
+builder and its own verifier and signer rules. It imports
+ci/response_signing_certificates.py only for the unchanged chain and certificate
+rules (profile rule 8).
 
 Usage:
     python3 ci/verify-response-signing-v1s-vectors.py [--corpus FILE] [--signer-output FILE]
@@ -25,10 +26,10 @@ ROOT = Path(__file__).resolve().parents[1]
 CORPUS = ROOT / "response-signing/v1s/corpus.json"
 CHAIN_MANIFEST = ROOT / "response-signing/chain/manifest.json"
 
-_spec = importlib.util.spec_from_file_location("v1verifier", ROOT / "ci/verify-response-signing-vectors.py")
-v1 = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(v1)
-Reject = v1.Reject
+_spec = importlib.util.spec_from_file_location("certificates", ROOT / "ci/response_signing_certificates.py")
+certs = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(certs)
+Reject = certs.Reject
 
 LABEL = "ffe"
 TAG = "datadog.feature-flags.precomputed-assignments.v1"
@@ -565,12 +566,12 @@ def verify(request, response, now, anchor_der):
     require(set(params) <= {"alg", "tag", "nonce", "keyid", "created", "expires"}, "parameter-unknown")
 
     # Step 6: certificate and chain headers.
-    leaf_der = v1.canonical_base64(proof_lines[CERTIFICATE][0], "certificate-base64", "certificate-size")
+    leaf_der = certs.canonical_base64(proof_lines[CERTIFICATE][0], "certificate-base64", "certificate-size")
     entries = proof_lines[CHAIN][0].split(",")
     require(1 <= len(entries) <= 3, "chain-count")
     # SPEC: "the v1 chain header rules" are read as the v1 code: each entry is
     # canonical base64 without spaces, and an oversized entry is `certificate-size`.
-    chain = [v1.canonical_base64(entry, "chain-encoding") for entry in entries]
+    chain = [certs.canonical_base64(entry, "chain-encoding") for entry in entries]
     require(keyid == hashlib.sha256(leaf_der).hexdigest(), "parameter-keyid")
 
     # Step 7: component values.
@@ -605,7 +606,7 @@ def verify(request, response, now, anchor_der):
             "response-time")
 
     # Step 9: v1 chain rules (rule 8).
-    leaf = v1.validate_chain(anchor_der, chain, leaf_der, now, created, expires)
+    leaf = certs.validate_chain(anchor_der, chain, leaf_der, now, created, expires)
 
     # Step 10: response body digest.
     digest = parse_digest(proof_lines[RESPONSE_DIGEST][0], "response-digest-syntax")
@@ -618,7 +619,7 @@ def verify(request, response, now, anchor_der):
     require(1 <= r < P256_N and 1 <= s < P256_N, "signature-encoding")
     # Rule 11 (red-team F5): low-s only.
     require(s <= P256_N // 2, "signature-high-s")
-    require(v1.verify_signature(leaf["spki"], base.encode("ascii"), ecdsa_der(r, s)), "signature-mismatch")
+    require(certs.verify_signature(leaf["spki"], base.encode("ascii"), ecdsa_der(r, s)), "signature-mismatch")
 
     # Rule 4: act only on covered act-on headers.
     verified = {name: response_values[name][0] for name in ACT_ON if name in response_values}
@@ -667,16 +668,16 @@ def signer_decision(case, anchor_der):
         intermediates = credential["intermediates_der_base64"]
         require(isinstance(intermediates, list) and 1 <= len(intermediates) <= 3, "credential")
         try:
-            chain = [v1.canonical_base64(item, "credential") for item in intermediates]
-            leaf_der = v1.canonical_base64(credential["certificate_der_base64"], "credential")
+            chain = [certs.canonical_base64(item, "credential") for item in intermediates]
+            leaf_der = certs.canonical_base64(credential["certificate_der_base64"], "credential")
             key = base64.b64decode(credential["private_key_pkcs8_der_base64"], validate=True)
-            leaf = v1.parse_certificate(leaf_der)
+            leaf = certs.parse_certificate(leaf_der)
             expires = min(now + 300, leaf["not_after"])
             require(now < expires, "credential")
-            leaf = v1.validate_chain(anchor_der, chain, leaf_der, now, now, expires)
+            leaf = certs.validate_chain(anchor_der, chain, leaf_der, now, now, expires)
         except (Reject, ValueError, TypeError):
             raise Reject("credential")
-        require(v1.public_from_private(key) == leaf["spki"], "key-mismatch")
+        require(certs.public_from_private(key) == leaf["spki"], "key-mismatch")
     except Reject as rejection:
         return rejection.reason
     return None
@@ -858,12 +859,14 @@ def main():
                 if skipped != ([expected] if expected else []):
                     fail(label, f"{SKIPPED} is {skipped}, expected {expected}")
 
+    chain_problems, chain_count = certs.chain_failures(CHAIN_MANIFEST.parent)
+    failures += chain_problems
     for line in failures:
         print(line)
     group_text = ", ".join(f"{name} {count}" for name, count in sorted(groups.items()))
     extra = f", {signer_checked} signer outputs" if args.signer_output else ""
     print(f"v1s independent verifier: {sum(groups.values())} response cases ({group_text}), "
-          f"{len(signing)} signer cases{extra}, {len(failures)} failures")
+          f"{len(signing)} signer cases{extra}, {chain_count} chain cases, {len(failures)} failures")
     return 1 if failures else 0
 
 

@@ -6,17 +6,16 @@ Status: draft for a prototype.
 
 - This profile is the only response-signing protocol. Its public name is **v1**.
 - Its internal name is **v1s**. This repository uses "v1s" for this profile, and
-  "custom-transcript v1" for the earlier protocol in `../v1/` that it replaces.
+  "custom-transcript v1" for the earlier, unreleased protocol that it replaces.
 - The `tag` is `datadog.feature-flags.precomputed-assignments.v1`. The label is `ffe`.
-- The custom-transcript v1 is retired. Its corpus stays in `../v1/` until its
-  removal is confirmed. No new client uses it.
+- The custom-transcript v1 is retired, and its corpus is removed. Its chain,
+  certificate and time rules continue in v1s. See "Chain and certificate rules".
 
 v1s carries the custom-transcript v1 security properties in the standard format of
 [RFC 9421 HTTP Message Signatures](https://www.rfc-editor.org/rfc/rfc9421).
 The edge signs each assignment response. The signature also covers the request
 that the SDK sent. The X.509 chain rules, the time rules and the client state
-(high-water mark and leaf floor) do not change from the custom-transcript v1. In
-this file, "the v1 rules" means those custom-transcript v1 rules.
+(high-water mark and leaf floor) do not change from the custom-transcript v1.
 
 ## What changes from the custom-transcript v1
 
@@ -162,13 +161,14 @@ the response it received. It never uses a base that the server sends.
    member causes a reject, in the same field line or in another one. RFC 8941
    keeps the last value of a duplicate key, so the SDK must use a parser that
    reports duplicate dictionary keys and duplicate parameter keys.
-8. **Chain.** The v1 chain rules apply to the leaf and the intermediates, under the
-   pinned root. They do not change.
-9. **Time.** The v1 time rules apply, with `issued_at = created` and
-   `expires_at = expires`: `created <= now + 30`, `now < expires`,
-   `created < expires`, `expires - created <= 300`, and the certificate windows.
-10. **Client state.** The v1 `issued-at` high-water mark and the leaf floor apply,
-    with `created` in place of `issued-at`. The stale-age rule below also applies.
+8. **Chain.** The rules in "Chain and certificate rules" apply to the leaf and
+   the intermediates, under the pinned root.
+9. **Time.** `created <= now + 30`, `now < expires`, `created < expires`,
+   `expires - created <= 300`, and the certificate windows in "Chain and
+   certificate rules".
+10. **Client state.** The SDK keeps a high-water mark of `created` and the leaf
+    floor (`x-datadog-feature-flags-minimum-leaf-not-before`), as the
+    custom-transcript v1 did with `issued-at`. The stale-age rule below also applies.
 11. **Signature.** Verify `ecdsa-p256-sha256` over the signature base with the leaf
     key. A signature that is not 64 bytes causes a reject. The signature must be
     low-s: `s <= n / 2`, where `n` is the P-256 group order. A high-s signature
@@ -190,6 +190,50 @@ This rule applies to an SDK in `required` mode.
   default values as soon as the proof expires.
 - A response that fails verification never resets the stale age. Only a new
   verified response does.
+
+## Chain and certificate rules
+
+These rules came from the custom-transcript v1 and do not change. The rule codes
+are in `README.md`.
+
+- `x-datadog-feature-flags-signing-chain` holds 1 to 3 intermediate certificates.
+  Each entry is canonical standard base64 DER of at most 4096 bytes. A `,` without
+  spaces separates the entries. Index 0 issued the leaf. Index `i + 1` issued
+  index `i`. The pinned root issued the last entry.
+- `x-datadog-feature-flags-signing-certificate` is the leaf, canonical standard
+  base64 DER of at most 4096 bytes.
+- Each issuer signature in the chain verifies with the key of the next
+  certificate. Each issuer name equals the subject of the next certificate.
+- When both are present, the authority key identifier of a certificate equals the
+  subject key identifier of its issuer. A present SKI or AKI is not empty.
+- Each certificate lies inside the validity of its issuer.
+- DER is strict. A nonminimal encoding, for example of an INTEGER, causes a reject.
+- A certificate has each extension at most once. Name constraints, policy
+  mappings, policy constraints and inhibitAnyPolicy cause a reject, also when
+  they are noncritical. An unknown critical extension causes a reject.
+- **Leaf:** critical basicConstraints with cA FALSE and no path length. Critical
+  keyUsage with digitalSignature only. The extended key usage (EKU) contains the
+  FFE assignment-signing EKU and does not contain anyExtendedKeyUsage
+  (`2.5.29.37.0`). Other EKU OIDs are allowed. `not_after - not_before <= 432300`
+  (120 hours and 5 minutes).
+- **Intermediate `i`:** critical basicConstraints with cA TRUE and a path length of
+  at least `i`. Critical keyUsage with keyCertSign and cRLSign. The EKU is absent,
+  or contains the FFE EKU or anyExtendedKeyUsage.
+- **Pinned root:** if it has an EKU, the EKU contains the FFE EKU or
+  anyExtendedKeyUsage. If it has a path length, the path length is at least the
+  number of intermediates.
+- **Time:** for the leaf, each intermediate and the pinned root:
+  `not_before <= now < not_after`, `not_before <= created` and
+  `expires <= not_after`.
+- The signer credential has `intermediates_der_base64`, an array of 1 to 3
+  strings. Index 0 issued the leaf. A credential with the removed
+  `intermediate_der_base64` field fails to parse, and the signer does not sign.
+
+The FFE EKU in the fixtures is the placeholder `1.3.6.1.4.1.99999.1.1`. This arc
+does not belong to Datadog. Datadog must assign the production OID before release.
+Then change `FFE_EKU` in `response-signing/v1s_certificates.py` and
+`ci/response_signing_certificates.py`, and regenerate the `chain/` credentials and
+the corpus.
 
 ## Signer rules
 
@@ -249,7 +293,7 @@ The base follows RFC 9421 section 2.5. Example for a POST with no query:
 ```
 
 - `@authority` is lowercase. An IPv6 host is in brackets. A port is present only
-  when it is not the default for the scheme. This is the v1 rule.
+  when it is not the default for the scheme. This is the custom-transcript v1 rule.
 - `@path` keeps the request escaping. `@query` is `?` plus the raw query, and `?`
   alone when the query is empty or absent (RFC 9421 section 2.2.7). This differs
   from the custom-transcript v1, which signs `lp("")` when the URL has no `?`.

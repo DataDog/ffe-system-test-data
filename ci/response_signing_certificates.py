@@ -1,14 +1,10 @@
-#!/usr/bin/env python3
-"""Check every response-signing v1 expectation with an independent verifier.
+"""X.509 chain and certificate rules of FFE response signing (PROFILE.md rule 8).
 
-This script does not import the fixture generator or any SDK, signer or edge code.
-It has its own strict DER reader, certificate profile, chain rules, time rules and
-transcript builder. The OpenSSL command line tool verifies each ECDSA signature
-and derives public keys from private keys.
-
-For each response case it asserts `expected_accept` and the `rejection_reason`
-code, and compares the transcript of accepted cases. For each signer case it
-asserts `expected_signing`.
+The custom-transcript v1 verifier had these rules. v1s keeps them unchanged, so
+the independent v1s verifier imports this module. It does not import the
+generator. It has its own strict DER reader, certificate profile and chain rules.
+The OpenSSL command line tool verifies each ECDSA signature and derives public
+keys from private keys.
 """
 import base64
 import calendar
@@ -19,16 +15,8 @@ from pathlib import Path
 import re
 import struct
 import subprocess
-import sys
 import tempfile
-from urllib.parse import urlsplit
 
-ROOT = Path(__file__).resolve().parents[1]
-DIRECTORY = ROOT / "response-signing/v1"
-PROOF = "x-datadog-feature-flags-"
-DOMAIN = b"datadog.feature-flags.precomputed-assignments.v1\0"
-OTHER_DOMAINS = [b"datadog.feature-flags.precomputed-assignments.v2\0",
-                 b"datadog.feature-flags.precomputed-assignments.v3\0"]
 FFE_EKU = "1.3.6.1.4.1.99999.1.1"  # Placeholder OID; Datadog assigns the real one.
 ANY_EKU = "2.5.29.37.0"
 MAX_CERTIFICATE = 4096
@@ -38,21 +26,6 @@ MAX_SAFE_INTEGER = 2 ** 53 - 1
 MAX_LEAF_LIFETIME = 432300
 FORBIDDEN_EXTENSIONS = {"2.5.29.30", "2.5.29.33", "2.5.29.36", "2.5.29.54"}
 KNOWN_EXTENSIONS = {"2.5.29.19", "2.5.29.15", "2.5.29.37", "2.5.29.14", "2.5.29.35"}
-# The previous fixed request slots. Only the transcript-layout diagnosis uses them.
-FIXED_HEADERS = ["content-type", "dd-application-id", "x-rkyv", "x-use-cache",
-                 "x-dd-feature-flags-capabilities"]
-# Request headers of the edge `bound` class. Each must be listed when present.
-# Staging headers such as x-use-cache are bound only when they are listed.
-BOUND_HEADERS = ["content-type", "dd-application-id", "x-dd-feature-flags-capabilities", "x-rkyv"]
-CAPABILITIES = "x-dd-feature-flags-capabilities"
-SIGNED_HEADERS = PROOF + "signed-headers"
-SIGNED_RESPONSE_HEADERS = PROOF + "signed-response-headers"
-PROOF_NAMES = ["signature-version", "signing-certificate", "signing-chain", "certificate-id",
-               "issued-at", "expires-at", "signed-response-headers", "signature"]
-# Lowercase HTTP token characters (RFC 9110 tchar without uppercase letters).
-LIST_NAME = re.compile(r"[0-9a-z!#$%&'*+.^_`|~-]+")
-MAX_NAMES = 32
-MAX_NAME_BYTES = 64
 
 
 class Reject(Exception):
@@ -347,211 +320,6 @@ def validate_chain(anchor_der, intermediate_ders, leaf_der, now, issued_at, expi
 
 # ---------------------------------------------------------------- transcript
 
-def values(headers, name):
-    return [value for key, value in headers if key.lower() == name]
-
-
-def lp(data):
-    return struct.pack(">I", len(data)) + data
-
-
-def name_list(value, code):
-    """Parse one signed list value. `code` is the rule-code prefix."""
-    entries = value.split(",")
-    require(len(entries) <= MAX_NAMES, code + "-limit")
-    for entry in entries:
-        require(LIST_NAME.fullmatch(entry), code + "-syntax")
-        require(len(entry.encode()) <= MAX_NAME_BYTES, code + "-limit")
-    require(len(set(entries)) == len(entries), code + "-duplicate")
-    require(entries == sorted(entries), code + "-order")
-    return entries
-
-
-def listed(headers, list_header):
-    found = values(headers, list_header)
-    return found[0].split(",") if found else []
-
-
-def name_values(names, headers):
-    parts = [bytes([len(names)])]
-    for name in names:
-        found = values(headers, name)
-        parts.append(lp(name.encode()) + (b"\x01" + lp(found[0].encode()) if found else b"\x00" + lp(b"")))
-    return b"".join(parts)
-
-
-def has_selection(request):
-    # The edge reads only the JSON:API path data.attributes.flag_selection.
-    try:
-        body = json.loads(base64.b64decode(request["body_base64"]))
-    except ValueError:
-        return False
-    for key in ("data", "attributes"):
-        body = body.get(key) if isinstance(body, dict) else None
-    return isinstance(body, dict) and body.get("flag_selection") is not None
-
-
-def binding(request, domain, fixed=False):
-    url = urlsplit(request["url"])
-    host = url.hostname.lower()
-    authority = "[" + host + "]" if ":" in host else host
-    if url.port is not None and url.port != {"https": 443, "http": 80}[url.scheme]:
-        authority = f"{authority}:{url.port}"
-    headers = request["headers"]
-    parts = [domain, lp(request["method"].encode()), lp(url.scheme.encode()), lp(authority.encode()),
-             lp(url.path.encode()), lp((("?" + url.query) if "?" in request["url"] else "").encode()),
-             lp(bytes.fromhex(values(headers, PROOF + "request-nonce")[0])),
-             hashlib.sha256(base64.b64decode(request["body_base64"])).digest(),
-             hashlib.sha256(values(headers, "dd-client-token")[0].encode()).digest()]
-    if fixed:
-        for name in FIXED_HEADERS:
-            found = values(headers, name)
-            parts.append(b"\x01" + lp(found[0].encode()) if found else b"\x00")
-    else:
-        parts.append(name_values(listed(headers, SIGNED_HEADERS), headers))
-    found = values(headers, "authorization")
-    parts.append(b"\x01" + hashlib.sha256(found[0].encode()).digest() if found else b"\x00")
-    return b"".join(parts)
-
-
-def response_tail(body, issued_at, expires_at, leaf, intermediates, response_headers=None, legacy=False):
-    """Response fields. Without `response_headers` the tail ends at the chain (previous layouts)."""
-    tail = struct.pack(">H", 200) + struct.pack(">Q", issued_at) + struct.pack(">Q", expires_at)
-    tail += struct.pack(">Q", len(body)) + hashlib.sha256(body).digest() + hashlib.sha256(leaf).digest()
-    if legacy:
-        return tail + hashlib.sha256(intermediates[0]).digest()
-    tail += bytes([len(intermediates)]) + b"".join(hashlib.sha256(item).digest() for item in intermediates)
-    if response_headers is None:
-        return tail
-    return tail + name_values(listed(response_headers, SIGNED_RESPONSE_HEADERS), response_headers)
-
-
-# ---------------------------------------------------------------- verifier
-
-def check_request(request, signer=False):
-    """The SDK checks its own request. With `signer`, apply only the edge rules:
-    the edge signs presence 0 for a listed header that it did not receive."""
-    url = urlsplit(request["url"])
-    headers = request["headers"]
-    require(request["method"] == "POST" and url.scheme == "https" and url.hostname, "request")
-    require(url.username is None and url.password is None and not url.fragment, "request")
-    require(values(headers, PROOF + "signature-version") == ["1"], "request")
-    nonce = values(headers, PROOF + "request-nonce")
-    require(len(nonce) == 1 and re.fullmatch(r"[0-9a-f]{32}", nonce[0]), "request")
-    token = values(headers, "dd-client-token")
-    require(len(token) == 1 and "," not in token[0], "request")
-    capabilities = [item.strip() for item in (values(headers, CAPABILITIES) or [""])[0].split(",")]
-    require("response-signing-v1" in capabilities, "request")
-    lists = values(headers, SIGNED_HEADERS)
-    require(lists, "signed-headers-missing")
-    require(len(lists) == 1, "duplicate-semantic-header")
-    names = name_list(lists[0], "signed-headers")
-    require(not any(name in ("dd-client-token", "authorization") or name.startswith(PROOF) for name in names),
-            "signed-headers-forbidden")
-    require("content-type" in names and CAPABILITIES in names, "signed-headers-required")
-    for name in names + BOUND_HEADERS + ["authorization"]:
-        require(len(values(headers, name)) <= 1, "duplicate-semantic-header")
-    for name in BOUND_HEADERS:
-        require(name in names or not values(headers, name), "unlisted-bound-header")
-    for name in names:
-        found = values(headers, name)
-        require(found or signer, "signed-header-absent")
-        # Only the capability list can hold a comma.
-        require(name == CAPABILITIES or not found or "," not in found[0], "combined-semantic-header")
-
-
-def check_response_list(request, response, value):
-    names = name_list(value, "response-headers")
-    require(not any(name.startswith(PROOF) and name[len(PROOF):] in PROOF_NAMES for name in names),
-            "response-headers-forbidden")
-    required = {"content-type"} | ({"dd-flag-selection-ignored"} if has_selection(request) else set())
-    require(required <= set(names), "response-headers-required")
-    for name in names:
-        require(len(values(response["headers"], name)) <= 1, "duplicate-response-header")
-    return {name: (values(response["headers"], name) or [None])[0] for name in names}
-
-
-def verify(case, anchor_der):
-    request, response, now = case["request"], case["response"], case["now"]
-    check_request(request)
-    require(response["status"] == 200, "response-status")
-    proof = {}
-    for name in PROOF_NAMES:
-        found = values(response["headers"], PROOF + name)
-        require(found, "missing-proof")
-        require(len(found) == 1, "duplicate-proof")
-        require(name in ("signing-chain", "signed-response-headers") or "," not in found[0], "combined-proof")
-        proof[name] = found[0]
-    require(proof["signature-version"] == "1", "protocol-version")
-    verified = check_response_list(request, response, proof["signed-response-headers"])
-    leaf_der = canonical_base64(proof["signing-certificate"], "certificate-encoding")
-    entries = proof["signing-chain"].split(",")
-    require(1 <= len(entries) <= 3, "chain-count")
-    chain = [canonical_base64(entry, "chain-encoding") for entry in entries]
-    require(proof["certificate-id"] == hashlib.sha256(leaf_der).hexdigest(), "certificate-id")
-    times = []
-    for name in ["issued-at", "expires-at"]:
-        require(re.fullmatch(r"0|[1-9][0-9]{0,15}", proof[name]), "canonical-time")
-        times.append(int(proof[name]))
-        require(times[-1] <= MAX_SAFE_INTEGER, "canonical-time")
-    issued_at, expires_at = times
-    require(issued_at <= now + 30 and now < expires_at and issued_at < expires_at
-            and expires_at - issued_at <= 300, "response-time")
-    leaf = validate_chain(anchor_der, chain, leaf_der, now, issued_at, expires_at)
-    signature = canonical_base64(proof["signature"], "signature-encoding", "signature-encoding")
-    require(len(signature) <= 72, "signature-encoding")
-    ecdsa_der(signature)
-    body = base64.b64decode(response["body_base64"])
-    tail = response_tail(body, issued_at, expires_at, leaf_der, chain, response["headers"])
-    message = binding(request, DOMAIN) + tail
-    if verify_signature(leaf["spki"], message, signature):
-        return message, verified
-    # Diagnose the rejection; any path below still rejects.
-    for domain in OTHER_DOMAINS:
-        require(not verify_signature(leaf["spki"], binding(request, domain) + tail, signature), "transcript-domain")
-    if len(chain) == 1:
-        legacy = binding(request, DOMAIN) + response_tail(body, issued_at, expires_at, leaf_der, chain, legacy=True)
-        require(not verify_signature(leaf["spki"], legacy, signature), "transcript-tail")
-    previous = binding(request, DOMAIN, fixed=True) + response_tail(body, issued_at, expires_at, leaf_der, chain)
-    require(not verify_signature(leaf["spki"], previous, signature), "transcript-layout")
-    raise Reject("transcript-signature")
-
-
-def signer_transcript(case):
-    """The bytes that the edge signs for this case, without any verifier rule."""
-    request, headers = case["request"], case["response"]["headers"]
-    proof = {name: values(headers, PROOF + name)[0] for name in ["signing-certificate", "signing-chain",
-                                                                  "issued-at", "expires-at"]}
-    chain = [base64.b64decode(entry) for entry in proof["signing-chain"].split(",")]
-    return binding(request, DOMAIN) + response_tail(
-        base64.b64decode(case["response"]["body_base64"]), int(proof["issued-at"]), int(proof["expires-at"]),
-        base64.b64decode(proof["signing-certificate"]), chain, headers)
-
-
-def can_sign(credential, case, anchor_der):
-    """A signer accepts the credential only if it could emit a valid proof at `now`."""
-    try:
-        check_request(case["request"], signer=True)
-        require(set(credential) == {"version", "generation", "private_key_pkcs8_der_base64",
-                                    "certificate_der_base64", "intermediates_der_base64"}, "credential")
-        require(credential["version"] == 1, "credential")
-        require(isinstance(credential["generation"], str) and 0 < len(credential["generation"]) <= 128,
-                "credential")
-        chain = credential["intermediates_der_base64"]
-        require(isinstance(chain, list) and 1 <= len(chain) <= 3, "credential")
-        intermediates = [canonical_base64(item, "credential") for item in chain]
-        leaf_der = canonical_base64(credential["certificate_der_base64"], "credential")
-        key = base64.b64decode(credential["private_key_pkcs8_der_base64"], validate=True)
-        now = case["now"]
-        leaf = parse_certificate(leaf_der)
-        expires_at = min(now + 300, leaf["not_after"])
-        require(now < expires_at, "certificate-time")
-        leaf = validate_chain(anchor_der, intermediates, leaf_der, now, now, expires_at)
-        require(public_from_private(key) == leaf["spki"], "key-mismatch")
-        return True
-    except Reject:
-        return False
-
 
 def pem_der(text):
     lines = text.strip().splitlines()
@@ -559,9 +327,8 @@ def pem_der(text):
     return base64.b64decode("".join(lines[1:-1]), validate=True)
 
 
-def chain_failures():
-    """Check each chain/ expectation with the same chain rules at the manifest `now`."""
-    directory = ROOT / "response-signing/chain"
+def chain_failures(directory):
+    """Check each response-signing/chain expectation with the chain rules at the manifest `now`."""
     manifest = json.loads((directory / "manifest.json").read_bytes())
     now, failures, count = manifest["now"], [], 0
     for name, entry in sorted(manifest["files"].items()):
@@ -585,52 +352,3 @@ def chain_failures():
         elif entry["expected"] != "accept" and reason != entry["rejection_reason"]:
             failures.append(f"chain/{name}: expected reason {entry['rejection_reason']}, got {reason}")
     return failures, count
-
-
-def main():
-    failures, response_count, signing_count = [], 0, 0
-    for path in sorted(DIRECTORY.glob("*.json")):
-        if path.name == "manifest.json":
-            continue
-        corpus = json.loads(path.read_bytes())
-        by_id = {}
-        for case in corpus["cases"]:
-            anchor = base64.b64decode(case.get("anchor_der_base64", corpus["anchor_der_base64"]))
-            by_id[case["id"]] = (case, anchor)
-            try:
-                (message, verified), reason = verify(case, anchor), None
-            except Reject as rejection:
-                message, verified, reason = None, None, rejection.reason
-            response_count += 1
-            label = f"{path.name}:{case['id']}"
-            if (message is not None) != case["expected_accept"]:
-                failures.append(f"{label}: expected accept={case['expected_accept']}, got reason {reason}")
-            elif message is not None and base64.b64decode(case["transcript_base64"]) != message:
-                failures.append(f"{label}: transcript differs")
-            elif message is not None and case.get("verified_response_headers") != verified:
-                failures.append(f"{label}: verified response headers differ")
-            elif message is None and case.get("transcript_base64") and \
-                    base64.b64decode(case["transcript_base64"]) != signer_transcript(case):
-                failures.append(f"{label}: signer transcript differs")
-            elif message is None and reason != case["rejection_reason"]:
-                failures.append(f"{label}: expected reason {case['rejection_reason']}, got {reason}")
-            if case["expected_accept"] and "credential" in case:
-                signing_count += 1
-                if not can_sign(case["credential"], case, anchor):
-                    failures.append(f"{label}: embedded credential cannot sign")
-        for signing in corpus.get("signing_cases", []):
-            case, anchor = by_id[signing["case_id"]]
-            signing_count += 1
-            if can_sign(signing["credential"], case, anchor) != signing["expected_signing"]:
-                failures.append(f"{path.name}:{signing['id']}: expected signing={signing['expected_signing']}")
-    chain_problems, chain_count = chain_failures()
-    failures += chain_problems
-    for failure in failures:
-        print("FAIL", failure)
-    print(f"independent verifier: {response_count} response cases, {signing_count} signer checks and "
-          f"{chain_count} chain cases, {len(failures)} failures")
-    return 1 if failures else 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
