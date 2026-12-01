@@ -114,10 +114,15 @@ the response it received. It never uses a base that the server sends.
    stack that joins two field lines into one value fails as `invalid-proof`, not
    as `invalid-signature`, on every platform.
    Some HTTP stacks (browser `fetch` `Headers`, iOS `HTTPURLResponse`) join
-   repeated field lines with `, ` before the SDK sees them. So for cases with
-   repeated field lines, the corpus `sdk_reason` is normative and the rule code is
-   informative. A verifier must reject these cases, but it can report a different
-   rule code.
+   repeated field lines with `, ` (or `,` for an iOS `URLRequest`) before the SDK
+   sees them. So for cases with repeated field lines, in a request or a response,
+   and for cases with a comma in a proof header (`Signature-Input`, `Signature`, a
+   digest, the certificate or the chain), the corpus `sdk_reason` is normative and
+   the rule code is informative. A verifier must reject these cases, but it can
+   report a different rule code. A repeated `x-dd-feature-flags-capabilities`
+   request line cannot be detected on every platform, because that value can hold
+   commas. This is not a gap: the SDK sets that header itself, and a line that a
+   MITM adds changes the value that the edge signs, so the signature fails.
 6. **Parameters.** `alg` must be `ecdsa-p256-sha256`. `tag` must be
    `datadog.feature-flags.precomputed-assignments.v2`. `nonce` must equal the nonce
    that the SDK sent. `keyid` must equal the SHA-256 of the leaf DER. `created`
