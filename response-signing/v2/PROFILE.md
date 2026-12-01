@@ -74,8 +74,12 @@ compressed response.
 The verifier builds the signature base from its own copy of the request and from
 the response it received. It never uses a base that the server sends.
 
-1. **Required set.** `Signature-Input` label `ffe` must cover every component in
-   the SDK's `Accept-Signature` list, in any order.
+1. **Required set.** The required set is the component list in the "Request"
+   section above. It is fixed by this profile. An SDK must send that full list in
+   `Accept-Signature`, and the verifier rejects a configuration that sends less
+   (`accept-signature`). `Signature-Input` label `ffe` must cover every component
+   of the required set, in any order. The verifier checks against the profile
+   list, not only against the list that it sent.
 2. **Allowed set.** Every covered component must be in this list. Any other
    component causes a reject.
    - Request (`;req`): `@method`, `@authority`, `@path`, `@query`, `content-digest`,
@@ -99,6 +103,11 @@ the response it received. It never uses a base that the server sends.
    `datadog.feature-flags.precomputed-assignments.v2`. `nonce` must equal the nonce
    that the SDK sent. `keyid` must equal the SHA-256 of the leaf DER. `created`
    and `expires` must be present.
+   Some HTTP stacks (browser `fetch` `Headers`, iOS `HTTPURLResponse`) join
+   repeated field lines with `, ` before the SDK sees them. So for cases with
+   repeated field lines, the corpus `sdk_reason` is normative and the rule code is
+   informative. A verifier must reject these cases, but it can report a different
+   rule code.
 7. **One signature.** The response must have exactly one `Signature-Input` label
    `ffe` and one `Signature` label `ffe`. Other labels are ignored.
 8. **Chain.** The v1 chain rules apply to the leaf and the intermediates, under the
