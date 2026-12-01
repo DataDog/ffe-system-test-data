@@ -6,7 +6,7 @@
 //! `fixtures/vectors.json`. `vector-check` confirms the expectations against
 //! the real libdd-rc verifier.
 
-use std::{fs, path::PathBuf};
+use std::{fs, path::PathBuf, sync::OnceLock};
 
 use aws_lc_rs::{
     rand::SystemRandom,
@@ -86,15 +86,27 @@ fn new_key() -> KeyPair {
     KeyPair::generate_for(&PKCS_ECDSA_P256_SHA256).unwrap()
 }
 
+/// The output `keys/` folder. A key that is already there is reused, so the
+/// SKIs (and the `cert_id` values) stay the same when the fixtures change.
+static KEYS_DIR: OnceLock<PathBuf> = OnceLock::new();
+
+fn key_for(name: &str) -> KeyPair {
+    let path = KEYS_DIR.get().unwrap().join(format!("{name}.key.pem"));
+    match fs::read_to_string(&path) {
+        Ok(pem) => KeyPair::from_pem(&pem).unwrap(),
+        Err(_) => new_key(),
+    }
+}
+
 fn self_signed(name: &'static str, params: CertificateParams) -> Node {
-    let key = new_key();
+    let key = key_for(name);
     let cert = params.self_signed(&key).unwrap();
     let ski = params.key_identifier(&key);
     Node { name, der: cert.der().to_vec(), ski, params, key }
 }
 
 fn signed(name: &'static str, params: CertificateParams, issuer: &Node) -> Node {
-    let key = new_key();
+    let key = key_for(name);
     let cert = params.signed_by(&key, &issuer.issuer()).unwrap();
     let ski = params.key_identifier(&key);
     Node { name, der: cert.der().to_vec(), ski, params, key }
@@ -179,6 +191,7 @@ fn main() {
     for d in [&certs_dir, &keys_dir, &payload_dir] {
         fs::create_dir_all(d).unwrap();
     }
+    KEYS_DIR.set(keys_dir.clone()).unwrap();
 
     // --- PKI ---------------------------------------------------------------
     let root = self_signed("root", ca_params("Spike Test Root R1", None, None));
@@ -248,7 +261,7 @@ fn main() {
     forged_issuer_params.key_identifier_method = KeyIdMethod::PreSpecified(int_us1.ski.clone());
     let forged_issuer = Issuer::from_params(&forged_issuer_params, &attacker_key);
     let forged_params = leaf_params("FFE signer (forged)", ENDPOINT);
-    let forged_key = new_key();
+    let forged_key = key_for("leaf_forged_issuer_signature");
     let forged_der = forged_params.signed_by(&forged_key, &forged_issuer).unwrap().der().to_vec();
     let leaf_forged = Node {
         name: "leaf_forged_issuer_signature",
@@ -284,11 +297,14 @@ fn main() {
     fs::write(certs_dir.join("chain_valid.pem"), bundle).unwrap();
 
     // --- Payloads ----------------------------------------------------------
-    let payload = br#"{"data":{"type":"precomputed-assignments","id":"spike","attributes":{"createdAt":"2026-12-01T00:00:00Z","environment":{"name":"staging"},"flags":{"checkout-redesign":{"allocationKey":"rollout-50","variationKey":"on","variationType":"BOOLEAN","variationValue":true,"extraLogging":{},"doLog":true,"reason":"TARGETING_MATCH"},"paywall-copy":{"allocationKey":"default","variationKey":"b","variationType":"STRING","variationValue":"Try 7 days free","extraLogging":{},"doLog":false,"reason":"STATIC"}}}}}"#.to_vec();
+    let payload = br#"{"data":{"type":"precomputed-assignments","id":"spike","attributes":{"createdAt":"2026-12-01T00:00:00Z","environment":{"name":"staging"},"flags":{"checkout-redesign":{"allocationKey":"rollout-50","variationKey":"on","variationType":"boolean","variationValue":true,"extraLogging":{},"doLog":true,"reason":"TARGETING_MATCH"},"paywall-copy":{"allocationKey":"default","variationKey":"b","variationType":"string","variationValue":"Try 7 days free","extraLogging":{},"doLog":false,"reason":"STATIC"}}}}}"#.to_vec();
     fs::write(payload_dir.join("ffe_precomputed.json"), &payload).unwrap();
+    // The tampered payload is still valid JSON, so a client reaches the
+    // signature check instead of failing in its JSON decoder.
     let mut tampered = payload.clone();
-    let pos = tampered.windows(4).position(|w| w == b"true").unwrap();
-    tampered.splice(pos..pos + 4, b"fals".iter().copied());
+    let from = br#""variationValue":true"#;
+    let pos = tampered.windows(from.len()).position(|w| w == from).unwrap();
+    tampered.splice(pos..pos + from.len(), br#""variationValue":false"#.iter().copied());
     fs::write(payload_dir.join("ffe_precomputed_tampered.json"), &tampered).unwrap();
     fs::write(payload_dir.join("empty.bin"), b"").unwrap();
 
@@ -335,7 +351,7 @@ fn main() {
     add("valid_eu", "Valid EU chain verified for the EU endpoint.", chain(&leaf_eu, &int_eu),
         ENDPOINT_EU, pl, &leaf_eu.ski, sign(&leaf_eu.key, &payload), None);
 
-    add("tampered_payload", "Payload changed after signing.", chain(&leaf_valid, &int_us1),
+    add("tampered_payload", "Payload changed after signing. It is still valid JSON.", chain(&leaf_valid, &int_us1),
         ENDPOINT, "ffe_precomputed_tampered.json", &leaf_valid.ski,
         sign(&leaf_valid.key, &payload), Some("Signature"));
     add("signature_from_other_key", "cert_id names the valid leaf, but another key signed.",
