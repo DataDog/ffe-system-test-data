@@ -1,0 +1,39 @@
+name: RC detached-signature fixture validation
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/validate-rc-detached-signing.yml
+      - ci/rc-detached-vectors/**
+      - response-signing/rc-detached/**
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/validate-rc-detached-signing.yml
+      - ci/rc-detached-vectors/**
+      - response-signing/rc-detached/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rc-detached-signing-validation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Verify every case with libdd-rc
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out fixtures
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        run: rustup toolchain install 1.97.1 --profile minimal
+      - name: Verify every expectation with libdd-rc
+        run: >-
+          cargo +1.97.1 run --locked --manifest-path ci/rc-detached-vectors/Cargo.toml
+          --bin vector-check -- response-signing/rc-detached
