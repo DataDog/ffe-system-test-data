@@ -117,7 +117,8 @@ the response it received. It never uses a base that the server sends.
    repeated field lines with `, ` (or `,` for an iOS `URLRequest`) before the SDK
    sees them. So for cases with repeated field lines, in a request or a response,
    and for cases with a comma in a proof header (`Signature-Input`, `Signature`, a
-   digest, the certificate or the chain), the corpus `sdk_reason` is normative and
+   digest or the certificate), or `, ` in the chain (the chain separates its
+   entries with `,` and no space), the corpus `sdk_reason` is normative and
    the rule code is informative. A verifier must reject these cases, but it can
    report a different rule code. A repeated `x-dd-feature-flags-capabilities`
    request line cannot be detected on every platform, because that value can hold
