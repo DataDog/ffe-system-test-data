@@ -183,9 +183,9 @@ So `rule_code_informative: true` is on each rejected case that has one of these:
 - A repeated field line in the request or the response.
 - A `,` in a request header of the allowed set, other than
   `x-dd-feature-flags-capabilities`.
-- `, ` in a proof header: `Signature-Input`, `Signature`, a digest header, the
-  certificate or the chain. The chain separates its entries with `,` and no
-  space, so only `, ` counts.
+- A `,` in `Signature-Input`, `Signature`, a digest header or the certificate.
+- `, ` in the chain. The chain separates its entries with `,` and no space, so
+  only `, ` counts there.
 
 Assert `sdk_reason` on these cases. The rule code can differ on a joining stack.
 For example, a joined `content-type` fails as `combined-response-header`, not as

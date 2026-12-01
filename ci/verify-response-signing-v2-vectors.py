@@ -490,9 +490,11 @@ def informative(case):
     if any(name.lower() in REQUEST_HEADERS and name.lower() != CAPABILITIES and "," in value
            for name, value in request):
         return True
-    # ", " in a proof header can be two response lines that a stack joined.
-    # The chain separates its entries with "," and no space.
-    return any(name.lower() in PROOF_HEADERS and ", " in value for name, value in response)
+    # A comma in a proof header can be two response lines that a stack joined
+    # (PROFILE.md 13a136c). The chain separates its entries with "," and no space,
+    # so only ", " counts there.
+    return any(name.lower() in PROOF_HEADERS and (", " if name.lower() == CHAIN else ",") in value
+               for name, value in response)
 
 
 def verify(request, response, now, anchor_der):

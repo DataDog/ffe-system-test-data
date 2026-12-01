@@ -380,8 +380,8 @@ def repeated_lines(case):
     """PROFILE.md rule 6 (1238228): the rule code is informative for these cases.
 
     A repeated field line in the request or the response, a comma in an allowed
-    request header (an iOS URLRequest joins request lines with ","), or ", " in a
-    proof header (HTTPURLResponse and fetch join response lines with ", "). The
+    request header (an iOS URLRequest joins request lines with ","), or a comma in
+    a proof header (HTTPURLResponse and fetch join response lines with ", "). The
     chain header separates its entries with ",", so only ", " counts there.
     """
     for message in (case["request"], case["response"]):
@@ -391,7 +391,8 @@ def repeated_lines(case):
     for key, value in case["request"]["headers"]:
         if key.lower() in REQUEST_HEADERS and key.lower() != CAPABILITIES and "," in value:
             return True
-    return any(key.lower() in PROOF_HEADERS and ", " in value for key, value in case["response"]["headers"])
+    return any(key.lower() in PROOF_HEADERS and (", " if key.lower() == SIGNING_CHAIN else ",") in value
+               for key, value in case["response"]["headers"])
 
 
 def accept_signature_nonce(request):
