@@ -36,7 +36,13 @@ Content-Digest: sha-256=:<base64 SHA-256 of the request body>:
 - The label is `ffe`. A response signature with another label is not a v2 proof.
 - `<nonce>` is 32 lowercase hex digits from a CSPRNG (16 bytes). It is a new value for each request.
 - The list in `Accept-Signature` is exactly the required set (rule 1), each component once, with no extra components. The edge adds the other components that rule 3 needs.
-- `Accept-Signature` has exactly one member, label `ffe`, with the profile `tag` and `alg`. The edge does not sign when `Accept-Signature` is malformed, has a duplicate component or a second `ffe` member, or names a component outside the allowed set.
+- `Accept-Signature` has exactly one member, label `ffe`. Its parameters are exactly `nonce`, `tag` and `alg`, each once, and all three are required. `tag` and `alg` have the profile values. Any other parameter, including `created`, `expires` and `keyid`, means the edge does not sign.
+- The edge returns the response unsigned in two cases, and logs them differently:
+  - `Accept-Signature` cannot be parsed as RFC 8941, or has no `ffe` member with the v2 `tag`. The request shows no v2 intent, so the v1 rules apply.
+  - The `ffe` member has the v2 `tag`, but breaks another rule here: a bad nonce, `alg` or parameter, a duplicate component, a second `ffe` member, or a component outside the allowed set. This is a v2 `invalid_request`.
+  In both cases a `required` SDK rejects the unsigned response.
+- `x-use-cache` (a staging cache-bypass header) is deliberately unbound in v2, as in the v1 signed header lists. It is not in the allowed set. It does not change the response content.
+- The edge never emits `x-datadog-feature-flags-minimum-leaf-not-before` in this prototype. It covers `dd-flag-selection-ignored` every time it emits it.
 - The SDK sends `Content-Digest` over the exact request body bytes that it sends. The SDK does not compress the request body.
 
 ## Response
