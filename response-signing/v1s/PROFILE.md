@@ -284,12 +284,16 @@ lists them. The edge sends these lists in its CORS responses.
 - `x-datadog-feature-flags-signing-skipped`
 - `DD-Flag-Selection-Ignored`
 
-The custom-transcript v1 header names are not in these lists, for example
-`x-datadog-feature-flags-signature-version`, `x-datadog-feature-flags-request-nonce`,
-`x-datadog-feature-flags-signature`, `x-datadog-feature-flags-issued-at`,
-`x-datadog-feature-flags-expires-at`, `x-datadog-feature-flags-certificate-id`,
-`x-datadog-feature-flags-signed-headers`, `x-datadog-feature-flags-signed-response-headers`
-and `x-datadog-feature-flags-signing-intermediate`. Remove them from the edge lists.
+Add the v1s names above. Keep the custom-transcript v1 names in both lists until
+the custom-transcript v1 is retired, because a custom-transcript v1 SDK can still
+call the edge. These names include `x-datadog-feature-flags-signature-version`,
+`x-datadog-feature-flags-request-nonce`, `x-datadog-feature-flags-signature`,
+`x-datadog-feature-flags-issued-at`, `x-datadog-feature-flags-expires-at`,
+`x-datadog-feature-flags-certificate-id`, `x-datadog-feature-flags-signed-response-headers`
+and `x-datadog-feature-flags-signing-intermediate`.
+
+The allow list must also have `x-datadog-feature-flags-signed-headers` (red-team
+F1). A custom-transcript v1 SDK sends this request header.
 
 ## Unbound staging headers
 
