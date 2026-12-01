@@ -572,11 +572,18 @@ def ported(cases):
                       v1_case="issued-at-equals-expires-at", created=NOW + 1, expires=NOW + 1))
     add(response_case("expired-leaf", "ported", False, "certificate-time", "`now` is after the leaf `not_after`.",
                       v1_case="expired-leaf", now=one.not_after + 10, expires=one.not_after + 310))
-    add(response_case("future-leaf", "ported", False, "certificate-time", "`now` is before the leaf `not_before`.",
-                      v1_case="future-leaf", now=one.not_before - 100))
+    # The intermediate and the root start 2 and 4 seconds before the leaf. Use a time
+    # inside both windows, so that only the leaf window fails.
+    chain_start = max(time_value(v1.children(v1.children(v1.children(der)[0])[4])[0])
+                      for der in one.chain + [ROOTS["root-a.pem"]])
+    assert chain_start <= one.not_before - 1
+    add(response_case("future-leaf", "ported", False, "certificate-time",
+                      "`now` is 1 second before the leaf `not_before`, and inside the intermediate and root windows.",
+                      v1_case="future-leaf", now=one.not_before - 1))
     add(response_case("leaf-not-before-after-issued-at", "ported", False, "certificate-time",
-                      "`created` is before the leaf `not_before`.", v1_case="leaf-not-before-after-issued-at",
-                      now=one.not_before + 20, created=one.not_before - 5))
+                      "`created` is 1 second before the leaf `not_before`, and inside the intermediate and root "
+                      "windows.", v1_case="leaf-not-before-after-issued-at",
+                      now=one.not_before + 20, created=one.not_before - 1))
     for remaining in [300, 1]:
         add(response_case(f"leaf-expires-in-{remaining}-seconds", "ported", True, None,
                           f"The leaf has {remaining} seconds left. `expires` is the leaf `not_after`.",

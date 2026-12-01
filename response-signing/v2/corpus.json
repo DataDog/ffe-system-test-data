@@ -2233,10 +2233,10 @@
       "id": "future-leaf",
       "group": "ported",
       "v1_case": "future-leaf",
-      "description": "`now` is before the leaf `not_before`.",
+      "description": "`now` is 1 second before the leaf `not_before`, and inside the intermediate and root windows.",
       "credential": "one-intermediate.json",
       "anchor": "root-a.pem",
-      "now": 1794975523,
+      "now": 1794975622,
       "request": {
         "method": "POST",
         "url": "https://flags.example.test:443/precompute/assignments?dd_env=production&marker=a%2Fb",
@@ -2297,11 +2297,11 @@
           ],
           [
             "signature-input",
-            "ffe=(\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req \"content-type\";req \"dd-application-id\";req \"x-dd-feature-flags-capabilities\";req);created=1794975523;expires=1794975823;nonce=\"b55e707c871c652fc3eef525044f92c2\";keyid=\"ba0d3a564ef9e4f9b72ab799e8c5f83d73663f62449d0cc1c1f6821ad6d97c57\";alg=\"ecdsa-p256-sha256\";tag=\"datadog.feature-flags.precomputed-assignments.v2\""
+            "ffe=(\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req \"content-type\";req \"dd-application-id\";req \"x-dd-feature-flags-capabilities\";req);created=1794975622;expires=1794975922;nonce=\"b55e707c871c652fc3eef525044f92c2\";keyid=\"ba0d3a564ef9e4f9b72ab799e8c5f83d73663f62449d0cc1c1f6821ad6d97c57\";alg=\"ecdsa-p256-sha256\";tag=\"datadog.feature-flags.precomputed-assignments.v2\""
           ],
           [
             "signature",
-            "ffe=:y2CMsqiWPfAKD2wL+XT7mYoHrbF3ymc1WW/Cz8Jh1m0Q928KG6sJGHyyYWpkwuV8b1tlE5lcij2Qbk81W5flsA==:"
+            "ffe=:Dm9Tbo839cqWtt6vjlyEeuj5/djKvihARa0YiASXCHsNjPRY+jPTkUe833923grEthNNgC2uJN/Si3UM3V2IdQ==:"
           ]
         ],
         "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
@@ -2314,7 +2314,7 @@
       "id": "leaf-not-before-after-issued-at",
       "group": "ported",
       "v1_case": "leaf-not-before-after-issued-at",
-      "description": "`created` is before the leaf `not_before`.",
+      "description": "`created` is 1 second before the leaf `not_before`, and inside the intermediate and root windows.",
       "credential": "one-intermediate.json",
       "anchor": "root-a.pem",
       "now": 1794975643,
@@ -2378,11 +2378,11 @@
           ],
           [
             "signature-input",
-            "ffe=(\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req \"content-type\";req \"dd-application-id\";req \"x-dd-feature-flags-capabilities\";req);created=1794975618;expires=1794975918;nonce=\"b54827824aeab5ced024867b90ad1837\";keyid=\"ba0d3a564ef9e4f9b72ab799e8c5f83d73663f62449d0cc1c1f6821ad6d97c57\";alg=\"ecdsa-p256-sha256\";tag=\"datadog.feature-flags.precomputed-assignments.v2\""
+            "ffe=(\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req \"content-type\";req \"dd-application-id\";req \"x-dd-feature-flags-capabilities\";req);created=1794975622;expires=1794975922;nonce=\"b54827824aeab5ced024867b90ad1837\";keyid=\"ba0d3a564ef9e4f9b72ab799e8c5f83d73663f62449d0cc1c1f6821ad6d97c57\";alg=\"ecdsa-p256-sha256\";tag=\"datadog.feature-flags.precomputed-assignments.v2\""
           ],
           [
             "signature",
-            "ffe=:0Yiawbwn5PIPlH9u2uAGsw2ivpn09TXuFC4wU2BN0jkrH7OuJZZenoZvY0Xe6dTM7WiBe32yK6t9wRnwpUXxCQ==:"
+            "ffe=:MDaGXLm69dnRVLWh4f5NYSgpgcD1wpeGMHZLJ45qfOJZaMOfTzRRGUfHo2aH3mP/XmVFrkaKwFTbRYRIVYetQQ==:"
           ]
         ],
         "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
