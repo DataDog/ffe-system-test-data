@@ -76,6 +76,7 @@ response to the reference verifier.
 | `expected_signing` | `true` when the signer must sign, `false` when it must refuse |
 | `refusal_reason` | Rule code when `expected_signing` is `false` |
 | `example_response` | When `expected_signing` is `true`: one signed response that the reference verifier accepts |
+| `no_v2_intent` | On an `accept-signature` refusal: `true` when `Accept-Signature` cannot be parsed as RFC 8941 or has no `ffe` member with the v2 `tag`. The request then shows no v2 intent, and the v1 rules apply. `false` for a v2 `invalid_request`. |
 
 A signer does not need to reproduce `example_response`. ECDSA signatures differ,
 and the signer can choose `created`, `expires` and extra covered components
@@ -112,6 +113,9 @@ The signer refuses, and the response has no `ffe` signature, when:
 | `component-absent` | `Accept-Signature` lists a request header that the request does not have. |
 | `credential` | The credential has the wrong shape, or the chain fails the v1 chain rules at `now`. |
 | `key-mismatch` | The private key does not match the leaf. |
+
+When a request breaks more than one rule, any refusal code is valid. Each signer
+case breaks exactly one rule.
 
 ## Rule codes
 
@@ -182,7 +186,7 @@ same `sdk_reason`.
 
 `response-signing/v2/manifest.json` has the counts by group. At this revision:
 192 response cases (39 accepted, 153 rejected, 8 with
-`rule_code_informative`) and 32 signer cases (8 sign, 24 refuse).
+`rule_code_informative`) and 39 signer cases (8 sign, 31 refuse).
 
 | Group | Accepted | Rejected |
 | --- | --- | --- |

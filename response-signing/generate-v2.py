@@ -545,7 +545,8 @@ def ported(cases):
                       "allowed set and is not covered.",
                       v1_case="valid-unlisted-gate-and-telemetry-headers", request=gate))
     add(response_case("valid-unlisted-staging-header", "ported", True, None,
-                      "`x-use-cache` is not in the allowed set. It is not covered.",
+                      "The request has `x-use-cache`, and the signature does not cover it. `x-use-cache` is "
+                      "deliberately unbound (PROFILE.md \"Request\"), so the verifier accepts.",
                       v1_case="valid-unlisted-staging-header"))
 
     # Time rules (rule 9), with created and expires in place of issued-at and expires-at.
@@ -1128,6 +1129,11 @@ def value_cases(cases):
                                                 for line in lines]))
 
 
+NO_V2_INTENT = {"signer-accept-signature-missing", "signer-accept-signature-wrong-tag",
+                "signer-accept-signature-other-label", "signer-accept-signature-without-tag",
+                "signer-accept-signature-not-rfc8941"}
+
+
 def signing_cases(cases):
     """README "Signer rules"."""
     by_id = {case["id"]: case for case in cases}
@@ -1196,11 +1202,25 @@ def signing_cases(cases):
          accept_signature(nonce, REQUIRED + [component("dd-client-token", True)]), "a duplicate component"),
         ("signer-accept-signature-second-ffe-member", accept_signature(nonce) + ", " + accept_signature(nonce),
          "a second `ffe` member"),
+        ("signer-accept-signature-without-tag", accept_signature(nonce).replace(f';tag="{TAG}"', ""), "no `tag`"),
+        ("signer-accept-signature-without-alg", accept_signature(nonce).replace(f';alg="{ALG}"', ""), "no `alg`"),
+        ("signer-accept-signature-without-nonce", accept_signature(nonce).replace(f';nonce="{nonce}"', ""),
+         "no `nonce`"),
+        ("signer-accept-signature-expires-parameter", accept_signature(nonce) + ";expires=1",
+         "an `expires` parameter"),
+        ("signer-accept-signature-keyid-parameter", accept_signature(nonce) + ';keyid="synthetic"',
+         "a `keyid` parameter"),
+        ("signer-accept-signature-not-rfc8941", accept_signature(nonce).replace("ffe=(", "ffe=((", 1),
+         "a value that is not valid RFC 8941"),
         ("signer-accept-signature-component-not-allowed",
          accept_signature(nonce, REQUIRED + [component("traceparent", True)]), "a component outside the allowed set"),
     ]:
         add(case_id, f"`Accept-Signature` has {text}.", "one-intermediate.json", False, "accept-signature",
             request=set_request("accept-signature", value)(make_request(case_id)))
+    add("signer-request-digest-two-members", "The request `Content-Digest` has `sha-512` and `sha-256`.",
+        "one-intermediate.json", False, "request-digest",
+        request=set_request("content-digest", "sha-512=:" + encode(hashlib.sha512(REQUEST_BODY).digest()) + ":, " +
+                            digest_value(REQUEST_BODY))(make_request("signer-request-digest-two-members")))
     add("signer-duplicate-request-header", "The request has two `dd-application-id` field lines.",
         "one-intermediate.json", False, "duplicate-request-header",
         request=with_headers("signer-duplicate-request-header", [["dd-application-id", "synthetic-app"]]))
@@ -1231,6 +1251,10 @@ def signing_cases(cases):
         "one-intermediate.json", False, "credential", credential=legacy)
     for entry in result:
         assert entry["expected_signing"] == ("example_response" in entry)
+        if entry["refusal_reason"] == "accept-signature":
+            # PROFILE.md "Request": an unparsable Accept-Signature, or one without an
+            # `ffe` member that has the v2 tag, shows no v2 intent (v1 rules apply).
+            entry["no_v2_intent"] = entry["id"] in NO_V2_INTENT
     assert all(case["id"] not in by_id for case in result)
     return result
 

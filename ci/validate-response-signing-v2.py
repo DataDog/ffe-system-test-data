@@ -116,6 +116,7 @@ def validate(root):
         check_messages(case, label, "origin_response")
         assert case["expected_signing"] == ("example_response" in case), label
         assert case["expected_signing"] == (case["refusal_reason"] is None), label
+        assert ("no_v2_intent" in case) == (case["refusal_reason"] == "accept-signature"), label
         if "intermediate_der_base64" in case["credential"]:
             # The removed credential field must never sign.
             assert case["expected_signing"] is False, label

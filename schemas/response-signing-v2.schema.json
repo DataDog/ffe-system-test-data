@@ -97,7 +97,8 @@
         "expected_signing": {"type": "boolean"},
         "refusal_reason": {"enum": [null, "request-digest", "accept-signature", "duplicate-request-header",
                                     "request-header-value", "component-absent", "credential", "key-mismatch"]},
-        "example_response": {"$ref": "#/$defs/response"}
+        "example_response": {"$ref": "#/$defs/response"},
+        "no_v2_intent": {"type": "boolean", "description": "On an accept-signature refusal: true when the request shows no v2 intent, so v1 rules apply."}
       },
       "required": ["id", "description", "credential", "credential_source", "now", "request", "origin_response",
                    "expected_signing", "refusal_reason"]

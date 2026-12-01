@@ -656,6 +656,20 @@ def signer_decision(case, anchor_der):
     return None
 
 
+def no_v2_intent(headers):
+    """PROFILE.md "Request": Accept-Signature cannot be parsed as RFC 8941, or has no
+    `ffe` member with the v2 tag. The request then shows no v2 intent."""
+    for line in field_values(headers, "accept-signature"):
+        try:
+            members = _top(line, "dictionary")
+        except SFError:
+            return True
+        for key, value in members:
+            if key == LABEL and isinstance(value, InnerList) and dict(value.params).get("tag") == TAG:
+                return False
+    return True
+
+
 def has_ffe_signature(response):
     for name in ("signature-input", "signature"):
         for line in field_values(response.get("headers", []), name):
@@ -748,6 +762,8 @@ def main():
                       f"{'sign' if decision is None else 'refuse ' + decision}")
         elif decision is not None and decision != case.get("refusal_reason"):
             fail(cid, f"expected refusal_reason {case.get('refusal_reason')}, got {decision}")
+        if decision == "accept-signature" and case.get("no_v2_intent") != no_v2_intent(case["request"]["headers"]):
+            fail(cid, f"no_v2_intent must be {no_v2_intent(case['request']['headers'])}")
         if case["expected_signing"]:
             example = case.get("example_response")
             if example is None:

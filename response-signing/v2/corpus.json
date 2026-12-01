@@ -1500,7 +1500,7 @@
       "id": "valid-unlisted-staging-header",
       "group": "ported",
       "v1_case": "valid-unlisted-staging-header",
-      "description": "`x-use-cache` is not in the allowed set. It is not covered.",
+      "description": "The request has `x-use-cache`, and the signature does not cover it. `x-use-cache` is deliberately unbound (PROFILE.md \"Request\"), so the verifier accepts.",
       "credential": "one-intermediate.json",
       "anchor": "root-a.pem",
       "now": 1795089600,
@@ -16906,7 +16906,8 @@
         "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
       },
       "expected_signing": false,
-      "refusal_reason": "accept-signature"
+      "refusal_reason": "accept-signature",
+      "no_v2_intent": true
     },
     {
       "id": "signer-accept-signature-wrong-tag",
@@ -16974,7 +16975,8 @@
         "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
       },
       "expected_signing": false,
-      "refusal_reason": "accept-signature"
+      "refusal_reason": "accept-signature",
+      "no_v2_intent": true
     },
     {
       "id": "signer-accept-signature-wrong-alg",
@@ -17042,7 +17044,8 @@
         "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
       },
       "expected_signing": false,
-      "refusal_reason": "accept-signature"
+      "refusal_reason": "accept-signature",
+      "no_v2_intent": false
     },
     {
       "id": "signer-accept-signature-bad-nonce",
@@ -17110,7 +17113,8 @@
         "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
       },
       "expected_signing": false,
-      "refusal_reason": "accept-signature"
+      "refusal_reason": "accept-signature",
+      "no_v2_intent": false
     },
     {
       "id": "signer-accept-signature-other-label",
@@ -17178,7 +17182,8 @@
         "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
       },
       "expected_signing": false,
-      "refusal_reason": "accept-signature"
+      "refusal_reason": "accept-signature",
+      "no_v2_intent": true
     },
     {
       "id": "signer-accept-signature-extra-parameter",
@@ -17246,7 +17251,8 @@
         "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
       },
       "expected_signing": false,
-      "refusal_reason": "accept-signature"
+      "refusal_reason": "accept-signature",
+      "no_v2_intent": false
     },
     {
       "id": "signer-accept-signature-extra-component",
@@ -17314,7 +17320,8 @@
         "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
       },
       "expected_signing": false,
-      "refusal_reason": "accept-signature"
+      "refusal_reason": "accept-signature",
+      "no_v2_intent": false
     },
     {
       "id": "signer-accept-signature-duplicate-component",
@@ -17382,7 +17389,8 @@
         "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
       },
       "expected_signing": false,
-      "refusal_reason": "accept-signature"
+      "refusal_reason": "accept-signature",
+      "no_v2_intent": false
     },
     {
       "id": "signer-accept-signature-second-ffe-member",
@@ -17450,7 +17458,422 @@
         "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
       },
       "expected_signing": false,
-      "refusal_reason": "accept-signature"
+      "refusal_reason": "accept-signature",
+      "no_v2_intent": false
+    },
+    {
+      "id": "signer-accept-signature-without-tag",
+      "description": "`Accept-Signature` has no `tag`.",
+      "credential": {
+        "version": 1,
+        "generation": "one-intermediate",
+        "private_key_pkcs8_der_base64": "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg9H5PyjNNl0n4Eo3AnH23rNS5xolF3RPmw7FSw2bA7CuhRANCAAQtY6uVIwR2PBXUADZeaYX0TeA/q3wRrtNJS6xRwHTy1+29dNL4OvhRz/s4b0Oo1DiEMZzqEOX5ZkcX4S2waZRo",
+        "certificate_der_base64": "MIIBzDCCAXKgAwIBAgIUDuVa5hgDW2iObtzId/V720UGqhAwCgYIKoZIzj0EAwIwIzEhMB8GA1UEAxMYVGVzdCBTaW5nbGUgSW50ZXJtZWRpYXRlMB4XDTI2MTExODA0MjAyM1oXDTI2MTEyMTA0MjA1M1owFjEUMBIGA1UEAxMLdGVzdC1zaWduZXIwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQtY6uVIwR2PBXUADZeaYX0TeA/q3wRrtNJS6xRwHTy1+29dNL4OvhRz/s4b0Oo1DiEMZzqEOX5ZkcX4S2waZRoo4GQMIGNMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYaNHwEBMAwGA1UdEwEB/wQCMAAwHQYDVR0OBBYEFGsd3YBt9fU14b+NskGVo90yAxtxMB8GA1UdIwQYMBaAFD+Jp6rfepLCqSBNbD7FeacRSxaDMBYGA1UdEQQPMA2CC3Rlc3Qtc2lnbmVyMAoGCCqGSM49BAMCA0gAMEUCIQCcR93RWIBbC20ATSOlKlMt99KRV8Bt2xncdiJ2L5gifgIgRUKbbJ/wBZ8zhDf/1FksADPvjaKfXjnnR/HdjGRjW10=",
+        "intermediates_der_base64": [
+          "MIIBszCCAVigAwIBAgIUdlNIZdYveqjxsnIeuRwGS+7f+ZowCgYIKoZIzj0EAwIwJzElMCMGA1UEAxMcUmVzcG9uc2UgU2lnbmluZyBUZXN0IFJvb3QgQTAeFw0yNjExMTgwNDIwMjFaFw0yNzExMTgwNDIwNTFaMCMxITAfBgNVBAMTGFRlc3QgU2luZ2xlIEludGVybWVkaWF0ZTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABH/szhFGuBZvogL1KIh28eNQmXmsq/e2pUWlhqwQKVvqyqUpY5qj6ZHR/q/6VtlLlFFtJJKiKRbH5uf4iBuSLTyjZjBkMA4GA1UdDwEB/wQEAwIBBjASBgNVHRMBAf8ECDAGAQH/AgEAMB0GA1UdDgQWBBQ/iaeq33qSwqkgTWw+xXmnEUsWgzAfBgNVHSMEGDAWgBQNrGHacOcIY5e5u0cxXFAK8U61MTAKBggqhkjOPQQDAgNJADBGAiEApbrAoZf7RvO5XdEFK6QyR2QoueH63ZszPczlDVAsiPACIQCw/5FVpiJgdcM9lHku07uIPO67EPc3cn2cAJM9NwKgfw=="
+        ]
+      },
+      "credential_source": [
+        "one-intermediate.json"
+      ],
+      "now": 1795089600,
+      "request": {
+        "method": "POST",
+        "url": "https://flags.example.test:443/precompute/assignments?dd_env=production&marker=a%2Fb",
+        "headers": [
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "dd-client-token",
+            "synthetic-client-token"
+          ],
+          [
+            "dd-application-id",
+            "synthetic-app"
+          ],
+          [
+            "x-use-cache",
+            "true"
+          ],
+          [
+            "x-dd-feature-flags-capabilities",
+            "synthetic-capability-a,synthetic-capability-b"
+          ],
+          [
+            "accept-signature",
+            "ffe=(\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req);nonce=\"566cb6c62665b454f0738f959881829c\";alg=\"ecdsa-p256-sha256\""
+          ],
+          [
+            "content-digest",
+            "sha-256=:u0U2JDZoMOyJzwb36NWsCm6dCr/aukn8Qh8oDeKXJ4c=:"
+          ]
+        ],
+        "body_base64": "eyJzdWJqZWN0Ijp7ImlkIjoic3ludGhldGljLXVzZXIiLCJjb3VudHJ5IjoiVVMifSwiZGRfZW52IjoicHJvZHVjdGlvbiJ9"
+      },
+      "origin_response": {
+        "status": 200,
+        "headers": [
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "cache-control",
+            "no-store, no-transform"
+          ]
+        ],
+        "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
+      },
+      "expected_signing": false,
+      "refusal_reason": "accept-signature",
+      "no_v2_intent": true
+    },
+    {
+      "id": "signer-accept-signature-without-alg",
+      "description": "`Accept-Signature` has no `alg`.",
+      "credential": {
+        "version": 1,
+        "generation": "one-intermediate",
+        "private_key_pkcs8_der_base64": "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg9H5PyjNNl0n4Eo3AnH23rNS5xolF3RPmw7FSw2bA7CuhRANCAAQtY6uVIwR2PBXUADZeaYX0TeA/q3wRrtNJS6xRwHTy1+29dNL4OvhRz/s4b0Oo1DiEMZzqEOX5ZkcX4S2waZRo",
+        "certificate_der_base64": "MIIBzDCCAXKgAwIBAgIUDuVa5hgDW2iObtzId/V720UGqhAwCgYIKoZIzj0EAwIwIzEhMB8GA1UEAxMYVGVzdCBTaW5nbGUgSW50ZXJtZWRpYXRlMB4XDTI2MTExODA0MjAyM1oXDTI2MTEyMTA0MjA1M1owFjEUMBIGA1UEAxMLdGVzdC1zaWduZXIwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQtY6uVIwR2PBXUADZeaYX0TeA/q3wRrtNJS6xRwHTy1+29dNL4OvhRz/s4b0Oo1DiEMZzqEOX5ZkcX4S2waZRoo4GQMIGNMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYaNHwEBMAwGA1UdEwEB/wQCMAAwHQYDVR0OBBYEFGsd3YBt9fU14b+NskGVo90yAxtxMB8GA1UdIwQYMBaAFD+Jp6rfepLCqSBNbD7FeacRSxaDMBYGA1UdEQQPMA2CC3Rlc3Qtc2lnbmVyMAoGCCqGSM49BAMCA0gAMEUCIQCcR93RWIBbC20ATSOlKlMt99KRV8Bt2xncdiJ2L5gifgIgRUKbbJ/wBZ8zhDf/1FksADPvjaKfXjnnR/HdjGRjW10=",
+        "intermediates_der_base64": [
+          "MIIBszCCAVigAwIBAgIUdlNIZdYveqjxsnIeuRwGS+7f+ZowCgYIKoZIzj0EAwIwJzElMCMGA1UEAxMcUmVzcG9uc2UgU2lnbmluZyBUZXN0IFJvb3QgQTAeFw0yNjExMTgwNDIwMjFaFw0yNzExMTgwNDIwNTFaMCMxITAfBgNVBAMTGFRlc3QgU2luZ2xlIEludGVybWVkaWF0ZTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABH/szhFGuBZvogL1KIh28eNQmXmsq/e2pUWlhqwQKVvqyqUpY5qj6ZHR/q/6VtlLlFFtJJKiKRbH5uf4iBuSLTyjZjBkMA4GA1UdDwEB/wQEAwIBBjASBgNVHRMBAf8ECDAGAQH/AgEAMB0GA1UdDgQWBBQ/iaeq33qSwqkgTWw+xXmnEUsWgzAfBgNVHSMEGDAWgBQNrGHacOcIY5e5u0cxXFAK8U61MTAKBggqhkjOPQQDAgNJADBGAiEApbrAoZf7RvO5XdEFK6QyR2QoueH63ZszPczlDVAsiPACIQCw/5FVpiJgdcM9lHku07uIPO67EPc3cn2cAJM9NwKgfw=="
+        ]
+      },
+      "credential_source": [
+        "one-intermediate.json"
+      ],
+      "now": 1795089600,
+      "request": {
+        "method": "POST",
+        "url": "https://flags.example.test:443/precompute/assignments?dd_env=production&marker=a%2Fb",
+        "headers": [
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "dd-client-token",
+            "synthetic-client-token"
+          ],
+          [
+            "dd-application-id",
+            "synthetic-app"
+          ],
+          [
+            "x-use-cache",
+            "true"
+          ],
+          [
+            "x-dd-feature-flags-capabilities",
+            "synthetic-capability-a,synthetic-capability-b"
+          ],
+          [
+            "accept-signature",
+            "ffe=(\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req);nonce=\"566cb6c62665b454f0738f959881829c\";tag=\"datadog.feature-flags.precomputed-assignments.v2\""
+          ],
+          [
+            "content-digest",
+            "sha-256=:u0U2JDZoMOyJzwb36NWsCm6dCr/aukn8Qh8oDeKXJ4c=:"
+          ]
+        ],
+        "body_base64": "eyJzdWJqZWN0Ijp7ImlkIjoic3ludGhldGljLXVzZXIiLCJjb3VudHJ5IjoiVVMifSwiZGRfZW52IjoicHJvZHVjdGlvbiJ9"
+      },
+      "origin_response": {
+        "status": 200,
+        "headers": [
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "cache-control",
+            "no-store, no-transform"
+          ]
+        ],
+        "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
+      },
+      "expected_signing": false,
+      "refusal_reason": "accept-signature",
+      "no_v2_intent": false
+    },
+    {
+      "id": "signer-accept-signature-without-nonce",
+      "description": "`Accept-Signature` has no `nonce`.",
+      "credential": {
+        "version": 1,
+        "generation": "one-intermediate",
+        "private_key_pkcs8_der_base64": "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg9H5PyjNNl0n4Eo3AnH23rNS5xolF3RPmw7FSw2bA7CuhRANCAAQtY6uVIwR2PBXUADZeaYX0TeA/q3wRrtNJS6xRwHTy1+29dNL4OvhRz/s4b0Oo1DiEMZzqEOX5ZkcX4S2waZRo",
+        "certificate_der_base64": "MIIBzDCCAXKgAwIBAgIUDuVa5hgDW2iObtzId/V720UGqhAwCgYIKoZIzj0EAwIwIzEhMB8GA1UEAxMYVGVzdCBTaW5nbGUgSW50ZXJtZWRpYXRlMB4XDTI2MTExODA0MjAyM1oXDTI2MTEyMTA0MjA1M1owFjEUMBIGA1UEAxMLdGVzdC1zaWduZXIwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQtY6uVIwR2PBXUADZeaYX0TeA/q3wRrtNJS6xRwHTy1+29dNL4OvhRz/s4b0Oo1DiEMZzqEOX5ZkcX4S2waZRoo4GQMIGNMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYaNHwEBMAwGA1UdEwEB/wQCMAAwHQYDVR0OBBYEFGsd3YBt9fU14b+NskGVo90yAxtxMB8GA1UdIwQYMBaAFD+Jp6rfepLCqSBNbD7FeacRSxaDMBYGA1UdEQQPMA2CC3Rlc3Qtc2lnbmVyMAoGCCqGSM49BAMCA0gAMEUCIQCcR93RWIBbC20ATSOlKlMt99KRV8Bt2xncdiJ2L5gifgIgRUKbbJ/wBZ8zhDf/1FksADPvjaKfXjnnR/HdjGRjW10=",
+        "intermediates_der_base64": [
+          "MIIBszCCAVigAwIBAgIUdlNIZdYveqjxsnIeuRwGS+7f+ZowCgYIKoZIzj0EAwIwJzElMCMGA1UEAxMcUmVzcG9uc2UgU2lnbmluZyBUZXN0IFJvb3QgQTAeFw0yNjExMTgwNDIwMjFaFw0yNzExMTgwNDIwNTFaMCMxITAfBgNVBAMTGFRlc3QgU2luZ2xlIEludGVybWVkaWF0ZTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABH/szhFGuBZvogL1KIh28eNQmXmsq/e2pUWlhqwQKVvqyqUpY5qj6ZHR/q/6VtlLlFFtJJKiKRbH5uf4iBuSLTyjZjBkMA4GA1UdDwEB/wQEAwIBBjASBgNVHRMBAf8ECDAGAQH/AgEAMB0GA1UdDgQWBBQ/iaeq33qSwqkgTWw+xXmnEUsWgzAfBgNVHSMEGDAWgBQNrGHacOcIY5e5u0cxXFAK8U61MTAKBggqhkjOPQQDAgNJADBGAiEApbrAoZf7RvO5XdEFK6QyR2QoueH63ZszPczlDVAsiPACIQCw/5FVpiJgdcM9lHku07uIPO67EPc3cn2cAJM9NwKgfw=="
+        ]
+      },
+      "credential_source": [
+        "one-intermediate.json"
+      ],
+      "now": 1795089600,
+      "request": {
+        "method": "POST",
+        "url": "https://flags.example.test:443/precompute/assignments?dd_env=production&marker=a%2Fb",
+        "headers": [
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "dd-client-token",
+            "synthetic-client-token"
+          ],
+          [
+            "dd-application-id",
+            "synthetic-app"
+          ],
+          [
+            "x-use-cache",
+            "true"
+          ],
+          [
+            "x-dd-feature-flags-capabilities",
+            "synthetic-capability-a,synthetic-capability-b"
+          ],
+          [
+            "accept-signature",
+            "ffe=(\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req);tag=\"datadog.feature-flags.precomputed-assignments.v2\";alg=\"ecdsa-p256-sha256\""
+          ],
+          [
+            "content-digest",
+            "sha-256=:u0U2JDZoMOyJzwb36NWsCm6dCr/aukn8Qh8oDeKXJ4c=:"
+          ]
+        ],
+        "body_base64": "eyJzdWJqZWN0Ijp7ImlkIjoic3ludGhldGljLXVzZXIiLCJjb3VudHJ5IjoiVVMifSwiZGRfZW52IjoicHJvZHVjdGlvbiJ9"
+      },
+      "origin_response": {
+        "status": 200,
+        "headers": [
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "cache-control",
+            "no-store, no-transform"
+          ]
+        ],
+        "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
+      },
+      "expected_signing": false,
+      "refusal_reason": "accept-signature",
+      "no_v2_intent": false
+    },
+    {
+      "id": "signer-accept-signature-expires-parameter",
+      "description": "`Accept-Signature` has an `expires` parameter.",
+      "credential": {
+        "version": 1,
+        "generation": "one-intermediate",
+        "private_key_pkcs8_der_base64": "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg9H5PyjNNl0n4Eo3AnH23rNS5xolF3RPmw7FSw2bA7CuhRANCAAQtY6uVIwR2PBXUADZeaYX0TeA/q3wRrtNJS6xRwHTy1+29dNL4OvhRz/s4b0Oo1DiEMZzqEOX5ZkcX4S2waZRo",
+        "certificate_der_base64": "MIIBzDCCAXKgAwIBAgIUDuVa5hgDW2iObtzId/V720UGqhAwCgYIKoZIzj0EAwIwIzEhMB8GA1UEAxMYVGVzdCBTaW5nbGUgSW50ZXJtZWRpYXRlMB4XDTI2MTExODA0MjAyM1oXDTI2MTEyMTA0MjA1M1owFjEUMBIGA1UEAxMLdGVzdC1zaWduZXIwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQtY6uVIwR2PBXUADZeaYX0TeA/q3wRrtNJS6xRwHTy1+29dNL4OvhRz/s4b0Oo1DiEMZzqEOX5ZkcX4S2waZRoo4GQMIGNMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYaNHwEBMAwGA1UdEwEB/wQCMAAwHQYDVR0OBBYEFGsd3YBt9fU14b+NskGVo90yAxtxMB8GA1UdIwQYMBaAFD+Jp6rfepLCqSBNbD7FeacRSxaDMBYGA1UdEQQPMA2CC3Rlc3Qtc2lnbmVyMAoGCCqGSM49BAMCA0gAMEUCIQCcR93RWIBbC20ATSOlKlMt99KRV8Bt2xncdiJ2L5gifgIgRUKbbJ/wBZ8zhDf/1FksADPvjaKfXjnnR/HdjGRjW10=",
+        "intermediates_der_base64": [
+          "MIIBszCCAVigAwIBAgIUdlNIZdYveqjxsnIeuRwGS+7f+ZowCgYIKoZIzj0EAwIwJzElMCMGA1UEAxMcUmVzcG9uc2UgU2lnbmluZyBUZXN0IFJvb3QgQTAeFw0yNjExMTgwNDIwMjFaFw0yNzExMTgwNDIwNTFaMCMxITAfBgNVBAMTGFRlc3QgU2luZ2xlIEludGVybWVkaWF0ZTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABH/szhFGuBZvogL1KIh28eNQmXmsq/e2pUWlhqwQKVvqyqUpY5qj6ZHR/q/6VtlLlFFtJJKiKRbH5uf4iBuSLTyjZjBkMA4GA1UdDwEB/wQEAwIBBjASBgNVHRMBAf8ECDAGAQH/AgEAMB0GA1UdDgQWBBQ/iaeq33qSwqkgTWw+xXmnEUsWgzAfBgNVHSMEGDAWgBQNrGHacOcIY5e5u0cxXFAK8U61MTAKBggqhkjOPQQDAgNJADBGAiEApbrAoZf7RvO5XdEFK6QyR2QoueH63ZszPczlDVAsiPACIQCw/5FVpiJgdcM9lHku07uIPO67EPc3cn2cAJM9NwKgfw=="
+        ]
+      },
+      "credential_source": [
+        "one-intermediate.json"
+      ],
+      "now": 1795089600,
+      "request": {
+        "method": "POST",
+        "url": "https://flags.example.test:443/precompute/assignments?dd_env=production&marker=a%2Fb",
+        "headers": [
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "dd-client-token",
+            "synthetic-client-token"
+          ],
+          [
+            "dd-application-id",
+            "synthetic-app"
+          ],
+          [
+            "x-use-cache",
+            "true"
+          ],
+          [
+            "x-dd-feature-flags-capabilities",
+            "synthetic-capability-a,synthetic-capability-b"
+          ],
+          [
+            "accept-signature",
+            "ffe=(\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req);nonce=\"566cb6c62665b454f0738f959881829c\";tag=\"datadog.feature-flags.precomputed-assignments.v2\";alg=\"ecdsa-p256-sha256\";expires=1"
+          ],
+          [
+            "content-digest",
+            "sha-256=:u0U2JDZoMOyJzwb36NWsCm6dCr/aukn8Qh8oDeKXJ4c=:"
+          ]
+        ],
+        "body_base64": "eyJzdWJqZWN0Ijp7ImlkIjoic3ludGhldGljLXVzZXIiLCJjb3VudHJ5IjoiVVMifSwiZGRfZW52IjoicHJvZHVjdGlvbiJ9"
+      },
+      "origin_response": {
+        "status": 200,
+        "headers": [
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "cache-control",
+            "no-store, no-transform"
+          ]
+        ],
+        "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
+      },
+      "expected_signing": false,
+      "refusal_reason": "accept-signature",
+      "no_v2_intent": false
+    },
+    {
+      "id": "signer-accept-signature-keyid-parameter",
+      "description": "`Accept-Signature` has a `keyid` parameter.",
+      "credential": {
+        "version": 1,
+        "generation": "one-intermediate",
+        "private_key_pkcs8_der_base64": "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg9H5PyjNNl0n4Eo3AnH23rNS5xolF3RPmw7FSw2bA7CuhRANCAAQtY6uVIwR2PBXUADZeaYX0TeA/q3wRrtNJS6xRwHTy1+29dNL4OvhRz/s4b0Oo1DiEMZzqEOX5ZkcX4S2waZRo",
+        "certificate_der_base64": "MIIBzDCCAXKgAwIBAgIUDuVa5hgDW2iObtzId/V720UGqhAwCgYIKoZIzj0EAwIwIzEhMB8GA1UEAxMYVGVzdCBTaW5nbGUgSW50ZXJtZWRpYXRlMB4XDTI2MTExODA0MjAyM1oXDTI2MTEyMTA0MjA1M1owFjEUMBIGA1UEAxMLdGVzdC1zaWduZXIwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQtY6uVIwR2PBXUADZeaYX0TeA/q3wRrtNJS6xRwHTy1+29dNL4OvhRz/s4b0Oo1DiEMZzqEOX5ZkcX4S2waZRoo4GQMIGNMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYaNHwEBMAwGA1UdEwEB/wQCMAAwHQYDVR0OBBYEFGsd3YBt9fU14b+NskGVo90yAxtxMB8GA1UdIwQYMBaAFD+Jp6rfepLCqSBNbD7FeacRSxaDMBYGA1UdEQQPMA2CC3Rlc3Qtc2lnbmVyMAoGCCqGSM49BAMCA0gAMEUCIQCcR93RWIBbC20ATSOlKlMt99KRV8Bt2xncdiJ2L5gifgIgRUKbbJ/wBZ8zhDf/1FksADPvjaKfXjnnR/HdjGRjW10=",
+        "intermediates_der_base64": [
+          "MIIBszCCAVigAwIBAgIUdlNIZdYveqjxsnIeuRwGS+7f+ZowCgYIKoZIzj0EAwIwJzElMCMGA1UEAxMcUmVzcG9uc2UgU2lnbmluZyBUZXN0IFJvb3QgQTAeFw0yNjExMTgwNDIwMjFaFw0yNzExMTgwNDIwNTFaMCMxITAfBgNVBAMTGFRlc3QgU2luZ2xlIEludGVybWVkaWF0ZTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABH/szhFGuBZvogL1KIh28eNQmXmsq/e2pUWlhqwQKVvqyqUpY5qj6ZHR/q/6VtlLlFFtJJKiKRbH5uf4iBuSLTyjZjBkMA4GA1UdDwEB/wQEAwIBBjASBgNVHRMBAf8ECDAGAQH/AgEAMB0GA1UdDgQWBBQ/iaeq33qSwqkgTWw+xXmnEUsWgzAfBgNVHSMEGDAWgBQNrGHacOcIY5e5u0cxXFAK8U61MTAKBggqhkjOPQQDAgNJADBGAiEApbrAoZf7RvO5XdEFK6QyR2QoueH63ZszPczlDVAsiPACIQCw/5FVpiJgdcM9lHku07uIPO67EPc3cn2cAJM9NwKgfw=="
+        ]
+      },
+      "credential_source": [
+        "one-intermediate.json"
+      ],
+      "now": 1795089600,
+      "request": {
+        "method": "POST",
+        "url": "https://flags.example.test:443/precompute/assignments?dd_env=production&marker=a%2Fb",
+        "headers": [
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "dd-client-token",
+            "synthetic-client-token"
+          ],
+          [
+            "dd-application-id",
+            "synthetic-app"
+          ],
+          [
+            "x-use-cache",
+            "true"
+          ],
+          [
+            "x-dd-feature-flags-capabilities",
+            "synthetic-capability-a,synthetic-capability-b"
+          ],
+          [
+            "accept-signature",
+            "ffe=(\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req);nonce=\"566cb6c62665b454f0738f959881829c\";tag=\"datadog.feature-flags.precomputed-assignments.v2\";alg=\"ecdsa-p256-sha256\";keyid=\"synthetic\""
+          ],
+          [
+            "content-digest",
+            "sha-256=:u0U2JDZoMOyJzwb36NWsCm6dCr/aukn8Qh8oDeKXJ4c=:"
+          ]
+        ],
+        "body_base64": "eyJzdWJqZWN0Ijp7ImlkIjoic3ludGhldGljLXVzZXIiLCJjb3VudHJ5IjoiVVMifSwiZGRfZW52IjoicHJvZHVjdGlvbiJ9"
+      },
+      "origin_response": {
+        "status": 200,
+        "headers": [
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "cache-control",
+            "no-store, no-transform"
+          ]
+        ],
+        "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
+      },
+      "expected_signing": false,
+      "refusal_reason": "accept-signature",
+      "no_v2_intent": false
+    },
+    {
+      "id": "signer-accept-signature-not-rfc8941",
+      "description": "`Accept-Signature` has a value that is not valid RFC 8941.",
+      "credential": {
+        "version": 1,
+        "generation": "one-intermediate",
+        "private_key_pkcs8_der_base64": "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg9H5PyjNNl0n4Eo3AnH23rNS5xolF3RPmw7FSw2bA7CuhRANCAAQtY6uVIwR2PBXUADZeaYX0TeA/q3wRrtNJS6xRwHTy1+29dNL4OvhRz/s4b0Oo1DiEMZzqEOX5ZkcX4S2waZRo",
+        "certificate_der_base64": "MIIBzDCCAXKgAwIBAgIUDuVa5hgDW2iObtzId/V720UGqhAwCgYIKoZIzj0EAwIwIzEhMB8GA1UEAxMYVGVzdCBTaW5nbGUgSW50ZXJtZWRpYXRlMB4XDTI2MTExODA0MjAyM1oXDTI2MTEyMTA0MjA1M1owFjEUMBIGA1UEAxMLdGVzdC1zaWduZXIwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQtY6uVIwR2PBXUADZeaYX0TeA/q3wRrtNJS6xRwHTy1+29dNL4OvhRz/s4b0Oo1DiEMZzqEOX5ZkcX4S2waZRoo4GQMIGNMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYaNHwEBMAwGA1UdEwEB/wQCMAAwHQYDVR0OBBYEFGsd3YBt9fU14b+NskGVo90yAxtxMB8GA1UdIwQYMBaAFD+Jp6rfepLCqSBNbD7FeacRSxaDMBYGA1UdEQQPMA2CC3Rlc3Qtc2lnbmVyMAoGCCqGSM49BAMCA0gAMEUCIQCcR93RWIBbC20ATSOlKlMt99KRV8Bt2xncdiJ2L5gifgIgRUKbbJ/wBZ8zhDf/1FksADPvjaKfXjnnR/HdjGRjW10=",
+        "intermediates_der_base64": [
+          "MIIBszCCAVigAwIBAgIUdlNIZdYveqjxsnIeuRwGS+7f+ZowCgYIKoZIzj0EAwIwJzElMCMGA1UEAxMcUmVzcG9uc2UgU2lnbmluZyBUZXN0IFJvb3QgQTAeFw0yNjExMTgwNDIwMjFaFw0yNzExMTgwNDIwNTFaMCMxITAfBgNVBAMTGFRlc3QgU2luZ2xlIEludGVybWVkaWF0ZTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABH/szhFGuBZvogL1KIh28eNQmXmsq/e2pUWlhqwQKVvqyqUpY5qj6ZHR/q/6VtlLlFFtJJKiKRbH5uf4iBuSLTyjZjBkMA4GA1UdDwEB/wQEAwIBBjASBgNVHRMBAf8ECDAGAQH/AgEAMB0GA1UdDgQWBBQ/iaeq33qSwqkgTWw+xXmnEUsWgzAfBgNVHSMEGDAWgBQNrGHacOcIY5e5u0cxXFAK8U61MTAKBggqhkjOPQQDAgNJADBGAiEApbrAoZf7RvO5XdEFK6QyR2QoueH63ZszPczlDVAsiPACIQCw/5FVpiJgdcM9lHku07uIPO67EPc3cn2cAJM9NwKgfw=="
+        ]
+      },
+      "credential_source": [
+        "one-intermediate.json"
+      ],
+      "now": 1795089600,
+      "request": {
+        "method": "POST",
+        "url": "https://flags.example.test:443/precompute/assignments?dd_env=production&marker=a%2Fb",
+        "headers": [
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "dd-client-token",
+            "synthetic-client-token"
+          ],
+          [
+            "dd-application-id",
+            "synthetic-app"
+          ],
+          [
+            "x-use-cache",
+            "true"
+          ],
+          [
+            "x-dd-feature-flags-capabilities",
+            "synthetic-capability-a,synthetic-capability-b"
+          ],
+          [
+            "accept-signature",
+            "ffe=((\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req);nonce=\"566cb6c62665b454f0738f959881829c\";tag=\"datadog.feature-flags.precomputed-assignments.v2\";alg=\"ecdsa-p256-sha256\""
+          ],
+          [
+            "content-digest",
+            "sha-256=:u0U2JDZoMOyJzwb36NWsCm6dCr/aukn8Qh8oDeKXJ4c=:"
+          ]
+        ],
+        "body_base64": "eyJzdWJqZWN0Ijp7ImlkIjoic3ludGhldGljLXVzZXIiLCJjb3VudHJ5IjoiVVMifSwiZGRfZW52IjoicHJvZHVjdGlvbiJ9"
+      },
+      "origin_response": {
+        "status": 200,
+        "headers": [
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "cache-control",
+            "no-store, no-transform"
+          ]
+        ],
+        "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
+      },
+      "expected_signing": false,
+      "refusal_reason": "accept-signature",
+      "no_v2_intent": true
     },
     {
       "id": "signer-accept-signature-component-not-allowed",
@@ -17518,7 +17941,76 @@
         "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
       },
       "expected_signing": false,
-      "refusal_reason": "accept-signature"
+      "refusal_reason": "accept-signature",
+      "no_v2_intent": false
+    },
+    {
+      "id": "signer-request-digest-two-members",
+      "description": "The request `Content-Digest` has `sha-512` and `sha-256`.",
+      "credential": {
+        "version": 1,
+        "generation": "one-intermediate",
+        "private_key_pkcs8_der_base64": "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg9H5PyjNNl0n4Eo3AnH23rNS5xolF3RPmw7FSw2bA7CuhRANCAAQtY6uVIwR2PBXUADZeaYX0TeA/q3wRrtNJS6xRwHTy1+29dNL4OvhRz/s4b0Oo1DiEMZzqEOX5ZkcX4S2waZRo",
+        "certificate_der_base64": "MIIBzDCCAXKgAwIBAgIUDuVa5hgDW2iObtzId/V720UGqhAwCgYIKoZIzj0EAwIwIzEhMB8GA1UEAxMYVGVzdCBTaW5nbGUgSW50ZXJtZWRpYXRlMB4XDTI2MTExODA0MjAyM1oXDTI2MTEyMTA0MjA1M1owFjEUMBIGA1UEAxMLdGVzdC1zaWduZXIwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQtY6uVIwR2PBXUADZeaYX0TeA/q3wRrtNJS6xRwHTy1+29dNL4OvhRz/s4b0Oo1DiEMZzqEOX5ZkcX4S2waZRoo4GQMIGNMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYaNHwEBMAwGA1UdEwEB/wQCMAAwHQYDVR0OBBYEFGsd3YBt9fU14b+NskGVo90yAxtxMB8GA1UdIwQYMBaAFD+Jp6rfepLCqSBNbD7FeacRSxaDMBYGA1UdEQQPMA2CC3Rlc3Qtc2lnbmVyMAoGCCqGSM49BAMCA0gAMEUCIQCcR93RWIBbC20ATSOlKlMt99KRV8Bt2xncdiJ2L5gifgIgRUKbbJ/wBZ8zhDf/1FksADPvjaKfXjnnR/HdjGRjW10=",
+        "intermediates_der_base64": [
+          "MIIBszCCAVigAwIBAgIUdlNIZdYveqjxsnIeuRwGS+7f+ZowCgYIKoZIzj0EAwIwJzElMCMGA1UEAxMcUmVzcG9uc2UgU2lnbmluZyBUZXN0IFJvb3QgQTAeFw0yNjExMTgwNDIwMjFaFw0yNzExMTgwNDIwNTFaMCMxITAfBgNVBAMTGFRlc3QgU2luZ2xlIEludGVybWVkaWF0ZTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABH/szhFGuBZvogL1KIh28eNQmXmsq/e2pUWlhqwQKVvqyqUpY5qj6ZHR/q/6VtlLlFFtJJKiKRbH5uf4iBuSLTyjZjBkMA4GA1UdDwEB/wQEAwIBBjASBgNVHRMBAf8ECDAGAQH/AgEAMB0GA1UdDgQWBBQ/iaeq33qSwqkgTWw+xXmnEUsWgzAfBgNVHSMEGDAWgBQNrGHacOcIY5e5u0cxXFAK8U61MTAKBggqhkjOPQQDAgNJADBGAiEApbrAoZf7RvO5XdEFK6QyR2QoueH63ZszPczlDVAsiPACIQCw/5FVpiJgdcM9lHku07uIPO67EPc3cn2cAJM9NwKgfw=="
+        ]
+      },
+      "credential_source": [
+        "one-intermediate.json"
+      ],
+      "now": 1795089600,
+      "request": {
+        "method": "POST",
+        "url": "https://flags.example.test:443/precompute/assignments?dd_env=production&marker=a%2Fb",
+        "headers": [
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "dd-client-token",
+            "synthetic-client-token"
+          ],
+          [
+            "dd-application-id",
+            "synthetic-app"
+          ],
+          [
+            "x-use-cache",
+            "true"
+          ],
+          [
+            "x-dd-feature-flags-capabilities",
+            "synthetic-capability-a,synthetic-capability-b"
+          ],
+          [
+            "accept-signature",
+            "ffe=(\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req);nonce=\"32f24b6c7f42db8e0fc48f3f0b990705\";tag=\"datadog.feature-flags.precomputed-assignments.v2\";alg=\"ecdsa-p256-sha256\""
+          ],
+          [
+            "content-digest",
+            "sha-512=:bMGV3nyaUTYivgOrg8nid0bnvemFEhibxAHvn05qQF5v7oQYNedb+S9dzz92vTZrTacyUKyD+NdKEaW3G48vvw==:, sha-256=:u0U2JDZoMOyJzwb36NWsCm6dCr/aukn8Qh8oDeKXJ4c=:"
+          ]
+        ],
+        "body_base64": "eyJzdWJqZWN0Ijp7ImlkIjoic3ludGhldGljLXVzZXIiLCJjb3VudHJ5IjoiVVMifSwiZGRfZW52IjoicHJvZHVjdGlvbiJ9"
+      },
+      "origin_response": {
+        "status": 200,
+        "headers": [
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "cache-control",
+            "no-store, no-transform"
+          ]
+        ],
+        "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
+      },
+      "expected_signing": false,
+      "refusal_reason": "request-digest"
     },
     {
       "id": "signer-duplicate-request-header",
