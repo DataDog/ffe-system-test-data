@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Validate the shape and pinned bytes of the response-signing v2 conformance data.
+"""Validate the shape and pinned bytes of the response-signing v1s (RFC 9421 profile, public name v1) conformance data.
 
 Structural validation does not prove cryptographic correctness. Run
-ci/verify-response-signing-v2-vectors.py for that.
+ci/verify-response-signing-v1s-vectors.py for that.
 """
 
 import base64
@@ -56,14 +56,14 @@ def check_messages(case, label, response_key="response"):
 
 
 def validate(root):
-    directory = root / "response-signing/v2"
+    directory = root / "response-signing/v1s"
     chain = root / "response-signing/chain"
-    schema = json.loads((root / "schemas/response-signing-v2.schema.json").read_text(),
+    schema = json.loads((root / "schemas/response-signing-v1s.schema.json").read_text(),
                         object_pairs_hook=reject_duplicate_keys)
     jsonschema.Draft202012Validator.check_schema(schema)
     manifest = load(directory / "manifest.json")
     assert manifest["schema_version"] == 1
-    assert manifest["generator"] == "response-signing/generate-v2.py"
+    assert manifest["generator"] == "response-signing/generate-v1s.py"
     assert set(manifest["files"]) == {"corpus.json"}
     assert hashlib.sha256((chain / "manifest.json").read_bytes()).hexdigest() == manifest["chain_manifest_sha256"]
     chain_files = set(load(chain / "manifest.json")["files"])
@@ -115,14 +115,18 @@ def validate(root):
         check_messages(case, label, "origin_response")
         assert case["expected_signing"] == ("example_response" in case), label
         assert case["expected_signing"] == (case["refusal_reason"] is None), label
-        assert ("no_v2_intent" in case) == (case["refusal_reason"] == "accept-signature"), label
+        assert ("no_v1s_intent" in case) == (case["refusal_reason"] == "accept-signature"), label
+        if case["expected_signing"] or case.get("no_v1s_intent"):
+            assert case["skip_reason"] is None, label
+        else:
+            assert case["skip_reason"] is not None, label
         if "intermediate_der_base64" in case["credential"]:
             # The removed credential field must never sign.
             assert case["expected_signing"] is False, label
         if case["expected_signing"]:
             decode(case["example_response"]["body_base64"], label)
             assert case["example_response"]["body_base64"] == case["origin_response"]["body_base64"], label
-    print(f"v2/corpus.json: {len(cases)} response cases ({expected['accepted']} accepted), "
+    print(f"v1s/corpus.json: {len(cases)} response cases ({expected['accepted']} accepted), "
           f"{len(signers)} signer cases validated")
 
 

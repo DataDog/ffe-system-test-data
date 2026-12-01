@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "generator": "response-signing/generate-v2.py",
+  "generator": "response-signing/generate-v1s.py",
   "files": {
     "corpus.json": {
-      "sha256": "9b40df9b91600c1fa1051368d40a16d78b0d990eacb22688f53268be7b299603",
-      "response_cases": 193,
+      "sha256": "9be4e531ac491e505c1ce929507810ac122f7449cb4d3e636238b073e28b46b6",
+      "response_cases": 200,
       "accepted": 39,
       "spec_reading_cases": 0,
-      "signing_cases": 40,
+      "signing_cases": 43,
       "signing_accepted": 8,
       "groups": {
         "components": {
@@ -16,23 +16,23 @@
         },
         "digests": {
           "accepted": 0,
-          "rejected": 10
+          "rejected": 13
         },
         "labels": {
-          "accepted": 2,
-          "rejected": 8
+          "accepted": 3,
+          "rejected": 9
         },
         "parameters": {
           "accepted": 1,
           "rejected": 17
         },
         "ported": {
-          "accepted": 27,
+          "accepted": 26,
           "rejected": 55
         },
         "signature-bytes": {
           "accepted": 0,
-          "rejected": 13
+          "rejected": 16
         },
         "structured-fields": {
           "accepted": 2,

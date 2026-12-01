@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Independent reference verifier for FFE response signing v2 (RFC 9421 profile).
+"""Independent reference verifier for FFE response signing v1s (RFC 9421 profile).
 
-Sources: response-signing/v2/PROFILE.md, response-signing/v2/README.md,
+Sources: response-signing/v1s/PROFILE.md, response-signing/v1s/README.md,
 RFC 9421 and RFC 8941. This script does not import or read the generator.
 It has its own strict RFC 8941 parser and serializer, its own signature base
 builder and its own verifier and signer rules. It imports the v1 verifier only
 for the unchanged v1 chain and certificate rules (profile rule 8).
 
 Usage:
-    python3 ci/verify-response-signing-v2-vectors.py [--corpus FILE] [--signer-output FILE]
+    python3 ci/verify-response-signing-v1s-vectors.py [--corpus FILE] [--signer-output FILE]
 """
 import argparse
 import base64
@@ -22,7 +22,7 @@ import sys
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-CORPUS = ROOT / "response-signing/v2/corpus.json"
+CORPUS = ROOT / "response-signing/v1s/corpus.json"
 CHAIN_MANIFEST = ROOT / "response-signing/chain/manifest.json"
 
 _spec = importlib.util.spec_from_file_location("v1verifier", ROOT / "ci/verify-response-signing-vectors.py")
@@ -31,12 +31,13 @@ _spec.loader.exec_module(v1)
 Reject = v1.Reject
 
 LABEL = "ffe"
-TAG = "datadog.feature-flags.precomputed-assignments.v2"
+TAG = "datadog.feature-flags.precomputed-assignments.v1"
 ALG = "ecdsa-p256-sha256"
 PROOF = "x-datadog-feature-flags-"
 CERTIFICATE = PROOF + "signing-certificate"
 CHAIN = PROOF + "signing-chain"
 RESPONSE_DIGEST = PROOF + "content-digest"
+SKIPPED = PROOF + "signing-skipped"
 MINIMUM_LEAF = PROOF + "minimum-leaf-not-before"
 SELECTION_IGNORED = "dd-flag-selection-ignored"
 CAPABILITIES = "x-dd-feature-flags-capabilities"
@@ -70,7 +71,7 @@ SDK_REASON = {
         "chain-encoding", "covered-component-absent", "multiple-field-lines", "header-value-not-ascii",
         "parameter-unknown",
         "combined-response-header",
-        "response-digest-syntax", "signature-length", "signature-encoding"]},
+        "response-digest-syntax", "signature-length", "signature-encoding", "signature-high-s"]},
     "missing-proof": "missing-proof",
     "response-time": "expired-proof",
     "response-digest": "invalid-signature",
@@ -294,15 +295,17 @@ class Parser:
         self.i = end + 1
         if any(ch not in BASE64_CHARS for ch in text):
             raise SFError("bad base64 character")
-        # SPEC: RFC 8941 4.2.7 says parsers SHOULD NOT fail on absent "=" padding or
-        # non-zero pad bits. The profile does not say more, so this parser follows RFC 8941.
-        body = text.rstrip("=")
-        if "=" in body or len(text) - len(body) > 2 or len(body) % 4 == 1:
-            raise SFError("bad base64")
+        # PROFILE.md "Byte Sequences" (red-team F4): canonical base64 with padding only.
+        # Missing padding and non-zero pad bits are a reject, unlike RFC 8941 4.2.7.
+        if len(text) % 4:
+            raise SFError("base64 padding")
         try:
-            return base64.b64decode(body + "=" * (-len(body) % 4))
+            value = base64.b64decode(text, validate=True)
         except ValueError:
             raise SFError("bad base64")
+        if base64.b64encode(value).decode() != text:
+            raise SFError("base64 not canonical")
+        return value
 
     def boolean(self):
         self.take()
@@ -387,8 +390,7 @@ def parse_digest(value, reason):
         raise Reject(reason)
     require(len(members) == 1 and members[0][0] == "sha-256", reason)
     item = members[0][1]
-    # SPEC: PROFILE.md does not say whether a parameter on the sha-256 member is
-    # allowed. This verifier rejects one, because the syntax is `sha-256=:...:`.
+    # PROFILE.md "Body digests": the sha-256 member has no parameters.
     require(isinstance(item, Item) and isinstance(item.value, bytes) and not item.params
             and len(item.value) == 32, reason)
     return item.value
@@ -613,7 +615,9 @@ def verify(request, response, now, anchor_der):
     # Step 11: signature (rule 11).
     require(len(signature) == 64, "signature-length")
     r, s = int.from_bytes(signature[:32], "big"), int.from_bytes(signature[32:], "big")
-    require(1 <= r < P256_N and 1 <= s < P256_N, "signature-encoding")  # High-S is valid.
+    require(1 <= r < P256_N and 1 <= s < P256_N, "signature-encoding")
+    # Rule 11 (red-team F5): low-s only.
+    require(s <= P256_N // 2, "signature-high-s")
     require(v1.verify_signature(leaf["spki"], base.encode("ascii"), ecdsa_der(r, s)), "signature-mismatch")
 
     # Rule 4: act only on covered act-on headers.
@@ -678,9 +682,9 @@ def signer_decision(case, anchor_der):
     return None
 
 
-def no_v2_intent(headers):
+def no_v1s_intent(headers):
     """PROFILE.md "Request": Accept-Signature cannot be parsed as RFC 8941, or has no
-    `ffe` member with the v2 tag. The request then shows no v2 intent."""
+    `ffe` member with the v1s tag. The request then shows no v1s intent."""
     for line in field_values(headers, "accept-signature"):
         try:
             members = _top(line, "dictionary")
@@ -690,6 +694,19 @@ def no_v2_intent(headers):
             if key == LABEL and isinstance(value, InnerList) and dict(value.params).get("tag") == TAG:
                 return False
     return True
+
+
+def skip_reason(case, decision):
+    """PROFILE.md "Skip reason": the expected `x-datadog-feature-flags-signing-skipped` value."""
+    if decision is None or (decision == "accept-signature" and no_v1s_intent(case["request"]["headers"])):
+        return None
+    if decision == "request-digest":
+        if not field_values(case["request"]["headers"], "content-digest"):
+            return "request_digest_missing"
+        return "request_digest_mismatch"
+    if decision in ("credential", "key-mismatch"):
+        return "signing_unavailable"
+    return "invalid_request"
 
 
 def has_ffe_signature(response):
@@ -795,8 +812,10 @@ def main():
                       f"{'sign' if decision is None else 'refuse ' + decision}")
         elif decision is not None and decision != case.get("refusal_reason"):
             fail(cid, f"expected refusal_reason {case.get('refusal_reason')}, got {decision}")
-        if decision == "accept-signature" and case.get("no_v2_intent") != no_v2_intent(case["request"]["headers"]):
-            fail(cid, f"no_v2_intent must be {no_v2_intent(case['request']['headers'])}")
+        if decision == "accept-signature" and case.get("no_v1s_intent") != no_v1s_intent(case["request"]["headers"]):
+            fail(cid, f"no_v1s_intent must be {no_v1s_intent(case['request']['headers'])}")
+        if case.get("skip_reason") != skip_reason(case, decision):
+            fail(cid, f"skip_reason must be {skip_reason(case, decision)}")
         if case["expected_signing"]:
             example = case.get("example_response")
             if example is None:
@@ -833,12 +852,17 @@ def main():
                     fail(label, "signed body differs from origin_response body")
             elif response is not None and has_ffe_signature(response):
                 fail(label, "must-refuse case has an ffe signature")
+            elif response is not None:
+                skipped = field_values(response.get("headers", []), SKIPPED)
+                expected = case.get("skip_reason")
+                if skipped != ([expected] if expected else []):
+                    fail(label, f"{SKIPPED} is {skipped}, expected {expected}")
 
     for line in failures:
         print(line)
     group_text = ", ".join(f"{name} {count}" for name, count in sorted(groups.items()))
     extra = f", {signer_checked} signer outputs" if args.signer_output else ""
-    print(f"v2 independent verifier: {sum(groups.values())} response cases ({group_text}), "
+    print(f"v1s independent verifier: {sum(groups.values())} response cases ({group_text}), "
           f"{len(signing)} signer cases{extra}, {len(failures)} failures")
     return 1 if failures else 0
 

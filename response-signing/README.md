@@ -15,10 +15,14 @@ Clients do not fetch them when they evaluate flags or verify a response.
 | `v1/extension-profile.json` | Accepted controls, and isolated policy-mapping and empty key-identifier rejections | Signers and verifiers |
 | `v1/near-expiry.json` | Four valid near-expiry proofs, a proof that outlives its leaf, and an exact-expiry rejection | Signers and verifiers |
 | `v1/nested-der.json` | Canonical and noncanonical nested INTEGER encodings in a certificate extension | Signers and verifiers |
-| `v2/corpus.json` | Draft v2, the RFC 9421 profile in `v2/PROFILE.md`. 193 response cases: 39 accepted and 154 rejected. 40 signer cases. Uses the `chain/` credentials. See `v2/README.md`. | v2 prototype signers and verifiers |
+| `v1s/corpus.json` | Draft v1s: the RFC 9421 profile in `v1s/PROFILE.md`. Its public name is v1, and it replaces the custom-transcript v1 below. 200 response cases: 39 accepted and 161 rejected. 43 signer cases. Uses the `chain/` credentials. See `v1s/README.md`. | v1s signers and verifiers |
 | `chain/` | Static test-CA credentials and roots for chain building, root rotation, leaf and root EKU, and root path length. Also the real us1.staging DC intermediate. See `chain/README.md`. | Verifiers |
 
 ## Protocol version 1 with a certificate chain
+
+This section is about the custom-transcript v1 in `v1/`. The RFC 9421 profile in
+`v1s/` replaces it, and takes the public name v1. The `v1/` files stay until their
+removal is confirmed.
 
 Version 1 is the first public response-signing protocol. No public client
 verified the earlier single-intermediate form of v1, so v1 changed in place to

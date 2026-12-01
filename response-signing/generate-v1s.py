@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""Generate the response-signing v2 (RFC 9421 profile) conformance vectors.
+"""Generate the response-signing v1s (RFC 9421 profile, public name v1) conformance vectors.
 
-This is the only way to regenerate response-signing/v2/corpus.json and
-response-signing/v2/manifest.json. It uses only the Python standard library.
+This is the only way to regenerate response-signing/v1s/corpus.json and
+response-signing/v1s/manifest.json. It uses only the Python standard library.
 The credentials and roots come from response-signing/chain/. The generator makes
 no new keys and no new certificates. ECDSA uses RFC 6979 deterministic nonces
 with low-S normalization, so a rerun writes identical bytes.
 
 The generator never imports or calls a signer or verifier under test. Each
-expected result is set here from response-signing/v2/PROFILE.md and
-response-signing/v2/README.md. Run ci/verify-response-signing-v2-vectors.py to
+expected result is set here from response-signing/v1s/PROFILE.md and
+response-signing/v1s/README.md. Run ci/verify-response-signing-v1s-vectors.py to
 check every expectation with a separate verifier.
 
 Usage:
-  python3 response-signing/generate-v2.py          # write the files
-  python3 response-signing/generate-v2.py --check  # fail if a file differs
+  python3 response-signing/generate-v1s.py          # write the files
+  python3 response-signing/generate-v1s.py --check  # fail if a file differs
 """
 import argparse
 import base64
@@ -26,7 +26,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 HERE = Path(__file__).resolve().parent
-DIRECTORY = HERE / "v2"
+DIRECTORY = HERE / "v1s"
 CHAIN = HERE / "chain"
 
 # The v1 generator holds the P-256 arithmetic, RFC 6979 and the DER helpers.
@@ -40,7 +40,8 @@ CERTIFICATE = PREFIX + "signing-certificate"
 SIGNING_CHAIN = PREFIX + "signing-chain"
 MINIMUM_LEAF = PREFIX + "minimum-leaf-not-before"
 IGNORED = "dd-flag-selection-ignored"
-TAG = "datadog.feature-flags.precomputed-assignments.v2"
+SKIPPED = PREFIX + "signing-skipped"
+TAG = "datadog.feature-flags.precomputed-assignments.v1"
 ALG = "ecdsa-p256-sha256"
 LABEL = "ffe"
 NOW = json.loads((CHAIN / "manifest.json").read_bytes())["now"]
@@ -83,7 +84,7 @@ SDK_REASONS = {
     "header-value-not-ascii": "invalid-proof", "combined-response-header": "invalid-proof",
     "response-time": "expired-proof",
     "response-digest-syntax": "invalid-proof", "response-digest": "invalid-signature",
-    "signature-length": "invalid-proof", "signature-encoding": "invalid-proof",
+    "signature-length": "invalid-proof", "signature-encoding": "invalid-proof", "signature-high-s": "invalid-proof",
     "signature-mismatch": "invalid-signature",
     # v1 chain rules (rule 8).
     "certificate-time": "expired-proof", "certificate-encoding": "invalid-certificate",
@@ -158,6 +159,22 @@ def raw_sign(secret, message, high_s=False):
     return r.to_bytes(32, "big") + s.to_bytes(32, "big")
 
 
+def unpadded(value):
+    """Base64 of `value` without `=` padding (not canonical)."""
+    return encode(value).rstrip("=")
+
+
+def pad_bits(value):
+    """Base64 of `value` with its lowest pad bit set (not canonical). It decodes to `value` leniently."""
+    text = encode(value)
+    assert text.endswith("=")
+    alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+    last = len(text.rstrip("=")) - 1
+    changed = text[:last] + alphabet[alphabet.index(text[last]) ^ 1] + text[last + 1:]
+    assert base64.b64decode(changed) == value and changed != text
+    return changed
+
+
 def raw_verify(public, message, signature):
     r, s = int.from_bytes(signature[:32], "big"), int.from_bytes(signature[32:], "big")
     return len(signature) == 64 and v1.ecdsa_verify(public, message, v1.sequence(v1.integer(r), v1.integer(s)))
@@ -219,7 +236,7 @@ BASE_URL = v1.BASE_URL
 
 
 def nonce_for(case_id):
-    return hashlib.sha256(b"v2 nonce/" + case_id.encode()).hexdigest()[:32]
+    return hashlib.sha256(b"v1s nonce/" + case_id.encode()).hexdigest()[:32]
 
 
 def digest_value(body):
@@ -480,7 +497,7 @@ def scalars(r, s):
 # Cases.
 
 def ported(cases):
-    """v1 cases that still apply to v2, with the v1 name where possible."""
+    """Custom-transcript v1 cases that still apply to v1s, with the v1 name where possible."""
     add = cases.append
     one, two = CREDENTIALS["one-intermediate.json"], CREDENTIALS["two-intermediates.json"]
 
@@ -531,12 +548,6 @@ def ported(cases):
                       "The URL host is in uppercase. `@authority` is lowercase.",
                       request=make_request("valid-uppercase-host",
                                            "https://FLAGS.Example.TEST/precompute/assignments?dd_env=production")))
-    high_s = response_case("valid-high-s-signature", "ported", True, None,
-                           "A signature with s greater than n / 2. A verifier accepts it.",
-                           v1_case="valid-high-s-signature", high_s=True)
-    raw = base64.b64decode(field_values(high_s["response"]["headers"], "signature")[0][4:-1])
-    assert int.from_bytes(raw[32:], "big") > v1.CURVE_N // 2
-    add(high_s)
     mixed = response_case("valid-mixed-case-header-names", "ported", True, None,
                           "Request and response header names in mixed case. Component names stay lowercase.",
                           v1_case="valid-mixed-case-header-names")
@@ -712,9 +723,9 @@ def ported(cases):
                       "s + 1.", v1_case="cryptographic-signature-tampering",
                       signature_lines=signature_value(lambda sig: sig[:32] + (int.from_bytes(sig[32:], "big") + 1)
                                                       .to_bytes(32, "big"))))
-    for version in ["v1", "v3"]:
+    for version in ["v2", "v3"]:
         add(response_case(f"tag-{version}", "ported", False, "parameter-tag",
-                          f"`tag` names the {version} domain.",
+                          f"`tag` ends in `.{version}`, not `.v1`.",
                           v1_case="draft-v3-domain" if version == "v3" else "unsupported-prototype-version-2",
                           params=replace_param("tag", TAG[:-2] + version)))
 
@@ -802,7 +813,7 @@ def components_cases(cases):
                           request=request, response_extra=extra, components=add_components(item)))
     future = with_headers("listed-unknown-request-header", [["x-synthetic-future", "synthetic-value"]])
     add(response_case("listed-unknown-request-header", "components", False, "component-not-allowed",
-                      "The signature covers an unknown request header. v1 allowed this; v2 rule 2 does not.",
+                      "The signature covers an unknown request header. The custom-transcript v1 allowed this; v1s rule 2 does not.",
                       v1_case="valid-listed-unknown-request-header", request=future,
                       components=add_components(component("x-synthetic-future", True))))
     add(response_case("component-duplicate", "components", False, "component-duplicate",
@@ -906,7 +917,19 @@ def label_cases(cases):
                       "Each header has a second field line with only `sig1`.",
                       input_lines=lambda member: [f"ffe={member}", other_input],
                       signature_lines=lambda sig: [f"ffe=:{encode(sig)}:", other_signature]))
-    early = lambda member: member.replace(f"created={NOW}", f"created={NOW - 5}")
+    # PROFILE.md "Skip reason": the SDK never trusts the skip header.
+    add(response_case("valid-signing-skipped-header-ignored", "labels", True, None,
+                      f"A valid proof and an uncovered `{SKIPPED}` header. The SDK ignores the header.",
+                      response_extra=[[SKIPPED, "request_digest_mismatch"]]))
+
+    def unsigned_with_skip(case):
+        set_response("signature-input", None)(case)
+        set_response("signature", None)(case)
+        case["response"]["headers"].append([SKIPPED, "request_digest_mismatch"])
+    add(response_case("unsigned-with-signing-skipped-header", "labels", False, "missing-proof",
+                      f"No `Signature-Input` or `Signature`, and `{SKIPPED}: request_digest_mismatch`. A required "
+                      "SDK rejects it as a missing proof.", mutate=unsigned_with_skip))
+    early =lambda member: member.replace(f"created={NOW}", f"created={NOW - 5}")
     add(response_case("two-ffe-labels-one-line", "labels", False, "duplicate-proof",
                       "`Signature-Input` has `ffe` twice on one line. The second member is the signed one, so a "
                       "parser that keeps the last value would accept.",
@@ -957,6 +980,22 @@ def signature_byte_cases(cases):
     add(response_case("signature-bad-base64", "signature-bytes", False, "signature-syntax",
                       "The `Signature` byte sequence has a character outside base64.",
                       signature_lines=lambda sig: [f"ffe=:{encode(sig)[:-4]}!!!=:"]))
+    # Byte Sequences must be canonical base64 with padding (red-team F4). A lenient
+    # decoder gets the valid signature from both values.
+    add(response_case("signature-unpadded", "signature-bytes", False, "signature-syntax",
+                      "The valid `Signature` byte sequence without its `==` padding.",
+                      signature_lines=lambda sig: [f"ffe=:{unpadded(sig)}:"]))
+    add(response_case("signature-nonzero-pad-bits", "signature-bytes", False, "signature-syntax",
+                      "The valid `Signature` byte sequence with a pad bit set in the last base64 character.",
+                      signature_lines=lambda sig: [f"ffe=:{pad_bits(sig)}:"]))
+    # Low-s (red-team F5): the signer emits s <= n / 2, and the verifier rejects a high-s
+    # signature that is otherwise valid.
+    high_s = response_case("signature-high-s", "signature-bytes", False, "signature-high-s",
+                           "A valid signature with s greater than n / 2 (the other form of the same signature).",
+                           v1_case="valid-high-s-signature", high_s=True)
+    raw = base64.b64decode(field_values(high_s["response"]["headers"], "signature")[0][4:-1])
+    assert int.from_bytes(raw[32:], "big") > v1.CURVE_N // 2
+    add(high_s)
 
 
 def digest_cases(cases):
@@ -980,6 +1019,12 @@ def digest_cases(cases):
          encode(hashlib.sha512(RESPONSE_BODY).digest()) + ":", "The digest header has `sha-256` and `sha-512`."),
         ("response-digest-short", "sha-256=:" + encode(sha256(RESPONSE_BODY)[:31]) + ":",
          "The digest byte sequence has 31 bytes."),
+        ("response-digest-unpadded", "sha-256=:" + unpadded(sha256(RESPONSE_BODY)) + ":",
+         "The correct digest without its `=` padding."),
+        ("response-digest-nonzero-pad-bits", "sha-256=:" + pad_bits(sha256(RESPONSE_BODY)) + ":",
+         "The correct digest with a pad bit set in the last base64 character."),
+        ("response-digest-parameter", digest_value(RESPONSE_BODY) + ";a=1",
+         "The correct digest with a parameter on the `sha-256` member."),
     ]:
         add(resign_digest(case_id, value, text))
     partial = REQUIRED[:-1]
@@ -1156,9 +1201,22 @@ def value_cases(cases):
                                                 for line in lines]))
 
 
-NO_V2_INTENT = {"signer-accept-signature-missing", "signer-accept-signature-wrong-tag",
+NO_V1S_INTENT = {"signer-accept-signature-missing", "signer-accept-signature-wrong-tag",
                 "signer-accept-signature-other-label", "signer-accept-signature-without-tag",
                 "signer-accept-signature-not-rfc8941"}
+
+
+def skip_reason(entry):
+    """PROFILE.md "Skip reason": the `x-datadog-feature-flags-signing-skipped` value, or None."""
+    reason = entry["refusal_reason"]
+    if reason is None or entry.get("no_v1s_intent"):
+        return None
+    if reason == "request-digest":
+        missing = not field_values(entry["request"]["headers"], "content-digest")
+        return "request_digest_missing" if missing else "request_digest_mismatch"
+    if reason in ("credential", "key-mismatch"):
+        return "signing_unavailable"
+    return "invalid_request"
 
 
 def signing_cases(cases):
@@ -1216,7 +1274,7 @@ def signing_cases(cases):
         request=set_request("accept-signature", None)(make_request("signer-accept-signature-missing")))
     nonce = nonce_for("signer-accept-signature")
     for case_id, value, text in [
-        ("signer-accept-signature-wrong-tag", accept_signature(nonce, tag=TAG[:-2] + "v1"), "the v1 tag"),
+        ("signer-accept-signature-wrong-tag", accept_signature(nonce, tag=TAG[:-2] + "v2"), "the prototype `.v2` tag"),
         ("signer-accept-signature-wrong-alg", accept_signature(nonce, alg="ecdsa-p384-sha384"), "another `alg`"),
         ("signer-accept-signature-bad-nonce", accept_signature(nonce.upper()), "an uppercase nonce"),
         ("signer-accept-signature-other-label", accept_signature(nonce).replace("ffe=", "sig1=", 1),
@@ -1250,6 +1308,16 @@ def signing_cases(cases):
         "one-intermediate.json", False, "request-digest",
         request=set_request("content-digest", "sha-512=:" + encode(hashlib.sha512(REQUEST_BODY).digest()) + ":, " +
                             digest_value(REQUEST_BODY))(make_request("signer-request-digest-two-members")))
+    for case_id, value, text in [
+        ("signer-request-digest-parameter", digest_value(REQUEST_BODY) + ";a=1",
+         "the correct digest with a parameter on the `sha-256` member"),
+        ("signer-request-digest-unpadded", "sha-256=:" + unpadded(sha256(REQUEST_BODY)) + ":",
+         "the correct digest without its `=` padding"),
+        ("signer-request-digest-nonzero-pad-bits", "sha-256=:" + pad_bits(sha256(REQUEST_BODY)) + ":",
+         "the correct digest with a pad bit set in the last base64 character"),
+    ]:
+        add(case_id, f"The request `Content-Digest` has {text}.", "one-intermediate.json", False, "request-digest",
+            request=set_request("content-digest", value)(make_request(case_id)))
     add("signer-duplicate-request-header", "The request has two `dd-application-id` field lines.",
         "one-intermediate.json", False, "duplicate-request-header",
         request=with_headers("signer-duplicate-request-header", [["dd-application-id", "synthetic-app"]]))
@@ -1282,8 +1350,9 @@ def signing_cases(cases):
         assert entry["expected_signing"] == ("example_response" in entry)
         if entry["refusal_reason"] == "accept-signature":
             # PROFILE.md "Request": an unparsable Accept-Signature, or one without an
-            # `ffe` member that has the v2 tag, shows no v2 intent (v1 rules apply).
-            entry["no_v2_intent"] = entry["id"] in NO_V2_INTENT
+            # `ffe` member that has the v1s tag, shows no v1s intent (custom-transcript v1 rules apply).
+            entry["no_v1s_intent"] = entry["id"] in NO_V1S_INTENT
+        entry["skip_reason"] = skip_reason(entry)
     assert all(case["id"] not in by_id for case in result)
     return result
 
@@ -1305,7 +1374,7 @@ def corpus():
             case["rule_code_informative"] = True
     ids = [case["id"] for case in cases]
     assert len(ids) == len(set(ids)), [name for name in ids if ids.count(name) > 1]
-    return {"schema_version": 1, "profile": "response-signing/v2/PROFILE.md", "synthetic": True,
+    return {"schema_version": 1, "profile": "response-signing/v1s/PROFILE.md", "synthetic": True,
             "now": NOW, "anchor": "root-a.pem", "anchor_der_base64": encode(ROOTS["root-a.pem"]),
             "cases": cases, "signing_cases": signing_cases(cases)}
 
@@ -1318,7 +1387,7 @@ def generate():
         entry = groups.setdefault(case["group"], {"accepted": 0, "rejected": 0})
         entry["accepted" if case["expected_accept"] else "rejected"] += 1
     signers = value["signing_cases"]
-    manifest = {"schema_version": 1, "generator": "response-signing/generate-v2.py", "files": {"corpus.json": {
+    manifest = {"schema_version": 1, "generator": "response-signing/generate-v1s.py", "files": {"corpus.json": {
         "sha256": hashlib.sha256(raw).hexdigest(), "response_cases": len(value["cases"]),
         "accepted": sum(case["expected_accept"] for case in value["cases"]),
         "spec_reading_cases": sum("spec_reading" in case for case in value["cases"]),
