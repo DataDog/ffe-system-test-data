@@ -25,7 +25,7 @@ jobs:
   validate:
     name: Verify every case with libdd-rc
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - name: Check out fixtures
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -33,7 +33,15 @@ jobs:
           persist-credentials: false
       - name: Install Rust
         run: rustup toolchain install 1.97.1 --profile minimal
+      - name: Install protoc
+        # rc-x509-proto compiles the protobuf types at build time.
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends protobuf-compiler
+      - name: Build the vector tools
+        run: cargo +1.97.1 build --locked --release --manifest-path ci/rc-detached-vectors/Cargo.toml
       - name: Verify every expectation with libdd-rc
+        run: ci/rc-detached-vectors/target/release/vector-check response-signing/rc-detached --quiet
+      - name: Check the differential harness with the libdd-rc adapter
         run: >-
-          cargo +1.97.1 run --locked --manifest-path ci/rc-detached-vectors/Cargo.toml
-          --bin vector-check -- response-signing/rc-detached
+          ci/rc-detached-vectors/target/release/diff-run fuzz response-signing/rc-detached
+          --iterations 2000 --seed 1 --fail-on-diff
+          --adapter libdd-rc=ci/rc-detached-vectors/target/release/adapter-libdd-rc
