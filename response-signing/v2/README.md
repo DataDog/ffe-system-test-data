@@ -32,8 +32,8 @@ come from `../chain/`. The generator makes no new keys or certificates.
    `signature_base` (exact text, lines joined by `\n`, no final newline). Also
    compare the values that you act on with `verified_response_headers`.
 
-A field `spec_reading` marks a case that depends on a reading of PROFILE.md that
-is not final. The text gives the reading. See [Spec readings](#spec-readings).
+A field `spec_reading` can mark a case that depends on a reading of PROFILE.md
+that is not final. See [Spec readings](#spec-readings).
 
 ## Case fields
 
@@ -95,7 +95,8 @@ The reference signer covers these components, in this order:
 2. Each request header of the rule 2 allowed set that the edge received and that
    step 1 does not list, with `;req`, in the order of the rule 2 list.
 3. `x-datadog-feature-flags-minimum-leaf-not-before` and
-   `dd-flag-selection-ignored`, when the edge sends them.
+   `dd-flag-selection-ignored`, when the edge sends them. In this prototype the
+   edge never sends the leaf floor, so no signer case has it.
 
 The parameters are `created`, `expires`, `nonce`, `keyid`, `alg` and `tag`, in
 this order. `nonce` is the value from `Accept-Signature`.
@@ -105,8 +106,9 @@ The signer refuses, and the response has no `ffe` signature, when:
 | `refusal_reason` | Rule |
 | --- | --- |
 | `request-digest` | The request `Content-Digest` is absent, malformed, or does not match the request body. |
-| `accept-signature` | `Accept-Signature` is absent, malformed, has no member `ffe`, has the wrong `tag` or `alg`, has a malformed `nonce`, or lists a component outside the allowed set. |
+| `accept-signature` | `Accept-Signature` breaks a rule of the PROFILE.md "Request" section: it is absent or malformed, it does not have exactly one member `ffe`, its list is not exactly the required set, its parameters are not exactly `nonce`, `tag` and `alg`, or a value is wrong. |
 | `duplicate-request-header` | A request header of the allowed set has more than one field line. |
+| `request-header-value` | A request header of the allowed set has a value that rule 5 rejects (a character outside 0x20 to 0x7E, or a comma outside `x-dd-feature-flags-capabilities`). |
 | `component-absent` | `Accept-Signature` lists a request header that the request does not have. |
 | `credential` | The credential has the wrong shape, or the chain fails the v1 chain rules at `now`. |
 | `key-mismatch` | The private key does not match the leaf. |
@@ -117,21 +119,22 @@ The verifier applies the checks in this order. Each rejected case breaks one rul
 
 | Step | `rejection_reason` | `sdk_reason` | Check |
 | --- | --- | --- | --- |
-| 1 | `accept-signature` | `unsupported-request` | The SDK's own `Accept-Signature` is absent, has more than one field line, is malformed, lists less than the rule 1 required set, or lists a component outside the allowed set. The nonce is 32 lowercase hex digits. `tag` and `alg` have the profile values. |
+| 1 | `accept-signature` | `unsupported-request` | The SDK's own `Accept-Signature` is absent, has more than one field line, is malformed, does not list exactly the rule 1 required set (each component once), has parameters other than exactly `nonce`, `tag` and `alg`, or has a second member `ffe`. The nonce is 32 lowercase hex digits. `tag` and `alg` have the profile values. |
 | 1 | `request-digest` | `unsupported-request` | The SDK's own `Content-Digest` is absent, has more than one field line, is not `sha-256=:<base64>:`, or does not match the request body. |
 | 1 | `duplicate-request-header` | `unsupported-request` | A request header of the allowed set has more than one field line. |
 | 1 | `request-header-not-ascii` | `unsupported-request` | A request header of the allowed set has a character outside 0x20 to 0x7E. |
 | 1 | `combined-semantic-header` | `unsupported-request` | A request header of the allowed set, other than `x-dd-feature-flags-capabilities`, contains a comma. |
 | 2 | `response-status` | `invalid-proof` | The status is not 200. |
 | 3 | `signature-input-syntax` | `invalid-proof` | A `Signature-Input` field line is not a valid RFC 8941 dictionary, the `ffe` member is not an inner list of strings, or a parameter key occurs twice. |
-| 3 | `signature-syntax` | `invalid-proof` | A `Signature` field line is not a valid RFC 8941 dictionary, or the `ffe` member is not a byte sequence. |
+| 3 | `signature-syntax` | `invalid-proof` | A `Signature` field line is not a valid RFC 8941 dictionary, or the `ffe` member is not a byte sequence without parameters. |
 | 3 | `missing-proof` | `missing-proof` | No `Signature-Input` member `ffe`, no `Signature` member `ffe`, or a proof header is absent (certificate, chain, content digest). |
 | 3 | `duplicate-proof` | `invalid-proof` | More than one member `ffe` in `Signature-Input` or `Signature` (on one line or on several lines), or more than one field line of a proof header. |
-| 4 | `component-not-allowed` | `invalid-proof` | A covered component is not in the rule 2 allowed set. Only the bare `;req` parameter is allowed, and only on request components. |
+| 4 | `component-not-allowed` | `invalid-proof` | A covered component is not in the rule 2 allowed set. Only `;req` (or `;req=?1`, the same parsed value) is allowed, and only on request components. |
 | 4 | `component-duplicate` | `invalid-proof` | The same component occurs twice. |
 | 4 | `required-component-missing` | `invalid-proof` | Rule 1: a component of the SDK's `Accept-Signature` is not covered. |
 | 4 | `request-header-not-covered` | `invalid-proof` | Rule 3: the SDK sent a request header of the allowed set, and it is not covered with `;req`. |
 | 5 | `parameter-alg`, `parameter-tag`, `parameter-nonce`, `parameter-keyid`, `parameter-created`, `parameter-expires` | `invalid-proof` | Rule 6: the parameter is absent, has the wrong type, or has the wrong value. `keyid` is 64 lowercase hex digits. `created` and `expires` are integers of 0 or more. |
+| 5 | `parameter-unknown` | `invalid-proof` | Rule 6: a signature parameter other than these six. |
 | 6 | `certificate-base64`, `certificate-size` | `invalid-proof` | The leaf header is not canonical standard base64, or is too large. |
 | 6 | `chain-count`, `chain-encoding` | `invalid-proof` | The v1 chain header rules. |
 | 6 | `parameter-keyid` | `invalid-proof` | `keyid` is not the SHA-256 of the leaf DER. |
@@ -151,24 +154,19 @@ A high-S signature (`s > n / 2`) is valid, as in v1.
 
 ## Spec readings
 
-These readings are not final in PROFILE.md. The parent session has the open
-questions. Each case that depends on a reading has `spec_reading`.
+PROFILE.md commits `537cd48` and `3d518bc` decide the earlier open readings. No
+case has `spec_reading` at this revision. The verifier and the corpus follow these
+decisions:
 
-- **Re-serialization.** The verifier parses `Signature-Input` and serializes the
-  `ffe` member again with RFC 8941 section 4.1 to build the `@signature-params`
-  line. It does not copy the received bytes. So extra whitespace that RFC 8941
-  allows does not change the base. Whitespace that RFC 8941 does not allow is a
-  syntax error.
-- **Duplicate keys.** RFC 8941 keeps the last value of a duplicate dictionary key
-  or parameter key. The profile rejects both: a second `ffe` member is
-  `duplicate-proof` (rule 7), and a second parameter key is
-  `signature-input-syntax`. A verifier needs a parser that reports duplicates.
-- **Unknown signature parameters.** A parameter that rule 6 does not name is
-  allowed. The `@signature-params` line includes it.
-- **Other labels.** A `Signature-Input` or `Signature` line that has only other
-  labels is ignored (rule 7). A syntax error in any line rejects the response.
-- **Content digest syntax.** The digest headers have exactly one member,
-  `sha-256`, with no parameters.
+- `@signature-params` is the parsed `ffe` member serialized again (RFC 8941
+  section 4.1). Extra whitespace that RFC 8941 allows does not change the base.
+- A second `ffe` member, on one line or on two lines, and a duplicate parameter
+  key cause a reject. RFC 8941 keeps the last value of a duplicate key, so these
+  cases are signed so that such a parser would accept them.
+- Unknown signature parameters and `Signature` member parameters cause a reject.
+- Both digest headers have exactly one member, `sha-256`: a 32-byte byte
+  sequence with no parameters.
+- A field line with only other labels is ignored (rule 7).
 
 ## Repeated field lines
 
@@ -183,14 +181,14 @@ same `sdk_reason`.
 ## Counts
 
 `response-signing/v2/manifest.json` has the counts by group. At this revision:
-188 response cases (39 accepted, 149 rejected, 13 with `spec_reading`, 8 with
-`rule_code_informative`) and 27 signer cases (9 sign, 18 refuse).
+192 response cases (39 accepted, 153 rejected, 8 with
+`rule_code_informative`) and 32 signer cases (8 sign, 24 refuse).
 
 | Group | Accepted | Rejected |
 | --- | --- | --- |
 | `ported` | 27 | 55 |
-| `components` | 5 | 23 |
-| `parameters` | 1 | 15 |
+| `components` | 5 | 25 |
+| `parameters` | 1 | 17 |
 | `labels` | 2 | 8 |
 | `signature-bytes` | 0 | 13 |
 | `digests` | 0 | 10 |
@@ -215,6 +213,6 @@ written from PROFILE.md and RFC 9421 only. It does not import the generator. It
 uses the v1 verifier for the v1 chain and certificate rules (rule 8), because
 those rules do not change.
 
-The comma rule of PROFILE.md commit `bd4ea68` and the joined-line check came
-after the first independent version. The generator author added them to the
+The rules of PROFILE.md commits `bd4ea68`, `537cd48` and `3d518bc`, and the
+joined-line check, came after the first independent version. The generator author added them to the
 verifier. Each one is a small, separate check that follows the profile text.

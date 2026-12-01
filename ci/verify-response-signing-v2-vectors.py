@@ -68,6 +68,7 @@ SDK_REASON = {
         "request-header-not-covered", "parameter-alg", "parameter-tag", "parameter-nonce", "parameter-keyid",
         "parameter-created", "parameter-expires", "certificate-base64", "certificate-size", "chain-count",
         "chain-encoding", "covered-component-absent", "multiple-field-lines", "header-value-not-ascii",
+        "parameter-unknown",
         "combined-response-header",
         "response-digest-syntax", "signature-length", "signature-encoding"]},
     "missing-proof": "missing-proof",
@@ -402,25 +403,18 @@ def parse_accept_signature(headers, reason="accept-signature"):
     except SFError:
         raise Reject(reason)
     ffe = [value for key, value in members if key == LABEL]
-    # SPEC: README does not say what a second `ffe` member in Accept-Signature means.
-    # This verifier treats it as malformed.
+    # PROFILE.md "Request": exactly one member `ffe`.
     require(len(ffe) == 1 and isinstance(ffe[0], InnerList), reason)
     inner = ffe[0]
     required = [component_key(name, params, reason) for name, params in components(inner, reason)]
-    # SPEC: README does not say if a duplicate component in Accept-Signature is
-    # malformed. This verifier treats it as malformed.
+    # PROFILE.md "Request" and rule 1: exactly the required set, each component once.
     require(len(set(required)) == len(required), reason)
-    # Rule 1: the SDK must send the full profile list. Extra allowed components are
-    # kept in the required set.
-    # SPEC: PROFILE.md says the verifier rejects a list that sends less. It does not
-    # say if an SDK can add components; this verifier allows extra allowed components.
-    require(all(component in required for component in PROFILE_REQUIRED), reason)
+    require(set(required) == set(PROFILE_REQUIRED), reason)
+    # Exactly the parameters nonce, tag and alg.
+    require(sorted(key for key, _ in inner.params) == ["alg", "nonce", "tag"], reason)
     params = dict(inner.params)
     nonce = params.get("nonce")
     require(isinstance(nonce, str) and not isinstance(nonce, Token) and NONCE.fullmatch(nonce), reason)
-    # SPEC: verifier step 1 does not name `tag` and `alg`, but the signer rules
-    # refuse a wrong `tag` or `alg`. The SDK checks its own copy with the same rule:
-    # each must be present with the profile value.
     require(params.get("tag") == TAG and not isinstance(params.get("tag"), Token), reason)
     require(params.get("alg") == ALG and not isinstance(params.get("alg"), Token), reason)
     return required, nonce
@@ -508,9 +502,9 @@ def verify(request, response, now, anchor_der):
         components(member, "signature-input-syntax")
     signature_members = ffe_members(field_values(sheaders, "signature"), "signature-syntax")
     for member in signature_members:
-        # SPEC: README does not say if parameters on the Signature member are allowed.
-        # RFC 9421 defines none; this verifier ignores them.
-        require(isinstance(member, Item) and isinstance(member.value, bytes), "signature-syntax")
+        # Rule 6: the Signature member has no parameters.
+        require(isinstance(member, Item) and isinstance(member.value, bytes) and not member.params,
+                "signature-syntax")
     proof_lines = {name: field_values(sheaders, name) for name in (CERTIFICATE, CHAIN, RESPONSE_DIGEST)}
     require(input_members and signature_members and all(proof_lines.values()), "missing-proof")
     require(len(input_members) == 1 and len(signature_members) == 1, "duplicate-proof")
@@ -543,6 +537,8 @@ def verify(request, response, now, anchor_der):
         value = params.get(key)
         require(isinstance(value, int) and not isinstance(value, bool) and value >= 0, "parameter-" + key)
     created, expires = params["created"], params["expires"]
+    # Rule 6: no other signature parameter is allowed.
+    require(set(params) <= {"alg", "tag", "nonce", "keyid", "created", "expires"}, "parameter-unknown")
 
     # Step 6: certificate and chain headers.
     leaf_der = v1.canonical_base64(proof_lines[CERTIFICATE][0], "certificate-base64", "certificate-size")
@@ -631,6 +627,10 @@ def signer_decision(case, anchor_der):
         required, _ = parse_accept_signature(headers)
         for name in REQUEST_HEADERS:
             require(len(field_values(headers, name)) <= 1, "duplicate-request-header")
+        for name in REQUEST_HEADERS:
+            # PROFILE.md "Signer rules": a value that rule 5 rejects.
+            for value in field_values(headers, name):
+                require(printable(value) and (name == CAPABILITIES or "," not in value), "request-header-value")
         for name, req in required:
             require(not req or name.startswith("@") or field_values(headers, name), "component-absent")
         credential = case["credential"]

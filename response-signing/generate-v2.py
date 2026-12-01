@@ -77,7 +77,7 @@ SDK_REASONS = {
     "required-component-missing": "invalid-proof", "request-header-not-covered": "invalid-proof",
     "parameter-alg": "invalid-proof", "parameter-tag": "invalid-proof", "parameter-nonce": "invalid-proof",
     "parameter-keyid": "invalid-proof", "parameter-created": "invalid-proof",
-    "parameter-expires": "invalid-proof", "certificate-base64": "invalid-proof",
+    "parameter-expires": "invalid-proof", "parameter-unknown": "invalid-proof", "certificate-base64": "invalid-proof",
     "certificate-size": "invalid-proof", "chain-count": "invalid-proof", "chain-encoding": "invalid-proof",
     "covered-component-absent": "invalid-proof", "multiple-field-lines": "invalid-proof",
     "header-value-not-ascii": "invalid-proof", "combined-response-header": "invalid-proof",
@@ -854,10 +854,16 @@ def parameter_cases(cases):
     nonce = nonce_for("parameter-nonce-uppercase")
     add(response_case("parameter-nonce-uppercase", "parameters", False, "parameter-nonce",
                       "`nonce` is the sent nonce in uppercase.", params=replace_param("nonce", nonce.upper())))
-    add(response_case("valid-unknown-signature-parameter", "parameters", True, None,
-                      "The signature has an extra parameter that rule 6 does not name.",
-                      params=lambda params: params + [("synthetic", "value")],
-                      spec_reading="Unknown signature parameters are allowed and are part of @signature-params."))
+    add(response_case("parameter-unknown", "parameters", False, "parameter-unknown",
+                      "The signature has an extra parameter that rule 6 does not name. Rule 6 rejects it.",
+                      params=lambda params: params + [("synthetic", "value")]))
+    add(response_case("valid-req-explicit-true", "parameters", True, None,
+                      "Request components carry `;req=?1`. It parses to the same value as `;req` (rule 6), so the "
+                      "base has `;req`.",
+                      input_lines=lambda member: ["ffe=" + member.replace(";req", ";req=?1")]))
+    add(response_case("signature-member-parameter", "parameters", False, "signature-syntax",
+                      "The `Signature` member has a parameter. Rule 6 allows none.",
+                      signature_lines=lambda sig: [f'ffe=:{encode(sig)}:;alg="{ALG}"']))
 
 
 def label_cases(cases):
@@ -881,22 +887,18 @@ def label_cases(cases):
     add(response_case("valid-other-label-on-second-line", "labels", True, None,
                       "Each header has a second field line with only `sig1`.",
                       input_lines=lambda member: [f"ffe={member}", other_input],
-                      signature_lines=lambda sig: [f"ffe=:{encode(sig)}:", other_signature],
-                      spec_reading="A field line with only other labels is ignored."))
+                      signature_lines=lambda sig: [f"ffe=:{encode(sig)}:", other_signature]))
     early = lambda member: member.replace(f"created={NOW}", f"created={NOW - 5}")
     add(response_case("two-ffe-labels-one-line", "labels", False, "duplicate-proof",
                       "`Signature-Input` has `ffe` twice on one line. The second member is the signed one, so a "
                       "parser that keeps the last value would accept.",
-                      input_lines=lambda member: [f"ffe={early(member)}, ffe={member}"],
-                      spec_reading="RFC 8941 keeps the last duplicate key. The profile rejects (rule 7)."))
+                      input_lines=lambda member: [f"ffe={early(member)}, ffe={member}"]))
     add(response_case("two-ffe-labels-two-lines", "labels", False, "duplicate-proof",
                       "`Signature-Input` has `ffe` on two field lines. The second one is the signed one.",
-                      input_lines=lambda member: [f"ffe={early(member)}", f"ffe={member}"],
-                      spec_reading="RFC 8941 keeps the last duplicate key. The profile rejects (rule 7)."))
+                      input_lines=lambda member: [f"ffe={early(member)}", f"ffe={member}"]))
     add(response_case("two-ffe-signatures", "labels", False, "duplicate-proof",
                       "`Signature` has `ffe` twice. The second value is the valid one.",
-                      signature_lines=lambda sig: [f"ffe=:{encode(FILLER_B)}:, ffe=:{encode(sig)}:"],
-                      spec_reading="RFC 8941 keeps the last duplicate key. The profile rejects (rule 7)."))
+                      signature_lines=lambda sig: [f"ffe=:{encode(FILLER_B)}:, ffe=:{encode(sig)}:"]))
     add(response_case("duplicate-signature-input-line", "labels", False, "duplicate-proof",
                       "The same `Signature-Input` field line occurs twice.", v1_case="duplicate-proof-header",
                       input_lines=lambda member: [f"ffe={member}", f"ffe={member}"]))
@@ -977,6 +979,19 @@ def digest_cases(cases):
                       request=set_request("accept-signature", accept_signature(
                           nonce_for("short-list-without-response-digest"), short))(
                           make_request("short-list-without-response-digest"))))
+    extra = with_headers("accept-signature-extra-component", [["dd-service", "synthetic-service"]])
+    add(response_case("accept-signature-extra-component", "components", False, "accept-signature",
+                      "The SDK lists `dd-service;req` in `Accept-Signature`. The list must be exactly the required "
+                      "set. The edge covered it.",
+                      request=set_request("accept-signature", accept_signature(
+                          nonce_for("accept-signature-extra-component"),
+                          REQUIRED + [component("dd-service", True)]))(extra)))
+    add(response_case("accept-signature-extra-parameter", "components", False, "accept-signature",
+                      "The SDK `Accept-Signature` has a `created` parameter. Only `nonce`, `tag` and `alg` are "
+                      "allowed.",
+                      request=set_request("accept-signature", accept_signature(
+                          nonce_for("accept-signature-extra-parameter")) + ";created=1")(
+                          make_request("accept-signature-extra-parameter"))))
     add(response_case("request-digest-mismatch", "digests", False, "request-digest",
                       "The SDK's own `Content-Digest` does not match its request body.",
                       request=make_request("request-digest-mismatch", digest_body=REQUEST_BODY + b" ")))
@@ -992,8 +1007,7 @@ def resign_digest(case_id, value, text):
     A value with a comma fails the rule 5 comma check (step 7) before the digest syntax (step 10).
     """
     reason = "combined-response-header" if "," in value else "response-digest-syntax"
-    case = response_case(case_id, "digests", False, reason, text,
-                         spec_reading="The digest header has exactly one member, sha-256, of 32 bytes.")
+    case = response_case(case_id, "digests", False, reason, text)
     cred = CREDENTIALS["one-intermediate.json"]
     headers = case["response"]["headers"]
     for pair in headers:
@@ -1010,19 +1024,17 @@ def resign_digest(case_id, value, text):
 def structured_field_cases(cases):
     """RFC 8941 edge cases in Signature-Input."""
     add = cases.append
-    reading = "The verifier serializes the parsed member again (RFC 8941 section 4.1). It does not copy raw bytes."
 
     def spaced(member):
         inside, params = member[1:].split(")", 1)
         return [" ffe=(  " + "   ".join(inside.split(" ")) + "  )" + params.replace(";", "; ")]
     add(response_case("valid-signature-input-extra-whitespace", "structured-fields", True, None,
                       "`Signature-Input` has extra spaces where RFC 8941 allows them: before the member, inside the "
-                      "inner list, and after each `;`.", input_lines=spaced, spec_reading=reading))
+                      "inner list, and after each `;`.", input_lines=spaced))
     add(response_case("valid-signature-input-other-member-whitespace", "structured-fields", True, None,
                       "Spaces and a tab around the comma between two members.",
                       input_lines=lambda member: [f'sig1=("@status");created=1 ,\t ffe={member}'],
-                      signature_lines=lambda sig: [f"sig1=:{encode(FILLER_A)}:, ffe=:{encode(sig)}:"],
-                      spec_reading=reading))
+                      signature_lines=lambda sig: [f"sig1=:{encode(FILLER_A)}:, ffe=:{encode(sig)}:"]))
     for case_id, transform, text in [
         ("signature-input-space-before-parameter", lambda m: m.replace(";created", " ;created"),
          "A space before `;created`. RFC 8941 does not allow it."),
@@ -1044,13 +1056,11 @@ def structured_field_cases(cases):
             lines = lambda member: [f"FFE={member}"]
         else:
             lines = lambda member, t=transform: [f"ffe={t(member)}"]
-        add(response_case(case_id, "structured-fields", False, "signature-input-syntax", text, input_lines=lines,
-                          spec_reading=reading if "duplicate" in case_id else None))
+        add(response_case(case_id, "structured-fields", False, "signature-input-syntax", text, input_lines=lines))
     add(response_case("signature-input-duplicate-parameter", "structured-fields", False, "signature-input-syntax",
                       "`created` occurs twice with different values. The signature covers the last value, so a "
                       "parser that keeps the last value would accept.",
-                      params=lambda params: [("created", NOW - 5)] + params,
-                      spec_reading="RFC 8941 keeps the last duplicate parameter. The profile rejects it."))
+                      params=lambda params: [("created", NOW - 5)] + params))
     for case_id, item, text in [
         ("inner-list-parameter-sf", component("content-type", params=[("sf", True)]), "`;sf` on `content-type`."),
         ("inner-list-parameter-bs", component("dd-client-token", params=[("req", True), ("bs", True)]),
@@ -1152,8 +1162,6 @@ def signing_cases(cases):
         "one-intermediate.json", True,
         request=make_request("signer-flag-selection-ignored", body=SELECTION_REQUEST_BODY),
         origin_extra=[[IGNORED, "invalid_tag"]])
-    add("signer-minimum-leaf-not-before", "The origin sends the leaf floor. The signer covers it.",
-        "one-intermediate.json", True, origin_extra=[[MINIMUM_LEAF, str(NOW - 3600)]])
     add("signer-gate-headers", "The request has `authorization`, `dd-assignment-token`, `dd-service` and `x-rkyv`. "
         "The signer covers each one (rule 3).", "one-intermediate.json", True,
         request=with_headers("signer-gate-headers", [["authorization", "Bearer synthetic-opaque-value"],
@@ -1180,6 +1188,14 @@ def signing_cases(cases):
         ("signer-accept-signature-bad-nonce", accept_signature(nonce.upper()), "an uppercase nonce"),
         ("signer-accept-signature-other-label", accept_signature(nonce).replace("ffe=", "sig1=", 1),
          "only the label `sig1`"),
+        ("signer-accept-signature-extra-parameter", accept_signature(nonce) + ";created=1",
+         "a `created` parameter"),
+        ("signer-accept-signature-extra-component",
+         accept_signature(nonce, REQUIRED + [component("dd-application-id", True)]), "an extra allowed component"),
+        ("signer-accept-signature-duplicate-component",
+         accept_signature(nonce, REQUIRED + [component("dd-client-token", True)]), "a duplicate component"),
+        ("signer-accept-signature-second-ffe-member", accept_signature(nonce) + ", " + accept_signature(nonce),
+         "a second `ffe` member"),
         ("signer-accept-signature-component-not-allowed",
          accept_signature(nonce, REQUIRED + [component("traceparent", True)]), "a component outside the allowed set"),
     ]:
@@ -1188,6 +1204,10 @@ def signing_cases(cases):
     add("signer-duplicate-request-header", "The request has two `dd-application-id` field lines.",
         "one-intermediate.json", False, "duplicate-request-header",
         request=with_headers("signer-duplicate-request-header", [["dd-application-id", "synthetic-app"]]))
+    for case_id, value, text in [("signer-request-header-not-ascii", "caf\u00e9", "a character outside printable ASCII"),
+                                 ("signer-request-header-comma", "a,b", "a comma")]:
+        add(case_id, f"The request `dd-service` has {text} (rule 5).", "one-intermediate.json", False,
+            "request-header-value", request=with_headers(case_id, [["dd-service", value]]))
     add("signer-component-absent", "`Accept-Signature` lists `dd-client-token`. The request has none.",
         "one-intermediate.json", False, "component-absent",
         request=set_request("dd-client-token", None)(make_request("signer-component-absent")))

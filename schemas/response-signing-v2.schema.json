@@ -96,7 +96,7 @@
         "origin_response": {"$ref": "#/$defs/response"},
         "expected_signing": {"type": "boolean"},
         "refusal_reason": {"enum": [null, "request-digest", "accept-signature", "duplicate-request-header",
-                                    "component-absent", "credential", "key-mismatch"]},
+                                    "request-header-value", "component-absent", "credential", "key-mismatch"]},
         "example_response": {"$ref": "#/$defs/response"}
       },
       "required": ["id", "description", "credential", "credential_source", "now", "request", "origin_response",
