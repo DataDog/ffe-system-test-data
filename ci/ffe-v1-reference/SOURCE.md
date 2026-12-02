@@ -11,5 +11,6 @@ Do not edit the copy. When #91 changes the chain rules, copy the new file, updat
 the commit and the hash here, and regenerate the ffe-v1 cases.
 
 `run.py` adds two rules from `ci/verify-response-signing-v1-vectors.py` of the
-same commit: the chain count (step 6) and the leaf signature (step 11). It needs
+same commit: the chain count (step 6) and the leaf signature (step 11). It also
+adds the ffe-v1 serial rule (`certificate-serial`), which #91 does not have. It needs
 Python 3 and the OpenSSL command line tool.

@@ -97,9 +97,10 @@ pub fn run(input: &Input) -> Outcome {
 fn run_inner(input: &Input) -> Outcome {
     let mut roots = Vec::new();
     for (i, der) in input.trusted_roots.iter().enumerate() {
-        match Certificate::from_der(der.clone()) {
-            Ok(c) => roots.push(RootCertificate::from_trusted_cert(c)),
-            Err(e) => return Outcome::reject("Setup:RootRejected", format!("root {i}: {e}")),
+        match catch(|| Certificate::from_der(der.clone())) {
+            Ok(Ok(c)) => roots.push(RootCertificate::from_trusted_cert(c)),
+            Ok(Err(e)) => return Outcome::reject("Setup:RootRejected", format!("root {i}: {e}")),
+            Err(msg) => return Outcome::reject("Panic:Certificate::from_der", format!("root {i}: {msg}")),
         }
     }
     let endpoint = match EndpointHostname::try_from(input.endpoint_hostname.clone()) {

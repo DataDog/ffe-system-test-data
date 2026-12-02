@@ -584,6 +584,20 @@ fn integer_group(cx: &Ctx) -> Vec<V1> {
         s.serial = integer_raw(v);
         out.push(cx.with_leaf_spec(&format!("leaf_serial_{n}"), &format!("The leaf serial is INTEGER {}.", hex::encode(v)), &s).info("integer_hex", hex::encode(v)));
     }
+    // Intermediate and pinned root serials (the ffe-v1 serial rule covers every certificate).
+    let leaf = pki::issue(&cx.base_leaf(), &iss);
+    for (n, v) in serials.iter().filter(|(n, _)| ["0", "1", "minus_1", "20_bytes", "20_bytes_value_21_bytes_der", "21_bytes"].contains(n)) {
+        let mut i = cx.base_int();
+        i.serial = integer_raw(v);
+        out.push(V1::new(format!("intermediate_serial_{n}"), format!("The intermediate serial is INTEGER {}.", hex::encode(v)), leaf.clone(), vec![pki::issue(&i, &cx.root)], &cx.root_der, NOW).info("integer_hex", hex::encode(v)));
+        let mut r = Spec::ca("unused", cx.root.key.spki.clone(), &cx.root.ski, &cx.root);
+        r.subject = Tlv::verbatim(cx.root.subject.clone());
+        r.serial = integer_raw(v);
+        r.not_before = pki::time(1735689600);
+        r.not_after = pki::time(2019686400);
+        let root = pki::issue(&r, &cx.root);
+        out.push(V1::new(format!("root_serial_{n}"), format!("The pinned root serial is INTEGER {} (same key, name and SKI as the core root).", hex::encode(v)), leaf.clone(), vec![cx.base_int_der()], &root, NOW).info("integer_hex", hex::encode(v)));
+    }
     for n in [1usize, 15, 16, 20, 32, 64, 65] {
         let id: Vec<u8> = (0..n).map(|i| (i as u8).wrapping_mul(7).wrapping_add(0x21)).collect();
         let mut s = cx.base_leaf();
@@ -934,13 +948,17 @@ fn main() {
     let dir = PathBuf::from(&a[1]);
     let wycheproof = PathBuf::from(&a[2]).join("testvectors_v1/ecdsa_secp256r1_sha256_p1363_test.json");
     let cx = Ctx::new(&dir);
+    // `--only <group>` writes one group and keeps the bytes of the others.
+    let only = a.iter().position(|x| x == "--only").map(|i| a[i + 1].clone());
     let mut counts: BTreeMap<String, (usize, usize)> = BTreeMap::new();
     let mut w = |name: &str, desc: &str, src: Option<Value>, cases: Vec<V1>| {
-        counts.insert(name.into(), write_group(&dir, name, desc, src, cases));
+        if only.as_deref().is_none_or(|o| o == name) {
+            counts.insert(name.into(), write_group(&dir, name, desc, src, cases));
+        }
     };
     w("v1-rules", "The v1 chain and certificate rules on the v1 base chain: leaf, intermediate and root rules, forbidden and duplicate extensions, size, validity containment, names, key identifiers, chain count and order, and the time rules.", None, base_group(&cx));
     w("v1-der", "Port of edge-der: DER length forms in the leaf TBS, the outer leaf and the intermediate extensions.", None, der_group(&cx));
-    w("v1-integers", "Port of edge-integers: pathLenConstraint and serial INTEGER values, SKI and AKI lengths.", None, integer_group(&cx));
+    w("v1-integers", "Port of edge-integers: pathLenConstraint and serial INTEGER values (leaf, intermediate and root), SKI and AKI lengths.", None, integer_group(&cx));
     w("v1-validity", "Port of edge-validity: time encodings and clocks at 32-bit, 2049/2050 and 9999 edges, with leaf windows of at most 432300 s.", None, validity_group(&cx));
     w("v1-cert-ecdsa", "Port of edge-ecdsa as certificate signatures: r and s edges in the intermediate signature on the leaf.", None, ecdsa_group(&cx));
     w("v1-alg-mixed", "Port of alg-mixed: 81 root x intermediate signature algorithms on v1-profile certificates.", None, alg_group(&cx));

@@ -8,14 +8,19 @@ The chain rules are the v1 reference rules of DataDog/ffe-system-test-data#91:
 its `validate_chain` function as `ci/verify-response-signing-v1-vectors.py`
 step 9 does.
 
-Two rules are not in `validate_chain`. This script adds them with the code
-and reason codes of `ci/verify-response-signing-v1-vectors.py` (commit
-0d4ed55):
+Three rules are not in `validate_chain`. This script adds them as wrapper
+rules and does not change the copied file. Two come with the code and reason
+codes of `ci/verify-response-signing-v1-vectors.py` (commit 0d4ed55):
 - Step 6: 1 to 3 intermediates (`chain-count`).
 - Step 11: the leaf signature, when a case has `leaf_signature`: 64 bytes r||s
   (`signature-length`), 1 <= r, s < n (`signature-encoding`), low-s only
   (`signature-high-s`), then the ECDSA P-256 SHA-256 check
   (`signature-mismatch`).
+
+The third rule is an ffe-v1 addition (RFC 5280 section 4.1.2.2): the serial of
+every certificate (leaf, intermediates, pinned root) is a positive, non-zero
+INTEGER with 1 to 20 content octets (`certificate-serial`). It runs after
+`validate_chain` and before the leaf signature.
 
 Usage:
     python3 ci/ffe-v1-reference/run.py check [response-signing/rc-detached/ffe-v1]
@@ -50,6 +55,16 @@ def ecdsa_der(r, s):
     return b"\x30" + bytes([len(content)]) + content
 
 
+def serial_content(der_bytes):
+    """The serialNumber INTEGER content of a certificate that `validate_chain` parsed."""
+    return certs.der(der_bytes).items[0].items[1].content
+
+
+def check_serial(der_bytes):
+    content = serial_content(der_bytes)
+    certs.require(1 <= len(content) <= 20 and content[0] < 0x80 and any(content), "certificate-serial")
+
+
 def verify(case):
     """Returns None (accept) or the rule code of the first failed rule."""
     b64 = lambda value: base64.b64decode(value, validate=True)
@@ -58,6 +73,8 @@ def verify(case):
         certs.require(1 <= len(intermediates) <= 3, "chain-count")
         leaf = certs.validate_chain(b64(case["root_b64"]), intermediates, b64(case["leaf_b64"]),
                                     case["now"], case["created"], case["expires"])
+        for item in [b64(case["leaf_b64"])] + intermediates + [b64(case["root_b64"])]:
+            check_serial(item)
         signed = case.get("leaf_signature")
         if signed:
             signature = b64(signed["signature_b64"])

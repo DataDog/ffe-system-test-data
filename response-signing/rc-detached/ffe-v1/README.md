@@ -11,12 +11,21 @@ RFC 9421 v1 stack:
 ## The ffe-v1 profile
 
 The profile is the "Chain and certificate rules" section of
-`response-signing/v1/PROFILE.md` (DataDog/ffe-system-test-data#91), with two
+`response-signing/v1/PROFILE.md` (DataDog/ffe-system-test-data#91), with three
 additions:
-- Every certificate signature is ECDSA P-256 with SHA-256 (`ecdsa-with-SHA256`
-  in the TBS and in the outer AlgorithmIdentifier).
-- Every certificate SPKI, the leaf SPKI included, is `id-ecPublicKey` with
-  `prime256v1` and an uncompressed point.
+1. Every certificate signature is ECDSA P-256 with SHA-256 (`ecdsa-with-SHA256`
+   in the TBS and in the outer AlgorithmIdentifier).
+2. Every certificate SPKI, the leaf SPKI included, is `id-ecPublicKey` with
+   `prime256v1` and an uncompressed point.
+3. Every certificate serial (leaf, intermediates and pinned root) is a
+   positive, non-zero DER INTEGER with 1 to 20 content octets (RFC 5280
+   section 4.1.2.2). Else the rule code is `certificate-serial`. So a serial
+   of 0, a negative serial, and a positive 20-byte value whose DER has 21
+   octets (a leading 0x00) are rejects.
+
+The path length does not change: any non-negative INTEGER is accepted, and it
+counts as a lower bound (`pathLen >= i`). There is no upper limit, so a
+verifier must not overflow on a large value (the cases go to 2^64 + 1).
 
 The main rules:
 - Strict DER. Each extension at most once. Name constraints, policy mappings,
@@ -68,14 +77,14 @@ Each file has `group`, `profile` (`ffe-v1`), `description`, an optional
 | --- | ---: | ---: | ---: | --- |
 | `v1-rules` | 67 | 15 | 52 | The v1 rules on the v1 base chain: leaf, intermediate and root rules, forbidden, unknown and duplicate extensions, the 4096-byte limit, validity containment, names, key identifiers, 0 to 4 intermediates and their order, and the time rules. |
 | `v1-der` | 97 | 3 | 94 | Port of `edge-der`: DER length forms in the leaf TBS, the outer leaf and the intermediate extensions. |
-| `v1-integers` | 46 | 36 | 10 | Port of `edge-integers`: pathLenConstraint values 0 to 2^64+1, negative and non-minimal; leaf serials; SKI and AKI lengths. |
+| `v1-integers` | 58 | 34 | 24 | Port of `edge-integers`: pathLenConstraint values 0 to 2^64+1, negative and non-minimal; leaf, intermediate and root serials; SKI and AKI lengths. |
 | `v1-validity` | 32 | 11 | 21 | Port of `edge-validity`: windows at 2^31, 2^32, 2049/2050 and 9998, malformed times, clocks at 0, 2^53/1000 and the 64-bit millisecond limit. |
 | `v1-cert-ecdsa` | 11 | 2 | 9 | Port of `edge-ecdsa` as certificate signatures: r and s edges in the intermediate signature on the leaf. |
 | `v1-alg-mixed` | 81 | 1 | 80 | Port of `alg-mixed` on v1-profile certificates. Only P-256 SHA-256 for root and intermediate is accepted. |
 | `v1-wycheproof-p1363` | 262 | 103 | 159 | Wycheproof ECDSA P-256 SHA-256 P1363 tests (commit `c0cfeee0`) as leaf signatures. |
 | `v1-limbo` | 297 | 0 | 297 | Port of `limbo` and `limbo-chain` (commit `b1242378`) as ordered chains. |
 | `v1-fuzz-regressions` | 83 | 0 | 83 | Port of the certificate mutations in `fuzz-regressions` as ordered chains. |
-| **Total** | **976** | | | |
+| **Total** | **988** | | | |
 
 Notes:
 - The edge ports use a v1 base chain: the core root as the pinned root, a v1
@@ -107,10 +116,15 @@ signatures are the libdd-rc payload signature form; v1 uses
 `validate_chain` of an unchanged copy of `ci/response_signing_certificates.py`
 from #91 at commit `0d4ed55` (see `ci/ffe-v1-reference/SOURCE.md`). It adds two
 rules from `ci/verify-response-signing-v1-vectors.py` of the same commit: the
-chain count (step 6, `chain-count`) and the leaf signature (step 11). The
-reference already enforces the two additions of this profile: its
-`parse_certificate` requires `ecdsa-with-SHA256` and a P-256 SPKI for every
-certificate. No rule had to be added to the reference.
+chain count (step 6, `chain-count`) and the leaf signature (step 11).
+
+How the three ffe-v1 additions are checked:
+- Additions 1 and 2: the copied reference already enforces them. Its
+  `parse_certificate` requires `ecdsa-with-SHA256` and a P-256 SPKI for every
+  certificate (`certificate-encoding`).
+- Addition 3: the #91 reference has no serial rule. `run.py` adds it as a
+  wrapper rule (`check_serial`, `certificate-serial`) after `validate_chain`
+  and before the leaf signature. The copied #91 file does not change.
 
 ```bash
 python3 ci/ffe-v1-reference/run.py check

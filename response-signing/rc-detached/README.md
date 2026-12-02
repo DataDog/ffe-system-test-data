@@ -20,7 +20,7 @@ for every case.
 
 The FFE clients do not aim for libdd-rc parity. Each client ships one X.509
 chain verifier, the one of the RFC 9421 v1 stack. Its profile is `ffe-v1`.
-`ffe-v1/` holds 976 chain-only cases for it (leaf, ordered intermediates,
+`ffe-v1/` holds 988 chain-only cases for it (leaf, ordered intermediates,
 pinned root, clock), with the expected result of the v1 reference verifier and
 the libdd-rc result as an informative column. See `ffe-v1/README.md`.
 
