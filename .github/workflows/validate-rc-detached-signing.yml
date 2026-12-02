@@ -34,8 +34,9 @@ jobs:
       - name: Install Rust
         run: rustup toolchain install 1.97.1 --profile minimal
       - name: Install protoc
-        # rc-x509-proto compiles the protobuf types at build time.
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends protobuf-compiler
+        # rc-x509-proto compiles the protobuf types at build time. libprotobuf-dev
+        # holds the google/protobuf/*.proto include files (for example duration.proto).
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends protobuf-compiler libprotobuf-dev
       - name: Build the vector tools
         run: cargo +1.97.1 build --locked --release --manifest-path ci/rc-detached-vectors/Cargo.toml
       - name: Verify every expectation with libdd-rc
