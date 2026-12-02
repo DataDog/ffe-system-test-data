@@ -23,12 +23,18 @@ for every case.
 | `libdd-rc` | The real libdd-rc result (`expected`, `libdd_rc_error`). libdd-rc is always checked against this profile. |
 | `mobile-p256` | The mobile verifier policy (see below). |
 
-**Mobile policy: the mobile verifiers accept only ECDSA P-256 from the leaf to
-the root.** Every key on the chain path (leaf, intermediates and root) must be
-an EC P-256 key (`id-ecPublicKey` with `prime256v1`). Every certificate
-signature on the path must be `ecdsa-with-SHA256`. The root self-signature is
-not checked. The payload signature is always ECDSA P-256 with SHA-256. The
-`mobile-p256` profile tests this policy:
+**Mobile policy: the mobile verifiers accept only ECDSA P-256 with SHA-256,
+from the leaf to the root.** The `mobile-p256` profile uses this definition:
+- Every certificate signature on the path must be ECDSA P-256 with SHA-256
+  (`ecdsa-with-SHA256` by a P-256 key). This applies to the leaf and to each
+  intermediate. The root self-signature is not checked.
+- Every key on the path (leaf, intermediates and root) must be an EC P-256 key
+  (`id-ecPublicKey` with `prime256v1`).
+- The payload signature must be ECDSA P-256 with SHA-256 (ASN.1 DER).
+- P-256 with SHA-384 or SHA-512 is a reject (`ChainVerify:Unsupported`). So
+  are P-384, P-521, Ed25519 and RSA.
+
+The `mobile-p256` profile tests this policy:
 - If libdd-rc accepts the chain and the path breaks the policy, the
   `mobile-p256` result is `reject` with `ChainVerify:Unsupported`.
 - In all other cases, the `mobile-p256` result is the libdd-rc result.
@@ -37,7 +43,7 @@ A case stores a profile result in `profiles` only when it differs from
 `expected`. A case with no `profiles` entry has the same expected result for
 every profile. `vector-check` computes the profile rule again
 (`ci/rc-detached-vectors/src/profile.rs`) and fails if a stored entry is
-different. 50 cases have a `mobile-p256` entry: 48 in `alg-mixed` and 2 in
+different. 82 cases have a `mobile-p256` entry: 80 in `alg-mixed` and 2 in
 `fuzz-regressions` (a leaf whose SPKI algorithm OID is not EC P-256).
 
 ## Layout
@@ -58,7 +64,7 @@ different. 50 cases have a `mobile-p256` entry: 48 in `alg-mixed` and 2 in
 | Group | Mode | Cases | Accept | Reject | Content |
 | --- | --- | ---: | ---: | ---: | --- |
 | `core` (`vectors.json`) | verify | 20 | 5 | 15 | The original cases: one case for each rule. |
-| `alg-mixed` | verify | 49 | 49 | 0 | Root x intermediate signature algorithms: P-256, P-384, P-521, Ed25519 and RSA-2048 with SHA-256/384/512, with a P-256 leaf. The case set is the one of the thin Rust reference tool `thin-rust/reference/algtest` (libdd-rc-mobile-spike). The keys are new (`keys/alg/`). For `mobile-p256`, 48 cases are `reject` (`ChainVerify:Unsupported`) and only P-256/P-256 is `accept`. |
+| `alg-mixed` | verify | 81 | 81 | 0 | Root x intermediate signature algorithms (9 x 9): P-256 with SHA-256, SHA-384 and SHA-512, P-384 with SHA-384, P-521 with SHA-512, Ed25519, and RSA-2048 with SHA-256, SHA-384 and SHA-512, with a P-256 leaf. 49 of the pairs are the case set of the thin Rust reference tool `thin-rust/reference/algtest` (libdd-rc-mobile-spike). The keys are new (`keys/alg/`). For `mobile-p256`, 80 cases are `reject` (`ChainVerify:Unsupported`). Only P-256 SHA-256 for root and intermediate is `accept`. |
 | `edge-envelope` | verify | 58 | 16 | 42 | Protobuf `DetachedSignature` encodings: field order, repeated fields, unknown fields of each wire type, groups, wrong wire types, field numbers 0, 2^29 and 2^32+1, overlong and 10/11-byte varints, lengths 2^31, 2^32+20, 2^63+20 and 2^64-1, truncation, `cert_id` 15/16/64/65 bytes, signature 120/121 bytes. |
 | `edge-der` | verify | 110 | 4 | 106 | DER length forms (long form with 0, 1, 2, 3, 4, 5, 8, 9 length bytes, indefinite, indefinite without end marker, past end, short by one) in the leaf TBS, serial, validity, subject, extensions, SAN, the outer certificate and the payload signature. |
 | `edge-integers` | verify | 70 | 25 | 45 | `pathLenConstraint` INTEGER values 0, 1, 127, 128, 255, 256, 2^31-1, 2^31, 2^32, 2^32+1, 2^63, 2^64, 2^64+1, -1, -128, -2^31, non-minimal and empty, with and without a sub-CA. Serial 0, 1, -1, -2^159, 20, 21 and 32 bytes, non-minimal, empty. SKI and AKI of 0, 1, 15, 16, 20, 32, 64, 65 bytes, missing, duplicate. |
@@ -70,7 +76,7 @@ different. 50 cases have a `mobile-p256` entry: 48 in `alg-mixed` and 2 in
 | `limbo` | verify | 174 | 2 | 172 | x509-limbo cases with a P-256 leaf key. The leaf key signs the payload. |
 | `limbo-chain` | chain | 249 | 0 | 249 | x509-limbo cases without a usable P-256 leaf key. |
 | `fuzz-regressions` | verify | 95 | 13 | 82 | Inputs where the fuzz harness found a native verifier that differs from libdd-rc. |
-| **Total** | | **1410** | | | |
+| **Total** | | **1442** | | | |
 
 In `chain` mode, the payload signature is a placeholder (r = 1, s = 1). A
 libdd-rc `Signature` error then means that the chain is accepted. The native
@@ -175,7 +181,7 @@ one class.
 | `vector-check` | Runs every case through libdd-rc and fails if a result differs from `expected`. |
 | `edge-gen` | Makes the `edge-*` groups. |
 | `import-wycheproof` | Makes `wycheproof-ecdsa-p256.json` from a Wycheproof checkout. |
-| `alg-gen` | Makes `alg-mixed.json`. |
+| `alg-gen` | Makes `alg-mixed.json`. It uses the `p256` crate for P-256 with SHA-384 and SHA-512, because rcgen and aws-lc-rs have no signer for them. |
 | `profile-sync` | Writes the `profiles` field of every group case from the libdd-rc result and the profile rule. |
 | `import-limbo` | Makes `limbo.json`, `limbo-chain.json` and `third_party/x509-limbo/DISAGREEMENTS.md`. |
 | `adapter-libdd-rc` | The libdd-rc adapter (JSON lines). |

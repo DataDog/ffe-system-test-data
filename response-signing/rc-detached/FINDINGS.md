@@ -71,17 +71,19 @@ or `ChainBuild`. The verdict is the same.
 
 ## Algorithm policy (`mobile-p256` profile, `alg-mixed` group)
 
-The stated mobile policy is ECDSA P-256 only, from the leaf to the root.
-libdd-rc accepts all 49 `alg-mixed` chains. Results against `mobile-p256`:
+The stated mobile policy is ECDSA P-256 with SHA-256 only, for every
+certificate signature from the leaf to the root and for the payload. libdd-rc
+accepts all 81 `alg-mixed` chains. 80 of them break the policy. Results against
+`mobile-p256`:
 
-| Verifier | Verdict differences | What it accepts that the policy rejects |
+| Verifier | Policy breaks accepted (of 80) | What it accepts that the policy rejects |
 | --- | ---: | --- |
-| android-native | 8 | Every chain that mixes P-256, P-384 and P-521 (root and intermediate). It rejects Ed25519 and RSA. |
-| ios-native | 3 | The chains that mix P-256 and P-384. It rejects P-521, Ed25519 and RSA. |
-| thin Rust reference, `--p256-only` | 2 | A leaf whose SPKI algorithm OID is not EC P-256 (`fuzz-regressions/fuzz_086`, `fuzz_088`). `--p256-only` checks only the certificate signature algorithms, not the key types. |
+| android-native | 24 | Every ECDSA chain: P-256 with SHA-384 or SHA-512, P-384 with SHA-384, P-521 with SHA-512, in any root and intermediate mix. It rejects Ed25519 and RSA. |
+| ios-native | 8 | Every mix of P-256 with SHA-256 or SHA-384 and P-384 with SHA-384. It rejects P-256 with SHA-512, P-521, Ed25519 and RSA. |
+| thin Rust reference, `--p256-only` | 0 | No `alg-mixed` chain. But it accepts a leaf whose SPKI algorithm OID is not EC P-256 (`fuzz-regressions/fuzz_086`, `fuzz_088`), because `--p256-only` checks only the signature algorithms, not the key types. |
 
-The thin reference with `--p256-only` rejects the 48 non-P-256 `alg-mixed`
-chains with `ChainVerify:CertSignatureInvalid`, not `ChainVerify:Unsupported`,
+The thin reference with `--p256-only` rejects the 80 `alg-mixed` policy
+breaks with `ChainVerify:CertSignatureInvalid`, not `ChainVerify:Unsupported`,
 because its crypto callback returns `false` for an algorithm that is not
 allowed. The verdict is correct, but the error class is not the profile error.
 
