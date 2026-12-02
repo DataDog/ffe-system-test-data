@@ -65,7 +65,7 @@ fn cert_id(input: &Input) -> Option<Vec<u8>> {
 
 /// The path from the leaf to the root, as libdd-rc builds it (AKI to SKI,
 /// roots first). `None` if no path reaches a root.
-fn path(input: &Input) -> Option<Vec<Vec<u8>>> {
+pub fn path(input: &Input) -> Option<Vec<Vec<u8>>> {
     let id = cert_id(input)?;
     // The cache keeps the last certificate for each SKI.
     let find = |list: &[Vec<u8>], id: &[u8]| list.iter().rev().find(|c| der::ski(c).as_deref() == Some(id)).cloned();

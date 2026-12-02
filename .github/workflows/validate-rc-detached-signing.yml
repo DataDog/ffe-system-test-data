@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/validate-rc-detached-signing.yml
       - ci/rc-detached-vectors/**
+      - ci/ffe-v1-reference/**
       - response-signing/rc-detached/**
   push:
     branches:
@@ -12,6 +13,7 @@ on:
     paths:
       - .github/workflows/validate-rc-detached-signing.yml
       - ci/rc-detached-vectors/**
+      - ci/ffe-v1-reference/**
       - response-signing/rc-detached/**
 
 permissions:
@@ -46,3 +48,5 @@ jobs:
           ci/rc-detached-vectors/target/release/diff-run fuzz response-signing/rc-detached
           --iterations 2000 --seed 1 --fail-on-diff
           --adapter libdd-rc=ci/rc-detached-vectors/target/release/adapter-libdd-rc
+      - name: Check every ffe-v1 case with the v1 reference verifier
+        run: python3 ci/ffe-v1-reference/run.py check
