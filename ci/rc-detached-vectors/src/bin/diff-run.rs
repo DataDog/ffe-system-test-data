@@ -1,18 +1,22 @@
 //! The differential harness.
 //!
 //! ```text
-//! diff-run corpus <rc-detached dir> --adapter name=cmd ... [--report out.json]
-//! diff-run fuzz   <rc-detached dir> --adapter name=cmd ... [--iterations N] [--seed S]
-//!                 [--save] [--report out.json]
+//! diff-run corpus <rc-detached dir> --adapter name=cmd ... [--profile name=profile ...]
+//!                 [--report out.json] [--fail-on-diff]
+//! diff-run fuzz   <rc-detached dir> --adapter name=cmd ... [--profile name=profile ...]
+//!                 [--iterations N] [--seed S] [--save] [--report out.json] [--fail-on-diff]
 //! ```
 //!
-//! `--fail-on-diff` exits with status 1 if an adapter differs from libdd-rc.
+//! `--profile name=profile` compares the adapter `name` with the expected
+//! result of `profile` (see `profile.rs`): `libdd-rc` (the default) or
+//! `mobile-p256`. An adapter named `libdd-rc` is always compared with the
+//! `libdd-rc` profile.
 //!
-//! ```text
-//! ```
+//! `--fail-on-diff` exits with status 1 if an adapter differs from its
+//! expected result.
 //!
 //! `corpus` runs every case through each adapter and compares the result with
-//! the recorded libdd-rc `expected` and `libdd_rc_error`.
+//! the expected result of the adapter profile.
 //!
 //! `fuzz` makes mutations of valid cases (see `fuzz.rs`), runs libdd-rc in
 //! this process and each adapter, and reports each input where an adapter
@@ -27,6 +31,7 @@ use rcvectors::{
     case::{self, Defaults, GroupCase, GroupFile, b64},
     fuzz,
     oracle::{self, Input, Outcome, error_class},
+    profile,
 };
 use serde_json::json;
 
@@ -40,6 +45,17 @@ struct Args {
     report: Option<PathBuf>,
     batch: usize,
     fail_on_diff: bool,
+    profiles: BTreeMap<String, String>,
+}
+
+impl Args {
+    /// The profile that the adapter `name` is compared with.
+    fn profile_of(&self, name: &str) -> &str {
+        if name == profile::LIBDD_RC {
+            return profile::LIBDD_RC;
+        }
+        self.profiles.get(name).map(String::as_str).unwrap_or(profile::LIBDD_RC)
+    }
 }
 
 fn args() -> Args {
@@ -54,6 +70,7 @@ fn args() -> Args {
         report: None,
         batch: 2000,
         fail_on_diff: false,
+        profiles: BTreeMap::new(),
     };
     let mut i = 3;
     while i < a.len() {
@@ -65,6 +82,15 @@ fn args() -> Args {
             "--report" => { r.report = Some(a[i + 1].clone().into()); i += 1; }
             "--save" => r.save = true,
             "--fail-on-diff" => r.fail_on_diff = true,
+            "--profile" => {
+                let (n, p) = a[i + 1].split_once('=').expect("--profile name=profile");
+                assert!(profile::PROFILES.contains(&p), "unknown profile {p}");
+                if n == profile::LIBDD_RC && p != profile::LIBDD_RC {
+                    eprintln!("note: the libdd-rc adapter is always compared with the libdd-rc profile");
+                }
+                r.profiles.insert(n.into(), p.into());
+                i += 1;
+            }
             x => panic!("unknown argument {x}"),
         }
         i += 1;
@@ -87,7 +113,8 @@ struct Row {
     case: String,
     mutation: String,
     difference: String,
-    libdd_rc: Outcome,
+    profile: String,
+    expected: Outcome,
     adapter_result: Outcome,
 }
 
@@ -100,17 +127,18 @@ fn main() {
     }
 }
 
-fn summarize(rows: &[Row], adapters: &[Adapter], total: usize) {
-    for ad in adapters {
+fn summarize(rows: &[Row], a: &Args, total: usize) {
+    for ad in &a.adapters {
         let mine: Vec<&Row> = rows.iter().filter(|r| r.adapter == ad.name).collect();
         let v = mine.iter().filter(|r| r.difference == "verdict").count();
-        println!("{}: {} inputs, {} verdict differences, {} error-kind differences", ad.name, total, v, mine.len() - v);
+        println!("{} (profile {}): {} inputs, {} verdict differences, {} error-kind differences", ad.name, a.profile_of(&ad.name), total, v, mine.len() - v);
         let mut sig: BTreeMap<String, (usize, &str)> = BTreeMap::new();
         for r in &mine {
             let k = format!(
-                "{:<7} libdd-rc={} {}={}",
+                "{:<7} {}={} {}={}",
                 r.difference,
-                r.libdd_rc.error.as_deref().unwrap_or("accept"),
+                r.profile,
+                r.expected.error.as_deref().unwrap_or("accept"),
                 ad.name,
                 r.adapter_result.error.as_deref().unwrap_or("accept")
             );
@@ -133,20 +161,23 @@ fn corpus(a: &Args) {
     let results = run_all(&a.adapters, &inputs);
     let mut rows = vec![];
     for (ai, ad) in a.adapters.iter().enumerate() {
+        let prof = a.profile_of(&ad.name);
         for (c, got) in cases.iter().zip(&results[ai]) {
-            if let Some(d) = diff(&c.expected, got) {
+            let want = c.expected_for(prof);
+            if let Some(d) = diff(want, got) {
                 rows.push(Row {
                     adapter: ad.name.clone(),
                     case: format!("{}/{}", c.group, c.name),
                     mutation: String::new(),
                     difference: d.into(),
-                    libdd_rc: c.expected.clone(),
+                    profile: prof.into(),
+                    expected: want.clone(),
                     adapter_result: got.clone(),
                 });
             }
         }
     }
-    summarize(&rows, &a.adapters, inputs.len());
+    summarize(&rows, a, inputs.len());
     if let Some(p) = &a.report {
         fs::write(p, serde_json::to_string_pretty(&rows).unwrap()).unwrap();
     }
@@ -172,25 +203,30 @@ fn fuzz_mode(a: &Args) {
         let oracle_out: Vec<Outcome> = inputs.iter().map(oracle::run).collect();
         let results = run_all(&a.adapters, &inputs);
         for (ai, ad) in a.adapters.iter().enumerate() {
+            let prof = a.profile_of(&ad.name);
             for (k, item) in items.iter().enumerate() {
-                let (want, got) = (&oracle_out[k], &results[ai][k]);
+                let libdd = &oracle_out[k];
+                let want = &profile::expected_for(prof, &item.input, libdd);
+                let got = &results[ai][k];
                 if let Some(d) = diff(want, got) {
                     let key = format!(
-                        "{}|{}|{}|{}",
+                        "{}|{}|{}|{}|{}",
+                        prof,
                         d,
                         item.mutation.split(':').next().unwrap(),
                         want.error.as_deref().unwrap_or("accept"),
                         got.error.as_deref().unwrap_or("accept")
                     );
                     if a.save {
-                        saved.entry(key).or_insert_with(|| to_case(item, want, &ad.name, got));
+                        saved.entry(key).or_insert_with(|| to_case(item, libdd, &ad.name, got));
                     }
                     rows.push(Row {
                         adapter: ad.name.clone(),
                         case: item.input.id.clone(),
                         mutation: item.mutation.clone(),
                         difference: d.into(),
-                        libdd_rc: want.clone(),
+                        profile: prof.into(),
+                        expected: want.clone(),
                         adapter_result: got.clone(),
                     });
                 }
@@ -199,7 +235,7 @@ fn fuzz_mode(a: &Args) {
         done += n;
         eprintln!("fuzz: {done}/{} inputs, {} differences", a.iterations, rows.len());
     }
-    summarize(&rows, &a.adapters, a.iterations);
+    summarize(&rows, a, a.iterations);
     if let Some(p) = &a.report {
         fs::write(p, serde_json::to_string_pretty(&rows).unwrap()).unwrap();
     }
@@ -223,6 +259,7 @@ fn to_case(item: &fuzz::Item, want: &Outcome, adapter: &str, got: &Outcome) -> G
         ..Default::default()
     };
     case::record(&mut c, want);
+    case::record_profiles(&mut c, i, want);
     c.info.insert("fuzz_mutation".into(), item.mutation.clone().into());
     c.info.insert(
         "found_with".into(),

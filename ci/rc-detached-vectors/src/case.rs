@@ -1,6 +1,6 @@
 //! The case files: `vectors.json` (the core group) and `groups/*.json`.
 
-use std::{fs, path::Path};
+use std::{collections::BTreeMap, fs, path::Path};
 
 use base64::{Engine, engine::general_purpose::STANDARD as B64};
 use serde::{Deserialize, Serialize};
@@ -68,9 +68,19 @@ pub struct GroupCase {
     pub detached_signature_b64: String,
     pub expected: String,
     pub libdd_rc_error: Option<String>,
+    /// Profile results that differ from `expected` (see `profile.rs`). A
+    /// profile that is not here has the result `expected`.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub profiles: BTreeMap<String, ProfileResult>,
     /// Informative fields (for example the limbo or Wycheproof verdict).
     #[serde(flatten)]
     pub info: Map<String, Value>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct ProfileResult {
+    pub expected: String,
+    pub error: Option<String>,
 }
 
 #[derive(Clone, Serialize, Deserialize)]
@@ -85,6 +95,8 @@ pub struct Loaded {
     pub name: String,
     pub input: Input,
     pub expected: Outcome,
+    /// The stored profile results (only the ones that differ from `expected`).
+    pub profiles: BTreeMap<String, Outcome>,
     /// Only for the core group: the input with `cert_id_hex` and
     /// `signature_b64`, which the first `vector-check` used.
     pub legacy: Option<(Vec<u8>, Vec<u8>)>,
@@ -147,6 +159,7 @@ pub fn load_core(dir: &Path) -> Vec<Loaded> {
                 group: "core".into(),
                 name: s("name"),
                 expected: expected_outcome(c["expected"].as_str().unwrap(), &err),
+                profiles: BTreeMap::new(),
                 legacy: Some((
                     hex::decode(env["cert_id_hex"].as_str().unwrap()).unwrap(),
                     B64.decode(env["signature_b64"].as_str().unwrap()).unwrap(),
@@ -205,6 +218,7 @@ pub fn load_groups(dir: &Path) -> Vec<Loaded> {
                 name: c.name.clone(),
                 input: input_of(dir, &g, c),
                 expected: expected_outcome(&c.expected, &c.libdd_rc_error),
+                profiles: c.profiles.iter().map(|(k, v)| (k.clone(), expected_outcome(&v.expected, &v.error))).collect(),
                 legacy: None,
             });
         }
@@ -218,10 +232,35 @@ pub fn write_group(dir: &Path, file: &str, g: &GroupFile) {
     fs::write(gdir.join(file), serde_json::to_string_pretty(g).unwrap() + "\n").unwrap();
 }
 
-/// Sets `expected` and `libdd_rc_error` from a libdd-rc outcome.
+impl Loaded {
+    /// The expected result for `profile`.
+    pub fn expected_for(&self, profile: &str) -> &Outcome {
+        self.profiles.get(profile).unwrap_or(&self.expected)
+    }
+}
+
+/// Sets `expected` and `libdd_rc_error` from a libdd-rc outcome. Call
+/// [`record_profiles`] after it.
 pub fn record(c: &mut GroupCase, o: &Outcome) {
     c.expected = o.verdict.clone();
     c.libdd_rc_error = o.error.clone();
+}
+
+/// The profile results of `input` that differ from the libdd-rc result `o`.
+pub fn profile_results(input: &Input, o: &Outcome) -> BTreeMap<String, ProfileResult> {
+    let mut m = BTreeMap::new();
+    for p in crate::profile::PROFILES {
+        let r = crate::profile::expected_for(p, input, o);
+        if r.verdict != o.verdict || r.error != o.error {
+            m.insert(p.to_string(), ProfileResult { expected: r.verdict, error: r.error });
+        }
+    }
+    m
+}
+
+/// Sets `profiles` from the libdd-rc outcome `o` of `input`.
+pub fn record_profiles(c: &mut GroupCase, input: &Input, o: &Outcome) {
+    c.profiles = profile_results(input, o);
 }
 
 /// Encodes `DetachedSignature { cert_id = 1; signature = 2; }` (canonical).

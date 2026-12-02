@@ -12,8 +12,33 @@ make test signatures.
 
 **libdd-rc is the oracle.** Every `expected` value and every `libdd_rc_error`
 value is what the real libdd-rc code returns at commit
-`15f78ce43f64ec0cd1e7582cdd3c29c0d8eaddfb`. A native verifier conforms if it
-gives the same verdict and the same error class for every case.
+`15f78ce43f64ec0cd1e7582cdd3c29c0d8eaddfb`. A verifier conforms if it gives the
+same verdict and the same error class as the expected result of its profile
+for every case.
+
+## Profiles
+
+| Profile | Expected result |
+| --- | --- |
+| `libdd-rc` | The real libdd-rc result (`expected`, `libdd_rc_error`). libdd-rc is always checked against this profile. |
+| `mobile-p256` | The mobile verifier policy (see below). |
+
+**Mobile policy: the mobile verifiers accept only ECDSA P-256 from the leaf to
+the root.** Every key on the chain path (leaf, intermediates and root) must be
+an EC P-256 key (`id-ecPublicKey` with `prime256v1`). Every certificate
+signature on the path must be `ecdsa-with-SHA256`. The root self-signature is
+not checked. The payload signature is always ECDSA P-256 with SHA-256. The
+`mobile-p256` profile tests this policy:
+- If libdd-rc accepts the chain and the path breaks the policy, the
+  `mobile-p256` result is `reject` with `ChainVerify:Unsupported`.
+- In all other cases, the `mobile-p256` result is the libdd-rc result.
+
+A case stores a profile result in `profiles` only when it differs from
+`expected`. A case with no `profiles` entry has the same expected result for
+every profile. `vector-check` computes the profile rule again
+(`ci/rc-detached-vectors/src/profile.rs`) and fails if a stored entry is
+different. 50 cases have a `mobile-p256` entry: 48 in `alg-mixed` and 2 in
+`fuzz-regressions` (a leaf whose SPKI algorithm OID is not EC P-256).
 
 ## Layout
 
@@ -33,6 +58,7 @@ gives the same verdict and the same error class for every case.
 | Group | Mode | Cases | Accept | Reject | Content |
 | --- | --- | ---: | ---: | ---: | --- |
 | `core` (`vectors.json`) | verify | 20 | 5 | 15 | The original cases: one case for each rule. |
+| `alg-mixed` | verify | 49 | 49 | 0 | Root x intermediate signature algorithms: P-256, P-384, P-521, Ed25519 and RSA-2048 with SHA-256/384/512, with a P-256 leaf. The case set is the one of the thin Rust reference tool `thin-rust/reference/algtest` (libdd-rc-mobile-spike). The keys are new (`keys/alg/`). For `mobile-p256`, 48 cases are `reject` (`ChainVerify:Unsupported`) and only P-256/P-256 is `accept`. |
 | `edge-envelope` | verify | 58 | 16 | 42 | Protobuf `DetachedSignature` encodings: field order, repeated fields, unknown fields of each wire type, groups, wrong wire types, field numbers 0, 2^29 and 2^32+1, overlong and 10/11-byte varints, lengths 2^31, 2^32+20, 2^63+20 and 2^64-1, truncation, `cert_id` 15/16/64/65 bytes, signature 120/121 bytes. |
 | `edge-der` | verify | 110 | 4 | 106 | DER length forms (long form with 0, 1, 2, 3, 4, 5, 8, 9 length bytes, indefinite, indefinite without end marker, past end, short by one) in the leaf TBS, serial, validity, subject, extensions, SAN, the outer certificate and the payload signature. |
 | `edge-integers` | verify | 70 | 25 | 45 | `pathLenConstraint` INTEGER values 0, 1, 127, 128, 255, 256, 2^31-1, 2^31, 2^32, 2^32+1, 2^63, 2^64, 2^64+1, -1, -128, -2^31, non-minimal and empty, with and without a sub-CA. Serial 0, 1, -1, -2^159, 20, 21 and 32 bytes, non-minimal, empty. SKI and AKI of 0, 1, 15, 16, 20, 32, 64, 65 bytes, missing, duplicate. |
@@ -44,7 +70,7 @@ gives the same verdict and the same error class for every case.
 | `limbo` | verify | 174 | 2 | 172 | x509-limbo cases with a P-256 leaf key. The leaf key signs the payload. |
 | `limbo-chain` | chain | 249 | 0 | 249 | x509-limbo cases without a usable P-256 leaf key. |
 | `fuzz-regressions` | verify | 95 | 13 | 82 | Inputs where the fuzz harness found a native verifier that differs from libdd-rc. |
-| **Total** | | **1361** | | | |
+| **Total** | | **1410** | | | |
 
 In `chain` mode, the payload signature is a placeholder (r = 1, s = 1). A
 libdd-rc `Signature` error then means that the chain is accepted. The native
@@ -131,6 +157,7 @@ Each file in `groups/` has `group`, `description`, `mode`, an optional `source`,
   (`{"byte_hex": "61", "count": 65537}` means 65537 bytes of 0x61).
 - `detached_signature_b64`: the envelope bytes that the verifier receives.
 - `expected` and `libdd_rc_error`.
+- Optional `profiles`: `{"mobile-p256": {"expected": "reject", "error": "ChainVerify:Unsupported"}}`.
 - Informative fields, for example `wycheproof_result`, `limbo_expected_result`,
   `fuzz_mutation` and `found_with`.
 
@@ -148,6 +175,8 @@ one class.
 | `vector-check` | Runs every case through libdd-rc and fails if a result differs from `expected`. |
 | `edge-gen` | Makes the `edge-*` groups. |
 | `import-wycheproof` | Makes `wycheproof-ecdsa-p256.json` from a Wycheproof checkout. |
+| `alg-gen` | Makes `alg-mixed.json`. |
+| `profile-sync` | Writes the `profiles` field of every group case from the libdd-rc result and the profile rule. |
 | `import-limbo` | Makes `limbo.json`, `limbo-chain.json` and `third_party/x509-limbo/DISAGREEMENTS.md`. |
 | `adapter-libdd-rc` | The libdd-rc adapter (JSON lines). |
 | `diff-run` | The differential harness (`corpus` and `fuzz` modes). |
@@ -212,13 +241,22 @@ $T/target/release/diff-run corpus response-signing/rc-detached \
   --adapter "ios-native=$IS"
 ```
 
+Compare a mobile verifier with the `mobile-p256` profile. An adapter without
+`--profile` is compared with `libdd-rc`:
+
+```bash
+$T/target/release/diff-run corpus response-signing/rc-detached \
+  --adapter "ios-native=$IS" --profile ios-native=mobile-p256
+```
+
 Fuzz. The mutations are structured: protobuf fields, DER nodes (length,
 INTEGER value, tag, time, child removal and duplication), certificate fields
 (validity, serial, basic constraints, keyUsage, EKU, SAN, name constraints,
 unknown and duplicate extensions), the clock, the hostname and the certificate
 set. The issuer re-signs a changed TBS, so most inputs reach the checks after
 the certificate signature. A seed makes a run repeatable. `--save` adds one case
-for each new disagreement signature to `groups/fuzz-regressions.json`.
+for each new disagreement signature to `groups/fuzz-regressions.json`. In fuzz
+mode, the profile result comes from the same rule (`profile.rs`).
 
 ```bash
 $T/target/release/diff-run fuzz response-signing/rc-detached --iterations 60000 --seed 1 \

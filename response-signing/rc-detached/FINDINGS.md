@@ -69,6 +69,22 @@ or `ChainBuild`. The verdict is the same.
 | Inputs that the platform PKIX or SecTrust rejects (for example an empty name constraint, a constructed bit in a name attribute) | `Stricter:PLATFORM_PKIX` | `Stricter:platformTrust` |
 | Wycheproof tc350 and tc479 (valid signatures where the x-coordinate of kG is at least n) | `Signature` (desktop JDK 17 SunEC; not checked on Android Conscrypt) | accept |
 
+## Algorithm policy (`mobile-p256` profile, `alg-mixed` group)
+
+The stated mobile policy is ECDSA P-256 only, from the leaf to the root.
+libdd-rc accepts all 49 `alg-mixed` chains. Results against `mobile-p256`:
+
+| Verifier | Verdict differences | What it accepts that the policy rejects |
+| --- | ---: | --- |
+| android-native | 8 | Every chain that mixes P-256, P-384 and P-521 (root and intermediate). It rejects Ed25519 and RSA. |
+| ios-native | 3 | The chains that mix P-256 and P-384. It rejects P-521, Ed25519 and RSA. |
+| thin Rust reference, `--p256-only` | 2 | A leaf whose SPKI algorithm OID is not EC P-256 (`fuzz-regressions/fuzz_086`, `fuzz_088`). `--p256-only` checks only the certificate signature algorithms, not the key types. |
+
+The thin reference with `--p256-only` rejects the 48 non-P-256 `alg-mixed`
+chains with `ChainVerify:CertSignatureInvalid`, not `ChainVerify:Unsupported`,
+because its crypto callback returns `false` for an algorithm that is not
+allowed. The verdict is correct, but the error class is not the profile error.
+
 ## Error-class differences with the same verdict
 
 - libdd-rc checks the signature length (more than 120 bytes) and an empty
