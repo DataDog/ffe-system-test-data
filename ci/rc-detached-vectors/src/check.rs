@@ -39,10 +39,15 @@ fn main() {
         // The stored profile results must be the ones that the profile rule
         // gives for the libdd-rc result.
         let want_profiles = rcvectors::case::profile_results(&c.input, &got);
-        let stored: std::collections::BTreeMap<String, (String, Option<String>)> =
-            c.profiles.iter().map(|(k, v)| (k.clone(), (v.verdict.clone(), v.error.clone()))).collect();
-        let derived: std::collections::BTreeMap<String, (String, Option<String>)> =
-            want_profiles.iter().map(|(k, v)| (k.clone(), (v.expected.clone(), v.error.clone()))).collect();
+        let stored: std::collections::BTreeMap<String, (String, Option<String>, bool)> = c
+            .profiles
+            .iter()
+            .map(|(k, v)| (k.clone(), (v.verdict.clone(), v.error.clone(), c.error_informative(k))))
+            .collect();
+        let derived: std::collections::BTreeMap<String, (String, Option<String>, bool)> = want_profiles
+            .iter()
+            .map(|(k, v)| (k.clone(), (v.expected.clone(), v.error.clone(), v.rule_code_informative)))
+            .collect();
         if stored != derived {
             eprintln!("  {}/{}: stored profiles {stored:?} != profile rule {derived:?}", c.group, c.name);
             ok = false;

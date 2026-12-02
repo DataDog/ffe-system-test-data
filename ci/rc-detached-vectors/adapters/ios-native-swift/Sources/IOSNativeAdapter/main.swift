@@ -6,19 +6,9 @@ import Foundation
 // `{"id", "verdict", "error", "detail"}`. `error` is the `libdd_rc_error`
 // string that the verifier maps its reject kind to.
 
-func libddRcError(_ kind: RejectKind) -> String {
-    switch kind {
-    case .malformedEnvelope: return "Envelope"
-    case .missingLeafCert: return "MissingLeafCert"
-    case .chainBuild: return "ChainBuild"
-    case .signature: return "Signature"
-    case .platformTrust: return "Stricter:platformTrust"
-    default:
-        let raw = kind.rawValue
-        let name = raw == "requiredEKU" ? "RequiredEKU" : raw.prefix(1).uppercased() + raw.dropFirst()
-        return "ChainVerify:\(name)"
-    }
-}
+// The verifier maps its reject kind to the libdd-rc error kind itself
+// (`RejectKind.libddRcError`).
+func libddRcError(_ kind: RejectKind) -> String { kind.libddRcError }
 
 func bytes(_ v: Any?) -> Data { Data(base64Encoded: v as? String ?? "") ?? Data() }
 

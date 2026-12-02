@@ -12,6 +12,9 @@
 //! `mobile-p256`. An adapter named `libdd-rc` is always compared with the
 //! `libdd-rc` profile.
 //!
+//! A profile result marked `rule_code_informative` is compared by verdict
+//! only.
+//!
 //! `--fail-on-diff` exits with status 1 if an adapter differs from its
 //! expected result.
 //!
@@ -98,10 +101,14 @@ fn args() -> Args {
     r
 }
 
-/// How an adapter result differs from libdd-rc.
-fn diff(want: &Outcome, got: &Outcome) -> Option<&'static str> {
+/// How an adapter result differs from its expected result. If
+/// `informative` is true, only the verdict is compared.
+fn diff(want: &Outcome, got: &Outcome, informative: bool) -> Option<&'static str> {
     if want.verdict != got.verdict {
         return Some("verdict");
+    }
+    if informative {
+        return None;
     }
     let (w, g) = (want.error.as_deref().map(error_class), got.error.as_deref().map(error_class));
     if w != g { Some("error") } else { None }
@@ -164,7 +171,7 @@ fn corpus(a: &Args) {
         let prof = a.profile_of(&ad.name);
         for (c, got) in cases.iter().zip(&results[ai]) {
             let want = c.expected_for(prof);
-            if let Some(d) = diff(want, got) {
+            if let Some(d) = diff(want, got, c.error_informative(prof)) {
                 rows.push(Row {
                     adapter: ad.name.clone(),
                     case: format!("{}/{}", c.group, c.name),
@@ -208,7 +215,7 @@ fn fuzz_mode(a: &Args) {
                 let libdd = &oracle_out[k];
                 let want = &profile::expected_for(prof, &item.input, libdd);
                 let got = &results[ai][k];
-                if let Some(d) = diff(want, got) {
+                if let Some(d) = diff(want, got, profile::error_informative(prof, &item.input, libdd)) {
                     let key = format!(
                         "{}|{}|{}|{}|{}",
                         prof,

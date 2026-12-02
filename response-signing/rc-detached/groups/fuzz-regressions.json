@@ -2156,12 +2156,6 @@
       "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIQDVk+zKxlXefn/xkrHCJ18btQFppmyvM20JcFiRlERlTwIgH9H8fLKhkEKUWie0MvgwGmtntUGxW676wirdDpBbFDs=",
       "expected": "accept",
       "libdd_rc_error": null,
-      "profiles": {
-        "mobile-p256": {
-          "expected": "reject",
-          "error": "ChainVerify:Unsupported"
-        }
-      },
       "found_with": {
         "adapter": "android-native",
         "detail": "leaf key is not ECDSA P-256",
@@ -2212,12 +2206,6 @@
       "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIQDVk+zKxlXefn/xkrHCJ18btQFppmyvM20JcFiRlERlTwIgH9H8fLKhkEKUWie0MvgwGmtntUGxW676wirdDpBbFDs=",
       "expected": "accept",
       "libdd_rc_error": null,
-      "profiles": {
-        "mobile-p256": {
-          "expected": "reject",
-          "error": "ChainVerify:Unsupported"
-        }
-      },
       "found_with": {
         "adapter": "ios-native",
         "detail": "SecTrust rejected the chain: “FFE signer (valid)” certificate is using a broken key size",

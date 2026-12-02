@@ -2,7 +2,7 @@
 
 Date: 2026-12-01. libdd-rc commit `15f78ce4`.
 
-Native verifiers tested (in `libdd-rc-mobile-spike`, not changed):
+Native verifiers tested (in `libdd-rc-mobile-spike`, not changed). The tables below this list, except the algorithm policy table, are from these first builds:
 - `android-native`: branch `leo.romanovsky/android-native-verifier-90bf91`, commit `febec9b`. It runs on a desktop JVM (OpenJDK 17), with the PKIX gate (default) and without it (`--no-pkix`).
 - `ios-native`: branch `leo.romanovsky/ios-native-verifier-015807`, commit `c2e0c4f`. It runs on macOS with the public initializer (SecTrust gate on).
 
@@ -71,21 +71,23 @@ or `ChainBuild`. The verdict is the same.
 
 ## Algorithm policy (`mobile-p256` profile, `alg-mixed` group)
 
-The stated mobile policy is ECDSA P-256 with SHA-256 only, for every
-certificate signature from the leaf to the root and for the payload. libdd-rc
-accepts all 81 `alg-mixed` chains. 80 of them break the policy. Results against
-`mobile-p256`:
+`mobile-p256` differs from libdd-rc only in the certificate signature
+algorithms: ECDSA P-256 with SHA-256 only (see the README). libdd-rc accepts
+all 81 `alg-mixed` chains. 80 of them break the policy. The verdict is
+normative; the error kind is informative.
 
-| Verifier | Policy breaks accepted (of 80) | What it accepts that the policy rejects |
+Corpus run against `mobile-p256` (1442 cases), with the builds of 2026-12-01:
+
+| Verifier (build) | Verdict differences | Details |
 | --- | ---: | --- |
-| android-native | 24 | Every ECDSA chain: P-256 with SHA-384 or SHA-512, P-384 with SHA-384, P-521 with SHA-512, in any root and intermediate mix. It rejects Ed25519 and RSA. |
-| ios-native | 8 | Every mix of P-256 with SHA-256 or SHA-384 and P-384 with SHA-384. It rejects P-256 with SHA-512, P-521, Ed25519 and RSA. |
-| thin Rust reference, `--p256-only` | 0 | No `alg-mixed` chain. But it accepts a leaf whose SPKI algorithm OID is not EC P-256 (`fuzz-regressions/fuzz_086`, `fuzz_088`), because `--p256-only` checks only the signature algorithms, not the key types. |
+| android-native (`b13fad6`, PKIX gate on) | 9 | 0 in `alg-mixed`. 7 from the desktop JVM PKIX gate (`Stricter:PLATFORM_PKIX`, for example a duplicate SKI extension). 2 Wycheproof cases (tc350, tc479) from desktop JDK 17 SunEC. |
+| android-native (`b13fad6`, no PKIX) | 2 | Only Wycheproof tc350 and tc479 (desktop JDK 17 SunEC). |
+| ios-native (`e4415a2`) | 0 | |
+| thin Rust reference, `--p256-only` | 2 | It rejects `fuzz-regressions/fuzz_086` and `fuzz_088` (a leaf whose SPKI algorithm OID is not EC P-256) with `ChainVerify:Unsupported`. The profile result is accept, because the leaf key type is not checked. |
 
-The thin reference with `--p256-only` rejects the 80 `alg-mixed` policy
-breaks with `ChainVerify:CertSignatureInvalid`, not `ChainVerify:Unsupported`,
-because its crypto callback returns `false` for an algorithm that is not
-allowed. The verdict is correct, but the error class is not the profile error.
+The first corpus runs (android-native `febec9b`, ios-native `c2e0c4f`) used
+adapter builds from before the P-256 policy changes. Those builds accepted the
+ECDSA mixes (24 and 8 chains). The table above replaces those results.
 
 ## Error-class differences with the same verdict
 

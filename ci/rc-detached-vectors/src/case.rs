@@ -81,6 +81,10 @@ pub struct GroupCase {
 pub struct ProfileResult {
     pub expected: String,
     pub error: Option<String>,
+    /// True if only `expected` (the verdict) is normative. `error` is then
+    /// the intended error kind, but a verifier can report another kind.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub rule_code_informative: bool,
 }
 
 #[derive(Clone, Serialize, Deserialize)]
@@ -97,6 +101,8 @@ pub struct Loaded {
     pub expected: Outcome,
     /// The stored profile results (only the ones that differ from `expected`).
     pub profiles: BTreeMap<String, Outcome>,
+    /// The profiles whose stored error kind is informative.
+    pub informative: std::collections::BTreeSet<String>,
     /// Only for the core group: the input with `cert_id_hex` and
     /// `signature_b64`, which the first `vector-check` used.
     pub legacy: Option<(Vec<u8>, Vec<u8>)>,
@@ -160,6 +166,7 @@ pub fn load_core(dir: &Path) -> Vec<Loaded> {
                 name: s("name"),
                 expected: expected_outcome(c["expected"].as_str().unwrap(), &err),
                 profiles: BTreeMap::new(),
+                informative: Default::default(),
                 legacy: Some((
                     hex::decode(env["cert_id_hex"].as_str().unwrap()).unwrap(),
                     B64.decode(env["signature_b64"].as_str().unwrap()).unwrap(),
@@ -219,6 +226,7 @@ pub fn load_groups(dir: &Path) -> Vec<Loaded> {
                 input: input_of(dir, &g, c),
                 expected: expected_outcome(&c.expected, &c.libdd_rc_error),
                 profiles: c.profiles.iter().map(|(k, v)| (k.clone(), expected_outcome(&v.expected, &v.error))).collect(),
+                informative: c.profiles.iter().filter(|(_, v)| v.rule_code_informative).map(|(k, _)| k.clone()).collect(),
                 legacy: None,
             });
         }
@@ -237,6 +245,11 @@ impl Loaded {
     pub fn expected_for(&self, profile: &str) -> &Outcome {
         self.profiles.get(profile).unwrap_or(&self.expected)
     }
+
+    /// True if only the verdict of the `profile` result is normative.
+    pub fn error_informative(&self, profile: &str) -> bool {
+        self.informative.contains(profile)
+    }
 }
 
 /// Sets `expected` and `libdd_rc_error` from a libdd-rc outcome. Call
@@ -252,7 +265,8 @@ pub fn profile_results(input: &Input, o: &Outcome) -> BTreeMap<String, ProfileRe
     for p in crate::profile::PROFILES {
         let r = crate::profile::expected_for(p, input, o);
         if r.verdict != o.verdict || r.error != o.error {
-            m.insert(p.to_string(), ProfileResult { expected: r.verdict, error: r.error });
+            let rule_code_informative = crate::profile::error_informative(p, input, o);
+            m.insert(p.to_string(), ProfileResult { expected: r.verdict, error: r.error, rule_code_informative });
         }
     }
     m

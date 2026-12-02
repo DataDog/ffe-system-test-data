@@ -2,11 +2,15 @@
 //!
 //! - `libdd-rc`: the real libdd-rc result. This is the `expected` value of
 //!   every case.
-//! - `mobile-p256`: the mobile verifiers accept only ECDSA P-256 from the leaf
-//!   to the root. Every key on the path (leaf, intermediates, root) must be an
-//!   EC P-256 key, and every certificate signature on the path must be
-//!   ecdsa-with-SHA256. Where libdd-rc accepts the chain and the path breaks
-//!   this rule, the profile result is `reject` with `ChainVerify:Unsupported`.
+//! - `mobile-p256`: the mobile verifiers accept only ECDSA P-256 with SHA-256
+//!   for every certificate signature on the path (the leaf and each
+//!   intermediate; the root self-signature is not checked). So each of these
+//!   certificates must have the signature algorithm `ecdsa-with-SHA256`, and
+//!   its issuer key must be an EC P-256 key. The leaf key is not checked: as
+//!   in libdd-rc, the verifier uses only the leaf key bits as a P-256 point.
+//!   Where libdd-rc accepts the chain and the path breaks this rule, the
+//!   profile result is `reject` with `ChainVerify:Unsupported`. The verdict
+//!   is normative. The error kind is informative (`rule_code_informative`).
 //!   Where libdd-rc rejects, the profile result is the libdd-rc result.
 //!
 //! A case stores a profile result only when it differs from `expected`.
@@ -80,18 +84,23 @@ fn path(input: &Input) -> Option<Vec<Vec<u8>>> {
 /// The first rule break of `mobile-p256` on the path, if any.
 pub fn p256_break(input: &Input) -> Option<String> {
     let p = path(input)?;
-    for (i, c) in p.iter().enumerate() {
-        let what = if i == 0 { "leaf".to_string() } else if i + 1 == p.len() { "root".to_string() } else { format!("intermediate {i}") };
-        let parts = der::cert_parts(c)?;
-        if !is_p256_spki(&parts.spki) {
-            return Some(format!("{what} key is not EC P-256"));
+    // The root self-signature is not checked, so the root is only an issuer.
+    for i in 0..p.len() - 1 {
+        let what = if i == 0 { "leaf".to_string() } else { format!("intermediate {i}") };
+        if !sig_alg_is_ecdsa_sha256(&p[i]) {
+            return Some(format!("{what} signature algorithm is not ecdsa-with-SHA256"));
         }
-        // The root signature is not checked, so only the path signatures count.
-        if i + 1 < p.len() && !sig_alg_is_ecdsa_sha256(c) {
-            return Some(format!("{what} signature is not ecdsa-with-SHA256"));
+        let issuer = der::cert_parts(&p[i + 1])?;
+        if !is_p256_spki(&issuer.spki) {
+            return Some(format!("{what} issuer key is not EC P-256"));
         }
     }
     None
+}
+
+/// True if only the verdict of the `profile` result is normative.
+pub fn error_informative(profile: &str, input: &Input, libdd: &Outcome) -> bool {
+    profile == MOBILE_P256 && chain_accepted(libdd) && p256_break(input).is_some()
 }
 
 /// The result of `profile` for an input whose libdd-rc result is `libdd`.

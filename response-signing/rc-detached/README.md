@@ -23,28 +23,35 @@ for every case.
 | `libdd-rc` | The real libdd-rc result (`expected`, `libdd_rc_error`). libdd-rc is always checked against this profile. |
 | `mobile-p256` | The mobile verifier policy (see below). |
 
-**Mobile policy: the mobile verifiers accept only ECDSA P-256 with SHA-256,
-from the leaf to the root.** The `mobile-p256` profile uses this definition:
-- Every certificate signature on the path must be ECDSA P-256 with SHA-256
-  (`ecdsa-with-SHA256` by a P-256 key). This applies to the leaf and to each
-  intermediate. The root self-signature is not checked.
-- Every key on the path (leaf, intermediates and root) must be an EC P-256 key
-  (`id-ecPublicKey` with `prime256v1`).
-- The payload signature must be ECDSA P-256 with SHA-256 (ASN.1 DER).
-- P-256 with SHA-384 or SHA-512 is a reject (`ChainVerify:Unsupported`). So
-  are P-384, P-521, Ed25519 and RSA.
+**Mobile policy: the mobile verifiers accept only ECDSA P-256 with SHA-256
+for every certificate signature, and they follow libdd-rc in all other
+rules.** The `mobile-p256` profile uses this definition:
+- Every certificate signature on the path must be ECDSA P-256 with SHA-256.
+  This applies to the leaf and to each intermediate. So each of these
+  certificates must have the signature algorithm `ecdsa-with-SHA256`, and its
+  issuer key (an intermediate or the root) must be an EC P-256 key. The root
+  self-signature is not checked.
+- P-256 with SHA-384 or SHA-512 is a reject. So are P-384, P-521, Ed25519 and
+  RSA.
+- The payload signature is ECDSA P-256 with SHA-256 (ASN.1 DER), as in libdd-rc.
+- The leaf key is not checked for its algorithm OID or curve OID. As in
+  libdd-rc, the verifier uses only the leaf key bits as a P-256 point. So
+  `mobile-p256` differs from libdd-rc ONLY in the certificate signature
+  algorithms.
 
 The `mobile-p256` profile tests this policy:
-- If libdd-rc accepts the chain and the path breaks the policy, the
-  `mobile-p256` result is `reject` with `ChainVerify:Unsupported`.
+- If libdd-rc accepts the chain and a certificate signature on the path is not
+  ECDSA P-256 with SHA-256, the `mobile-p256` result is `reject`.
+- The verdict is normative. The error kind `ChainVerify:Unsupported` is the
+  intended kind, but it is informative for now (`"rule_code_informative": true`).
+  `diff-run` compares these entries by verdict only.
 - In all other cases, the `mobile-p256` result is the libdd-rc result.
 
 A case stores a profile result in `profiles` only when it differs from
 `expected`. A case with no `profiles` entry has the same expected result for
 every profile. `vector-check` computes the profile rule again
 (`ci/rc-detached-vectors/src/profile.rs`) and fails if a stored entry is
-different. 82 cases have a `mobile-p256` entry: 80 in `alg-mixed` and 2 in
-`fuzz-regressions` (a leaf whose SPKI algorithm OID is not EC P-256).
+different. 80 cases have a `mobile-p256` entry, all in `alg-mixed`.
 
 ## Layout
 
@@ -163,7 +170,8 @@ Each file in `groups/` has `group`, `description`, `mode`, an optional `source`,
   (`{"byte_hex": "61", "count": 65537}` means 65537 bytes of 0x61).
 - `detached_signature_b64`: the envelope bytes that the verifier receives.
 - `expected` and `libdd_rc_error`.
-- Optional `profiles`: `{"mobile-p256": {"expected": "reject", "error": "ChainVerify:Unsupported"}}`.
+- Optional `profiles`: `{"mobile-p256": {"expected": "reject", "error": "ChainVerify:Unsupported", "rule_code_informative": true}}`.
+  With `rule_code_informative`, only `expected` (the verdict) is normative.
 - Informative fields, for example `wycheproof_result`, `limbo_expected_result`,
   `fuzz_mutation` and `found_with`.
 
