@@ -27,8 +27,8 @@ declare their evaluation reasons explicitly, except for deliberately malformed
 splits. Missing reasons become `REASON_UNSPECIFIED (0)`, which the pinned protobuf
 evaluator maps to `UNKNOWN`; the converter does not infer them.
 The authored reasons follow the existing evaluation-case contract: `TARGETING_MATCH`
-for targeting rules, otherwise `SPLIT` for any shard definition (including a full-range
-shard), otherwise `DEFAULT` for allocation dates, otherwise `STATIC`. Allocation order
+for targeting rules, otherwise `SPLIT` when the selected split has any shard definition
+(including a full-range shard), otherwise `DEFAULT` for allocation dates, otherwise `STATIC`. Allocation order
 does not change this reason. With the pinned evaluator, the remaining differences
 concern malformed-input/error handling. `parity.json` retains those differences;
 explicit reason annotations do not establish full SDK conformance.

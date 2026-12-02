@@ -6477,7 +6477,7 @@
       "key": "reason-zero-percent-split-static",
       "enabled": true,
       "variationType": "STRING",
-      "comment": "A 0% split (only an empty range) before an unsharded split. The selected split has no shards, so the reason is STATIC.",
+      "comment": "A 0% split (only an empty range) before an unsharded split. The selected split has no shards and the allocation has no dates, so the reason is STATIC.",
       "variations": {
         "on": {
           "key": "on",
@@ -6523,7 +6523,7 @@
       "key": "reason-time-bounded-zero-percent-split-default",
       "enabled": true,
       "variationType": "STRING",
-      "comment": "A date-window allocation with a 0% split before an unsharded split. The selected split has no shards, so the reason is DEFAULT; the split count does not matter.",
+      "comment": "A date-window allocation with a 0% split before an unsharded split. The selected split has no shards and the allocation has dates, so the reason is DEFAULT. Shards on the unselected 0% split do not change it.",
       "variations": {
         "on": {
           "key": "on",
