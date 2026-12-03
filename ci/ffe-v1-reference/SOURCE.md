@@ -3,9 +3,9 @@
 `response_signing_certificates.py` is an unchanged copy of
 `ci/response_signing_certificates.py` from DataDog/ffe-system-test-data#91
 (branch `leo.romanovsky/response-signing-rfc9421`), commit
-`0d4ed55dbbf39a115ed961e995250af02da0febe`.
+`fa686d99b68de0e68246fc16ab4cd7bfb81f4c69`.
 
-SHA-256 of the copy: `96b10d6665479d531bf8c790d3fc1f7e8a7c037a536b575c9acc448571b1b5fc`.
+SHA-256 of the copy: `4cffd95bb80bf1e1359084f2578628b79125b8780f80384019be6bcdd92eec65`.
 
 Do not edit the copy. When #91 changes the chain rules, copy the new file, update
 the commit and the hash here, and regenerate the ffe-v1 cases.

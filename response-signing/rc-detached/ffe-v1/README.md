@@ -33,7 +33,7 @@ The main rules:
   extension causes a reject.
 - Leaf: critical basicConstraints with cA FALSE and no path length. Critical
   keyUsage with digitalSignature only. The EKU has the FFE EKU and not
-  anyExtendedKeyUsage. `not_after - not_before <= 432300`.
+  anyExtendedKeyUsage. `not_after - not_before <= 259500`.
 - Intermediate `i` (index 0 issued the leaf): critical basicConstraints with cA
   TRUE and a path length of at least `i`. Critical keyUsage with keyCertSign
   and cRLSign. The EKU is absent, or has the FFE EKU or anyExtendedKeyUsage.
@@ -89,7 +89,7 @@ Each file has `group`, `profile` (`ffe-v1`), `description`, an optional
 Notes:
 - The edge ports use a v1 base chain: the core root as the pinned root, a v1
   intermediate (key `keys/edge/edge_ca_6`) and a v1 leaf (key `leaf_valid`)
-  with the EKU {FFE, codeSigning} and a lifetime of 432000 s. codeSigning is
+  with the EKU {FFE, codeSigning} and a lifetime of 259200 s. codeSigning is
   allowed by v1 ("other EKU OIDs are allowed") and lets the libdd-rc column
   reach its real rules. Each case changes one thing on this base.
 - The limbo and fuzz-regression certificates do not follow the v1 profile (no
@@ -114,7 +114,7 @@ signatures are the libdd-rc payload signature form; v1 uses
 
 `ci/ffe-v1-reference/run.py` gives every `expected.ffe-v1` value. It calls
 `validate_chain` of an unchanged copy of `ci/response_signing_certificates.py`
-from #91 at commit `0d4ed55` (see `ci/ffe-v1-reference/SOURCE.md`). It adds two
+from #91 at commit `fa686d9` (see `ci/ffe-v1-reference/SOURCE.md`). It adds two
 rules from `ci/verify-response-signing-v1-vectors.py` of the same commit: the
 chain count (step 6, `chain-count`) and the leaf signature (step 11).
 

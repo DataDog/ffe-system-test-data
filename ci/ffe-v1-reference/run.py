@@ -4,13 +4,13 @@
 The chain rules are the v1 reference rules of DataDog/ffe-system-test-data#91:
 `response_signing_certificates.py` in this folder is an unchanged copy of
 `ci/response_signing_certificates.py` at commit
-0d4ed55dbbf39a115ed961e995250af02da0febe (see SOURCE.md). This script calls
+fa686d99b68de0e68246fc16ab4cd7bfb81f4c69 (see SOURCE.md). This script calls
 its `validate_chain` function as `ci/verify-response-signing-v1-vectors.py`
 step 9 does.
 
 Three rules are not in `validate_chain`. This script adds them as wrapper
 rules and does not change the copied file. Two come with the code and reason
-codes of `ci/verify-response-signing-v1-vectors.py` (commit 0d4ed55):
+codes of `ci/verify-response-signing-v1-vectors.py` (commit fa686d9):
 - Step 6: 1 to 3 intermediates (`chain-count`).
 - Step 11: the leaf signature, when a case has `leaf_signature`: 64 bytes r||s
   (`signature-length`), 1 <= r, s < n (`signature-encoding`), low-s only
@@ -44,7 +44,7 @@ _spec.loader.exec_module(certs)
 P256_N = 0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551
 
 
-# The same as `der_integer` and `ecdsa_der` of the verify script (commit 0d4ed55).
+# The same as `der_integer` and `ecdsa_der` of the verify script (commit fa686d9).
 def der_integer(value):
     raw = value.to_bytes((value.bit_length() + 8) // 8, "big")
     return b"\x02" + bytes([len(raw)]) + raw

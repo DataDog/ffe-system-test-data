@@ -48,8 +48,10 @@ const FFE_EKU: &str = "1.3.6.1.4.1.99999.1.1";
 const ANY_EKU: &str = "2.5.29.37.0";
 /// 2026-12-01T00:00:00Z.
 const NOW: i64 = 1796083200;
-/// The largest v1 leaf lifetime (120 hours and 5 minutes).
-const MAX_LIFETIME: i64 = 432300;
+/// The largest v1 leaf lifetime (72 hours and 5 minutes).
+const MAX_LIFETIME: i64 = 259500;
+/// The leaf lifetime of the base chain (72 hours).
+const BASE_LIFETIME: i64 = 259200;
 const P256_N: [u8; 32] = [
     0xff, 0xff, 0xff, 0xff, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xbc, 0xe6,
     0xfa, 0xad, 0xa7, 0x17, 0x9e, 0x84, 0xf3, 0xb9, 0xca, 0xc2, 0xfc, 0x63, 0x25, 0x51,
@@ -152,9 +154,9 @@ impl Ctx {
         s
     }
 
-    /// The base window: the leaf is valid from NOW - 1 h for 432000 s.
+    /// The base window: the leaf is valid from NOW - 1 h for BASE_LIFETIME.
     fn base_leaf(&self) -> Spec {
-        self.leaf_spec(&self.int_issuer(), NOW - 3600, NOW - 3600 + 432000)
+        self.leaf_spec(&self.int_issuer(), NOW - 3600, NOW - 3600 + BASE_LIFETIME)
     }
 
     fn base_int(&self) -> Spec {
@@ -334,9 +336,9 @@ fn base_group(cx: &Ctx) -> Vec<V1> {
     let mut s = cx.base_leaf();
     s.remove_ext("2.5.29.37");
     out.push(cx.with_leaf_spec("leaf_eku_missing", "The leaf has no EKU.", &s));
-    for (name, life) in [("leaf_lifetime_432300", MAX_LIFETIME), ("leaf_lifetime_432301", MAX_LIFETIME + 1), ("leaf_lifetime_1_second", 1)] {
+    for (name, life) in [("leaf_lifetime_259500", MAX_LIFETIME), ("leaf_lifetime_259501", MAX_LIFETIME + 1), ("leaf_lifetime_1_second", 1)] {
         let s = cx.leaf_spec(&iss, NOW, NOW + life);
-        out.push(cx.with_leaf_spec(name, &format!("The leaf lifetime is {life} s (the v1 limit is 432300 s)."), &s));
+        out.push(cx.with_leaf_spec(name, &format!("The leaf lifetime is {life} s (the v1 limit is {MAX_LIFETIME} s)."), &s));
     }
     // Forbidden and unknown extensions, on the leaf and on the intermediate.
     let forbidden = [
@@ -448,10 +450,10 @@ fn base_group(cx: &Ctx) -> Vec<V1> {
     c.created = NOW - 3601;
     out.push(c);
     let mut c = cx.with_leaf("expires_after_leaf_not_after", "expires is one second after the leaf notAfter.", leaf.clone());
-    c.expires = NOW - 3600 + 432000 + 1;
+    c.expires = NOW - 3600 + BASE_LIFETIME + 1;
     out.push(c);
     let mut c = cx.with_leaf("now_equals_leaf_not_after", "now is the leaf notAfter (v1: now < notAfter).", leaf.clone());
-    c.now = NOW - 3600 + 432000;
+    c.now = NOW - 3600 + BASE_LIFETIME;
     c.created = NOW;
     c.expires = c.now;
     out.push(c);
@@ -487,7 +489,7 @@ fn chain_depth(cx: &Ctx) -> Vec<V1> {
                 ders.insert(0, pki::issue(&s, &issuer));
                 issuer = Issuer { subject: subject.encode(), ski, key: clone_key(key) };
             }
-            let leaf = pki::issue(&cx.leaf_spec(&issuer, NOW - 3600, NOW - 3600 + 432000), &issuer);
+            let leaf = pki::issue(&cx.leaf_spec(&issuer, NOW - 3600, NOW - 3600 + BASE_LIFETIME), &issuer);
             let (name, desc) = if bad_path_len {
                 (format!("chain_{n}_intermediates_top_path_length_0"), format!("{n} intermediates. The top intermediate has pathLen 0 (v1 needs at least {}).", n - 1))
             } else {
@@ -607,7 +609,7 @@ fn integer_group(cx: &Ctx) -> Vec<V1> {
         let mut i = cx.base_int();
         i.set_ext(ext_ski(&id));
         let iss2 = Issuer { subject: pki::name("Spike v1 Intermediate").encode(), ski: id.clone(), key: clone_key(&cx.int_key) };
-        out.push(V1::new(format!("intermediate_ski_and_leaf_aki_{n}_bytes"), format!("The intermediate SKI and the leaf AKI have {n} bytes."), pki::issue(&cx.leaf_spec(&iss2, NOW - 3600, NOW - 3600 + 432000), &iss2), vec![pki::issue(&i, &cx.root)], &cx.root_der, NOW));
+        out.push(V1::new(format!("intermediate_ski_and_leaf_aki_{n}_bytes"), format!("The intermediate SKI and the leaf AKI have {n} bytes."), pki::issue(&cx.leaf_spec(&iss2, NOW - 3600, NOW - 3600 + BASE_LIFETIME), &iss2), vec![pki::issue(&i, &cx.root)], &cx.root_der, NOW));
     }
     let mut s = cx.base_leaf();
     s.remove_ext("2.5.29.14");
@@ -642,7 +644,7 @@ fn validity_group(cx: &Ctx) -> Vec<V1> {
         out.push(c);
     };
     let t = pki::time;
-    let w = |at: i64| (t(at - 3600), t(at - 3600 + 432000));
+    let w = |at: i64| (t(at - 3600), t(at - 3600 + BASE_LIFETIME));
     // Windows around the 32-bit and RFC 5280 boundaries.
     for (name, at, desc) in [
         ("window_at_2_31_minus_1", (1i64 << 31) - 1, "now is 2^31-1 (2038-01-19T03:14:07Z)."),
@@ -650,21 +652,21 @@ fn validity_group(cx: &Ctx) -> Vec<V1> {
         ("window_at_2_32", 1 << 32, "now is 2^32 (2106-02-07T06:28:16Z)."),
         ("window_at_2049_end", 2524607999, "now is 2049-12-31T23:59:59Z (the last UTCTime second)."),
         ("window_at_2050_start", 2524608000, "now is 2050-01-01T00:00:00Z (the first GeneralizedTime second)."),
-        ("window_at_9998_end", 253370764799 - 432000 + 3599, "The leaf notAfter is near 9998-12-31."),
+        ("window_at_9998_end", 253370764799 - BASE_LIFETIME + 3599, "The leaf notAfter is near 9998-12-31."),
     ] {
         let (nb, na) = w(at);
-        add(&format!("leaf_{name}"), &format!("A {}-second leaf window around the clock. {desc}", 432000), nb, na, at);
+        add(&format!("leaf_{name}"), &format!("A {}-second leaf window around the clock. {desc}", BASE_LIFETIME), nb, na, at);
     }
-    add("leaf_not_after_2_31_minus_1_at_end", "The leaf notAfter is 2^31-1 and now is the same second (v1: now < notAfter).", t((1 << 31) - 1 - 432000), t((1 << 31) - 1), (1 << 31) - 1);
-    add("leaf_not_after_2_31_minus_1_now_before", "The leaf notAfter is 2^31-1 and now is one second before it.", t((1 << 31) - 1 - 432000), t((1 << 31) - 1), (1 << 31) - 2);
-    add("leaf_not_after_2_32_now_2_32_minus_1", "The leaf notAfter is 2^32 and now is 2^32-1.", t((1 << 32) - 432000), t(1 << 32), (1 << 32) - 1);
-    add("leaf_not_before_2_32_at_start", "The leaf notBefore is 2^32 and now is the same second.", t(1 << 32), t((1 << 32) + 432000), 1 << 32);
-    add("leaf_not_before_2_32_before_start", "The leaf notBefore is 2^32 and now is one second before it.", t(1 << 32), t((1 << 32) + 432000), (1 << 32) - 1);
-    add("leaf_2049_generalized_time", "The leaf notAfter 2049-12-31T23:59:59Z is GeneralizedTime (RFC 5280 requires UTCTime).", t(2524607999 - 432000), gen_time("20491231235959Z"), 2524607999 - 10);
-    add("leaf_2050_utc_time_is_1950", "The leaf notAfter is UTCTime 500101000000Z, which is 1950.", t(2524608000 - 432000), utc_time("500101000000Z"), 2524608000 - 10);
-    add("leaf_not_before_1969_utc", "The leaf notBefore is UTCTime 691231235959Z, before the Unix epoch.", utc_time("691231235959Z"), t(432000 - 1), 3600);
-    add("leaf_not_before_1970_epoch", "The leaf notBefore is 1970-01-01T00:00:00Z.", utc_time("700101000000Z"), t(432000), 3600);
-    add("leaf_not_after_99991231235959z", "The leaf notAfter is 99991231235959Z (the RFC 5280 no-expiry value).", t(253402300799 - 432000), gen_time("99991231235959Z"), 253402300799 - 10);
+    add("leaf_not_after_2_31_minus_1_at_end", "The leaf notAfter is 2^31-1 and now is the same second (v1: now < notAfter).", t((1 << 31) - 1 - BASE_LIFETIME), t((1 << 31) - 1), (1 << 31) - 1);
+    add("leaf_not_after_2_31_minus_1_now_before", "The leaf notAfter is 2^31-1 and now is one second before it.", t((1 << 31) - 1 - BASE_LIFETIME), t((1 << 31) - 1), (1 << 31) - 2);
+    add("leaf_not_after_2_32_now_2_32_minus_1", "The leaf notAfter is 2^32 and now is 2^32-1.", t((1 << 32) - BASE_LIFETIME), t(1 << 32), (1 << 32) - 1);
+    add("leaf_not_before_2_32_at_start", "The leaf notBefore is 2^32 and now is the same second.", t(1 << 32), t((1 << 32) + BASE_LIFETIME), 1 << 32);
+    add("leaf_not_before_2_32_before_start", "The leaf notBefore is 2^32 and now is one second before it.", t(1 << 32), t((1 << 32) + BASE_LIFETIME), (1 << 32) - 1);
+    add("leaf_2049_generalized_time", "The leaf notAfter 2049-12-31T23:59:59Z is GeneralizedTime (RFC 5280 requires UTCTime).", t(2524607999 - BASE_LIFETIME), gen_time("20491231235959Z"), 2524607999 - 10);
+    add("leaf_2050_utc_time_is_1950", "The leaf notAfter is UTCTime 500101000000Z, which is 1950.", t(2524608000 - BASE_LIFETIME), utc_time("500101000000Z"), 2524608000 - 10);
+    add("leaf_not_before_1969_utc", "The leaf notBefore is UTCTime 691231235959Z, before the Unix epoch.", utc_time("691231235959Z"), t(BASE_LIFETIME - 1), 3600);
+    add("leaf_not_before_1970_epoch", "The leaf notBefore is 1970-01-01T00:00:00Z.", utc_time("700101000000Z"), t(BASE_LIFETIME), 3600);
+    add("leaf_not_after_99991231235959z", "The leaf notAfter is 99991231235959Z (the RFC 5280 no-expiry value).", t(253402300799 - BASE_LIFETIME), gen_time("99991231235959Z"), 253402300799 - 10);
     add("leaf_not_before_after_not_after", "The leaf notBefore is after its notAfter.", t(NOW + 10), t(NOW - 10), NOW);
     add("leaf_zero_length_window", "The leaf notBefore equals its notAfter.", t(NOW), t(NOW), NOW);
     let bad: Vec<(&str, &str, Tlv)> = vec![
@@ -824,7 +826,7 @@ fn alg_group(cx: &Ctx) -> Vec<V1> {
                 int = resign(&int, &rk, *h);
             }
             let int_issuer = RcIssuer::from_params(&ip, &ik);
-            let mut leaf = rc_params("FFE signer (v1 alg)", "leaf", NOW - 3600, NOW - 3600 + 432000).signed_by(&leaf_key, &int_issuer).unwrap().der().to_vec();
+            let mut leaf = rc_params("FFE signer (v1 alg)", "leaf", NOW - 3600, NOW - 3600 + BASE_LIFETIME).signed_by(&leaf_key, &int_issuer).unwrap().der().to_vec();
             if let Some(h) = ihash {
                 leaf = resign(&leaf, &ik, *h);
             }
@@ -959,7 +961,7 @@ fn main() {
     w("v1-rules", "The v1 chain and certificate rules on the v1 base chain: leaf, intermediate and root rules, forbidden and duplicate extensions, size, validity containment, names, key identifiers, chain count and order, and the time rules.", None, base_group(&cx));
     w("v1-der", "Port of edge-der: DER length forms in the leaf TBS, the outer leaf and the intermediate extensions.", None, der_group(&cx));
     w("v1-integers", "Port of edge-integers: pathLenConstraint and serial INTEGER values (leaf, intermediate and root), SKI and AKI lengths.", None, integer_group(&cx));
-    w("v1-validity", "Port of edge-validity: time encodings and clocks at 32-bit, 2049/2050 and 9999 edges, with leaf windows of at most 432300 s.", None, validity_group(&cx));
+    w("v1-validity", "Port of edge-validity: time encodings and clocks at 32-bit, 2049/2050 and 9999 edges, with leaf windows of at most 259500 s.", None, validity_group(&cx));
     w("v1-cert-ecdsa", "Port of edge-ecdsa as certificate signatures: r and s edges in the intermediate signature on the leaf.", None, ecdsa_group(&cx));
     w("v1-alg-mixed", "Port of alg-mixed: 81 root x intermediate signature algorithms on v1-profile certificates.", None, alg_group(&cx));
     w(
