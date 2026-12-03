@@ -148,10 +148,10 @@ impl Ctx {
     }
 
     /// The v1 leaf: critical basicConstraints cA FALSE, critical keyUsage
-    /// digitalSignature, EKU codeSigning, DNS SAN, SKI, AKI.
+    /// digitalSignature, EKU {FFE, codeSigning}, DNS SAN, SKI, AKI.
     fn leaf_spec(&self, issuer: &Issuer, nb: i64, na: i64) -> Spec {
         let mut s = Spec::leaf("FFE signer (v1)", ENDPOINT, self.leaf_key.spki.clone(), &pki::key_id(&self.leaf_key.spki), issuer);
-        s.set_ext(ext_eku(&[pki::OID_EKU_CODE_SIGNING]));
+        s.set_ext(ext_eku(&[FFE_EKU, pki::OID_EKU_CODE_SIGNING]));
         s.not_before = pki::time(nb);
         s.not_after = pki::time(na);
         s
@@ -328,9 +328,9 @@ fn base_group(cx: &Ctx) -> Vec<V1> {
     out.push(cx.with_leaf_spec("leaf_key_usage_missing", "The leaf has no keyUsage.", &s));
     for (name, ekus, desc) in [
         ("leaf_eku_ffe_only", vec![FFE_EKU], "The leaf EKU is the FFE EKU only."),
-        ("leaf_eku_code_signing_only", vec![pki::OID_EKU_CODE_SIGNING], "The leaf EKU is codeSigning only, as in the base leaf."),
-        ("leaf_eku_code_signing_and_ffe", vec![FFE_EKU, pki::OID_EKU_CODE_SIGNING], "The leaf EKU has the FFE EKU and codeSigning (the leaf EKU is codeSigning only)."),
+        ("leaf_eku_code_signing_only", vec![pki::OID_EKU_CODE_SIGNING], "The leaf EKU is codeSigning only (no FFE EKU)."),
         ("leaf_eku_code_signing_and_any", vec![pki::OID_EKU_CODE_SIGNING, ANY_EKU], "The leaf EKU has codeSigning and anyExtendedKeyUsage."),
+        ("leaf_eku_code_signing_and_server_auth", vec![pki::OID_EKU_CODE_SIGNING, pki::OID_EKU_SERVER_AUTH], "The leaf EKU has codeSigning and serverAuth."),
         ("leaf_eku_any", vec![ANY_EKU], "The leaf EKU is anyExtendedKeyUsage only."),
         ("leaf_eku_ffe_and_any", vec![FFE_EKU, ANY_EKU], "The leaf EKU has the FFE EKU and anyExtendedKeyUsage."),
         ("leaf_eku_ffe_and_server_auth", vec![FFE_EKU, pki::OID_EKU_SERVER_AUTH], "The leaf EKU has the FFE EKU and serverAuth."),
@@ -369,7 +369,7 @@ fn base_group(cx: &Ctx) -> Vec<V1> {
     s.extensions.push(Ext { oid: "1.3.6.1.4.1.99999.9".into(), critical: false, value: Tlv::raw(0x05, vec![]) });
     out.push(cx.with_leaf_spec("leaf_unknown_extension_not_critical", "The leaf has an unknown non-critical extension.", &s));
     let mut s = cx.base_leaf();
-    s.extensions.push(ext_eku(&[pki::OID_EKU_CODE_SIGNING]));
+    s.extensions.push(ext_eku(&[FFE_EKU]));
     out.push(cx.with_leaf_spec("leaf_duplicate_eku", "The leaf has two EKU extensions.", &s));
     let mut s = cx.base_leaf();
     s.extensions.push(ext_ski(&[0xee; 20]));
@@ -472,7 +472,7 @@ fn base_group(cx: &Ctx) -> Vec<V1> {
     let ku_bc = || vec![pki::ext_key_usage(0x06, 1), ext_basic_constraints(true, None)];
     out.push(root_with("root_aki_missing", "The pinned root has an SKI and no AKI (the AKI of a root is optional).", [ku_bc(), vec![ext_ski(&cx.root.ski)]].concat()));
     out.push(root_with("root_ski_missing", "The pinned root has no SKI (the root needs an SKI).", [ku_bc(), vec![ext_aki(&cx.root.ski)]].concat()));
-    out.push(root_with("root_eku_ffe", "The pinned root EKU is the FFE EKU only (an issuer EKU must have codeSigning).", [std_exts(), vec![ext_basic_constraints(true, None), ext_eku(&[FFE_EKU])]].concat()));
+    out.push(root_with("root_eku_ffe", "The pinned root EKU is the FFE EKU only (webpki does not check the EKU of a trust anchor).", [std_exts(), vec![ext_basic_constraints(true, None), ext_eku(&[FFE_EKU])]].concat()));
     out.push(root_with("root_eku_code_signing", "The pinned root EKU is codeSigning.", [std_exts(), vec![ext_basic_constraints(true, None), ext_eku(&[pki::OID_EKU_CODE_SIGNING])]].concat()));
     // A pinned root that is expired at `now` cannot be tested alone: the
     // containment rule then fails first for the intermediate.
@@ -814,7 +814,10 @@ fn rc_params(cn: &str, role: &str, nb: i64, na: i64) -> CertificateParams {
         _ => {
             p.is_ca = IsCa::ExplicitNoCa;
             p.key_usages = vec![KeyUsagePurpose::DigitalSignature];
-            p.extended_key_usages = vec![ExtendedKeyUsagePurpose::CodeSigning];
+            p.extended_key_usages = vec![
+                ExtendedKeyUsagePurpose::Other(vec![1, 3, 6, 1, 4, 1, 99999, 1, 1]),
+                ExtendedKeyUsagePurpose::CodeSigning,
+            ];
         }
     }
     p

@@ -3,7 +3,7 @@
 The custom-transcript design generator had this code. generate-v1.py uses it for the
 rule 8 cases that need their own certificates, and for the P-256 arithmetic and
 DER helpers. The key labels and serial seeds are those of the custom-transcript
-design corpus. Each leaf has EKU codeSigning, and each certificate has an SKI,
+design corpus. Each leaf EKU has codeSigning, and each certificate has an SKI,
 and each leaf and intermediate an AKI, so the bytes differ from that corpus.
 """
 import calendar
@@ -606,10 +606,11 @@ def rc_variants():
         ("rc_leaf_eku_code_signing_and_ffe", "The leaf EKU is codeSigning and the FFE OID.",
          {"purposes": (CODE_SIGNING_EKU, FFE_EKU)}),
         ("rc_leaf_eku_code_signing_and_server_auth", "The leaf EKU is codeSigning and serverAuth. The leaf EKU "
-         "is codeSigning only.", {"purposes": (CODE_SIGNING_EKU, "1.3.6.1.5.5.7.3.1")}),
+         "contains codeSigning, and other OIDs are allowed.", {"purposes": (CODE_SIGNING_EKU, "1.3.6.1.5.5.7.3.1")}),
         ("rc_leaf_eku_server_auth", "The leaf EKU is serverAuth only.", {"purposes": ("1.3.6.1.5.5.7.3.1",)}),
         ("rc_leaf_eku_any", "The leaf EKU is codeSigning and anyExtendedKeyUsage.",
          {"purposes": (CODE_SIGNING_EKU, ANY_EKU)}),
+        ("rc_leaf_eku_any_only", "The leaf EKU is anyExtendedKeyUsage only.", {"purposes": (ANY_EKU,)}),
         ("rc_leaf_eku_missing", "The leaf has no EKU.", {"purposes": None}),
     ]:
         add(name, text, root, [a1, s1], make_rc_leaf("rc-leaf-" + name, a1, **options))

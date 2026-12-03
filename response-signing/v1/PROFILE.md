@@ -232,9 +232,12 @@ basicConstraints, EKU codeSigning and a SAN.
   only letters, digits, hyphens and dots between labels.
 - **Leaf:** if it has basicConstraints, cA is FALSE and there is no path length.
   The extension can be critical or not. Critical keyUsage with digitalSignature
-  only. The extended key usage (EKU) is present and holds codeSigning
-  (`1.3.6.1.5.5.7.3.3`) and no other OID. So the FFE OID and anyExtendedKeyUsage
-  (`2.5.29.37.0`) cause a reject, alone or with codeSigning.
+  only. The extended key usage (EKU) is present and contains codeSigning
+  (`1.3.6.1.5.5.7.3.3`), as webpki `required_if_present(codeSigning)` checks it.
+  Other OIDs are allowed, for example the FFE assignment-signing EKU. An EKU
+  without codeSigning causes a reject, also the FFE EKU alone or
+  anyExtendedKeyUsage (`2.5.29.37.0`) alone: webpki does not treat
+  anyExtendedKeyUsage as a wildcard.
   `not_after - not_before <= 259500` (72 hours and 5 minutes).
 - **Leaf SAN** (`leaf-san`): the leaf has a subjectAltName, critical or not. It
   has one or more entries, and each entry is a dNSName with a nonempty IA5String.
@@ -249,13 +252,12 @@ basicConstraints, EKU codeSigning and a SAN.
   permitted subtrees. See "Expected host".
 - **Intermediate `i`:** critical basicConstraints with cA TRUE and a path length
   from `i` to 255. Critical keyUsage with keyCertSign and cRLSign. The EKU is
-  absent, or it contains codeSigning. Other OIDs can be in it too. An EKU without
-  codeSigning causes a reject, also the FFE OID alone or anyExtendedKeyUsage alone:
-  webpki checks the EKU of each certificate that has one, and it does not treat
-  anyExtendedKeyUsage as a wildcard.
-- **Pinned root:** if it has an EKU, the EKU contains codeSigning, as for an
-  intermediate. If it has a path length, the path length is from the number of
-  intermediates to 255.
+  absent, or it contains codeSigning, as for the leaf. Other OIDs can be in it too.
+  The FFE EKU alone or anyExtendedKeyUsage alone causes a reject.
+- **Pinned root:** if it has an EKU, the EKU contains codeSigning, the FFE EKU or
+  anyExtendedKeyUsage. webpki does not check the EKU of a trust anchor, so this
+  rule does not change. If it has a path length, the path length is from the
+  number of intermediates to 255.
 - **Path length:** a pathLenConstraint above 255 causes a reject, because webpki
   reads it as one octet.
 - **Time:** for the leaf, each intermediate and the pinned root:
@@ -314,10 +316,12 @@ The staging edge leaves from tls-vault have no SAN today. The rotator must reque
 the SAN `ff-cdn.<site>`. The SDKs ship these rules in the same release round as
 that rotator change.
 
-The leaf EKU is codeSigning only, so the profile has no FFE EKU. The fixtures use
-the placeholder `1.3.6.1.4.1.99999.1.1` (`FFE_EKU` in
-`response-signing/v1_certificates.py`) only as an extra or wrong EKU OID. This arc
-does not belong to Datadog.
+The FFE EKU in the fixtures is the placeholder `1.3.6.1.4.1.99999.1.1`. This arc
+does not belong to Datadog. A leaf or an intermediate needs codeSigning, so the FFE
+EKU is never enough alone. Datadog must assign the production OID before it is
+used. Then change `FFE_EKU` in `response-signing/v1_certificates.py` and
+`ci/response_signing_certificates.py`, and regenerate the `chain/` credentials and
+the corpus.
 
 ## Signer rules
 

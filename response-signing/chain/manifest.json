@@ -15,7 +15,7 @@
       "note": "codeSigning is the RC leaf EKU, so a leaf with only codeSigning is accepted"
     },
     "generate-chain.py": {
-      "sha256": "4aced2035e3f029edd822bd70c65709e50a82cebfe3d6d5e3d5a22fd96b1bbe0",
+      "sha256": "8c45f1df5d84e8004358fe6f1e961ff194c490166a155cbefa0ef8ae476602f2",
       "role": "generator for the credentials, the roots and this manifest"
     },
     "missing-upper-intermediate.json": {
@@ -52,9 +52,7 @@
     "root-eku-any.pem": {
       "sha256": "52a8ecc5415bbe6c138a45f2df618567f7cce4a923bdb1bd9f428594b5f7da0f",
       "credential": "root-eku-chain.json",
-      "expected": "reject: root EKU",
-      "rejection_reason": "root-eku",
-      "note": "webpki does not treat anyExtendedKeyUsage as a wildcard"
+      "expected": "accept"
     },
     "root-eku-chain.json": {
       "sha256": "b5b18bbbb357f7090c323a5aa511427a6a7344aa5981e602d507be40ab5397b8",
@@ -63,8 +61,7 @@
     "root-eku-codesigning-ffe.pem": {
       "sha256": "f0085854e18ec1aa99267da03fb468dc1ccdb286b9670b243a871fbf582c9505",
       "credential": "root-eku-chain.json",
-      "expected": "accept",
-      "note": "an issuer EKU that has codeSigning is accepted"
+      "expected": "accept"
     },
     "root-eku-codesigning.pem": {
       "sha256": "a50c8bf03b8c6b7a828f8b6fc69bcdb1c7118edbca8e7a4d4d49d692079b9963",
@@ -75,9 +72,7 @@
     "root-eku-ffe.pem": {
       "sha256": "384fd39c0b27b651c71e6b9bf8cc576492710aa95995509b1ec345df86aac265",
       "credential": "root-eku-chain.json",
-      "expected": "reject: root EKU",
-      "rejection_reason": "root-eku",
-      "note": "an issuer EKU must have codeSigning"
+      "expected": "accept"
     },
     "root-eku-none.pem": {
       "sha256": "49571cdf48a4ffe64f040dbab21eafae17cfe7db69295e3486dfb05b4e0bec71",
@@ -102,7 +97,7 @@
       "expected": "accept"
     },
     "server-auth-leaf.json": {
-      "sha256": "f9efc8bf3dbe1ac2583d57f1433231179875840ee9b2b40133ee8a4454221120",
+      "sha256": "3be6674ea8f0c7b0a498bca1537ebd44e338870f92cad1bc631da528944d29f5",
       "anchor": "root-a.pem",
       "expected": "reject: leaf EKU",
       "rejection_reason": "leaf-eku"

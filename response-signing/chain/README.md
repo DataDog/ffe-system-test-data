@@ -37,7 +37,7 @@ certificate and `intermediates_der_base64`. Index 0 issued the leaf. Pin
 | `one-intermediate.json` | root A, A1, leaf | `root-a.pem` | accept |
 | `codesigning-leaf.json` | root A, A1, leaf with only `codeSigning` | `root-a.pem` | accept (codeSigning is the RC leaf EKU) |
 | `other-product.json` | the leaf EKU is only the product B OID | `root-a.pem` | reject (`leaf-eku`) |
-| `server-auth-leaf.json` | the leaf EKU is codeSigning and serverAuth | `root-a.pem` | reject (`leaf-eku`) |
+| `server-auth-leaf.json` | the leaf EKU is serverAuth only | `root-a.pem` | reject (`leaf-eku`) |
 | `request-host-leaf.json` | the leaf SAN is the request host `preview.ff-cdn.datad0g.com` | `root-a.pem` | reject (`leaf-site-host`) |
 | `missing-upper-intermediate.json` | A1 only, without S1 | `root-a.pem` | reject (`chain-root`) |
 | `unrelated-root.json` | a chain under a root that is not pinned | `root-a.pem` | reject (`chain-root`) |
@@ -59,11 +59,11 @@ All root variants have the same root key and subject, so each one can anchor
 | Root | Expected result |
 | --- | --- |
 | `root-eku-none.pem` | accept (no EKU) |
-| `root-eku-ffe.pem` | reject (`root-eku`: the FFE OID without codeSigning) |
-| `root-eku-any.pem` | reject (`root-eku`: `anyExtendedKeyUsage` without codeSigning) |
-| `root-eku-codesigning-ffe.pem` | accept (the EKU has codeSigning) |
+| `root-eku-ffe.pem` | accept |
+| `root-eku-any.pem` | accept (`anyExtendedKeyUsage`) |
+| `root-eku-codesigning-ffe.pem` | accept |
 | `root-eku-codesigning.pem` | accept (an issuer EKU with codeSigning is accepted) |
-| `root-eku-server-auth.pem` | reject (`root-eku`: an EKU without codeSigning) |
+| `root-eku-server-auth.pem` | reject (`root-eku`: an EKU without codeSigning, the FFE OID or `anyExtendedKeyUsage`) |
 | `root-pathlen-0.pem` | reject (`root-path-length`: the path length is less than the number of intermediates) |
 
 ## Staging intermediate
@@ -74,6 +74,5 @@ that it chains to the pinned staging root
 (`CN=Datadog Customer Signing Root CA - staging`, SHA-256
 `0e469f3cecc9cd51fd64373879636540512d56e99eecd70361c78b98c47ea934`).
 
-The leaf EKU is codeSigning only. The OID `1.3.6.1.4.1.99999.1.1` (the former FFE EKU
-placeholder) appears only in the root variants, where an issuer EKU must also have
-codeSigning.
+The leaf EKU contains codeSigning. The FFE EKU OID `1.3.6.1.4.1.99999.1.1` is a staging
+placeholder. It is allowed next to codeSigning, but not alone.

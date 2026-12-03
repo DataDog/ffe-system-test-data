@@ -229,12 +229,12 @@ repeated lines still accepts when the lines are joined.
 ## Counts
 
 `response-signing/v1/manifest.json` has the counts by group. At this revision:
-263 response cases (55 accepted, 208 rejected, 16 with
-`rule_code_informative`, 1 with `platform_dependent`) and 68 signer cases (17 sign, 51 refuse).
+264 response cases (59 accepted, 205 rejected, 16 with
+`rule_code_informative`, 1 with `platform_dependent`) and 67 signer cases (17 sign, 50 refuse).
 
 | Group | Accepted | Rejected |
 | --- | --- | --- |
-| `ported` | 25 | 58 |
+| `ported` | 27 | 56 |
 | `components` | 5 | 25 |
 | `parameters` | 1 | 17 |
 | `labels` | 3 | 9 |
@@ -242,7 +242,7 @@ repeated lines still accepts when the lines are joined.
 | `digests` | 0 | 13 |
 | `structured-fields` | 2 | 14 |
 | `values` | 2 | 12 |
-| `certificates` | 17 | 44 |
+| `certificates` | 19 | 43 |
 
 Rule 10 (client state) and the expiry rule have no cases.
 
