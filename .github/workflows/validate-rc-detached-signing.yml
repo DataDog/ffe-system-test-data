@@ -6,6 +6,8 @@ on:
       - .github/workflows/validate-rc-detached-signing.yml
       - ci/rc-detached-vectors/**
       - ci/ffe-v1-reference/**
+      - ci/response_signing_certificates.py
+      - response-signing/v1_certificates.py
       - response-signing/rc-detached/**
   push:
     branches:
@@ -14,6 +16,8 @@ on:
       - .github/workflows/validate-rc-detached-signing.yml
       - ci/rc-detached-vectors/**
       - ci/ffe-v1-reference/**
+      - ci/response_signing_certificates.py
+      - response-signing/v1_certificates.py
       - response-signing/rc-detached/**
 
 permissions:
