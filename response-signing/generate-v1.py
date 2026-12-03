@@ -45,6 +45,7 @@ TAG = "datadog.feature-flags.precomputed-assignments.v1"
 ALG = "ecdsa-p256-sha256"
 LABEL = "ffe"
 NOW = json.loads((CHAIN / "manifest.json").read_bytes())["now"]
+SITE = json.loads((CHAIN / "manifest.json").read_bytes())["site"]
 
 # Rule 2. Request components carry `;req`. The order is the signer order (README).
 ALLOWED_REQUEST = ["@method", "@authority", "@path", "@query", "content-digest", "dd-client-token",
@@ -94,7 +95,8 @@ SDK_REASONS = {
     **{code: "invalid-certificate" for code in [
         "chain-name", "leaf-basic-constraints", "leaf-key-usage", "intermediate-basic-constraints",
         "intermediate-key-usage", "intermediate-eku", "key-identifier", "validity-containment",
-        "critical-extension", "unsupported-constraint", "leaf-lifetime"]},
+        "critical-extension", "unsupported-constraint", "leaf-lifetime", "name-constraints",
+        "name-constraints-permitted", "leaf-san", "leaf-site-host"]},
 }
 
 # ---------------------------------------------------------------------------
@@ -156,11 +158,11 @@ def time_value(tlv):
 
 CREDENTIALS = {name: Credential(name) for name in [
     "one-intermediate.json", "two-intermediates.json", "rotated-lower-intermediate.json", "backup-root.json",
-    "other-product.json", "codesigning-leaf.json", "missing-upper-intermediate.json", "unrelated-root.json",
-    "root-eku-chain.json"]}
+    "other-product.json", "codesigning-leaf.json", "server-auth-leaf.json", "request-host-leaf.json",
+    "missing-upper-intermediate.json", "unrelated-root.json", "root-eku-chain.json"]}
 ROOTS = {name: pem_der(name) for name in [
     "root-a.pem", "root-b.pem", "root-eku-none.pem", "root-eku-ffe.pem", "root-eku-any.pem",
-    "root-eku-codesigning-ffe.pem", "root-eku-codesigning.pem", "root-pathlen-0.pem"]}
+    "root-eku-codesigning-ffe.pem", "root-eku-codesigning.pem", "root-eku-server-auth.pem", "root-pathlen-0.pem"]}
 
 
 def raw_sign(secret, message, high_s=False):
@@ -399,7 +401,8 @@ def response_case(case_id, group, accept, reason, description, *, v1_case=None, 
         headers.append(["content-encoding", "gzip"])
         response["wire_body_base64"] = GZIP_RESPONSE_BODY
     case = {"id": case_id, "group": group, "v1_case": v1_case, "description": description,
-            "credential": credential, "anchor": anchor, "now": now, "request": request, "response": response,
+            "credential": credential, "anchor": anchor, "now": now, "site": SITE, "request": request,
+            "response": response,
             "expected_accept": accept, "rejection_reason": reason}
     if not accept:
         case["sdk_reason"] = SDK_REASONS[reason]
@@ -550,6 +553,10 @@ def ported(cases):
         add(response_case(case_id, "ported", True, None, f"The root-eku-chain credential under {root}.",
                           v1_case=case_id if case_id in ("valid-root-eku-ffe", "valid-root-eku-any") else None,
                           credential="root-eku-chain.json", anchor=root))
+    add(response_case("root-eku-codesigning", "ported", True, None,
+                      "The root-eku-chain credential under root-eku-codesigning.pem. An issuer EKU with codeSigning "
+                      "is accepted.", v1_case="root-eku-codesigning", credential="root-eku-chain.json",
+                      anchor="root-eku-codesigning.pem"))
     headers = [["content-type", "application/json"], [CAPABILITIES, "synthetic-capability-a"],
                ["dd-client-token", "synthetic-overridden-token"],
                ["authorization", "Bearer synthetic-opaque-value"], ["dd-application-id", ""]]
@@ -643,11 +650,12 @@ def ported(cases):
     # Chain rules (rule 8).
     for case_id, credential, anchor, reason, v1_name in [
         ("leaf-eku-other-product-only", "other-product.json", "root-a.pem", "leaf-eku", "leaf-eku-other-product-only"),
-        ("leaf-wrong-eku", "codesigning-leaf.json", "root-a.pem", "leaf-eku", "leaf-wrong-eku"),
+        ("leaf-wrong-eku", "server-auth-leaf.json", "root-a.pem", "leaf-eku", "leaf-wrong-eku"),
+        ("leaf-san-request-host", "request-host-leaf.json", "root-a.pem", "leaf-site-host", None),
         ("missing-middle-intermediate", "missing-upper-intermediate.json", "root-a.pem", "chain-root",
          "missing-middle-intermediate"),
         ("unrelated-root", "unrelated-root.json", "root-a.pem", "chain-root", "unrelated-root"),
-        ("root-eku-codesigning", "root-eku-chain.json", "root-eku-codesigning.pem", "root-eku", "root-eku-codesigning"),
+        ("root-eku-server-auth", "root-eku-chain.json", "root-eku-server-auth.pem", "root-eku", None),
         ("root-pathlen-zero", "root-eku-chain.json", "root-pathlen-0.pem", "root-path-length", "root-pathlen-zero"),
         ("two-intermediates-under-backup-root-pinned-a", "backup-root.json", "root-a.pem", "chain-root", None),
     ]:
@@ -1262,7 +1270,7 @@ def signing_cases(cases):
         cred = credential or (material.json if material else CREDENTIALS[names[0]].json)
         request = request or make_request(case_id)
         entry = {"id": case_id, "description": description, "credential": cred,
-                 "credential_source": source or names, "now": now, "request": request,
+                 "credential_source": source or names, "now": now, "site": SITE, "request": request,
                  "origin_response": {"status": 200, "headers": [["content-type", "application/json"],
                                                                 ["cache-control", "no-store, no-transform"],
                                                                 *[list(pair) for pair in origin_extra]],
@@ -1368,7 +1376,8 @@ def signing_cases(cases):
         "one-intermediate.json", False, "key-mismatch",
         credential=dict(one.json, private_key_pkcs8_der_base64=two.json["private_key_pkcs8_der_base64"]),
         source=["one-intermediate.json", "two-intermediates.json"])
-    add("signer-leaf-without-ffe-eku", "The leaf has only `codeSigning`.", "codesigning-leaf.json", False, "credential")
+    add("signer-leaf-without-ffe-eku", "The leaf EKU has `serverAuth` besides `codeSigning`.", "server-auth-leaf.json",
+        False, "credential")
     add("signer-missing-middle-intermediate", "The chain lacks the upper intermediate.",
         "missing-upper-intermediate.json", False, "credential")
     add("signer-unrelated-root", "The chain is under a root that is not pinned.", "unrelated-root.json", False,
@@ -1452,10 +1461,12 @@ def certificate_specs():
     signer("signer-three-intermediates", three_leaf, [lower, middle, top], True, "Three intermediates.")
     leaf = make_leaf("valid-leaf-eku-ffe-and-other-oids", intermediate,
                      purposes=(pki.CODE_SIGNING_EKU, pki.FFE_EKU, pki.OTHER_PRODUCT_EKU))
-    spec("valid-leaf-eku-ffe-and-other-oids", leaf, [intermediate], True, None,
-         "The leaf EKU has the FFE EKU and other OIDs.")
+    spec("leaf-eku-ffe-and-other-oids", leaf, [intermediate], False, "leaf-eku",
+         "The leaf EKU has codeSigning, the FFE EKU and another OID. The leaf EKU allows only codeSigning and "
+         "the FFE EKU.")
     for case_id, purposes, text in [("valid-intermediate-eku-ffe", (pki.FFE_EKU,), "the FFE EKU"),
-                                    ("valid-intermediate-eku-any", (pki.ANY_EKU,), "anyExtendedKeyUsage")]:
+                                    ("valid-intermediate-eku-any", (pki.ANY_EKU,), "anyExtendedKeyUsage"),
+                                    ("valid-intermediate-eku-code-signing", (pki.CODE_SIGNING_EKU,), "codeSigning")]:
         parent = make_ca(case_id, case_id, root, "2026-10-01T00:00:00", "2027-10-01T00:00:00", purposes=purposes)
         spec(case_id, make_leaf(case_id + "-leaf", parent), [parent], True, None, f"The intermediate EKU is {text}.")
     parent = make_ca("intermediate-pathlen-one", "intermediate-pathlen-one", root,
@@ -1496,7 +1507,7 @@ def certificate_specs():
         ("leaf-unsupported-name-constraints",
          dict(extra=[pki.extension(pki.oid("2.5.29.30"),
                                    bytes.fromhex("3015a0133011820f726573747269637465642e74657374"), True)]),
-         "unsupported-constraint", "The leaf has name constraints."),
+         "name-constraints", "The leaf has name constraints."),
     ]:
         spec(case_id, make_leaf(case_id, intermediate, **options), [intermediate], False, reason, text)
     spec("leaf-lifetime-over-limit",
@@ -1512,8 +1523,8 @@ def certificate_specs():
          "The intermediate has no path length."),
         ("intermediate-ku-missing-crl-sign", dict(usage=b"\x03\x02\x02\x04"), "intermediate-key-usage",
          "The intermediate key usage lacks cRLSign."),
-        ("intermediate-wrong-eku", dict(purposes=(pki.CODE_SIGNING_EKU,)), "intermediate-eku",
-         "The intermediate EKU is codeSigning only."),
+        ("intermediate-wrong-eku", dict(purposes=("1.3.6.1.5.5.7.3.1",)), "intermediate-eku",
+         "The intermediate EKU is serverAuth only."),
     ]:
         parent = make_ca(case_id, case_id, root, "2026-10-01T00:00:00", "2027-10-01T00:00:00", **options)
         spec(case_id, make_leaf(case_id + "-leaf", parent), [parent], False, reason, text)
@@ -1592,6 +1603,7 @@ def certificate_specs():
     ski = pki.extension(pki.SUBJECT_KEY_ID, pki.octet(shared.identifier))
     aki = pki.extension(pki.AUTHORITY_KEY_ID, pki.sequence(pki.tlv(0x80, shared_intermediate.key.identifier)))
     eku = pki.extension(pki.EXTENDED_KEY_USAGE, pki.eku_value([pki.FFE_EKU]))
+    leaf_base.append(pki.site_san())
     for case_id, value, accept, text in [
         ("canonical-subject-integer", b"\x01", True, "The leaf subject has a canonical INTEGER attribute."),
         ("nonminimal-subject-integer", b"\x00\x01", False, "The leaf subject has a nonminimal INTEGER attribute.")]:

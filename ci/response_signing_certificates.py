@@ -19,13 +19,20 @@ import tempfile
 
 FFE_EKU = "1.3.6.1.4.1.99999.1.1"  # Placeholder OID; Datadog assigns the real one.
 ANY_EKU = "2.5.29.37.0"
+CODE_SIGNING_EKU = "1.3.6.1.5.5.7.3.3"
+LEAF_EKUS = {CODE_SIGNING_EKU, FFE_EKU}
+ISSUER_EKUS = {CODE_SIGNING_EKU, FFE_EKU, ANY_EKU}
+# The expected leaf SAN host for each site (PROFILE.md "Expected host"). The
+# production entries wait for RC; a site with no entry fails closed.
+SITE_HOSTS = {"datad0g.com": "ff-cdn.datad0g.com"}
+DNS_NAME = re.compile(r"[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*")
 MAX_CERTIFICATE = 4096
 MAX_BASE64 = 4 * -(-MAX_CERTIFICATE // 3)
 MAX_SAFE_INTEGER = 2 ** 53 - 1
 # F16: the leaf validity span is at most 72 hours and 5 minutes.
 MAX_LEAF_LIFETIME = 259500
-FORBIDDEN_EXTENSIONS = {"2.5.29.30", "2.5.29.33", "2.5.29.36", "2.5.29.54"}
-KNOWN_EXTENSIONS = {"2.5.29.19", "2.5.29.15", "2.5.29.37", "2.5.29.14", "2.5.29.35"}
+FORBIDDEN_EXTENSIONS = {"2.5.29.33", "2.5.29.36", "2.5.29.54"}
+KNOWN_EXTENSIONS = {"2.5.29.19", "2.5.29.15", "2.5.29.37", "2.5.29.14", "2.5.29.35", "2.5.29.17", "2.5.29.30"}
 
 
 class Reject(Exception):
@@ -181,6 +188,37 @@ def parse_certificate(data):
             "not_before": times[0], "not_after": times[1], "extensions": parsed}
 
 
+def name_constraints(critical, value):
+    """The permitted dNSName subtrees of a critical nameConstraints with permitted subtrees only."""
+    require(critical, "name-constraints")
+    node = der(value)
+    require(node.tag == 0x30 and len(node.items) == 1 and node.items[0].tag == 0xA0 and node.items[0].items,
+            "name-constraints")
+    permitted = []
+    for subtree in node.items[0].items:
+        # GeneralSubtree: base only. DER omits minimum 0, and a maximum is not allowed.
+        require(subtree.tag == 0x30 and len(subtree.items) == 1 and subtree.items[0].tag == 0x82, "name-constraints")
+        text = subtree.items[0].content
+        require(len(text) <= 253 and DNS_NAME.fullmatch(text.decode("latin-1")), "name-constraints")
+        permitted.append(text.decode().lower())
+    return permitted
+
+
+def subject_alt_names(value):
+    """The leaf SAN: one or more dNSName entries, each a nonempty IA5String."""
+    node = der(value)
+    require(node.tag == 0x30 and node.items, "leaf-san")
+    names = []
+    for item in node.items:
+        require(item.tag == 0x82 and item.content and all(0x21 <= b <= 0x7E for b in item.content), "leaf-san")
+        names.append(item.content.decode().lower())
+    return names
+
+
+def in_subtree(name, subtree):
+    return name == subtree or name.endswith("." + subtree)
+
+
 def check_profile(certificate, role, index=0, count=0):
     """role is 'leaf', 'intermediate' (index 0 issued the leaf) or 'anchor' (above `count` intermediates)."""
     values = {}
@@ -199,6 +237,12 @@ def check_profile(certificate, role, index=0, count=0):
         require(node.tag == 0x30 and len(node.items) == 1 and node.items[0].tag == 0x80
                 and node.items[0].content, "key-identifier")
         certificate["aki"] = node.items[0].content
+    if "2.5.29.30" in values:
+        require(role == "intermediate", "name-constraints")
+        certificate["permitted"] = name_constraints(*values["2.5.29.30"])
+    if role == "leaf":
+        require("2.5.29.17" in values, "leaf-san")
+        certificate["names"] = subject_alt_names(values["2.5.29.17"][1])
     purposes = None
     if "2.5.29.37" in values:
         node = der(values["2.5.29.37"][1])
@@ -224,21 +268,22 @@ def check_profile(certificate, role, index=0, count=0):
         return critical, ca, path_length
 
     if role == "leaf":
-        critical, ca, path_length = basic("leaf-basic-constraints")
-        require(critical and not ca and path_length is None, "leaf-basic-constraints")
+        if "2.5.29.19" in values:
+            _, ca, path_length = basic("leaf-basic-constraints")
+            require(not ca and path_length is None, "leaf-basic-constraints")
         require(values.get("2.5.29.15") == (True, b"\x03\x02\x07\x80"), "leaf-key-usage")
-        require(purposes is not None and FFE_EKU in purposes and ANY_EKU not in purposes, "leaf-eku")
+        require(purposes and purposes <= LEAF_EKUS, "leaf-eku")
     elif role == "intermediate":
         critical, ca, path_length = basic("intermediate-basic-constraints")
         require(critical and ca, "intermediate-basic-constraints")
         require(path_length is not None and path_length >= index, "intermediate-path-length")
         require(values.get("2.5.29.15") == (True, b"\x03\x02\x01\x06"), "intermediate-key-usage")
-        require(purposes is None or FFE_EKU in purposes or ANY_EKU in purposes, "intermediate-eku")
+        require(purposes is None or purposes & ISSUER_EKUS, "intermediate-eku")
     else:
         if "2.5.29.19" in values:
             _, _, path_length = basic("root-path-length")
             require(path_length is None or path_length >= count, "root-path-length")
-        require(purposes is None or FFE_EKU in purposes or ANY_EKU in purposes, "root-eku")
+        require(purposes is None or purposes & ISSUER_EKUS, "root-eku")
 
 
 # ---------------------------------------------------------------- signatures
@@ -293,7 +338,16 @@ def canonical_base64(value, reason, size_reason="certificate-size"):
     return raw
 
 
-def validate_chain(anchor_der, intermediate_ders, leaf_der, now, issued_at, expires_at):
+def strict_signature(signature):
+    """True when an issuer signature is one strict-DER ECDSA-Sig-Value."""
+    try:
+        ecdsa_der(signature)
+    except Reject:
+        return False
+    return True
+
+
+def validate_chain(anchor_der, intermediate_ders, leaf_der, now, issued_at, expires_at, site):
     count = len(intermediate_ders)
     leaf = parse_certificate(leaf_der)
     intermediates = [parse_certificate(item) for item in intermediate_ders]
@@ -306,11 +360,19 @@ def validate_chain(anchor_der, intermediate_ders, leaf_der, now, issued_at, expi
     for position in range(len(path) - 1):
         child, parent = path[position], path[position + 1]
         link = "chain-root" if parent is anchor else "chain-link"
-        require(verify_signature(parent["spki"], child["tbs"], child["signature"]), link)
+        require(strict_signature(child["signature"])
+                and verify_signature(parent["spki"], child["tbs"], child["signature"]), link)
         require(child["issuer"] == parent["subject"], "chain-name" if parent is not anchor else link)
         require(not (child.get("aki") and parent.get("ski")) or child["aki"] == parent["ski"], "key-identifier")
         require(parent["not_before"] <= child["not_before"] and child["not_after"] <= parent["not_after"],
                 "validity-containment")
+    # RFC 5280 section 4.2.1.10: each name is inside one of the permitted subtrees of
+    # each intermediate that has nameConstraints.
+    for item in intermediates:
+        if "permitted" in item:
+            require(all(any(in_subtree(name, subtree) for subtree in item["permitted"]) for name in leaf["names"]),
+                    "name-constraints-permitted")
+    require(SITE_HOSTS.get(site) in leaf["names"], "leaf-site-host")
     require(leaf["not_after"] - leaf["not_before"] <= MAX_LEAF_LIFETIME, "leaf-lifetime")
     for item in path:
         require(item["not_before"] <= now < item["not_after"], "certificate-time")
@@ -343,7 +405,7 @@ def chain_failures(directory):
         count += 1
         try:
             expires_at = min(now + 300, parse_certificate(leaf_der)["not_after"])
-            validate_chain(anchor, chain, leaf_der, now, now, expires_at)
+            validate_chain(anchor, chain, leaf_der, now, now, expires_at, manifest["site"])
             reason = None
         except Reject as rejection:
             reason = rejection.reason

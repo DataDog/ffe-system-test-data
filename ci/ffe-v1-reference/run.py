@@ -1,16 +1,14 @@
 #!/usr/bin/env python3
 """ffe-v1 chain-only reference verifier.
 
-The chain rules are the v1 reference rules of DataDog/ffe-system-test-data#91:
-`response_signing_certificates.py` in this folder is an unchanged copy of
-`ci/response_signing_certificates.py` at commit
-fa686d99b68de0e68246fc16ab4cd7bfb81f4c69 (see SOURCE.md). This script calls
-its `validate_chain` function as `ci/verify-response-signing-v1-vectors.py`
-step 9 does.
+The chain rules are the v1 reference rules of `ci/response_signing_certificates.py`
+in this repository. This script imports that file and calls its `validate_chain`
+function as `ci/verify-response-signing-v1-vectors.py` step 9 does, with the
+case `site` (see SOURCE.md).
 
 Three rules are not in `validate_chain`. This script adds them as wrapper
-rules and does not change the copied file. Two come with the code and reason
-codes of `ci/verify-response-signing-v1-vectors.py` (commit fa686d9):
+rules. Two come with the code and reason codes of
+`ci/verify-response-signing-v1-vectors.py`:
 - Step 6: 1 to 3 intermediates (`chain-count`).
 - Step 11: the leaf signature, when a case has `leaf_signature`: 64 bytes r||s
   (`signature-length`), 1 <= r, s < n (`signature-encoding`), low-s only
@@ -37,14 +35,14 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-_spec = importlib.util.spec_from_file_location("certificates", HERE / "response_signing_certificates.py")
+_spec = importlib.util.spec_from_file_location("certificates", ROOT / "ci/response_signing_certificates.py")
 certs = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(certs)
 
 P256_N = 0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551
 
 
-# The same as `der_integer` and `ecdsa_der` of the verify script (commit fa686d9).
+# The same as `der_integer` and `ecdsa_der` of the verify script.
 def der_integer(value):
     raw = value.to_bytes((value.bit_length() + 8) // 8, "big")
     return b"\x02" + bytes([len(raw)]) + raw
@@ -72,7 +70,7 @@ def verify(case):
         intermediates = [b64(item) for item in case["intermediates_b64"]]
         certs.require(1 <= len(intermediates) <= 3, "chain-count")
         leaf = certs.validate_chain(b64(case["root_b64"]), intermediates, b64(case["leaf_b64"]),
-                                    case["now"], case["created"], case["expires"])
+                                    case["now"], case["created"], case["expires"], case["site"])
         for item in [b64(case["leaf_b64"])] + intermediates + [b64(case["root_b64"])]:
             check_serial(item)
         signed = case.get("leaf_signature")

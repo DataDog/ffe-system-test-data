@@ -6,15 +6,16 @@ Status: draft for a prototype.
 
 - This profile is response signing **v1**. It is the only response-signing protocol.
 - It replaces an earlier, unreleased custom-transcript design, whose corpus is
-  removed. The chain, certificate and time rules of that design continue here.
-  See "Chain and certificate rules".
+  removed. The chain, certificate and time rules of that design continue here,
+  with the RC certificate profile. See "Chain and certificate rules".
 - The `tag` is `datadog.feature-flags.precomputed-assignments.v1`. The label is `ffe`.
 
 v1 carries the security properties of the custom-transcript design in the
 standard format of [RFC 9421 HTTP Message Signatures](https://www.rfc-editor.org/rfc/rfc9421).
 The edge signs each assignment response. The signature also covers the request
-that the SDK sent. The X.509 chain rules, the time rules and the client state
-(high-water mark and leaf floor) do not change from the custom-transcript design.
+that the SDK sent. The time rules and the client state (high-water mark and leaf
+floor) do not change from the custom-transcript design. The X.509 chain rules add
+the RC certificate profile (see "Chain and certificate rules").
 
 ## What changes from the custom-transcript design
 
@@ -193,8 +194,11 @@ The corpus has no case for it.
 
 ## Chain and certificate rules
 
-These rules came from the custom-transcript design and do not change. The rule codes
-are in `README.md`.
+These rules came from the custom-transcript design. The RC certificate profile
+changes them: nameConstraints, the leaf SAN and the site host, an optional leaf
+basicConstraints, and codeSigning as the leaf EKU. The rule codes are in `README.md`.
+The test chains have the RC shape: root R1, S1 (pathLen 1), A1 (pathLen 0, critical
+nameConstraints) and a leaf with no basicConstraints, EKU codeSigning and a SAN.
 
 - `x-datadog-feature-flags-signing-chain` holds 1 to 3 intermediate certificates.
   Each entry is canonical standard base64 DER of at most 4096 bytes. A `,` without
@@ -208,18 +212,37 @@ are in `README.md`.
   subject key identifier of its issuer. A present SKI or AKI is not empty.
 - Each certificate lies inside the validity of its issuer.
 - DER is strict. A nonminimal encoding, for example of an INTEGER, causes a reject.
-- A certificate has each extension at most once. Name constraints, policy
-  mappings, policy constraints and inhibitAnyPolicy cause a reject, also when
-  they are noncritical. An unknown critical extension causes a reject.
-- **Leaf:** critical basicConstraints with cA FALSE and no path length. Critical
-  keyUsage with digitalSignature only. The extended key usage (EKU) contains the
-  FFE assignment-signing EKU and does not contain anyExtendedKeyUsage
-  (`2.5.29.37.0`). Other EKU OIDs are allowed. `not_after - not_before <= 259500`
-  (72 hours and 5 minutes).
+- A certificate has each extension at most once. Policy mappings, policy
+  constraints and inhibitAnyPolicy cause a reject, also when they are noncritical.
+  An unknown critical extension causes a reject.
+- **Name constraints** (`name-constraints`): only an intermediate can have
+  nameConstraints. On the leaf or the pinned root, it causes a reject. The
+  extension must be critical (RFC 5280 section 4.2.1.10), so a noncritical
+  nameConstraints causes a reject. It has permitted subtrees only, at least one.
+  Excluded subtrees cause a reject. Each subtree is a dNSName with no minimum and
+  no maximum. The name is not empty, has no leading dot and no wildcard, and has
+  only letters, digits, hyphens and dots between labels.
+- **Leaf:** if it has basicConstraints, cA is FALSE and there is no path length.
+  The extension can be critical or not. Critical keyUsage with digitalSignature
+  only. The extended key usage (EKU) contains codeSigning (`1.3.6.1.5.5.7.3.3`)
+  or the FFE assignment-signing EKU, and no other OID. So anyExtendedKeyUsage
+  (`2.5.29.37.0`) causes a reject. `not_after - not_before <= 259500` (72 hours
+  and 5 minutes).
+- **Leaf SAN** (`leaf-san`): the leaf has a subjectAltName, critical or not. It
+  has one or more entries, and each entry is a dNSName with a nonempty IA5String.
+  Another name type causes a reject.
+- **Permitted subtrees** (`name-constraints-permitted`): for each intermediate
+  with nameConstraints, each leaf SAN entry equals one of its permitted subtrees
+  or ends with `.` and that subtree. The match is ASCII case-insensitive. So all
+  the subtrees of one certificate are a union, and each certificate in the chain
+  applies.
+- **Site host** (`leaf-site-host`): one leaf SAN entry equals the expected host,
+  ASCII case-insensitive. Other entries are allowed when they are inside the
+  permitted subtrees. See "Expected host".
 - **Intermediate `i`:** critical basicConstraints with cA TRUE and a path length of
   at least `i`. Critical keyUsage with keyCertSign and cRLSign. The EKU is absent,
-  or contains the FFE EKU or anyExtendedKeyUsage.
-- **Pinned root:** if it has an EKU, the EKU contains the FFE EKU or
+  or contains codeSigning, the FFE EKU or anyExtendedKeyUsage.
+- **Pinned root:** if it has an EKU, the EKU contains codeSigning, the FFE EKU or
   anyExtendedKeyUsage. If it has a path length, the path length is at least the
   number of intermediates.
 - **Time:** for the leaf, each intermediate and the pinned root:
@@ -228,6 +251,24 @@ are in `README.md`.
 - The signer credential has `intermediates_der_base64`, an array of 1 to 3
   strings. Index 0 issued the leaf. A credential with the removed
   `intermediate_der_base64` field fails to parse, and the signer does not sign.
+
+### Expected host
+
+The SDK takes the expected host from a table for each environment: the endpoint
+gives the pinned roots and the host. The host is `ff-cdn.` + the configured site.
+It is not the request host and not `@authority`.
+
+| Site | Endpoint | Roots | Expected host |
+| --- | --- | --- | --- |
+| `datad0g.com` (staging) | `https://preview.ff-cdn.datad0g.com` | staging roots | `ff-cdn.datad0g.com` |
+| Production sites | Confirm with RC | Confirm with RC | Confirm with RC |
+
+A custom or proxy endpoint has no entry. In required mode, the SDK then rejects
+every response (fail closed). The corpus cases give the site in the `site` field.
+
+The staging edge leaves from tls-vault have no SAN today. The rotator must request
+the SAN `ff-cdn.<site>`. The SDKs ship these rules in the same release round as
+that rotator change.
 
 The FFE EKU in the fixtures is the placeholder `1.3.6.1.4.1.99999.1.1`. This arc
 does not belong to Datadog. Datadog must assign the production OID before release.

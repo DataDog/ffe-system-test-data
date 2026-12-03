@@ -82,7 +82,8 @@ SDK_REASON = {
         "chain-link", "chain-name", "chain-root", "leaf-basic-constraints", "leaf-key-usage", "leaf-eku",
         "intermediate-basic-constraints", "intermediate-path-length", "intermediate-key-usage",
         "intermediate-eku", "root-eku", "root-path-length", "key-identifier", "validity-containment",
-        "critical-extension", "unsupported-constraint", "leaf-lifetime", "certificate-encoding"]},
+        "critical-extension", "unsupported-constraint", "leaf-lifetime", "certificate-encoding",
+        "name-constraints", "name-constraints-permitted", "leaf-san", "leaf-site-host"]},
     "certificate-time": "expired-proof",
 }
 
@@ -501,7 +502,7 @@ def informative(case):
                for name, value in response)
 
 
-def verify(request, response, now, anchor_der):
+def verify(request, response, now, anchor_der, site):
     """Verify as the SDK does. Return (signature base text, verified response headers)."""
     rheaders, sheaders = request["headers"], response["headers"]
 
@@ -606,7 +607,7 @@ def verify(request, response, now, anchor_der):
             "response-time")
 
     # Step 9: v1 chain rules (rule 8).
-    leaf = certs.validate_chain(anchor_der, chain, leaf_der, now, created, expires)
+    leaf = certs.validate_chain(anchor_der, chain, leaf_der, now, created, expires, site)
 
     # Step 10: response body digest.
     digest = parse_digest(proof_lines[RESPONSE_DIGEST][0], "response-digest-syntax")
@@ -674,7 +675,7 @@ def signer_decision(case, anchor_der):
             leaf = certs.parse_certificate(leaf_der)
             expires = min(now + 300, leaf["not_after"])
             require(now < expires, "credential")
-            leaf = certs.validate_chain(anchor_der, chain, leaf_der, now, now, expires)
+            leaf = certs.validate_chain(anchor_der, chain, leaf_der, now, now, expires, case["site"])
         except (Reject, ValueError, TypeError):
             raise Reject("credential")
         require(certs.public_from_private(key) == leaf["spki"], "key-mismatch")
@@ -747,7 +748,7 @@ def main():
         anchor = base64.b64decode(case["anchor_der_base64"]) if "anchor_der_base64" in case else default_anchor
         now = case.get("now", default_now)
         try:
-            (base, verified), reason = verify(case["request"], case["response"], now, anchor), None
+            (base, verified), reason = verify(case["request"], case["response"], now, anchor, case["site"]), None
         except Reject as rejection:
             base, verified, reason = None, None, rejection.reason
         accepted = reason is None
@@ -768,7 +769,7 @@ def main():
                 # A joining stack must accept an accepted case too.
                 try:
                     verify(dict(case["request"], headers=joined(case["request"]["headers"], ",")),
-                           dict(case["response"], headers=joined(case["response"]["headers"], ", ")), now, anchor)
+                           dict(case["response"], headers=joined(case["response"]["headers"], ", ")), now, anchor, case["site"])
                 except Reject as rejection:
                     fail(cid, f"rejected with joined field lines: {rejection.reason}")
             if verified != case.get("verified_response_headers"):
@@ -791,7 +792,7 @@ def main():
             if repeated:
                 try:
                     verify(dict(case["request"], headers=joined(case["request"]["headers"], ",")),
-                           dict(case["response"], headers=joined(case["response"]["headers"], ", ")), now, anchor)
+                           dict(case["response"], headers=joined(case["response"]["headers"], ", ")), now, anchor, case["site"])
                     fail(cid, "accepted after joining repeated field lines")
                 except Reject as rejection:
                     # A platform-dependent case must reject on both stacks, with any reason.
@@ -823,7 +824,7 @@ def main():
                 fail(cid, "must-sign case has no example_response")
             else:
                 try:
-                    verify(case["request"], example, case["now"], anchor)
+                    verify(case["request"], example, case["now"], anchor, case["site"])
                 except Reject as rejection:
                     fail(cid, f"example_response rejected: {rejection.reason}")
         elif "example_response" in case and case["example_response"] is not None:
@@ -844,7 +845,7 @@ def main():
                     fail(label, "signer refused a must-sign case")
                     continue
                 try:
-                    verify(case["request"], response, case["now"], anchor)
+                    verify(case["request"], response, case["now"], anchor, case["site"])
                 except Reject as rejection:
                     fail(label, f"signed response rejected: {rejection.reason}")
                     continue

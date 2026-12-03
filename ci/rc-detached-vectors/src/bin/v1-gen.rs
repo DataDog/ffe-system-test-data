@@ -42,7 +42,10 @@ use rcvectors::{
 use serde_json::{Map, Value, json};
 use sha2::{Digest, Sha384, Sha512};
 
-const ENDPOINT: &str = "config.datadoghq.com";
+/// The leaf SAN host: `ff-cdn.` + the configured site (PROFILE.md "Expected host").
+const ENDPOINT: &str = "ff-cdn.datad0g.com";
+/// The configured site of every case (the staging entry of the expected-host table).
+const SITE: &str = "datad0g.com";
 /// The placeholder FFE assignment-signing EKU of the v1 fixtures.
 const FFE_EKU: &str = "1.3.6.1.4.1.99999.1.1";
 const ANY_EKU: &str = "2.5.29.37.0";
@@ -244,6 +247,7 @@ fn to_json(c: &V1) -> Value {
         "now": c.now,
         "created": c.created,
         "expires": c.expires,
+        "site": SITE,
     });
     if let Some((m, s)) = &c.leaf_sig {
         v["leaf_signature"] = json!({ "message_b64": b64(m), "signature_b64": b64(s) });
@@ -273,7 +277,7 @@ fn write_group(dir: &Path, name: &str, description: &str, source: Option<Value>,
         "group": name,
         "profile": "ffe-v1",
         "description": description,
-        "format": "chain-only: leaf_b64, intermediates_b64 (index 0 issued the leaf), root_b64 (pinned), now, created, expires, optional leaf_signature",
+        "format": "chain-only: leaf_b64, intermediates_b64 (index 0 issued the leaf), root_b64 (pinned), now, created, expires, site, optional leaf_signature",
         "cases": out,
     });
     if let Some(s) = source {
@@ -874,6 +878,26 @@ fn wycheproof_group(cx: &Ctx, file: &Path) -> Vec<V1> {
     out
 }
 
+// --- RC certificate profile ---------------------------------------------------------
+
+/// The RC-profile cases. `response-signing/v1_certificates.py rc-variants` builds
+/// the chains (root R1, S1, name-constrained A1, leaf with SAN and codeSigning).
+fn rc_profile_group() -> Vec<V1> {
+    let script = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../response-signing/v1_certificates.py");
+    let out = Command::new("python3").arg(&script).arg("rc-variants").output().expect("python3");
+    assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+    let d = |v: &Value| base64::Engine::decode(&base64::engine::general_purpose::STANDARD, v.as_str().unwrap()).unwrap();
+    String::from_utf8(out.stdout)
+        .unwrap()
+        .lines()
+        .map(|l| {
+            let v: Value = serde_json::from_str(l).unwrap();
+            let inters = v["intermediates_b64"].as_array().unwrap().iter().map(d).collect();
+            V1::new(v["name"].as_str().unwrap(), v["description"].as_str().unwrap(), d(&v["leaf_b64"]), inters, &d(&v["root_b64"]), v["now"].as_i64().unwrap())
+        })
+        .collect()
+}
+
 // --- raw ports: limbo and fuzz regressions ------------------------------------------
 
 /// Orders a pool into a path from the leaf: by AKI to SKI, else by issuer
@@ -969,6 +993,12 @@ fn main() {
         "Wycheproof ECDSA P-256 SHA-256 P1363 (r || s) tests as leaf signatures. Each test group key is the leaf key.",
         Some(json!({"repository": "https://github.com/C2SP/wycheproof", "commit": "c0cfeee0654850a5f407628a00381e6e685227cd", "path": "testvectors_v1/ecdsa_secp256r1_sha256_p1363_test.json", "license": "Apache-2.0", "license_file": "third_party/wycheproof/LICENSE"})),
         wycheproof_group(&cx, &wycheproof),
+    );
+    w(
+        "v1-rc-profile",
+        "The RC certificate profile: chain depth, nameConstraints, the leaf SAN and the site host, the leaf basicConstraints and EKU, and the issuer EKU, on an RC-shaped chain.",
+        None,
+        rc_profile_group(),
     );
     let (limbo, ls) = limbo_group(&dir);
     w(

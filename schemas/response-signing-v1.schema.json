@@ -68,6 +68,7 @@
         "anchor": {"type": ["string", "null"], "description": "The chain/ root file, or null when anchor_der_base64 holds a built root."},
         "anchor_der_base64": {"type": "string"},
         "now": {"type": "integer", "minimum": 0},
+        "site": {"const": "datad0g.com"},
         "request": {"$ref": "#/$defs/request"},
         "response": {"$ref": "#/$defs/response"},
         "expected_accept": {"type": "boolean"},
@@ -80,7 +81,7 @@
         "platform_dependent": {"const": true, "description": "The reject reason depends on whether the stack joins repeated lines. Both stacks reject."},
         "rule_code_informative": {"const": true, "description": "A rejected case with a repeated field line. sdk_reason is normative; rejection_reason is informative (PROFILE.md rule 6)."}
       },
-      "required": ["id", "group", "v1_case", "description", "credential", "anchor", "now", "request", "response",
+      "required": ["id", "group", "v1_case", "description", "credential", "anchor", "now", "site", "request", "response",
                    "expected_accept", "rejection_reason"]
     },
     "signingCase": {
@@ -93,6 +94,7 @@
         "credential_source": {"type": "array", "minItems": 1, "items": {"type": "string"}},
         "anchor_der_base64": {"type": "string"},
         "now": {"type": "integer", "minimum": 0},
+        "site": {"const": "datad0g.com"},
         "request": {"$ref": "#/$defs/request"},
         "origin_response": {"$ref": "#/$defs/response"},
         "expected_signing": {"type": "boolean"},
@@ -104,7 +106,7 @@
                         "description": "The x-datadog-feature-flags-signing-skipped value on a refusal. null: the signer signs, or the request shows no v1 intent and the edge sends no skip header."},
         "no_v1_intent": {"type": "boolean", "description": "On an accept-signature refusal: true when the request shows no v1 intent, so the custom-transcript design rules apply."}
       },
-      "required": ["id", "description", "credential", "credential_source", "now", "request", "origin_response",
+      "required": ["id", "description", "credential", "credential_source", "now", "site", "request", "origin_response",
                    "expected_signing", "refusal_reason", "skip_reason"]
     }
   }

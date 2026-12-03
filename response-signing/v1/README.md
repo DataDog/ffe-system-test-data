@@ -49,6 +49,7 @@ that is not final. See [Spec readings](#spec-readings).
 | `credential` | The `../chain/` file whose key signed the response, or `null` for a `certificates` case (information only) |
 | `anchor` | The `../chain/` root file of the trust anchor, or `null` for a `certificates` case (information only). A `certificates` case always has `anchor_der_base64`. |
 | `now` | Unix time in seconds |
+| `site` | The configured site (`datad0g.com`). The expected leaf SAN host is `ff-cdn.` + site (PROFILE.md "Expected host"). |
 | `request` | `method`, `url`, `headers` (list of `[name, value]`), `body_base64` |
 | `response` | `status`, `headers`, `body_base64`, optional `wire_body_base64` |
 | `expected_accept` | `true` or `false` |
@@ -75,7 +76,7 @@ response to the reference verifier.
 | `credential` | Credential object, the same shape as the `../chain/` JSON files |
 | `credential_source` | The `../chain/` file or files that the credential came from, or `response-signing/v1_certificates.py` |
 | `anchor_der_base64` | Optional root override, as for response cases |
-| `now`, `request` | As for response cases. `request` is what the edge received. |
+| `now`, `site`, `request` | As for response cases. `request` is what the edge received. |
 | `origin_response` | `status`, `headers` (the headers before signing) and `body_base64` |
 | `expected_signing` | `true` when the signer must sign, `false` when it must refuse |
 | `refusal_reason` | Rule code when `expected_signing` is `false` |
@@ -165,7 +166,7 @@ The verifier applies the checks in this order. Each rejected case breaks one rul
 | 7 | `header-value-not-ascii` | `invalid-proof` | Rule 5: a covered response header value has a character outside 0x20 to 0x7E. |
 | 7 | `combined-response-header` | `invalid-proof` | Rule 5: a covered response header value, other than `x-datadog-feature-flags-signing-chain`, contains a comma. Two field lines that a stack joins with `, ` fail here. |
 | 8 | `response-time` | `expired-proof` | Rule 9 proof time rules. |
-| 9 | `chain-root`, `chain-link`, `chain-name`, `key-identifier`, `validity-containment`, `certificate-encoding`, `critical-extension`, `unsupported-constraint`, `leaf-basic-constraints`, `leaf-key-usage`, `leaf-eku`, `leaf-lifetime`, `intermediate-basic-constraints`, `intermediate-path-length`, `intermediate-key-usage`, `intermediate-eku`, `root-eku`, `root-path-length` | `invalid-certificate` | Rule 8: PROFILE.md "Chain and certificate rules". |
+| 9 | `chain-root`, `chain-link`, `chain-name`, `key-identifier`, `validity-containment`, `certificate-encoding`, `critical-extension`, `unsupported-constraint`, `leaf-basic-constraints`, `leaf-key-usage`, `leaf-eku`, `leaf-lifetime`, `intermediate-basic-constraints`, `intermediate-path-length`, `intermediate-key-usage`, `intermediate-eku`, `root-eku`, `root-path-length`, `name-constraints`, `name-constraints-permitted`, `leaf-san`, `leaf-site-host` | `invalid-certificate` | Rule 8: PROFILE.md "Chain and certificate rules". |
 | 9 | `certificate-time` | `expired-proof` | Rule 9: a certificate window does not contain `now`, `created` or `expires`. |
 | 10 | `response-digest-syntax` | `invalid-proof` | `x-datadog-feature-flags-content-digest` is not one `sha-256` member without parameters, with a 32-byte byte sequence in canonical base64 with padding. |
 | 10 | `response-digest` | `invalid-signature` | The digest does not match the SHA-256 of `body_base64`. |
@@ -228,12 +229,12 @@ repeated lines still accepts when the lines are joined.
 ## Counts
 
 `response-signing/v1/manifest.json` has the counts by group. At this revision:
-245 response cases (56 accepted, 189 rejected, 16 with
+248 response cases (57 accepted, 191 rejected, 16 with
 `rule_code_informative`, 1 with `platform_dependent`) and 65 signer cases (18 sign, 47 refuse).
 
 | Group | Accepted | Rejected |
 | --- | --- | --- |
-| `ported` | 26 | 55 |
+| `ported` | 27 | 56 |
 | `components` | 5 | 25 |
 | `parameters` | 1 | 17 |
 | `labels` | 3 | 9 |
@@ -241,7 +242,7 @@ repeated lines still accepts when the lines are joined.
 | `digests` | 0 | 13 |
 | `structured-fields` | 2 | 14 |
 | `values` | 2 | 12 |
-| `certificates` | 17 | 28 |
+| `certificates` | 17 | 29 |
 
 Rule 10 (client state) and the expiry rule have no cases.
 
