@@ -16,7 +16,7 @@ files are removed. The applicable cases of that design are ported to `v1/`.
 | `v1/PROFILE.md` | The normative profile: request, response, verifier rules, chain and certificate rules, signer rules, skip reason, CORS and client state. | Signers and verifiers |
 | `v1/corpus.json` | 264 response cases: 59 accepted and 205 rejected. 67 signer cases. See `v1/README.md`. | Verifiers consume `cases`. Signers consume `signing_cases`. |
 | `chain/` | Generated RC-profile test-CA credentials and roots for chain building, root rotation, leaf and root EKU, and root path length. Also the real us1.staging DC intermediate. See `chain/README.md`. | Signers and verifiers |
-| `rc-detached/` | The Remote Config detached-signature contract of libdd-rc: 1442 cases. `rc-detached/ffe-v1/` has 1060 chain-only cases for the FFE client chain verifier (profile `ffe-v1`), with expected results from `ci/ffe-v1-reference/run.py`. See `rc-detached/README.md`. | Mobile and RC verifiers, the RC FFE signer |
+| `rc-detached/` | The Remote Config detached-signature contract of libdd-rc: 1442 cases. `rc-detached/ffe-v1/` has 1135 chain-only cases for the FFE client chain verifier (profile `ffe-v1`), with expected results from `ci/ffe-v1-reference/run.py`. See `rc-detached/README.md`. | Mobile and RC verifiers, the RC FFE signer |
 
 ## Synthetic credentials
 

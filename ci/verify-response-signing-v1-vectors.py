@@ -83,7 +83,7 @@ SDK_REASON = {
         "intermediate-basic-constraints", "intermediate-path-length", "intermediate-key-usage",
         "intermediate-eku", "root-eku", "root-path-length", "key-identifier", "validity-containment",
         "critical-extension", "unsupported-constraint", "leaf-lifetime", "certificate-encoding",
-        "name-constraints", "name-constraints-permitted", "leaf-san", "leaf-site-host"]},
+        "name-constraints", "name-constraints-permitted", "leaf-san", "leaf-site-host", "intermediate-san"]},
     "certificate-time": "expired-proof",
 }
 

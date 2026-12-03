@@ -31,7 +31,9 @@ MAX_PATH_LENGTH = 255
 # The expected leaf SAN host for each site (PROFILE.md "Expected host"). The
 # production entries wait for RC; a site with no entry fails closed.
 SITE_HOSTS = {"datad0g.com": "ff-cdn.datad0g.com"}
-DNS_NAME = re.compile(r"[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*")
+# A DNS label in the preferred name syntax (RFC 5280 section 4.2.1.6, RFC 1034 and
+# RFC 1123): 1 to 63 letters, digits and hyphens, no hyphen first or last.
+DNS_LABEL = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?")
 MAX_CERTIFICATE = 4096
 MAX_BASE64 = 4 * -(-MAX_CERTIFICATE // 3)
 MAX_SAFE_INTEGER = 2 ** 53 - 1
@@ -121,6 +123,8 @@ def decode_time(tag, content, reason):
     year = int(text[:width])
     if width == 2:
         year += 1900 if year >= 50 else 2000
+    # webpki rejects a time before 1970 (BadDerTime), so no time can be before the Unix epoch.
+    require(year >= 1970, reason)
     fields = [int(text[width + i:width + i + 2]) for i in range(0, 10, 2)]
     try:
         moment = datetime.datetime(year, *fields, tzinfo=datetime.timezone.utc)
@@ -194,6 +198,16 @@ def parse_certificate(data):
             "not_before": times[0], "not_after": times[1], "extensions": parsed}
 
 
+def valid_dns_name(raw):
+    """A dNSName: 1 to 253 ASCII bytes, labels in the preferred name syntax.
+
+    So an empty label, a leading or trailing dot, a wildcard, `_`, a space and a
+    byte above 0x7F are rejects.
+    """
+    return 0 < len(raw) <= 253 and raw.isascii() and all(
+        DNS_LABEL.fullmatch(label) for label in raw.decode("ascii").split("."))
+
+
 def name_constraints(critical, value):
     """The permitted dNSName subtrees of a critical nameConstraints with permitted subtrees only."""
     require(critical, "name-constraints")
@@ -205,18 +219,18 @@ def name_constraints(critical, value):
         # GeneralSubtree: base only. DER omits minimum 0, and a maximum is not allowed.
         require(subtree.tag == 0x30 and len(subtree.items) == 1 and subtree.items[0].tag == 0x82, "name-constraints")
         text = subtree.items[0].content
-        require(len(text) <= 253 and DNS_NAME.fullmatch(text.decode("latin-1")), "name-constraints")
+        require(valid_dns_name(text), "name-constraints")
         permitted.append(text.decode().lower())
     return permitted
 
 
 def subject_alt_names(value):
-    """The leaf SAN: one or more dNSName entries, each a nonempty IA5String."""
+    """The leaf SAN: one or more dNSName entries, each a valid DNS name."""
     node = der(value)
     require(node.tag == 0x30 and node.items, "leaf-san")
     names = []
     for item in node.items:
-        require(item.tag == 0x82 and item.content and all(0x21 <= b <= 0x7E for b in item.content), "leaf-san")
+        require(item.tag == 0x82 and valid_dns_name(item.content), "leaf-san")
         names.append(item.content.decode().lower())
     return names
 
@@ -249,6 +263,9 @@ def check_profile(certificate, role, index=0, count=0):
     if role == "leaf":
         require("2.5.29.17" in values, "leaf-san")
         certificate["names"] = subject_alt_names(values["2.5.29.17"][1])
+    # The RC CAs have no SAN, so an intermediate SAN is a reject, critical or not.
+    # The pinned root is not checked.
+    require(role != "intermediate" or "2.5.29.17" not in values, "intermediate-san")
     purposes = None
     if "2.5.29.37" in values:
         node = der(values["2.5.29.37"][1])

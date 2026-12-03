@@ -96,7 +96,7 @@ SDK_REASONS = {
         "chain-name", "leaf-basic-constraints", "leaf-key-usage", "intermediate-basic-constraints",
         "intermediate-key-usage", "intermediate-eku", "key-identifier", "validity-containment",
         "critical-extension", "unsupported-constraint", "leaf-lifetime", "name-constraints",
-        "name-constraints-permitted", "leaf-san", "leaf-site-host"]},
+        "name-constraints-permitted", "leaf-san", "leaf-site-host", "intermediate-san"]},
 }
 
 # ---------------------------------------------------------------------------

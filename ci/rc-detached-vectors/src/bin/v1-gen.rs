@@ -1023,7 +1023,7 @@ fn main() {
     );
     w(
         "v1-rc-profile",
-        "The RC certificate profile: chain depth, nameConstraints, the leaf SAN and the site host, the leaf basicConstraints and EKU, and the issuer EKU, on an RC-shaped chain.",
+        "The RC certificate profile on an RC-shaped chain: chain depth, nameConstraints, the leaf SAN and the site host, DNS name syntax, a SAN on a CA, the leaf basicConstraints and EKU, the issuer EKU, strict DER and time forms for each certificate, and the 4096-byte limit for a CA.",
         None,
         rc_profile_group(),
     );

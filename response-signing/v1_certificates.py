@@ -383,8 +383,12 @@ def name_constraints_value(permitted=(), excluded=()):
 
 
 def rc_issue(label, subject_key, subject_name, issuer_key, issuer_name, not_before, not_after,
-             extensions, serial_octets=20):
-    """issue() with an RC-sized serial: 19 or 20 content octets, positive."""
+             extensions, serial_octets=20, validity=None):
+    """issue() with an RC-sized serial: 19 or 20 content octets, positive.
+
+    validity, if given, is the raw Validity DER. It replaces the encoding of
+    not_before and not_after, which still give the Node times.
+    """
     seed = bytearray(hashlib.sha256(b"rc serial/" + label.encode()).digest()[:serial_octets])
     seed[0] = 0x40 | (seed[0] & 0x3F)
     start, start_seconds = der_time(not_before)
@@ -392,14 +396,15 @@ def rc_issue(label, subject_key, subject_name, issuer_key, issuer_name, not_befo
     spki = sequence(sequence(oid("1.2.840.10045.2.1"), oid("1.2.840.10045.3.1.7")),
                     bitstring(subject_key.public))
     tbs = sequence(tlv(0xA0, integer(2)), integer(int.from_bytes(seed, "big")), ALGORITHM,
-                   issuer_name, sequence(start, end), subject_name, spki,
+                   issuer_name, validity or sequence(start, end), subject_name, spki,
                    tlv(0xA3, sequence(*extensions)))
     der = sequence(tbs, ALGORITHM, bitstring(issuer_key.sign(tbs)))
     return Node(subject_key, subject_name, der, start_seconds, end_seconds)
 
 
 def make_rc_root(label="rc-root-r1", not_before="2026-09-11T00:00:00", not_after="2046-09-06T00:00:00",
-                 extra=(), key=None, common_name="Synthetic Attestation Root R1", path_length=None, purposes=None):
+                 extra=(), key=None, common_name="Synthetic Attestation Root R1", path_length=None, purposes=None,
+                 validity=None):
     """Root R1: critical KU and BC (cA TRUE, no pathLen by default), SKI, no AKI."""
     key = key or Key(label)
     name = rc_name(("2.5.4.3", common_name), ("2.5.4.10", "Synthetic Test"), ("2.5.4.11", "Remote Config"))
@@ -408,11 +413,11 @@ def make_rc_root(label="rc-root-r1", not_before="2026-09-11T00:00:00", not_after
                   extension(BASIC_CONSTRAINTS, ca_basic_constraints(path_length), True)] + list(extra)
     if purposes is not None:
         extensions.append(extension(EXTENDED_KEY_USAGE, eku_value(purposes)))
-    return rc_issue(label, key, name, key, name, not_before, not_after, extensions)
+    return rc_issue(label, key, name, key, name, not_before, not_after, extensions, validity=validity)
 
 
 def make_rc_ca(label, common_name, parent, not_before, not_after, path_length, constraints=None,
-               constraints_critical=True, purposes=None, extra=()):
+               constraints_critical=True, purposes=None, extra=(), validity=None):
     """S1 (constraints None) or A1 (constraints is a nameConstraints value)."""
     key = Key(label)
     extensions = [extension(BASIC_CONSTRAINTS, ca_basic_constraints(path_length), True),
@@ -425,12 +430,12 @@ def make_rc_ca(label, common_name, parent, not_before, not_after, path_length, c
         extensions.append(extension(EXTENDED_KEY_USAGE, eku_value(purposes)))
     extensions.extend(extra)
     return rc_issue(label, key, rc_name(("2.5.4.3", common_name)), parent.key, parent.name,
-                    not_before, not_after, extensions)
+                    not_before, not_after, extensions, validity=validity)
 
 
 def make_rc_leaf(label, parent, not_before="2026-10-27T00:00:00", not_after="2026-10-30T00:00:00",
                  names=(RC_HOST,), san=None, san_critical=False, purposes=(CODE_SIGNING_EKU,),
-                 basic=None, basic_critical=True, key=None, extra=()):
+                 basic=None, basic_critical=True, key=None, extra=(), validity=None):
     """Leaf: critical KU digitalSignature, EKU, SKI, AKI, SAN. No basicConstraints by default.
 
     names gives the SAN dNSName entries. san replaces the whole SAN value. basic
@@ -449,7 +454,7 @@ def make_rc_leaf(label, parent, not_before="2026-10-27T00:00:00", not_after="202
         extensions.append(extension(BASIC_CONSTRAINTS, basic, basic_critical))
     extensions.extend(extra)
     return rc_issue(label, key, rc_name(("2.5.4.3", RC_HOST)), parent.key, parent.name,
-                    not_before, not_after, extensions, serial_octets=19)
+                    not_before, not_after, extensions, serial_octets=19, validity=validity)
 
 
 def make_rc_chain(prefix="rc", permitted=(RC_HOST,)):
@@ -626,6 +631,195 @@ def rc_variants():
     ]:
         issuer = a1_with("rc-a1-" + name, constraints=nc([host]), purposes=purposes)
         add(name, text, root, [issuer, s1], make_rc_leaf("rc-leaf-" + name, issuer))
+
+    def chain_with(prefix, root_options=None, s1_options=None, a1_options=None, leaf_options=None):
+        """The base chain with new certificates from the first changed one down to the leaf."""
+        chain_root = make_rc_root(prefix + "-root", **root_options) if root_options is not None else root
+        changed = root_options is not None
+        chain_s1 = s1
+        if changed or s1_options is not None:
+            chain_s1 = make_rc_ca(prefix + "-s1", "Synthetic Attestation S1", chain_root, *upper, 1,
+                                  **(s1_options or {}))
+            changed = True
+        chain_a1 = a1
+        if changed or a1_options is not None:
+            chain_a1 = make_rc_ca(prefix + "-a1", a1_name, chain_s1, *window, 0,
+                                  **{"constraints": nc([host]), **(a1_options or {})})
+            changed = True
+        chain_leaf = leaf
+        if changed or leaf_options is not None:
+            chain_leaf = make_rc_leaf(prefix + "-leaf", chain_a1, **(leaf_options or {}))
+        return chain_root, [chain_a1, chain_s1], chain_leaf
+
+    def add_chain(name, text, **options):
+        add(name, text, *chain_with(name.replace("_", "-"), **options))
+
+    def long_name(total, suffix):
+        """A name of `total` bytes: labels of at most 63 bytes, then suffix."""
+        labels, size = [], len(suffix)
+        while size < total:
+            labels.append("a" * min(63, total - size - 1))
+            size += len(labels[-1]) + 1
+        return ".".join(labels + [suffix])
+
+    # DNS name syntax in the leaf SAN (RFC 5280 section 4.2.1.6). The first entry is
+    # the site host. The second entry ends with `.ff-cdn.datad0g.com` where it can, so
+    # only the name syntax rejects it.
+    for name, text, second in [
+        ("rc_san_leading_dot", "The second leaf SAN entry is .ff-cdn.datad0g.com (leading dot).", "." + RC_HOST),
+        ("rc_san_empty_label", "The second leaf SAN entry is ff-cdn..datad0g.com (empty label).",
+         "ff-cdn.." + RC_SITE),
+        ("rc_san_empty_label_in_subtree", "The second leaf SAN entry is a..ff-cdn.datad0g.com (empty label).",
+         "a.." + RC_HOST),
+        ("rc_san_second_trailing_dot", "The second leaf SAN entry is preview.ff-cdn.datad0g.com. (trailing dot).",
+         "preview." + RC_HOST + "."),
+        ("rc_san_space", "The second leaf SAN entry is a b.ff-cdn.datad0g.com (space).", "a b." + RC_HOST),
+        ("rc_san_underscore", "The second leaf SAN entry is a_b.ff-cdn.datad0g.com (underscore). webpki allows "
+         "`_`, but the preferred name syntax does not.", "a_b." + RC_HOST),
+        ("rc_san_non_ascii", "The second leaf SAN entry is \u00e9.ff-cdn.datad0g.com in UTF-8 (bytes above 0x7F).",
+         "\u00e9." + RC_HOST),
+        ("rc_san_hyphen_first", "The second leaf SAN entry is -a.ff-cdn.datad0g.com (label starts with a hyphen).",
+         "-a." + RC_HOST),
+        ("rc_san_hyphen_last", "The second leaf SAN entry is a-.ff-cdn.datad0g.com (label ends with a hyphen).",
+         "a-." + RC_HOST),
+        ("rc_san_wildcard_in_subtree", "The second leaf SAN entry is *.ff-cdn.datad0g.com (wildcard).",
+         "*." + RC_HOST),
+        ("rc_san_label_63", "The second leaf SAN entry has a 63-byte first label.", "a" * 63 + "." + RC_HOST),
+        ("rc_san_label_64", "The second leaf SAN entry has a 64-byte first label.", "a" * 64 + "." + RC_HOST),
+        ("rc_san_name_253", "The second leaf SAN entry has 253 bytes.", long_name(253, RC_HOST)),
+        ("rc_san_name_254", "The second leaf SAN entry has 254 bytes.", long_name(254, RC_HOST)),
+        ("rc_san_digits_and_hyphen", "The second leaf SAN entry is 1.a-b.ff-cdn.datad0g.com (digit label, inner "
+         "hyphen).", "1.a-b." + RC_HOST),
+    ]:
+        add_chain(name, text, leaf_options={"names": (RC_HOST, second)})
+    # DNS name syntax in a permitted subtree. The first subtree is the site host, so
+    # the union permits the leaf without the second subtree.
+    for name, text, second in [
+        ("rc_nc_empty_label", "A1 permits DNS:ff-cdn.datad0g.com and DNS:ff-cdn..datad0g.com (empty label).",
+         "ff-cdn.." + RC_SITE),
+        ("rc_nc_trailing_dot", "A1 permits DNS:ff-cdn.datad0g.com and DNS:ff-cdn.datad0g.com. (trailing dot).",
+         RC_HOST + "."),
+        ("rc_nc_second_leading_dot", "A1 permits DNS:ff-cdn.datad0g.com and DNS:.datad0g.com (leading dot).",
+         "." + RC_SITE),
+        ("rc_nc_space", "A1 permits DNS:ff-cdn.datad0g.com and DNS:ff cdn.datad0g.com (space).", "ff cdn." + RC_SITE),
+        ("rc_nc_underscore", "A1 permits DNS:ff-cdn.datad0g.com and DNS:ff_cdn.datad0g.com (underscore).",
+         "ff_cdn." + RC_SITE),
+        ("rc_nc_non_ascii", "A1 permits DNS:ff-cdn.datad0g.com and DNS:\u00e9.datad0g.com in UTF-8.",
+         "\u00e9." + RC_SITE),
+        ("rc_nc_hyphen_first", "A1 permits DNS:ff-cdn.datad0g.com and DNS:-a.datad0g.com.", "-a." + RC_SITE),
+        ("rc_nc_hyphen_last", "A1 permits DNS:ff-cdn.datad0g.com and DNS:a-.datad0g.com.", "a-." + RC_SITE),
+        ("rc_nc_label_63", "A1 permits DNS:ff-cdn.datad0g.com and a name with a 63-byte first label.",
+         "a" * 63 + "." + RC_SITE),
+        ("rc_nc_label_64", "A1 permits DNS:ff-cdn.datad0g.com and a name with a 64-byte first label.",
+         "a" * 64 + "." + RC_SITE),
+        ("rc_nc_name_253", "A1 permits DNS:ff-cdn.datad0g.com and a 253-byte name.", long_name(253, RC_SITE)),
+        ("rc_nc_name_254", "A1 permits DNS:ff-cdn.datad0g.com and a 254-byte name.", long_name(254, RC_SITE)),
+    ]:
+        add_chain(name, text, a1_options={"constraints": nc([host, dns_name(second)])})
+    # A SAN on a CA. The RC CAs have none, so an intermediate SAN is a reject. The
+    # pinned root is not checked.
+    ca_san = lambda critical: [extension(SUBJECT_ALT_NAME, san_value([host]), critical)]
+    add_chain("rc_intermediate_san_critical", "A1 has a critical SAN DNS:ff-cdn.datad0g.com.",
+              a1_options={"extra": ca_san(True)})
+    add_chain("rc_intermediate_san", "A1 has a noncritical SAN DNS:ff-cdn.datad0g.com.",
+              a1_options={"extra": ca_san(False)})
+    add_chain("rc_upper_intermediate_san_critical", "S1 has a critical SAN DNS:ff-cdn.datad0g.com.",
+              s1_options={"extra": ca_san(True)})
+    add_chain("rc_root_san_critical", "The pinned root has a critical SAN DNS:ff-cdn.datad0g.com. The profile does "
+              "not check the SAN of the pinned root.", root_options={"extra": ca_san(True)})
+
+    # Strict DER for each certificate of the chain. The re-signed forms change the
+    # TBS and sign it again, so only the DER rules reject them.
+    def header(value):
+        first = value[1]
+        count = first & 0x7F if first & 0x80 else 0
+        return value[:1], value[2:2 + count] if count else bytes([first]), value[2 + count:]
+
+    def nonminimal(value):
+        tag, size, body = header(value)
+        return tag + bytes([0x80 | (len(size) + 1)]) + b"\x00" + size + body if value[1] & 0x80 \
+            else tag + b"\x81" + size + body
+
+    def indefinite(value):
+        tag, _, body = header(value)
+        return tag + b"\x80" + body + b"\x00\x00"
+
+    def validity_nonminimal(tbs):
+        items = children(tbs)
+        items[4] = nonminimal(items[4])
+        return sequence(*items)
+
+    def mutated(node, der_bytes):
+        return Node(node.key, node.name, der_bytes, node.not_before, node.not_after)
+
+    def resigned(node, issuer_key, change):
+        tbs = change(children(node.der)[0])
+        return mutated(node, sequence(tbs, ALGORITHM, bitstring(issuer_key.sign(tbs))))
+
+    forms = [
+        ("trailing_byte", "has a 0x00 byte after the certificate", lambda node, key: mutated(node, node.der + b"\x00")),
+        ("outer_length_nonminimal", "has a nonminimal outer length (a leading 0x00 length octet)",
+         lambda node, key: mutated(node, nonminimal(node.der))),
+        ("outer_length_indefinite", "has an indefinite outer length with end-of-contents octets",
+         lambda node, key: mutated(node, indefinite(node.der))),
+        ("tbs_length_nonminimal", "has a nonminimal TBS length, signed again",
+         lambda node, key: resigned(node, key, nonminimal)),
+        ("tbs_length_indefinite", "has an indefinite TBS length, signed again",
+         lambda node, key: resigned(node, key, indefinite)),
+        ("validity_length_nonminimal", "has a Validity length in the long form (0x81), signed again",
+         lambda node, key: resigned(node, key, validity_nonminimal)),
+    ]
+    for form, text, change in forms:
+        add("rc_der_leaf_" + form, "The leaf " + text + ".", root, [a1, s1], change(leaf, a1.key))
+        add("rc_der_a1_" + form, "A1 " + text + ".", root, [change(a1, s1.key), s1], leaf)
+        add("rc_der_s1_" + form, "S1 " + text + ".", root, [a1, change(s1, root.key)], leaf)
+        add("rc_der_root_" + form, "The pinned root " + text + ".", change(root, root.key), [a1, s1], leaf)
+
+    # Time forms in the Validity of each certificate, and a time in an extension.
+    def validity(start, end_text):
+        return sequence(start, der_time(end_text)[0])
+
+    leaf_end, a1_end, s1_end, root_end = ("2026-10-30T00:00:00", window[1], upper[1], "2046-09-06T00:00:00")
+    for form, text, start in [
+        ("generalized_1581", "notBefore is GeneralizedTime 15810101000000Z (before 1970)",
+         tlv(0x18, b"15810101000000Z")),
+        ("utc_no_seconds", "notBefore is UTCTime 2609120000Z (no seconds)", tlv(0x17, b"2609120000Z")),
+        ("generalized_fraction", "notBefore is GeneralizedTime 20260912000000.5Z (fraction)",
+         tlv(0x18, b"20260912000000.5Z")),
+    ]:
+        add_chain("rc_time_leaf_" + form, "The leaf " + text + ".",
+                  leaf_options={"validity": validity(start, leaf_end)})
+        add_chain("rc_time_a1_" + form, "A1 " + text + ".", a1_options={"validity": validity(start, a1_end)})
+        add_chain("rc_time_s1_" + form, "S1 " + text + ".", s1_options={"validity": validity(start, s1_end)})
+        add_chain("rc_time_root_" + form, "The pinned root " + text + ".",
+                  root_options={"validity": validity(start, root_end)})
+    for name, text, start in [
+        ("rc_time_root_utc_1969", "The pinned root notBefore is UTCTime 691231235959Z (1969, before the Unix "
+         "epoch).", tlv(0x17, b"691231235959Z")),
+        ("rc_time_root_utc_1970", "The pinned root notBefore is UTCTime 700101000000Z (the Unix epoch).",
+         tlv(0x17, b"700101000000Z")),
+        ("rc_time_root_generalized_2026", "The pinned root notBefore is GeneralizedTime 20260911000000Z. "
+         "RFC 5280 asks for UTCTime before 2050, but webpki and this profile accept both forms.",
+         tlv(0x18, b"20260911000000Z")),
+    ]:
+        add_chain(name, text, root_options={"validity": validity(start, root_end)})
+    private = oid("1.3.6.1.4.1.99999.2.1")
+    for name, text, value in [
+        ("rc_time_in_extension", "The leaf has a noncritical private extension with UTCTime 261028000000Z.",
+         tlv(0x17, b"261028000000Z")),
+        ("rc_time_in_extension_no_seconds", "The leaf has a noncritical private extension with UTCTime "
+         "2610280000Z (no seconds). Every time in a certificate has the strict form.", tlv(0x17, b"2610280000Z")),
+        ("rc_time_in_extension_1581", "The leaf has a noncritical private extension with GeneralizedTime "
+         "15810101000000Z.", tlv(0x18, b"15810101000000Z")),
+    ]:
+        add_chain(name, text, leaf_options={"extra": [extension(private, value)]})
+
+    # The 4096-byte limit for each CA, so a client pins the certificate-size code.
+    padding = [extension(oid("1.3.6.1.4.1.99999.2.2"), octet(bytes(4100)))]
+    add_chain("rc_a1_larger_than_4096_bytes", "A noncritical extension pads A1 past 4096 bytes.",
+              a1_options={"extra": padding})
+    add_chain("rc_root_larger_than_4096_bytes", "A noncritical extension pads the pinned root past 4096 bytes.",
+              root_options={"extra": padding})
     return out
 
 

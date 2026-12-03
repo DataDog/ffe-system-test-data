@@ -219,7 +219,14 @@ basicConstraints, EKU codeSigning and a SAN.
   intermediate equals the SKI of its issuer. No other certificate in the chain
   has the leaf SKI, because libdd-rc selects the leaf by its SKI.
 - Each certificate lies inside the validity of its issuer.
-- DER is strict. A nonminimal encoding, for example of an INTEGER, causes a reject.
+- DER is strict, for each certificate: the leaf, each intermediate and the pinned
+  root. A nonminimal encoding, for example of an INTEGER or of a length, an
+  indefinite length and a byte after the certificate cause a reject.
+- **Time:** every UTCTime is `YYMMDDHHMMSSZ` and every GeneralizedTime is
+  `YYYYMMDDHHMMSSZ`, in the Validity and in any other place of the certificate,
+  for example an extension value. A time before 1970 causes a reject, as in webpki
+  (so a GeneralizedTime before 1582 does too). Both forms are accepted for any
+  year from 1970, as in webpki (`certificate-encoding`).
 - A certificate has each extension at most once. Policy mappings, policy
   constraints and inhibitAnyPolicy cause a reject, also when they are noncritical.
   An unknown critical extension causes a reject.
@@ -228,8 +235,13 @@ basicConstraints, EKU codeSigning and a SAN.
   extension must be critical (RFC 5280 section 4.2.1.10), so a noncritical
   nameConstraints causes a reject. It has permitted subtrees only, at least one.
   Excluded subtrees cause a reject. Each subtree is a dNSName with no minimum and
-  no maximum. The name is not empty, has no leading dot and no wildcard, and has
-  only letters, digits, hyphens and dots between labels.
+  no maximum, and the name is a valid DNS name (see "DNS names").
+- **DNS names:** a dNSName in a permitted subtree or in the leaf SAN has the
+  preferred name syntax (RFC 5280 section 4.2.1.6, RFC 1034 and RFC 1123): 1 to
+  253 ASCII bytes, labels of 1 to 63 letters, digits and hyphens, separated by
+  dots, with no hyphen first or last in a label. So an empty label
+  (`ff-cdn..datad0g.com`), a leading or trailing dot, a wildcard, `_`, a space and
+  a byte above 0x7F cause a reject. webpki allows `_`, so this rule is stricter.
 - **Leaf:** if it has basicConstraints, cA is FALSE and there is no path length.
   The extension can be critical or not. Critical keyUsage with digitalSignature
   only. The extended key usage (EKU) is present and contains codeSigning
@@ -240,8 +252,11 @@ basicConstraints, EKU codeSigning and a SAN.
   anyExtendedKeyUsage as a wildcard.
   `not_after - not_before <= 259500` (72 hours and 5 minutes).
 - **Leaf SAN** (`leaf-san`): the leaf has a subjectAltName, critical or not. It
-  has one or more entries, and each entry is a dNSName with a nonempty IA5String.
+  has one or more entries, and each entry is a dNSName with a valid DNS name.
   Another name type causes a reject.
+- **CA SAN** (`intermediate-san`): an intermediate has no subjectAltName,
+  critical or not. The RC CAs have none, so the SDK does not decode a CA SAN. The
+  SAN of the pinned root is not checked.
 - **Permitted subtrees** (`name-constraints-permitted`): for each intermediate
   with nameConstraints, each leaf SAN entry equals one of its permitted subtrees
   or ends with `.` and that subtree. The match is ASCII case-insensitive. So all
@@ -251,7 +266,9 @@ basicConstraints, EKU codeSigning and a SAN.
   ASCII case-insensitive. Other entries are allowed when they are inside the
   permitted subtrees. See "Expected host".
 - **Intermediate `i`:** critical basicConstraints with cA TRUE and a path length
-  from `i` to 255. Critical keyUsage with keyCertSign and cRLSign. The EKU is
+  from `i` to 255. Critical keyUsage with exactly keyCertSign and cRLSign (the
+  extension value is `03 02 01 06`). The production intermediates must have this
+  value. The EKU is
   absent, or it contains codeSigning, as for the leaf. Other OIDs can be in it too.
   The FFE EKU alone or anyExtendedKeyUsage alone causes a reject.
 - **Pinned root:** if it has an EKU, the EKU contains codeSigning, the FFE EKU or
@@ -280,7 +297,8 @@ code. `ci/response_signing_certificates.py` `validate_chain` is the reference.
       no forbidden extension (`unsupported-constraint`), no unknown critical
       extension (`critical-extension`).
    2. The encoding and size of a present SKI and AKI (`key-identifier`).
-   3. nameConstraints (`name-constraints`), then the leaf SAN (`leaf-san`).
+   3. nameConstraints (`name-constraints`), then the leaf SAN (`leaf-san`), then
+      no intermediate SAN (`intermediate-san`).
    4. The role rules. Leaf: basicConstraints, keyUsage, EKU
       (`leaf-basic-constraints`, `leaf-key-usage`, `leaf-eku`). Intermediate:
       basicConstraints, path length, keyUsage, EKU
