@@ -59,11 +59,11 @@ All root variants have the same root key and subject, so each one can anchor
 | Root | Expected result |
 | --- | --- |
 | `root-eku-none.pem` | accept (no EKU) |
-| `root-eku-ffe.pem` | accept |
-| `root-eku-any.pem` | accept (`anyExtendedKeyUsage`) |
-| `root-eku-codesigning-ffe.pem` | accept |
+| `root-eku-ffe.pem` | reject (`root-eku`: the FFE OID without codeSigning) |
+| `root-eku-any.pem` | reject (`root-eku`: `anyExtendedKeyUsage` without codeSigning) |
+| `root-eku-codesigning-ffe.pem` | accept (the EKU has codeSigning) |
 | `root-eku-codesigning.pem` | accept (an issuer EKU with codeSigning is accepted) |
-| `root-eku-server-auth.pem` | reject (`root-eku`: an EKU without codeSigning, the FFE OID or `anyExtendedKeyUsage`) |
+| `root-eku-server-auth.pem` | reject (`root-eku`: an EKU without codeSigning) |
 | `root-pathlen-0.pem` | reject (`root-path-length`: the path length is less than the number of intermediates) |
 
 ## Staging intermediate
@@ -74,5 +74,6 @@ that it chains to the pinned staging root
 (`CN=Datadog Customer Signing Root CA - staging`, SHA-256
 `0e469f3cecc9cd51fd64373879636540512d56e99eecd70361c78b98c47ea934`).
 
-The FFE EKU OID `1.3.6.1.4.1.99999.1.1` is a staging placeholder. Datadog must assign
-the production OID before production support.
+The leaf EKU is codeSigning only. The OID `1.3.6.1.4.1.99999.1.1` (the former FFE EKU
+placeholder) appears only in the root variants, where an issuer EKU must also have
+codeSigning.

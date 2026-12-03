@@ -23,9 +23,13 @@ additions:
    of 0, a negative serial, and a positive 20-byte value whose DER has 21
    octets (a leading 0x00) are rejects.
 
-The path length does not change: any non-negative INTEGER is accepted, and it
-counts as a lower bound (`pathLen >= i`). There is no upper limit, so a
-verifier must not overflow on a large value (the cases go to 2^64 + 1).
+The path length is a lower bound (`pathLen >= i`) and at most 255, because
+webpki reads it as one octet. A larger value is a reject, and a verifier must
+not overflow on it (the cases go to 2^64 + 1).
+
+The EKU, key identifier and path length rules match libdd-rc and webpki. A
+client that runs the ffe-v1 rules and then the libdd-rc core gets the ffe-v1
+verdict on every case.
 
 The main rules (PROFILE.md has the full text):
 - Strict DER. Each extension at most once. Policy mappings, policy constraints
@@ -35,23 +39,27 @@ The main rules (PROFILE.md has the full text):
   only (`name-constraints`). Each leaf SAN entry is inside one permitted subtree
   of each name-constrained intermediate (`name-constraints-permitted`).
 - Leaf: basicConstraints is optional. If present: cA FALSE and no path length,
-  critical or not. Critical keyUsage with digitalSignature only. The EKU holds
-  only codeSigning or the FFE EKU, or both. A SAN with dNSName entries only
+  critical or not. Critical keyUsage with digitalSignature only. The EKU is
+  present and holds codeSigning only. A SAN with dNSName entries only
   (`leaf-san`). One entry equals `ff-cdn.` + the case `site`
   (`leaf-site-host`). `not_after - not_before <= 259500`.
 - Intermediate `i` (index 0 issued the leaf): critical basicConstraints with cA
-  TRUE and a path length of at least `i`. Critical keyUsage with keyCertSign and
-  cRLSign. The EKU is absent, or has codeSigning, the FFE EKU or
-  anyExtendedKeyUsage.
-- Pinned root: an EKU must have codeSigning, the FFE EKU or anyExtendedKeyUsage.
-  A path length must be at least the number of intermediates.
+  TRUE and a path length from `i` to 255. Critical keyUsage with keyCertSign and
+  cRLSign. The EKU is absent, or it contains codeSigning. The FFE OID alone or
+  anyExtendedKeyUsage alone is a reject.
+- Pinned root: an EKU must contain codeSigning. A path length is from the number
+  of intermediates to 255.
+- Key identifiers (`key-identifier`): the leaf and each intermediate have an SKI
+  and an AKI keyIdentifier. The pinned root has an SKI, and its AKI is optional.
+  Each one has 16 to 64 bytes. Each AKI equals the SKI of the issuer. No other
+  certificate in the chain has the leaf SKI.
 - Chain: 1 to 3 ordered intermediates. Each certificate is at most 4096 bytes.
-  Names chain, AKI equals the issuer SKI when both are present, and each
-  certificate lies inside the validity of its issuer.
+  Names chain, and each certificate lies inside the validity of its issuer.
 - Time, for the leaf, each intermediate and the pinned root:
   `not_before <= now < not_after`, `not_before <= created`, `expires <= not_after`.
 
-The FFE EKU is the placeholder `1.3.6.1.4.1.99999.1.1`, as in #91.
+The OID `1.3.6.1.4.1.99999.1.1` (the former FFE EKU placeholder of #91) is in
+the cases only as an extra or a wrong EKU OID.
 
 The ffe-v1 profile is normative for the FFE clients. libdd-rc is an informative
 oracle only. Its own `libdd-rc` profile (`../groups/`) does not change.
@@ -83,22 +91,22 @@ Each file has `group`, `profile` (`ffe-v1`), `description`, an optional
 
 | Group | Cases | Accept | Reject | Content |
 | --- | ---: | ---: | ---: | --- |
-| `v1-rules` | 67 | 18 | 49 | The v1 rules on the v1 base chain: leaf, intermediate and root rules, forbidden, unknown and duplicate extensions, the 4096-byte limit, validity containment, names, key identifiers, 0 to 4 intermediates and their order, and the time rules. |
+| `v1-rules` | 83 | 18 | 65 | The v1 rules on the v1 base chain: leaf, intermediate and root rules (EKU, path length up to 255), forbidden, unknown and duplicate extensions, the 4096-byte limit, validity containment, names, key identifiers (missing, mismatched, a leaf SKI that another certificate has, a root without AKI or SKI), 0 to 4 intermediates and their order, and the time rules. |
 | `v1-der` | 97 | 3 | 94 | Port of `edge-der`: DER length forms in the leaf TBS, the outer leaf and the intermediate extensions. |
-| `v1-integers` | 58 | 34 | 24 | Port of `edge-integers`: pathLenConstraint values 0 to 2^64+1, negative and non-minimal; leaf, intermediate and root serials; SKI and AKI lengths. |
+| `v1-integers` | 58 | 19 | 39 | Port of `edge-integers`: pathLenConstraint values 0 to 2^64+1, negative and non-minimal; leaf, intermediate and root serials; SKI and AKI lengths. |
 | `v1-validity` | 32 | 11 | 21 | Port of `edge-validity`: windows at 2^31, 2^32, 2049/2050 and 9998, malformed times, clocks at 0, 2^53/1000 and the 64-bit millisecond limit. |
 | `v1-cert-ecdsa` | 11 | 2 | 9 | Port of `edge-ecdsa` as certificate signatures: r and s edges in the intermediate signature on the leaf. |
 | `v1-alg-mixed` | 81 | 1 | 80 | Port of `alg-mixed` on v1-profile certificates. Only P-256 SHA-256 for root and intermediate is accepted. |
 | `v1-wycheproof-p1363` | 262 | 103 | 159 | Wycheproof ECDSA P-256 SHA-256 P1363 tests (commit `c0cfeee0`) as leaf signatures. |
 | `v1-limbo` | 297 | 0 | 297 | Port of `limbo` and `limbo-chain` (commit `b1242378`) as ordered chains. |
 | `v1-fuzz-regressions` | 83 | 0 | 83 | Port of the certificate mutations in `fuzz-regressions` as ordered chains. |
-| `v1-rc-profile` | 53 | 18 | 35 | The RC certificate profile on an RC-shaped chain (root R1, S1, name-constrained A1, leaf): chain depth, nameConstraints, the leaf SAN and the site host, the leaf basicConstraints and EKU, and the issuer EKU. |
-| **Total** | **1041** | | | |
+| `v1-rc-profile` | 55 | 16 | 39 | The RC certificate profile on an RC-shaped chain (root R1, S1, name-constrained A1, leaf): chain depth, nameConstraints, the leaf SAN and the site host, the leaf basicConstraints and EKU, and the issuer EKU. |
+| **Total** | **1059** | | | |
 
 Notes:
 - The edge ports use a v1 base chain: the core root as the pinned root, a v1
   intermediate (key `keys/edge/edge_ca_6`) and a v1 leaf (key `leaf_valid`)
-  with the EKU {FFE, codeSigning}, the SAN DNS:ff-cdn.datad0g.com and a
+  with the EKU codeSigning, the SAN DNS:ff-cdn.datad0g.com and a
   lifetime of 259200 s. Each case changes one thing on this base. The libdd-rc
   column uses `ff-cdn.datad0g.com` as the endpoint host.
 - The `v1-rc-profile` chains come from `rc_variants()` in

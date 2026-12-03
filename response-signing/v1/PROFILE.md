@@ -196,9 +196,12 @@ The corpus has no case for it.
 
 These rules came from the custom-transcript design. The RC certificate profile
 changes them: nameConstraints, the leaf SAN and the site host, an optional leaf
-basicConstraints, and codeSigning as the leaf EKU. The rule codes are in `README.md`.
-The test chains have the RC shape: root R1, S1 (pathLen 1), A1 (pathLen 0, critical
-nameConstraints) and a leaf with no basicConstraints, EKU codeSigning and a SAN.
+basicConstraints, and codeSigning as the leaf EKU. The EKU, key identifier and path
+length rules match libdd-rc and webpki, so a client that runs these rules and then
+the libdd-rc core gets the same verdict. The rule codes are in `README.md`, and
+"Check order" below gives the order. The test chains have the RC shape: root R1,
+S1 (pathLen 1), A1 (pathLen 0, critical nameConstraints) and a leaf with no
+basicConstraints, EKU codeSigning and a SAN.
 
 - `x-datadog-feature-flags-signing-chain` holds 1 to 3 intermediate certificates.
   Each entry is canonical standard base64 DER of at most 4096 bytes. A `,` without
@@ -208,8 +211,13 @@ nameConstraints) and a leaf with no basicConstraints, EKU codeSigning and a SAN.
   base64 DER of at most 4096 bytes.
 - Each issuer signature in the chain verifies with the key of the next
   certificate. Each issuer name equals the subject of the next certificate.
-- When both are present, the authority key identifier of a certificate equals the
-  subject key identifier of its issuer. A present SKI or AKI is not empty.
+- **Key identifiers** (`key-identifier`), as in libdd-rc: the leaf and each
+  intermediate have a subject key identifier (SKI) and an authority key
+  identifier (AKI) with a keyIdentifier. The pinned root has an SKI. Its AKI is
+  optional (RFC 5280 section 4.2.1.1). Each SKI and each AKI keyIdentifier has 16
+  to 64 bytes. The AKI has the keyIdentifier only. The AKI of the leaf and of each
+  intermediate equals the SKI of its issuer. No other certificate in the chain
+  has the leaf SKI, because libdd-rc selects the leaf by its SKI.
 - Each certificate lies inside the validity of its issuer.
 - DER is strict. A nonminimal encoding, for example of an INTEGER, causes a reject.
 - A certificate has each extension at most once. Policy mappings, policy
@@ -224,10 +232,10 @@ nameConstraints) and a leaf with no basicConstraints, EKU codeSigning and a SAN.
   only letters, digits, hyphens and dots between labels.
 - **Leaf:** if it has basicConstraints, cA is FALSE and there is no path length.
   The extension can be critical or not. Critical keyUsage with digitalSignature
-  only. The extended key usage (EKU) contains codeSigning (`1.3.6.1.5.5.7.3.3`)
-  or the FFE assignment-signing EKU, and no other OID. So anyExtendedKeyUsage
-  (`2.5.29.37.0`) causes a reject. `not_after - not_before <= 259500` (72 hours
-  and 5 minutes).
+  only. The extended key usage (EKU) is present and holds codeSigning
+  (`1.3.6.1.5.5.7.3.3`) and no other OID. So the FFE OID and anyExtendedKeyUsage
+  (`2.5.29.37.0`) cause a reject, alone or with codeSigning.
+  `not_after - not_before <= 259500` (72 hours and 5 minutes).
 - **Leaf SAN** (`leaf-san`): the leaf has a subjectAltName, critical or not. It
   has one or more entries, and each entry is a dNSName with a nonempty IA5String.
   Another name type causes a reject.
@@ -239,18 +247,54 @@ nameConstraints) and a leaf with no basicConstraints, EKU codeSigning and a SAN.
 - **Site host** (`leaf-site-host`): one leaf SAN entry equals the expected host,
   ASCII case-insensitive. Other entries are allowed when they are inside the
   permitted subtrees. See "Expected host".
-- **Intermediate `i`:** critical basicConstraints with cA TRUE and a path length of
-  at least `i`. Critical keyUsage with keyCertSign and cRLSign. The EKU is absent,
-  or contains codeSigning, the FFE EKU or anyExtendedKeyUsage.
-- **Pinned root:** if it has an EKU, the EKU contains codeSigning, the FFE EKU or
-  anyExtendedKeyUsage. If it has a path length, the path length is at least the
-  number of intermediates.
+- **Intermediate `i`:** critical basicConstraints with cA TRUE and a path length
+  from `i` to 255. Critical keyUsage with keyCertSign and cRLSign. The EKU is
+  absent, or it contains codeSigning. Other OIDs can be in it too. An EKU without
+  codeSigning causes a reject, also the FFE OID alone or anyExtendedKeyUsage alone:
+  webpki checks the EKU of each certificate that has one, and it does not treat
+  anyExtendedKeyUsage as a wildcard.
+- **Pinned root:** if it has an EKU, the EKU contains codeSigning, as for an
+  intermediate. If it has a path length, the path length is from the number of
+  intermediates to 255.
+- **Path length:** a pathLenConstraint above 255 causes a reject, because webpki
+  reads it as one octet.
 - **Time:** for the leaf, each intermediate and the pinned root:
   `not_before <= now < not_after`, `not_before <= created` and
   `expires <= not_after`.
 - The signer credential has `intermediates_der_base64`, an array of 1 to 3
   strings. Index 0 issued the leaf. A credential with the removed
   `intermediate_der_base64` field fails to parse, and the signer does not sign.
+
+### Check order
+
+When a chain breaks more than one rule, the first failed check gives the rule
+code. `ci/response_signing_certificates.py` `validate_chain` is the reference.
+
+1. Parse the leaf, each intermediate and the pinned root: size
+   (`certificate-size`) and strict DER structure (`certificate-encoding`).
+2. The certificate profile, for the leaf, then intermediate 0 to `n - 1`, then the
+   pinned root. For each one:
+   1. Extensions: each at most once, strict DER values (`certificate-encoding`),
+      no forbidden extension (`unsupported-constraint`), no unknown critical
+      extension (`critical-extension`).
+   2. The encoding and size of a present SKI and AKI (`key-identifier`).
+   3. nameConstraints (`name-constraints`), then the leaf SAN (`leaf-san`).
+   4. The role rules. Leaf: basicConstraints, keyUsage, EKU
+      (`leaf-basic-constraints`, `leaf-key-usage`, `leaf-eku`). Intermediate:
+      basicConstraints, path length, keyUsage, EKU
+      (`intermediate-basic-constraints`, `intermediate-path-length`,
+      `intermediate-key-usage`, `intermediate-eku`). Root: path length, EKU
+      (`root-path-length`, `root-eku`).
+   5. The required SKI and AKI (`key-identifier`).
+3. No other certificate in the chain has the leaf SKI (`key-identifier`).
+4. Each link, from the leaf up to the pinned root: the issuer signature
+   (`chain-link`, or `chain-root` for the root), the names (`chain-name`, or
+   `chain-root`), the AKI equals the issuer SKI (`key-identifier`), and the
+   validity containment (`validity-containment`).
+5. The permitted subtrees (`name-constraints-permitted`), then the site host
+   (`leaf-site-host`).
+6. The leaf lifetime (`leaf-lifetime`), then the time of each certificate
+   (`certificate-time`).
 
 ### Expected host
 
@@ -270,11 +314,10 @@ The staging edge leaves from tls-vault have no SAN today. The rotator must reque
 the SAN `ff-cdn.<site>`. The SDKs ship these rules in the same release round as
 that rotator change.
 
-The FFE EKU in the fixtures is the placeholder `1.3.6.1.4.1.99999.1.1`. This arc
-does not belong to Datadog. Datadog must assign the production OID before release.
-Then change `FFE_EKU` in `response-signing/v1_certificates.py` and
-`ci/response_signing_certificates.py`, and regenerate the `chain/` credentials and
-the corpus.
+The leaf EKU is codeSigning only, so the profile has no FFE EKU. The fixtures use
+the placeholder `1.3.6.1.4.1.99999.1.1` (`FFE_EKU` in
+`response-signing/v1_certificates.py`) only as an extra or wrong EKU OID. This arc
+does not belong to Datadog.
 
 ## Signer rules
 

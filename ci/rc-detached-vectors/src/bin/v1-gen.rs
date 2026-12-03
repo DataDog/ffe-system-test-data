@@ -148,10 +148,10 @@ impl Ctx {
     }
 
     /// The v1 leaf: critical basicConstraints cA FALSE, critical keyUsage
-    /// digitalSignature, EKU {FFE, codeSigning}, DNS SAN, SKI, AKI.
+    /// digitalSignature, EKU codeSigning, DNS SAN, SKI, AKI.
     fn leaf_spec(&self, issuer: &Issuer, nb: i64, na: i64) -> Spec {
         let mut s = Spec::leaf("FFE signer (v1)", ENDPOINT, self.leaf_key.spki.clone(), &pki::key_id(&self.leaf_key.spki), issuer);
-        s.set_ext(ext_eku(&[FFE_EKU, pki::OID_EKU_CODE_SIGNING]));
+        s.set_ext(ext_eku(&[pki::OID_EKU_CODE_SIGNING]));
         s.not_before = pki::time(nb);
         s.not_after = pki::time(na);
         s
@@ -328,7 +328,10 @@ fn base_group(cx: &Ctx) -> Vec<V1> {
     out.push(cx.with_leaf_spec("leaf_key_usage_missing", "The leaf has no keyUsage.", &s));
     for (name, ekus, desc) in [
         ("leaf_eku_ffe_only", vec![FFE_EKU], "The leaf EKU is the FFE EKU only."),
-        ("leaf_eku_code_signing_only", vec![pki::OID_EKU_CODE_SIGNING], "The leaf EKU is codeSigning only (no FFE EKU)."),
+        ("leaf_eku_code_signing_only", vec![pki::OID_EKU_CODE_SIGNING], "The leaf EKU is codeSigning only, as in the base leaf."),
+        ("leaf_eku_code_signing_and_ffe", vec![FFE_EKU, pki::OID_EKU_CODE_SIGNING], "The leaf EKU has the FFE EKU and codeSigning (the leaf EKU is codeSigning only)."),
+        ("leaf_eku_code_signing_and_any", vec![pki::OID_EKU_CODE_SIGNING, ANY_EKU], "The leaf EKU has codeSigning and anyExtendedKeyUsage."),
+        ("leaf_eku_any", vec![ANY_EKU], "The leaf EKU is anyExtendedKeyUsage only."),
         ("leaf_eku_ffe_and_any", vec![FFE_EKU, ANY_EKU], "The leaf EKU has the FFE EKU and anyExtendedKeyUsage."),
         ("leaf_eku_ffe_and_server_auth", vec![FFE_EKU, pki::OID_EKU_SERVER_AUTH], "The leaf EKU has the FFE EKU and serverAuth."),
         ("leaf_eku_empty", vec![], "The leaf EKU is an empty SEQUENCE."),
@@ -366,7 +369,7 @@ fn base_group(cx: &Ctx) -> Vec<V1> {
     s.extensions.push(Ext { oid: "1.3.6.1.4.1.99999.9".into(), critical: false, value: Tlv::raw(0x05, vec![]) });
     out.push(cx.with_leaf_spec("leaf_unknown_extension_not_critical", "The leaf has an unknown non-critical extension.", &s));
     let mut s = cx.base_leaf();
-    s.extensions.push(ext_eku(&[FFE_EKU]));
+    s.extensions.push(ext_eku(&[pki::OID_EKU_CODE_SIGNING]));
     out.push(cx.with_leaf_spec("leaf_duplicate_eku", "The leaf has two EKU extensions.", &s));
     let mut s = cx.base_leaf();
     s.extensions.push(ext_ski(&[0xee; 20]));
@@ -397,10 +400,12 @@ fn base_group(cx: &Ctx) -> Vec<V1> {
         out.push(int_case(n, desc, i));
     }
     for (n, e, desc) in [
-        ("intermediate_eku_ffe", vec![FFE_EKU], "The intermediate EKU is the FFE EKU."),
-        ("intermediate_eku_any", vec![ANY_EKU], "The intermediate EKU is anyExtendedKeyUsage."),
+        ("intermediate_eku_ffe", vec![FFE_EKU], "The intermediate EKU is the FFE EKU only (an issuer EKU must have codeSigning)."),
+        ("intermediate_eku_any", vec![ANY_EKU], "The intermediate EKU is anyExtendedKeyUsage only (an issuer EKU must have codeSigning)."),
         ("intermediate_eku_server_auth", vec![pki::OID_EKU_SERVER_AUTH], "The intermediate EKU is serverAuth only."),
         ("intermediate_eku_code_signing", vec![pki::OID_EKU_CODE_SIGNING], "The intermediate EKU is codeSigning only."),
+        ("intermediate_eku_code_signing_and_ffe", vec![pki::OID_EKU_CODE_SIGNING, FFE_EKU], "The intermediate EKU has codeSigning and the FFE EKU."),
+        ("intermediate_eku_code_signing_and_any", vec![pki::OID_EKU_CODE_SIGNING, ANY_EKU], "The intermediate EKU has codeSigning and anyExtendedKeyUsage."),
     ] {
         let mut i = cx.base_int();
         i.set_ext(ext_eku(&e));
@@ -421,10 +426,25 @@ fn base_group(cx: &Ctx) -> Vec<V1> {
     out.push(cx.with_leaf_spec("leaf_aki_mismatch", "The leaf AKI is not the intermediate SKI.", &s));
     let mut s = cx.base_leaf();
     s.remove_ext("2.5.29.35");
-    out.push(cx.with_leaf_spec("leaf_aki_missing", "The leaf has no AKI (v1 compares AKI and SKI only when both are present).", &s));
+    out.push(cx.with_leaf_spec("leaf_aki_missing", "The leaf has no AKI (the leaf and each intermediate need an SKI and an AKI).", &s));
     let mut s = cx.base_leaf();
     s.set_ext(ext_ski(&[]));
     out.push(cx.with_leaf_spec("leaf_ski_empty", "The leaf SKI is empty.", &s));
+    let mut s = cx.base_leaf();
+    s.set_ext(ext_ski(&cx.int_ski()));
+    out.push(cx.with_leaf_spec("leaf_ski_equals_intermediate_ski", "The leaf SKI is the intermediate SKI (libdd-rc selects the leaf by its SKI).", &s));
+    let mut s = cx.base_leaf();
+    s.set_ext(ext_ski(&cx.root.ski));
+    out.push(cx.with_leaf_spec("leaf_ski_equals_root_ski", "The leaf SKI is the pinned root SKI.", &s));
+    let mut i = cx.base_int();
+    i.remove_ext("2.5.29.14");
+    out.push(int_case("intermediate_ski_missing", "The intermediate has no SKI.", i));
+    let mut i = cx.base_int();
+    i.remove_ext("2.5.29.35");
+    out.push(int_case("intermediate_aki_missing", "The intermediate has no AKI.", i));
+    let mut i = cx.base_int();
+    i.set_ext(ext_aki(&[0xab; 20]));
+    out.push(int_case("intermediate_aki_mismatch", "The intermediate AKI is not the pinned root SKI.", i));
 
     // Chain count and order.
     let leaf = pki::issue(&cx.base_leaf(), &iss);
@@ -447,6 +467,13 @@ fn base_group(cx: &Ctx) -> Vec<V1> {
     out.push(root_with("root_eku_any", "The pinned root has an EKU with anyExtendedKeyUsage.", [std_exts(), vec![ext_basic_constraints(true, None), ext_eku(&[ANY_EKU])]].concat()));
     out.push(root_with("root_path_length_0", "The pinned root has pathLen 0 above one intermediate.", [std_exts(), vec![ext_basic_constraints(true, Some(integer_raw(&[0])))]].concat()));
     out.push(root_with("root_path_length_1", "The pinned root has pathLen 1 above one intermediate.", [std_exts(), vec![ext_basic_constraints(true, Some(integer_raw(&[1])))]].concat()));
+    out.push(root_with("root_path_length_255", "The pinned root has pathLen 255, the largest allowed value.", [std_exts(), vec![ext_basic_constraints(true, Some(integer_raw(&[0x00, 0xff])))]].concat()));
+    out.push(root_with("root_path_length_256", "The pinned root has pathLen 256 (above 255).", [std_exts(), vec![ext_basic_constraints(true, Some(integer_raw(&[0x01, 0x00])))]].concat()));
+    let ku_bc = || vec![pki::ext_key_usage(0x06, 1), ext_basic_constraints(true, None)];
+    out.push(root_with("root_aki_missing", "The pinned root has an SKI and no AKI (the AKI of a root is optional).", [ku_bc(), vec![ext_ski(&cx.root.ski)]].concat()));
+    out.push(root_with("root_ski_missing", "The pinned root has no SKI (the root needs an SKI).", [ku_bc(), vec![ext_aki(&cx.root.ski)]].concat()));
+    out.push(root_with("root_eku_ffe", "The pinned root EKU is the FFE EKU only (an issuer EKU must have codeSigning).", [std_exts(), vec![ext_basic_constraints(true, None), ext_eku(&[FFE_EKU])]].concat()));
+    out.push(root_with("root_eku_code_signing", "The pinned root EKU is codeSigning.", [std_exts(), vec![ext_basic_constraints(true, None), ext_eku(&[pki::OID_EKU_CODE_SIGNING])]].concat()));
     // A pinned root that is expired at `now` cannot be tested alone: the
     // containment rule then fails first for the intermediate.
     // created and expires.
@@ -787,10 +814,7 @@ fn rc_params(cn: &str, role: &str, nb: i64, na: i64) -> CertificateParams {
         _ => {
             p.is_ca = IsCa::ExplicitNoCa;
             p.key_usages = vec![KeyUsagePurpose::DigitalSignature];
-            p.extended_key_usages = vec![
-                ExtendedKeyUsagePurpose::Other(vec![1, 3, 6, 1, 4, 1, 99999, 1, 1]),
-                ExtendedKeyUsagePurpose::CodeSigning,
-            ];
+            p.extended_key_usages = vec![ExtendedKeyUsagePurpose::CodeSigning];
         }
     }
     p

@@ -547,12 +547,15 @@ def ported(cases):
                       credential="rotated-lower-intermediate.json"))
     add(response_case("valid-backup-root", "ported", True, None, "Two intermediates under the backup root B.",
                       credential="backup-root.json", anchor="root-b.pem"))
-    for root, case_id in [("root-eku-none.pem", "valid-root-eku-none"), ("root-eku-ffe.pem", "valid-root-eku-ffe"),
-                          ("root-eku-any.pem", "valid-root-eku-any"),
+    for root, case_id in [("root-eku-none.pem", "valid-root-eku-none"),
                           ("root-eku-codesigning-ffe.pem", "valid-root-eku-codesigning-ffe")]:
         add(response_case(case_id, "ported", True, None, f"The root-eku-chain credential under {root}.",
-                          v1_case=case_id if case_id in ("valid-root-eku-ffe", "valid-root-eku-any") else None,
                           credential="root-eku-chain.json", anchor=root))
+    # An issuer EKU must have codeSigning: the FFE OID or anyExtendedKeyUsage alone is not enough.
+    for root, case_id, v1_name in [("root-eku-ffe.pem", "root-eku-ffe", "valid-root-eku-ffe"),
+                                   ("root-eku-any.pem", "root-eku-any", "valid-root-eku-any")]:
+        add(response_case(case_id, "ported", False, "root-eku", f"The root-eku-chain credential under {root}.",
+                          v1_case=v1_name, credential="root-eku-chain.json", anchor=root))
     add(response_case("root-eku-codesigning", "ported", True, None,
                       "The root-eku-chain credential under root-eku-codesigning.pem. An issuer EKU with codeSigning "
                       "is accepted.", v1_case="root-eku-codesigning", credential="root-eku-chain.json",
@@ -1291,7 +1294,10 @@ def signing_cases(cases):
     add("signer-two-intermediates", "Two intermediates.", "two-intermediates.json", True)
     add("signer-rotated-lower-intermediate", "A rotated lower intermediate.", "rotated-lower-intermediate.json", True)
     add("signer-backup-root", "Two intermediates under root B.", "backup-root.json", True, anchor="root-b.pem")
-    add("signer-root-eku-ffe", "A root with the FFE EKU.", "root-eku-chain.json", True, anchor="root-eku-ffe.pem")
+    add("signer-root-eku-ffe", "A root with the FFE EKU only. An issuer EKU must have codeSigning.",
+        "root-eku-chain.json", False, "credential", anchor="root-eku-ffe.pem")
+    add("signer-root-eku-codesigning-ffe", "A root with the EKU codeSigning and FFE.", "root-eku-chain.json", True,
+        anchor="root-eku-codesigning-ffe.pem")
     add("signer-flag-selection-ignored", "The origin sends `dd-flag-selection-ignored`. The signer covers it.",
         "one-intermediate.json", True,
         request=make_request("signer-flag-selection-ignored", body=SELECTION_REQUEST_BODY),
@@ -1464,11 +1470,27 @@ def certificate_specs():
     spec("leaf-eku-ffe-and-other-oids", leaf, [intermediate], False, "leaf-eku",
          "The leaf EKU has codeSigning, the FFE EKU and another OID. The leaf EKU allows only codeSigning and "
          "the FFE EKU.")
-    for case_id, purposes, text in [("valid-intermediate-eku-ffe", (pki.FFE_EKU,), "the FFE EKU"),
-                                    ("valid-intermediate-eku-any", (pki.ANY_EKU,), "anyExtendedKeyUsage"),
-                                    ("valid-intermediate-eku-code-signing", (pki.CODE_SIGNING_EKU,), "codeSigning")]:
+    for case_id, purposes, text in [
+            ("valid-intermediate-eku-code-signing", (pki.CODE_SIGNING_EKU,), "codeSigning"),
+            ("valid-intermediate-eku-code-signing-and-ffe", (pki.CODE_SIGNING_EKU, pki.FFE_EKU), "codeSigning and FFE"),
+            ("intermediate-eku-ffe", (pki.FFE_EKU,), "the FFE EKU only"),
+            ("intermediate-eku-any", (pki.ANY_EKU,), "anyExtendedKeyUsage only")]:
         parent = make_ca(case_id, case_id, root, "2026-10-01T00:00:00", "2027-10-01T00:00:00", purposes=purposes)
-        spec(case_id, make_leaf(case_id + "-leaf", parent), [parent], True, None, f"The intermediate EKU is {text}.")
+        accept = case_id.startswith("valid-")
+        spec(case_id, make_leaf(case_id + "-leaf", parent), [parent], accept, None if accept else "intermediate-eku",
+             f"The intermediate EKU is {text}." + ("" if accept else " An issuer EKU must have codeSigning."))
+    for case_id, path_length, accept in [("valid-intermediate-pathlen-255", 255, True),
+                                         ("intermediate-pathlen-256", 256, False)]:
+        parent = make_ca(case_id, case_id, root, "2026-10-01T00:00:00", "2027-10-01T00:00:00", path_length=path_length)
+        spec(case_id, make_leaf(case_id + "-leaf", parent), [parent], accept,
+             None if accept else "intermediate-path-length",
+             f"The only intermediate has path length {path_length}. The largest allowed value is 255.")
+    spec("valid-root-aki-absent", PKI_LEAF, [intermediate], True, None,
+         "The pinned root has an SKI and no AKI. The AKI of a root is optional.",
+         anchor=make_root("root-aki-absent", ROOT_NAME, root.key, authority=False))
+    spec("root-ski-absent", PKI_LEAF, [intermediate], False, "key-identifier",
+         "The pinned root has no SKI. The root needs an SKI.",
+         anchor=make_root("root-ski-absent", ROOT_NAME, root.key, subject_id=False))
     parent = make_ca("intermediate-pathlen-one", "intermediate-pathlen-one", root,
                      "2026-10-01T00:00:00", "2027-10-01T00:00:00", path_length=1)
     spec("intermediate-pathlen-one", make_leaf("intermediate-pathlen-one-leaf", parent), [parent], True, None,
@@ -1492,8 +1514,15 @@ def certificate_specs():
          "The leaf is a CA."),
         ("leaf-wrong-key-usage", dict(usage=b"\x03\x02\x05\xa0"), "leaf-key-usage",
          "The leaf key usage is not digitalSignature only."),
-        ("leaf-eku-any-extended-key-usage", dict(purposes=(pki.FFE_EKU, pki.ANY_EKU)), "leaf-eku",
-         "The leaf EKU has anyExtendedKeyUsage."),
+        ("leaf-eku-any-extended-key-usage", dict(purposes=(pki.CODE_SIGNING_EKU, pki.ANY_EKU)), "leaf-eku",
+         "The leaf EKU has codeSigning and anyExtendedKeyUsage."),
+        ("leaf-eku-ffe-only", dict(purposes=(pki.FFE_EKU,)), "leaf-eku", "The leaf EKU is the FFE EKU only."),
+        ("leaf-eku-code-signing-and-ffe", dict(purposes=(pki.CODE_SIGNING_EKU, pki.FFE_EKU)), "leaf-eku",
+         "The leaf EKU is codeSigning and the FFE EKU. The leaf EKU is codeSigning only."),
+        ("leaf-ski-15-bytes", dict(subject_id=b"\x42" * 15), "key-identifier", "The leaf SKI has 15 bytes."),
+        ("leaf-ski-65-bytes", dict(subject_id=b"\x42" * 65), "key-identifier", "The leaf SKI has 65 bytes."),
+        ("leaf-ski-equals-intermediate-ski", dict(subject_id=intermediate.key.identifier), "key-identifier",
+         "The leaf SKI is the intermediate SKI."),
         ("leaf-eku-missing", dict(purposes=None), "leaf-eku", "The leaf has no EKU."),
         ("leaf-unknown-critical-extension",
          dict(extra=[pki.extension(pki.oid("1.2.3.4.5.6.7"), b"\x05\x00", True)]), "critical-extension",
@@ -1525,6 +1554,10 @@ def certificate_specs():
          "The intermediate key usage lacks cRLSign."),
         ("intermediate-wrong-eku", dict(purposes=("1.3.6.1.5.5.7.3.1",)), "intermediate-eku",
          "The intermediate EKU is serverAuth only."),
+        ("intermediate-ski-absent", dict(subject_id=b""), "key-identifier", "The intermediate has no SKI."),
+        ("intermediate-aki-absent", dict(authority=b""), "key-identifier", "The intermediate has no AKI."),
+        ("intermediate-aki-mismatch", dict(authority=b"\x42" * 20), "key-identifier",
+         "The intermediate AKI does not match the root SKI."),
     ]:
         parent = make_ca(case_id, case_id, root, "2026-10-01T00:00:00", "2027-10-01T00:00:00", **options)
         spec(case_id, make_leaf(case_id + "-leaf", parent), [parent], False, reason, text)
@@ -1593,16 +1626,15 @@ def certificate_specs():
         signer("signer-" + case_id, leaf, [nested_intermediate], accept, text, anchor=nested_root,
                now=pki.SUPPLEMENT_NOW)
 
-    # Supplements: subject DER and extension profile. The root and intermediate use the leaf key.
+    # Supplements: subject DER and extension profile, with the corpus root and intermediate. The
+    # custom-transcript design used the leaf key for all three, so the leaf SKI was the SKI of its issuer.
     shared = PKI_LEAF.key
-    shared_root = make_root("root", ROOT_NAME, key=shared)
-    shared_intermediate = make_ca("intermediate-2026", "Synthetic Intermediate 2026", shared_root,
-                                  "2026-10-01T00:00:00", "2027-10-01T00:00:00", path_length=0, key=shared)
+    shared_root, shared_intermediate = root, intermediate
     leaf_base = [pki.extension(pki.BASIC_CONSTRAINTS, b"\x30\x00", True),
                  pki.extension(pki.KEY_USAGE, pki.LEAF_KEY_USAGE, True)]
     ski = pki.extension(pki.SUBJECT_KEY_ID, pki.octet(shared.identifier))
     aki = pki.extension(pki.AUTHORITY_KEY_ID, pki.sequence(pki.tlv(0x80, shared_intermediate.key.identifier)))
-    eku = pki.extension(pki.EXTENDED_KEY_USAGE, pki.eku_value([pki.FFE_EKU]))
+    eku = pki.extension(pki.EXTENDED_KEY_USAGE, pki.eku_value([pki.CODE_SIGNING_EKU]))
     leaf_base.append(pki.site_san())
     for case_id, value, accept, text in [
         ("canonical-subject-integer", b"\x01", True, "The leaf subject has a canonical INTEGER attribute."),
@@ -1624,7 +1656,9 @@ def certificate_specs():
          "The authority key identifier value is empty."),
         ("empty-subject-key-identifier", pki.extension(pki.SUBJECT_KEY_ID, b"\x04\x00"), aki, [], False,
          "The subject key identifier is empty."),
-        ("absent-optional-key-identifiers", None, None, [], True, "The leaf has no SKI and no AKI."),
+        ("absent-key-identifiers", None, None, [], False, "The leaf has no SKI and no AKI."),
+        ("absent-subject-key-identifier", None, aki, [], False, "The leaf has no SKI."),
+        ("absent-authority-key-identifier", ski, None, [], False, "The leaf has no AKI."),
     ]:
         extensions = leaf_base + [item for item in (ski_value, aki_value) if item is not None] + [eku] + extra
         leaf = pki.issue("leaf-2026", shared, PKI_LEAF.name, shared_intermediate.key, shared_intermediate.name,

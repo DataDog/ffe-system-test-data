@@ -1125,8 +1125,8 @@
       "description": "The leaf EKU is the FFE OID only.",
       "expected": {
         "ffe-v1": {
-          "rule_code": null,
-          "verdict": "accept"
+          "rule_code": "leaf-eku",
+          "verdict": "reject"
         },
         "libdd-rc": {
           "error": "Setup:RootRejected",
@@ -1151,8 +1151,8 @@
       "description": "The leaf EKU is codeSigning and the FFE OID.",
       "expected": {
         "ffe-v1": {
-          "rule_code": null,
-          "verdict": "accept"
+          "rule_code": "leaf-eku",
+          "verdict": "reject"
         },
         "libdd-rc": {
           "error": "Setup:RootRejected",
@@ -1174,7 +1174,7 @@
     },
     {
       "created": 1793145600,
-      "description": "The leaf EKU is codeSigning and serverAuth. Only codeSigning and the FFE OID are allowed.",
+      "description": "The leaf EKU is codeSigning and serverAuth. The leaf EKU is codeSigning only.",
       "expected": {
         "ffe-v1": {
           "rule_code": "leaf-eku",
@@ -1307,8 +1307,8 @@
       "description": "A1 has EKU FFE.",
       "expected": {
         "ffe-v1": {
-          "rule_code": null,
-          "verdict": "accept"
+          "rule_code": "intermediate-eku",
+          "verdict": "reject"
         },
         "libdd-rc": {
           "error": "Setup:RootRejected",
@@ -1333,8 +1333,8 @@
       "description": "A1 has EKU anyExtendedKeyUsage.",
       "expected": {
         "ffe-v1": {
-          "rule_code": null,
-          "verdict": "accept"
+          "rule_code": "intermediate-eku",
+          "verdict": "reject"
         },
         "libdd-rc": {
           "error": "Setup:RootRejected",
@@ -1350,6 +1350,58 @@
       ],
       "leaf_b64": "MIIB3DCCAYKgAwIBAgITR/AOQcIgLa6mL1xgM0oagL6M/TAKBggqhkjOPQQDAjA2MTQwMgYDVQQDDCtmZi1jZG4uZGF0YWQwZy5jb20gU3ludGhldGljIEF0dGVzdGF0aW9uIEExMB4XDTI2MTAyNzAwMDAwMFoXDTI2MTAzMDAwMDAwMFowHTEbMBkGA1UEAwwSZmYtY2RuLmRhdGFkMGcuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEb1GdYRoc91dWFgwiOPPm426gpdQRiHXAn37/cTHRIAPU3Yy8xgBeUrARxT+bRHltSt8OeaqgRd6E8wT16oltIaOBhzCBhDAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwHQYDVR0OBBYEFAREXSnulCoQ3YBz4ob7XwsWKV43MB8GA1UdIwQYMBaAFA03So6eA8oD6QEHlJ0hw8nL3gyoMB0GA1UdEQQWMBSCEmZmLWNkbi5kYXRhZDBnLmNvbTAKBggqhkjOPQQDAgNIADBFAiEAuhkUxIpSYuBMpGvmvUSBhPZxP4Z0w4+MrcVh0NeavZMCIDPsJ0yM8Zk8hgLR9ffyHVzkIYHcngzT6XmBCeKUWMww",
       "name": "rc_issuer_eku_any",
+      "now": 1793145600,
+      "root_b64": "MIIB9jCCAZygAwIBAgIUc8crRdWqLQ/NYw5J5dD1IrAiGokwCgYIKoZIzj0EAwIwWTEmMCQGA1UEAwwdU3ludGhldGljIEF0dGVzdGF0aW9uIFJvb3QgUjExFzAVBgNVBAoMDlN5bnRoZXRpYyBUZXN0MRYwFAYDVQQLDA1SZW1vdGUgQ29uZmlnMB4XDTI2MDkxMTAwMDAwMFoXDTQ2MDkwNjAwMDAwMFowWTEmMCQGA1UEAwwdU3ludGhldGljIEF0dGVzdGF0aW9uIFJvb3QgUjExFzAVBgNVBAoMDlN5bnRoZXRpYyBUZXN0MRYwFAYDVQQLDA1SZW1vdGUgQ29uZmlnMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEwpYDvP6SR193vbwSj3IxHDgljqY7uU6mmgMbeMbrmAi2mg3NePFUDrwhn0zIN/HstkwDlxtMPVlV3/u/BpZcAaNCMEAwHQYDVR0OBBYEFJgv0apC3YKxuOaPVWWNfjPXS2OAMA4GA1UdDwEB/wQEAwIBBjAPBgNVHRMBAf8EBTADAQH/MAoGCCqGSM49BAMCA0gAMEUCIQCB6prxyjj/1UbZ0YVwLiRPXLxCuNNPZidfW1sG/3PERwIgLs1zIaTiRPA8KajV9hqXmQqebLgVtUpuy5XbYV4qxuE=",
+      "site": "datad0g.com"
+    },
+    {
+      "created": 1793145600,
+      "description": "A1 has EKU codeSigning and FFE.",
+      "expected": {
+        "ffe-v1": {
+          "rule_code": null,
+          "verdict": "accept"
+        },
+        "libdd-rc": {
+          "error": "Setup:RootRejected",
+          "informative": true,
+          "mode": "chain",
+          "verdict": "reject"
+        }
+      },
+      "expires": 1793145600,
+      "intermediates_b64": [
+        "MIICCjCCAbCgAwIBAgIUYgHAAPXQEOuhjP62800ZiPOBKWIwCgYIKoZIzj0EAwIwIzEhMB8GA1UEAwwYU3ludGhldGljIEF0dGVzdGF0aW9uIFMxMB4XDTI2MDkxMzAwMDAwMFoXDTI3MDkxMzAwMDAwMFowNjE0MDIGA1UEAwwrZmYtY2RuLmRhdGFkMGcuY29tIFN5bnRoZXRpYyBBdHRlc3RhdGlvbiBBMTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABDNpzv5y7nSC40SYGvRJS4HrXR9FewC5NQbV4E8Dlz8dxvgLBQ+NcFYSs2Hxai+rPDGrrSY5h0chY9jhGNVebWujga4wgaswEgYDVR0TAQH/BAgwBgEB/wIBADAOBgNVHQ8BAf8EBAMCAQYwHQYDVR0OBBYEFNLM4ECyeOjli9ApYS61fq8qfEGSMB8GA1UdIwQYMBaAFNC/00VczAvBFHrgVnoSuXUOAxf4MCQGA1UdHgEB/wQaMBigFjAUghJmZi1jZG4uZGF0YWQwZy5jb20wHwYDVR0lBBgwFgYIKwYBBQUHAwMGCisGAQQBho0fAQEwCgYIKoZIzj0EAwIDSAAwRQIhAN4669bTH0lVLWVAteh8n70RN33I8vjQMvLpbkLkwgXcAiA6WTRzzy5PuDzXjm533XmHRmW+5GZDNRMLmgS8eAZ1lw==",
+        "MIIB4zCCAYqgAwIBAgIUZ2BoRfIfT+mm9bsU4Tv1plV1gtwwCgYIKoZIzj0EAwIwWTEmMCQGA1UEAwwdU3ludGhldGljIEF0dGVzdGF0aW9uIFJvb3QgUjExFzAVBgNVBAoMDlN5bnRoZXRpYyBUZXN0MRYwFAYDVQQLDA1SZW1vdGUgQ29uZmlnMB4XDTI2MDkxMjAwMDAwMFoXDTMxMDkxMTAwMDAwMFowIzEhMB8GA1UEAwwYU3ludGhldGljIEF0dGVzdGF0aW9uIFMxMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEKUd88IQS2dr9ITz5LUfdfxG9g0EK/yccMb0267+xBQ8bKt0G+t8/b6aAFCmORzNjw1BgqddctpTsFpr4eY6OYaNmMGQwEgYDVR0TAQH/BAgwBgEB/wIBATAOBgNVHQ8BAf8EBAMCAQYwHQYDVR0OBBYEFNC/00VczAvBFHrgVnoSuXUOAxf4MB8GA1UdIwQYMBaAFJgv0apC3YKxuOaPVWWNfjPXS2OAMAoGCCqGSM49BAMCA0cAMEQCIBRWp2U8iHuVkiX6hcfirhBtDUqGNN9PTEHcrCmtwRbrAiApRN7ai8iMQCCzLI4kGLrH4C3pu1JyZ80FI0uPF4vvjQ=="
+      ],
+      "leaf_b64": "MIIB2zCCAYKgAwIBAgITVCZd7Tn39NUuOlsdVI+HlSj5+jAKBggqhkjOPQQDAjA2MTQwMgYDVQQDDCtmZi1jZG4uZGF0YWQwZy5jb20gU3ludGhldGljIEF0dGVzdGF0aW9uIEExMB4XDTI2MTAyNzAwMDAwMFoXDTI2MTAzMDAwMDAwMFowHTEbMBkGA1UEAwwSZmYtY2RuLmRhdGFkMGcuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAELO2GZKz23Hj3tBSnV/2d1E1c6q1lal/pT4PDXBN45tvLWsgA4o6IYuiZnq1CAtLEG8bvInbeTohMhT0YWcVB06OBhzCBhDAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwHQYDVR0OBBYEFObsZVmnWIJzHsSOTNMml0+itZL7MB8GA1UdIwQYMBaAFNLM4ECyeOjli9ApYS61fq8qfEGSMB0GA1UdEQQWMBSCEmZmLWNkbi5kYXRhZDBnLmNvbTAKBggqhkjOPQQDAgNHADBEAiBgqcaHqCiH6Rr8oZZtZdcE7D4Bx1h/OhDhhwlzzMLBSgIgP1Q6IkOd3Ht+wVDUiG6GaLdpJSOrlWhlZK6XC6YzO6s=",
+      "name": "rc_issuer_eku_code_signing_and_ffe",
+      "now": 1793145600,
+      "root_b64": "MIIB9jCCAZygAwIBAgIUc8crRdWqLQ/NYw5J5dD1IrAiGokwCgYIKoZIzj0EAwIwWTEmMCQGA1UEAwwdU3ludGhldGljIEF0dGVzdGF0aW9uIFJvb3QgUjExFzAVBgNVBAoMDlN5bnRoZXRpYyBUZXN0MRYwFAYDVQQLDA1SZW1vdGUgQ29uZmlnMB4XDTI2MDkxMTAwMDAwMFoXDTQ2MDkwNjAwMDAwMFowWTEmMCQGA1UEAwwdU3ludGhldGljIEF0dGVzdGF0aW9uIFJvb3QgUjExFzAVBgNVBAoMDlN5bnRoZXRpYyBUZXN0MRYwFAYDVQQLDA1SZW1vdGUgQ29uZmlnMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEwpYDvP6SR193vbwSj3IxHDgljqY7uU6mmgMbeMbrmAi2mg3NePFUDrwhn0zIN/HstkwDlxtMPVlV3/u/BpZcAaNCMEAwHQYDVR0OBBYEFJgv0apC3YKxuOaPVWWNfjPXS2OAMA4GA1UdDwEB/wQEAwIBBjAPBgNVHRMBAf8EBTADAQH/MAoGCCqGSM49BAMCA0gAMEUCIQCB6prxyjj/1UbZ0YVwLiRPXLxCuNNPZidfW1sG/3PERwIgLs1zIaTiRPA8KajV9hqXmQqebLgVtUpuy5XbYV4qxuE=",
+      "site": "datad0g.com"
+    },
+    {
+      "created": 1793145600,
+      "description": "A1 has EKU codeSigning and anyExtendedKeyUsage.",
+      "expected": {
+        "ffe-v1": {
+          "rule_code": null,
+          "verdict": "accept"
+        },
+        "libdd-rc": {
+          "error": "Setup:RootRejected",
+          "informative": true,
+          "mode": "chain",
+          "verdict": "reject"
+        }
+      },
+      "expires": 1793145600,
+      "intermediates_b64": [
+        "MIICBDCCAaqgAwIBAgIUYSUg8DZ3UmYCFmGqDfyojuRcUPcwCgYIKoZIzj0EAwIwIzEhMB8GA1UEAwwYU3ludGhldGljIEF0dGVzdGF0aW9uIFMxMB4XDTI2MDkxMzAwMDAwMFoXDTI3MDkxMzAwMDAwMFowNjE0MDIGA1UEAwwrZmYtY2RuLmRhdGFkMGcuY29tIFN5bnRoZXRpYyBBdHRlc3RhdGlvbiBBMTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABFFKaZDFSO2T8P+BU58yUPSlScHpAMeeT6Uj5EoxMKa1NPvJOQvMuruX17Nv9fflLSLCDEhpQ//BBZUIN74izw2jgagwgaUwEgYDVR0TAQH/BAgwBgEB/wIBADAOBgNVHQ8BAf8EBAMCAQYwHQYDVR0OBBYEFG0yZtSYOnPaXJYIJuobPtIKecWJMB8GA1UdIwQYMBaAFNC/00VczAvBFHrgVnoSuXUOAxf4MCQGA1UdHgEB/wQaMBigFjAUghJmZi1jZG4uZGF0YWQwZy5jb20wGQYDVR0lBBIwEAYIKwYBBQUHAwMGBFUdJQAwCgYIKoZIzj0EAwIDSAAwRQIhAOYh5X56GgqmdDYtl2tFxN2ZLatNcYxlGvivvvdtKga7AiBeEHwxN+eXSKi/d3BCHgFs2Tt9cnZymSXyDiYV6Mu9FQ==",
+        "MIIB4zCCAYqgAwIBAgIUZ2BoRfIfT+mm9bsU4Tv1plV1gtwwCgYIKoZIzj0EAwIwWTEmMCQGA1UEAwwdU3ludGhldGljIEF0dGVzdGF0aW9uIFJvb3QgUjExFzAVBgNVBAoMDlN5bnRoZXRpYyBUZXN0MRYwFAYDVQQLDA1SZW1vdGUgQ29uZmlnMB4XDTI2MDkxMjAwMDAwMFoXDTMxMDkxMTAwMDAwMFowIzEhMB8GA1UEAwwYU3ludGhldGljIEF0dGVzdGF0aW9uIFMxMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEKUd88IQS2dr9ITz5LUfdfxG9g0EK/yccMb0267+xBQ8bKt0G+t8/b6aAFCmORzNjw1BgqddctpTsFpr4eY6OYaNmMGQwEgYDVR0TAQH/BAgwBgEB/wIBATAOBgNVHQ8BAf8EBAMCAQYwHQYDVR0OBBYEFNC/00VczAvBFHrgVnoSuXUOAxf4MB8GA1UdIwQYMBaAFJgv0apC3YKxuOaPVWWNfjPXS2OAMAoGCCqGSM49BAMCA0cAMEQCIBRWp2U8iHuVkiX6hcfirhBtDUqGNN9PTEHcrCmtwRbrAiApRN7ai8iMQCCzLI4kGLrH4C3pu1JyZ80FI0uPF4vvjQ=="
+      ],
+      "leaf_b64": "MIIB3DCCAYKgAwIBAgITWjmkFdQUwKrm0GNHOX2gqT52tTAKBggqhkjOPQQDAjA2MTQwMgYDVQQDDCtmZi1jZG4uZGF0YWQwZy5jb20gU3ludGhldGljIEF0dGVzdGF0aW9uIEExMB4XDTI2MTAyNzAwMDAwMFoXDTI2MTAzMDAwMDAwMFowHTEbMBkGA1UEAwwSZmYtY2RuLmRhdGFkMGcuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE1RNdBsX14uexZaciGcaCeNRZGECkAM1kClchftXRopBmJbciyN+OJcG8VAH5wJAldZxnFCK0MFawZD9sDSIZeKOBhzCBhDAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwHQYDVR0OBBYEFBNX4z50KufSoFilsO8rpj5BRpA7MB8GA1UdIwQYMBaAFG0yZtSYOnPaXJYIJuobPtIKecWJMB0GA1UdEQQWMBSCEmZmLWNkbi5kYXRhZDBnLmNvbTAKBggqhkjOPQQDAgNIADBFAiEAw/8KXurxFddHx4cvvYJO55myes2z6XKA0Y7E8ATIww8CIAzOTvTVGsr38LSIAbCoWD5GNMaLPFukFfZz5gZGfdFT",
+      "name": "rc_issuer_eku_code_signing_and_any",
       "now": 1793145600,
       "root_b64": "MIIB9jCCAZygAwIBAgIUc8crRdWqLQ/NYw5J5dD1IrAiGokwCgYIKoZIzj0EAwIwWTEmMCQGA1UEAwwdU3ludGhldGljIEF0dGVzdGF0aW9uIFJvb3QgUjExFzAVBgNVBAoMDlN5bnRoZXRpYyBUZXN0MRYwFAYDVQQLDA1SZW1vdGUgQ29uZmlnMB4XDTI2MDkxMTAwMDAwMFoXDTQ2MDkwNjAwMDAwMFowWTEmMCQGA1UEAwwdU3ludGhldGljIEF0dGVzdGF0aW9uIFJvb3QgUjExFzAVBgNVBAoMDlN5bnRoZXRpYyBUZXN0MRYwFAYDVQQLDA1SZW1vdGUgQ29uZmlnMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEwpYDvP6SR193vbwSj3IxHDgljqY7uU6mmgMbeMbrmAi2mg3NePFUDrwhn0zIN/HstkwDlxtMPVlV3/u/BpZcAaNCMEAwHQYDVR0OBBYEFJgv0apC3YKxuOaPVWWNfjPXS2OAMA4GA1UdDwEB/wQEAwIBBjAPBgNVHRMBAf8EBTADAQH/MAoGCCqGSM49BAMCA0gAMEUCIQCB6prxyjj/1UbZ0YVwLiRPXLxCuNNPZidfW1sG/3PERwIgLs1zIaTiRPA8KajV9hqXmQqebLgVtUpuy5XbYV4qxuE=",
       "site": "datad0g.com"

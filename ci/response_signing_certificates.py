@@ -17,11 +17,15 @@ import struct
 import subprocess
 import tempfile
 
-FFE_EKU = "1.3.6.1.4.1.99999.1.1"  # Placeholder OID; Datadog assigns the real one.
-ANY_EKU = "2.5.29.37.0"
 CODE_SIGNING_EKU = "1.3.6.1.5.5.7.3.3"
-LEAF_EKUS = {CODE_SIGNING_EKU, FFE_EKU}
-ISSUER_EKUS = {CODE_SIGNING_EKU, FFE_EKU, ANY_EKU}
+# The leaf EKU is codeSigning only. An issuer EKU, if present, must have codeSigning
+# (webpki checks the EKU of each certificate that has one, and it does not treat
+# anyExtendedKeyUsage as a wildcard). The FFE OID alone is not enough.
+LEAF_EKUS = {CODE_SIGNING_EKU}
+# The SKI and the AKI keyIdentifier have 16 to 64 bytes, as libdd-rc requires.
+KEY_IDENTIFIER_SIZES = range(16, 65)
+# webpki reads a pathLenConstraint as one octet.
+MAX_PATH_LENGTH = 255
 # The expected leaf SAN host for each site (PROFILE.md "Expected host"). The
 # production entries wait for RC; a site with no entry fails closed.
 SITE_HOSTS = {"datad0g.com": "ff-cdn.datad0g.com"}
@@ -230,12 +234,12 @@ def check_profile(certificate, role, index=0, count=0):
         values[identifier] = (critical, value)
     if "2.5.29.14" in values:
         node = der(values["2.5.29.14"][1])
-        require(node.tag == 0x04 and node.content, "key-identifier")
+        require(node.tag == 0x04 and len(node.content) in KEY_IDENTIFIER_SIZES, "key-identifier")
         certificate["ski"] = node.content
     if "2.5.29.35" in values:
         node = der(values["2.5.29.35"][1])
         require(node.tag == 0x30 and len(node.items) == 1 and node.items[0].tag == 0x80
-                and node.items[0].content, "key-identifier")
+                and len(node.items[0].content) in KEY_IDENTIFIER_SIZES, "key-identifier")
         certificate["aki"] = node.items[0].content
     if "2.5.29.30" in values:
         require(role == "intermediate", "name-constraints")
@@ -272,18 +276,21 @@ def check_profile(certificate, role, index=0, count=0):
             _, ca, path_length = basic("leaf-basic-constraints")
             require(not ca and path_length is None, "leaf-basic-constraints")
         require(values.get("2.5.29.15") == (True, b"\x03\x02\x07\x80"), "leaf-key-usage")
-        require(purposes and purposes <= LEAF_EKUS, "leaf-eku")
+        require(purposes == LEAF_EKUS, "leaf-eku")
     elif role == "intermediate":
         critical, ca, path_length = basic("intermediate-basic-constraints")
         require(critical and ca, "intermediate-basic-constraints")
-        require(path_length is not None and path_length >= index, "intermediate-path-length")
+        require(path_length is not None and index <= path_length <= MAX_PATH_LENGTH, "intermediate-path-length")
         require(values.get("2.5.29.15") == (True, b"\x03\x02\x01\x06"), "intermediate-key-usage")
-        require(purposes is None or purposes & ISSUER_EKUS, "intermediate-eku")
+        require(purposes is None or CODE_SIGNING_EKU in purposes, "intermediate-eku")
     else:
         if "2.5.29.19" in values:
             _, _, path_length = basic("root-path-length")
-            require(path_length is None or path_length >= count, "root-path-length")
-        require(purposes is None or purposes & ISSUER_EKUS, "root-eku")
+            require(path_length is None or count <= path_length <= MAX_PATH_LENGTH, "root-path-length")
+        require(purposes is None or CODE_SIGNING_EKU in purposes, "root-eku")
+    # The leaf and each intermediate need an SKI and an AKI keyIdentifier. The
+    # pinned root needs an SKI. Its AKI is optional (RFC 5280 section 4.2.1.1).
+    require("ski" in certificate and (role == "anchor" or "aki" in certificate), "key-identifier")
 
 
 # ---------------------------------------------------------------- signatures
@@ -357,13 +364,15 @@ def validate_chain(anchor_der, intermediate_ders, leaf_der, now, issued_at, expi
         check_profile(item, "intermediate", index)
     check_profile(anchor, "anchor", count=count)
     path = [leaf] + intermediates + [anchor]
+    # libdd-rc selects the leaf by its SKI, so no other certificate can have it.
+    require(all(item["ski"] != leaf["ski"] for item in path[1:]), "key-identifier")
     for position in range(len(path) - 1):
         child, parent = path[position], path[position + 1]
         link = "chain-root" if parent is anchor else "chain-link"
         require(strict_signature(child["signature"])
                 and verify_signature(parent["spki"], child["tbs"], child["signature"]), link)
         require(child["issuer"] == parent["subject"], "chain-name" if parent is not anchor else link)
-        require(not (child.get("aki") and parent.get("ski")) or child["aki"] == parent["ski"], "key-identifier")
+        require(child["aki"] == parent["ski"], "key-identifier")
         require(parent["not_before"] <= child["not_before"] and child["not_after"] <= parent["not_after"],
                 "validity-containment")
     # RFC 5280 section 4.2.1.10: each name is inside one of the permitted subtrees of

@@ -2,8 +2,9 @@
 
 The custom-transcript design generator had this code. generate-v1.py uses it for the
 rule 8 cases that need their own certificates, and for the P-256 arithmetic and
-DER helpers. The key labels and serial seeds are unchanged, so each certificate
-has the same bytes as in the custom-transcript design corpus.
+DER helpers. The key labels and serial seeds are those of the custom-transcript
+design corpus. Each leaf has EKU codeSigning, and each certificate has an SKI,
+and each leaf and intermediate an AKI, so the bytes differ from that corpus.
 """
 import calendar
 import hashlib
@@ -248,25 +249,33 @@ def issue(label, subject_key, subject_name, issuer_key, issuer_name, not_before,
 
 
 def make_root(label, common_name, key=None, path_length=None, purposes=None,
-              not_before="2026-09-11T00:00:00", not_after="2036-09-08T03:18:08"):
+              not_before="2026-09-11T00:00:00", not_after="2036-09-08T03:18:08", subject_id=True, authority=True):
+    """subject_id and authority add the SKI and the AKI."""
     key = key or Key(label)
     name = utf8_name(common_name)
     extensions = [extension(BASIC_CONSTRAINTS, ca_basic_constraints(path_length), True),
-                  extension(KEY_USAGE, CA_KEY_USAGE, True),
-                  extension(SUBJECT_KEY_ID, octet(key.identifier)),
-                  extension(AUTHORITY_KEY_ID, sequence(tlv(0x80, key.identifier)))]
+                  extension(KEY_USAGE, CA_KEY_USAGE, True)]
+    if subject_id:
+        extensions.append(extension(SUBJECT_KEY_ID, octet(key.identifier)))
+    if authority:
+        extensions.append(extension(AUTHORITY_KEY_ID, sequence(tlv(0x80, key.identifier))))
     if purposes is not None:
         extensions.append(extension(EXTENDED_KEY_USAGE, eku_value(purposes)))
     return issue(label, key, name, key, name, not_before, not_after, extensions)
 
 
 def make_ca(label, common_name, parent, not_before, not_after, path_length=0, purposes=None,
-            key=None, basic=None, usage=CA_KEY_USAGE, extra=()):
+            key=None, basic=None, usage=CA_KEY_USAGE, extra=(), subject_id=None, authority=None):
+    """subject_id and authority replace the SKI and the AKI keyIdentifier. b"" leaves the extension out."""
     key = key or Key(label)
     basic = ca_basic_constraints(path_length) if basic is None else basic
-    extensions = [extension(BASIC_CONSTRAINTS, basic, True), extension(KEY_USAGE, usage, True),
-                  extension(SUBJECT_KEY_ID, octet(key.identifier)),
-                  extension(AUTHORITY_KEY_ID, sequence(tlv(0x80, parent.key.identifier)))]
+    subject_id = key.identifier if subject_id is None else subject_id
+    authority = parent.key.identifier if authority is None else authority
+    extensions = [extension(BASIC_CONSTRAINTS, basic, True), extension(KEY_USAGE, usage, True)]
+    if subject_id:
+        extensions.append(extension(SUBJECT_KEY_ID, octet(subject_id)))
+    if authority:
+        extensions.append(extension(AUTHORITY_KEY_ID, sequence(tlv(0x80, authority))))
     if purposes is not None:
         extensions.append(extension(EXTENDED_KEY_USAGE, eku_value(purposes)))
     extensions.extend(extra)
@@ -279,14 +288,21 @@ def site_san():
 
 
 def make_leaf(label, parent, not_before="2026-10-27T00:00:00", not_after="2026-10-30T00:00:00",
-              purposes=(FFE_EKU,), key=None, basic=b"\x30\x00", usage=LEAF_KEY_USAGE,
-              authority=None, issuer_name=None, extra=(), common_name="Synthetic Assignment Leaf", san=True):
-    """A leaf in the v1 profile. san adds the SAN DNS:ff-cdn.datad0g.com (the RC site host)."""
+              purposes=(CODE_SIGNING_EKU,), key=None, basic=b"\x30\x00", usage=LEAF_KEY_USAGE,
+              authority=None, issuer_name=None, extra=(), common_name="Synthetic Assignment Leaf", san=True,
+              subject_id=None):
+    """A leaf in the v1 profile. san adds the SAN DNS:ff-cdn.datad0g.com (the RC site host).
+
+    subject_id and authority replace the SKI and the AKI keyIdentifier. b"" leaves the extension out.
+    """
     key = key or Key(label)
     authority = parent.key.identifier if authority is None else authority
-    extensions = [extension(BASIC_CONSTRAINTS, basic, True), extension(KEY_USAGE, usage, True),
-                  extension(SUBJECT_KEY_ID, octet(key.identifier)),
-                  extension(AUTHORITY_KEY_ID, sequence(tlv(0x80, authority)))]
+    subject_id = key.identifier if subject_id is None else subject_id
+    extensions = [extension(BASIC_CONSTRAINTS, basic, True), extension(KEY_USAGE, usage, True)]
+    if subject_id:
+        extensions.append(extension(SUBJECT_KEY_ID, octet(subject_id)))
+    if authority:
+        extensions.append(extension(AUTHORITY_KEY_ID, sequence(tlv(0x80, authority))))
     if purposes is not None:
         extensions.append(extension(EXTENDED_KEY_USAGE, eku_value(purposes)))
     if san:
@@ -299,27 +315,36 @@ def make_leaf(label, parent, not_before="2026-10-27T00:00:00", not_after="2026-1
 SUPPLEMENT_NOW = timestamp("2026-10-30T04:00:00")
 
 
+def key_ids(key, issuer_key):
+    """The SKI of key and the AKI keyIdentifier of issuer_key."""
+    return [extension(SUBJECT_KEY_ID, octet(key.identifier)),
+            extension(AUTHORITY_KEY_ID, sequence(tlv(0x80, issuer_key.identifier)))]
+
+
 def small_root(prefix, name):
-    """A root without key identifiers or path length, for the isolated supplements."""
+    """A root with an SKI, but without an AKI or a path length, for the isolated supplements."""
     key = Key(prefix + "-root")
     subject = utf8_name(name)
     return issue(prefix + "-root", key, subject, key, subject, "2026-10-27T04:00:00", "2027-10-30T04:00:00",
                  [extension(BASIC_CONSTRAINTS, ca_basic_constraints(), True),
-                  extension(KEY_USAGE, CA_KEY_USAGE, True)])
+                  extension(KEY_USAGE, CA_KEY_USAGE, True), extension(SUBJECT_KEY_ID, octet(key.identifier))])
 
 
 def small_ca(label, root, name, basic=None):
     basic = ca_basic_constraints(0) if basic is None else basic
-    return issue(label, Key(label), utf8_name(name), root.key, root.name,
+    key = Key(label)
+    return issue(label, key, utf8_name(name), root.key, root.name,
                  "2026-10-28T04:00:00", "2026-11-29T04:00:00",
-                 [extension(BASIC_CONSTRAINTS, basic, True), extension(KEY_USAGE, CA_KEY_USAGE, True)])
+                 [extension(BASIC_CONSTRAINTS, basic, True), extension(KEY_USAGE, CA_KEY_USAGE, True)]
+                 + key_ids(key, root.key))
 
 
 def small_leaf(label, key, parent, name, basic=b"\x30\x00", extra=()):
     return issue(label, key, utf8_name(name), parent.key, parent.name,
                  "2026-10-29T04:00:00", "2026-11-01T04:00:00",
                  [extension(BASIC_CONSTRAINTS, basic, True), extension(KEY_USAGE, LEAF_KEY_USAGE, True),
-                  extension(EXTENDED_KEY_USAGE, eku_value([FFE_EKU])), site_san()] + list(extra))
+                  extension(EXTENDED_KEY_USAGE, eku_value([CODE_SIGNING_EKU])), site_san()]
+                 + key_ids(key, parent.key) + list(extra))
 
 
 # ---------------------------------------------------------------------------
@@ -448,7 +473,8 @@ def rc_variants():
 
     Returns name -> (description, root, [intermediates], leaf). Index 0 of the
     intermediates issued the leaf. Each entry changes one thing on the base
-    chain. The reference verifier gives the expected result.
+    chain. The reference verifier gives the expected result. The base root has an
+    SKI and no AKI.
     """
     root, s1, a1, leaf = make_rc_chain()
     nc = name_constraints_value
@@ -579,8 +605,8 @@ def rc_variants():
         ("rc_leaf_eku_ffe", "The leaf EKU is the FFE OID only.", {"purposes": (FFE_EKU,)}),
         ("rc_leaf_eku_code_signing_and_ffe", "The leaf EKU is codeSigning and the FFE OID.",
          {"purposes": (CODE_SIGNING_EKU, FFE_EKU)}),
-        ("rc_leaf_eku_code_signing_and_server_auth", "The leaf EKU is codeSigning and serverAuth. Only codeSigning "
-         "and the FFE OID are allowed.", {"purposes": (CODE_SIGNING_EKU, "1.3.6.1.5.5.7.3.1")}),
+        ("rc_leaf_eku_code_signing_and_server_auth", "The leaf EKU is codeSigning and serverAuth. The leaf EKU "
+         "is codeSigning only.", {"purposes": (CODE_SIGNING_EKU, "1.3.6.1.5.5.7.3.1")}),
         ("rc_leaf_eku_server_auth", "The leaf EKU is serverAuth only.", {"purposes": ("1.3.6.1.5.5.7.3.1",)}),
         ("rc_leaf_eku_any", "The leaf EKU is codeSigning and anyExtendedKeyUsage.",
          {"purposes": (CODE_SIGNING_EKU, ANY_EKU)}),
@@ -592,6 +618,9 @@ def rc_variants():
         ("rc_issuer_eku_code_signing", "A1 has EKU codeSigning.", (CODE_SIGNING_EKU,)),
         ("rc_issuer_eku_ffe", "A1 has EKU FFE.", (FFE_EKU,)),
         ("rc_issuer_eku_any", "A1 has EKU anyExtendedKeyUsage.", (ANY_EKU,)),
+        ("rc_issuer_eku_code_signing_and_ffe", "A1 has EKU codeSigning and FFE.", (CODE_SIGNING_EKU, FFE_EKU)),
+        ("rc_issuer_eku_code_signing_and_any", "A1 has EKU codeSigning and anyExtendedKeyUsage.",
+         (CODE_SIGNING_EKU, ANY_EKU)),
         ("rc_issuer_eku_server_auth", "A1 has EKU serverAuth only.", ("1.3.6.1.5.5.7.3.1",)),
     ]:
         issuer = a1_with("rc-a1-" + name, constraints=nc([host]), purposes=purposes)
