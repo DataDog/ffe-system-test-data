@@ -4,39 +4,39 @@
   "site": "datad0g.com",
   "files": {
     "backup-root.json": {
-      "sha256": "ae98be5be9ebc0be4ffe3a593f57ef2ae0699c9cb857ebcc3ef22572cec36f51",
+      "sha256": "b045e4a455e0e155cc1c6584a129ccaa1f41014fe1fb2fb153819bc13b63e704",
       "anchor": "root-b.pem",
       "expected": "accept"
     },
     "codesigning-leaf.json": {
-      "sha256": "65739946afe58937eda7cd8f52b8cf7d7e21f22a3581412405760667bb4321a7",
+      "sha256": "a5c8d68600da90c32817a289800d568298b39dd283885c8d02d56f970a92f1a8",
       "anchor": "root-a.pem",
       "expected": "accept",
       "note": "codeSigning is the RC leaf EKU, so a leaf with only codeSigning is accepted"
     },
     "generate-chain.py": {
-      "sha256": "4eba1ec164400a750eeb017cd5673668ec9ba1155a691aa825d9ae701c97fdbf",
+      "sha256": "b9ff6066312f5cc7a569e757148625dde3fe2c31271943507a0c9bf3e60386f7",
       "role": "generator for the credentials, the roots and this manifest"
     },
     "missing-upper-intermediate.json": {
-      "sha256": "aa307763511103ac5af09d8dffefad32992bc0eb7fbf56c925f660b4af225bb7",
+      "sha256": "6338a1ae62fb05da24b4fe4873a3b6b983fb1c298a5059b918d3ea0d99de7b24",
       "anchor": "root-a.pem",
       "expected": "reject: no pinned root issued the chain",
       "rejection_reason": "chain-root"
     },
     "one-intermediate.json": {
-      "sha256": "c2acc91004a9ac05a9ea818d25d0f8457b9ae42c1b130d5016d611d48256f918",
+      "sha256": "0a760fc3ef751df098b5f87a392f01186a05974f146ec5d5c9f3ed156cd2f25b",
       "anchor": "root-a.pem",
       "expected": "accept"
     },
     "other-product.json": {
-      "sha256": "ebcbae4b3e96ab7f8c0b961e63bf4bc2141e5f7c74ba883e15a6f2da0bad777c",
+      "sha256": "0736c5995a61b8455545d6b46388cada80c49defb7a92f41b953bd3b189962ca",
       "anchor": "root-a.pem",
       "expected": "reject: leaf EKU",
       "rejection_reason": "leaf-eku"
     },
     "request-host-leaf.json": {
-      "sha256": "655160878a4810709cd89ac3c83b1ff0f90899bdaca6658290204764fdc1d7d5",
+      "sha256": "74ab181701fe25f736c89cb9a07e363258a7b3dfafd14cd75e7a66bef742e52c",
       "anchor": "root-a.pem",
       "expected": "reject: the leaf SAN is the request host",
       "rejection_reason": "leaf-site-host"
@@ -92,12 +92,12 @@
       "rejection_reason": "root-path-length"
     },
     "rotated-lower-intermediate.json": {
-      "sha256": "38b47b8ace51a921f7887b4151662b5c9aa18d464b0acc9ce880f13a1bfa7be1",
+      "sha256": "eb802d27770f2463847fdb195dcb060665a0daa29e8b492dcf34471fb38f0167",
       "anchor": "root-a.pem",
       "expected": "accept"
     },
     "server-auth-leaf.json": {
-      "sha256": "2602d618abb669f658717f419ef83df6b880ec4c9f427fa2881f95e124ec09ad",
+      "sha256": "f9efc8bf3dbe1ac2583d57f1433231179875840ee9b2b40133ee8a4454221120",
       "anchor": "root-a.pem",
       "expected": "reject: leaf EKU",
       "rejection_reason": "leaf-eku"
@@ -107,12 +107,12 @@
       "role": "real us1.staging DC intermediate; must chain to the pinned staging root"
     },
     "two-intermediates.json": {
-      "sha256": "67efb8f1b158b94e1870fec60457209f9784ea0114d3cde25cc9ddf03048503f",
+      "sha256": "c134302a7d287e54557d185d794e3252f04ded823fbb87753fdd396a417fb0f2",
       "anchor": "root-a.pem",
       "expected": "accept"
     },
     "unrelated-root.json": {
-      "sha256": "8aa01457f6645b62ad02551f5dcc05f6428983c5ac2fd372f6379bac1596bb24",
+      "sha256": "9e6d3050a944f18b49451246d68beced36ad1ba13d049742b3fa3aa743e6cf3a",
       "anchor": "root-a.pem",
       "expected": "reject: no pinned root issued the chain",
       "rejection_reason": "chain-root"

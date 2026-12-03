@@ -3,7 +3,7 @@
   "generator": "response-signing/generate-v1.py",
   "files": {
     "corpus.json": {
-      "sha256": "02160c8b7dcb77ca212a67fb674ca6a435586392f81f2ec5556d59681fed623b",
+      "sha256": "01310b0fe0621040a5e61570c05394f8bf71743f2940946c0d085f3f6d97b151",
       "response_cases": 248,
       "accepted": 57,
       "spec_reading_cases": 0,
@@ -49,5 +49,5 @@
       }
     }
   },
-  "chain_manifest_sha256": "7eae2f9e67da60bc0533767eafd1d91a002949c8816b1fb01234f7ee2a5470d4"
+  "chain_manifest_sha256": "c1d8bc7aa30450f713abca86171afaf6f27c64426f0ec0ade818ec1eaffa20f6"
 }

@@ -23,7 +23,13 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import v1_certificates as pki  # noqa: E402
 
-LEAF_WINDOW = ("2026-11-18T00:00:00", "2026-11-21T00:00:00")  # 72 hours around the manifest `now`
+# Leaf windows of 72 hours and 30 seconds around the manifest `now`, as in the earlier credentials. The leaves start
+# one second apart, so an older and a newer leaf test the leaf floor (`minimum-leaf-not-before`):
+# rotated-lower-intermediate has a later leaf than two-intermediates.
+LEAF_WINDOW = ("2026-11-18T00:00:00", "2026-11-21T00:00:00")
+EARLY = ("2026-11-18T04:20:22", "2026-11-21T04:20:52")
+MIDDLE = ("2026-11-18T04:20:23", "2026-11-21T04:20:53")
+LATE = ("2026-11-18T04:20:24", "2026-11-21T04:20:54")
 A1_WINDOW = ("2026-09-13T00:00:00", "2027-09-13T00:00:00")
 S1_WINDOW = ("2026-09-12T00:00:00", "2031-09-11T00:00:00")
 HOST = pki.dns_name(pki.RC_HOST)
@@ -40,8 +46,8 @@ def a1_under(label, issuer):
                           constraints=pki.name_constraints_value([HOST]))
 
 
-def leaf_under(label, issuer, **options):
-    return pki.make_rc_leaf(label, issuer, *LEAF_WINDOW, **options)
+def leaf_under(label, issuer, window=LEAF_WINDOW, **options):
+    return pki.make_rc_leaf(label, issuer, *window, **options)
 
 
 def pem(node):
@@ -72,21 +78,21 @@ def build():
     a1_unpinned = a1_under("chain-a1-unpinned", s1_unpinned)
 
     credentials = dict([
-        credential("two-intermediates.json", leaf_under("chain-leaf-two", a1_a), [a1_a, s1_a]),
-        credential("backup-root.json", leaf_under("chain-leaf-backup", a1_b), [a1_b, s1_b]),
-        credential("rotated-lower-intermediate.json", leaf_under("chain-leaf-rotated", a1_rotated),
+        credential("two-intermediates.json", leaf_under("chain-leaf-two", a1_a, EARLY), [a1_a, s1_a]),
+        credential("backup-root.json", leaf_under("chain-leaf-backup", a1_b, EARLY), [a1_b, s1_b]),
+        credential("rotated-lower-intermediate.json", leaf_under("chain-leaf-rotated", a1_rotated, MIDDLE),
                    [a1_rotated, s1_a]),
-        credential("one-intermediate.json", leaf_under("chain-leaf-one", a1_direct), [a1_direct]),
-        credential("other-product.json", leaf_under("chain-leaf-other-product", a1_direct,
+        credential("one-intermediate.json", leaf_under("chain-leaf-one", a1_direct, MIDDLE), [a1_direct]),
+        credential("other-product.json", leaf_under("chain-leaf-other-product", a1_direct, MIDDLE,
                                                     purposes=(pki.OTHER_PRODUCT_EKU,)), [a1_direct]),
-        credential("codesigning-leaf.json", leaf_under("chain-leaf-codesigning", a1_direct), [a1_direct]),
-        credential("server-auth-leaf.json", leaf_under("chain-leaf-server-auth", a1_direct,
+        credential("codesigning-leaf.json", leaf_under("chain-leaf-codesigning", a1_direct, LATE), [a1_direct]),
+        credential("server-auth-leaf.json", leaf_under("chain-leaf-server-auth", a1_direct, LATE,
                                                        purposes=(pki.CODE_SIGNING_EKU, SERVER_AUTH_EKU)),
                    [a1_direct]),
-        credential("request-host-leaf.json", leaf_under("chain-leaf-request-host", a1_direct,
+        credential("request-host-leaf.json", leaf_under("chain-leaf-request-host", a1_direct, LATE,
                                                         names=("preview." + pki.RC_HOST,)), [a1_direct]),
-        credential("missing-upper-intermediate.json", leaf_under("chain-leaf-missing-upper", a1_a), [a1_a]),
-        credential("unrelated-root.json", leaf_under("chain-leaf-unrelated", a1_unpinned),
+        credential("missing-upper-intermediate.json", leaf_under("chain-leaf-missing-upper", a1_a, MIDDLE), [a1_a]),
+        credential("unrelated-root.json", leaf_under("chain-leaf-unrelated", a1_unpinned, LATE),
                    [a1_unpinned, s1_unpinned]),
     ])
 
