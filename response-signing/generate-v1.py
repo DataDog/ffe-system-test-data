@@ -1470,8 +1470,8 @@ def certificate_specs():
     spec("valid-cross-issued-lower-intermediate", PKI_LOWER_LEAF, [lower_direct], True, None,
          "The same lower key and name, issued directly by the root, is a second valid path.")
     spec("valid-leaf-lifetime-at-limit",
-         make_leaf("valid-leaf-lifetime-at-limit", intermediate, not_after="2026-11-01T00:05:00"),
-         [intermediate], True, None, "The leaf spans exactly 432300 seconds.")
+         make_leaf("valid-leaf-lifetime-at-limit", intermediate, not_after="2026-10-30T00:05:00"),
+         [intermediate], True, None, "The leaf spans exactly 259500 seconds.")
 
     # Certificate-profile rejections.
     spec("direct-leaf-under-root", make_leaf("direct-leaf", root), [intermediate], False, "chain-link",
@@ -1500,8 +1500,8 @@ def certificate_specs():
     ]:
         spec(case_id, make_leaf(case_id, intermediate, **options), [intermediate], False, reason, text)
     spec("leaf-lifetime-over-limit",
-         make_leaf("leaf-lifetime-over-limit", intermediate, not_after="2026-11-01T00:05:01"),
-         [intermediate], False, "leaf-lifetime", "The leaf spans 432301 seconds.")
+         make_leaf("leaf-lifetime-over-limit", intermediate, not_after="2026-10-30T00:05:01"),
+         [intermediate], False, "leaf-lifetime", "The leaf spans 259501 seconds.")
     early = make_leaf("leaf-starts-before-intermediate", intermediate, "2026-09-30T00:00:00", "2026-10-30T00:00:00")
     spec("leaf-starts-before-intermediate", early, [intermediate], False, "validity-containment",
          "The leaf starts before the intermediate.")

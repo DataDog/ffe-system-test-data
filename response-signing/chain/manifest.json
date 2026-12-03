@@ -14,7 +14,7 @@
       "rejection_reason": "leaf-eku"
     },
     "generate-root-eku.sh": {
-      "sha256": "e8c8219d6a11c85ad30dbaa3200b7aaa3d1b73ae8079b282cbdf22d1d930f5a5",
+      "sha256": "c310174629e2377d60601f060e92cc9ceb42ec5bbf62fb634b0428c0ba23460a",
       "role": "OpenSSL generator for root-eku-chain.json and the root variants"
     },
     "missing-upper-intermediate.json": {
@@ -43,37 +43,37 @@
       "role": "pinned test root B"
     },
     "root-eku-any.pem": {
-      "sha256": "31b8ae22fd49a09d9deb0cdbd11f178941fcf0a6aeb280025ef7109c7eea29b7",
+      "sha256": "7967ddf1261523a1a44fba622b6ff705cd465386aa44dbf02d13eeedda111f72",
       "credential": "root-eku-chain.json",
       "expected": "accept"
     },
     "root-eku-chain.json": {
-      "sha256": "8dbc7a8e4677eb87adf06c7e12ddfc752fa8d893ea822e0fdbf4a6840d164a43",
+      "sha256": "c4c28bea791466006bd80993421ae9358c3434971260774cd9c448a493579c1e",
       "role": "credential that each root-eku-* and root-pathlen-0 variant can anchor"
     },
     "root-eku-codesigning-ffe.pem": {
-      "sha256": "4e5b67887d4bb0c64cb8c3ef781abd8420ff6e48ff493837d43357c4d0121bfc",
+      "sha256": "f34209cbe9b1ec432b34faa842f54d5a1588e15ca5bb38e3c5befe4a82b197f6",
       "credential": "root-eku-chain.json",
       "expected": "accept"
     },
     "root-eku-codesigning.pem": {
-      "sha256": "ed0be5d2a512843287a5082cd6827b8588d214fd6b957e034b24e3f488422212",
+      "sha256": "8f1eec81e91fd5d6c6cbb22ab17a4d4059d33beec24b4c8667d275f4d4c27f82",
       "credential": "root-eku-chain.json",
       "expected": "reject: root EKU",
       "rejection_reason": "root-eku"
     },
     "root-eku-ffe.pem": {
-      "sha256": "e86cc54df2f51f0c9e5d89dcf012efea0fad3052c2d269cb804a3bad91a25772",
+      "sha256": "61fbd08bfda42c6865c7fcc70933238c7efed762136c30d1444a83d2e70b4704",
       "credential": "root-eku-chain.json",
       "expected": "accept"
     },
     "root-eku-none.pem": {
-      "sha256": "0044b8a341e91e3eb24d8d4033ff1f8a152182641503aa5a7a0b2a1e90a0d4e1",
+      "sha256": "aa694a18f6bb974199c8db623c7d339feec80018ed2897db800a910c394cc640",
       "credential": "root-eku-chain.json",
       "expected": "accept"
     },
     "root-pathlen-0.pem": {
-      "sha256": "218b11e3bdbbf8763df65d8590de3a7a06221bea1e19fdac044503e3baa5e1f9",
+      "sha256": "63459e1edf85e81b3f2a6d7a4cfe7e84e252f2d1e1a4511baa3569e6ddc8b5ba",
       "credential": "root-eku-chain.json",
       "expected": "reject: root path length",
       "rejection_reason": "root-path-length"

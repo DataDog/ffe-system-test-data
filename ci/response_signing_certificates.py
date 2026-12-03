@@ -22,8 +22,8 @@ ANY_EKU = "2.5.29.37.0"
 MAX_CERTIFICATE = 4096
 MAX_BASE64 = 4 * -(-MAX_CERTIFICATE // 3)
 MAX_SAFE_INTEGER = 2 ** 53 - 1
-# F16: the leaf validity span is at most 120 hours and 5 minutes.
-MAX_LEAF_LIFETIME = 432300
+# F16: the leaf validity span is at most 72 hours and 5 minutes.
+MAX_LEAF_LIFETIME = 259500
 FORBIDDEN_EXTENSIONS = {"2.5.29.30", "2.5.29.33", "2.5.29.36", "2.5.29.54"}
 KNOWN_EXTENSIONS = {"2.5.29.19", "2.5.29.15", "2.5.29.37", "2.5.29.14", "2.5.29.35"}
 

@@ -243,7 +243,7 @@ repeated lines still accepts when the lines are joined.
 | `values` | 2 | 12 |
 | `certificates` | 17 | 28 |
 
-Rule 10 (client state) and the stale-age rule have no cases.
+Rule 10 (client state) and the expiry rule have no cases.
 
 ## Ported custom-transcript design cases
 

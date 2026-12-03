@@ -167,7 +167,7 @@ the response it received. It never uses a base that the server sends.
    certificate rules".
 10. **Client state.** The SDK keeps a high-water mark of `created` and the leaf
     floor (`x-datadog-feature-flags-minimum-leaf-not-before`), as the
-    custom-transcript design did with `issued-at`. The stale-age rule below also applies.
+    custom-transcript design did with `issued-at`. The expiry rule below also applies.
 11. **Signature.** Verify `ecdsa-p256-sha256` over the signature base with the leaf
     key. A signature that is not 64 bytes causes a reject. The signature must be
     low-s: `s <= n / 2`, where `n` is the P-256 group order. A high-s signature
@@ -176,19 +176,20 @@ the response it received. It never uses a base that the server sends.
 12. **Body.** The SDK parses the same bytes that it hashed, and only after all
     checks pass.
 
-### Stale age (client state)
+### Expiry of verified flags (client state)
 
 This rule applies to an SDK in `required` mode.
 
-- After the proof of the last verified response expires (`now >= expires`), the
-  SDK continues to serve the flags of that response for at most `maxStaleAge`.
-- `maxStaleAge` is a customer setting. The default is 8 hours.
-- When `now >= expires + maxStaleAge`, the SDK serves the default values. It
+- `expireVerifiedFlags: true` tells the SDK to serve the default values when the
+  proof of the last verified response expires (`now >= expires`). The SDK
   continues to do this until a new verified response arrives.
-- `expireVerifiedFlags: true` means a `maxStaleAge` of 0. The SDK serves the
-  default values as soon as the proof expires.
-- A response that fails verification never resets the stale age. Only a new
+- A response that fails verification never resets this state. Only a new
   verified response does.
+
+`maxStaleAge` is not part of this profile. It is a setting of the local flags
+cache, outside response signing. A customer can set it, and it applies in all
+signing modes, also when signing is off. When it is not set, there is no limit.
+The corpus has no case for it.
 
 ## Chain and certificate rules
 
@@ -213,8 +214,8 @@ are in `README.md`.
 - **Leaf:** critical basicConstraints with cA FALSE and no path length. Critical
   keyUsage with digitalSignature only. The extended key usage (EKU) contains the
   FFE assignment-signing EKU and does not contain anyExtendedKeyUsage
-  (`2.5.29.37.0`). Other EKU OIDs are allowed. `not_after - not_before <= 432300`
-  (120 hours and 5 minutes).
+  (`2.5.29.37.0`). Other EKU OIDs are allowed. `not_after - not_before <= 259500`
+  (72 hours and 5 minutes).
 - **Intermediate `i`:** critical basicConstraints with cA TRUE and a path length of
   at least `i`. Critical keyUsage with keyCertSign and cRLSign. The EKU is absent,
   or contains the FFE EKU or anyExtendedKeyUsage.

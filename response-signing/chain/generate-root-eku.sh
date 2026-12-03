@@ -17,10 +17,10 @@ trap 'rm -rf "$WORK"' EXIT
 FFE_EKU="1.3.6.1.4.1.99999.1.1"
 NOT_BEFORE="20261101000000Z"
 NOT_AFTER="20361101000000Z"
-# The leaf spans 120 hours. F16 rejects a leaf that spans more than 432300 seconds
-# (120 hours and 5 minutes). The manifest `now` (2026-11-19T12:00:00Z) is inside the span.
-LEAF_NOT_BEFORE="20261117000000Z"
-LEAF_NOT_AFTER="20261122000000Z"
+# The leaf spans 72 hours. F16 rejects a leaf that spans more than 259500 seconds
+# (72 hours and 5 minutes). The manifest `now` (2026-11-19T12:00:00Z) is inside the span.
+LEAF_NOT_BEFORE="20261118000000Z"
+LEAF_NOT_AFTER="20261121000000Z"
 SUBJECT="/CN=Response Signing Root EKU (test)"
 
 "$OPENSSL" ecparam -name prime256v1 -genkey -noout -out "$WORK/root.key"
