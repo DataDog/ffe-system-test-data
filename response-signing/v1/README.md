@@ -23,8 +23,9 @@ are the same certificates as in the custom-transcript design corpus.
 2. Use the file `anchor_der_base64` as the only trusted root. When a case has its
    own `anchor_der_base64`, use that root for that case instead.
 3. `request` is the request that the SDK sent: the SDK's own copy. Build the
-   signature base from this copy and from `response`. Keep header order,
-   duplicate field lines and URL escaping.
+   signature base from this copy and from `response`. Keep header order and
+   duplicate field lines. `@path` and `@query` come from the parsed request URL
+   (PROFILE.md); each corpus URL is already in that form.
 4. `response.body_base64` holds the application bytes after content decoding.
    When `wire_body_base64` is present, transport tests serve those gzip bytes
    with the `content-encoding` header. Direct verifier tests use `body_base64`.

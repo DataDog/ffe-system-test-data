@@ -404,9 +404,14 @@ The base follows RFC 9421 section 2.5. Example for a POST with no query:
 
 - `@authority` is lowercase. An IPv6 host is in brackets. A port is present only
   when it is not the default for the scheme. This is the custom-transcript design rule.
-- `@path` keeps the request escaping. `@query` is `?` plus the raw query, and `?`
-  alone when the query is empty or absent (RFC 9421 section 2.2.7). This differs
-  from the custom-transcript design, which signs `lp("")` when the URL has no `?`.
+- `@path` is the path of the request URL as the WHATWG URL parser gives it: dot
+  segments are removed (`/a/./b/../c` becomes `/a/c`), and the path has the
+  parser's percent-encoding. `@query` is `?` plus the query of the same parsed URL
+  (`'q'"` becomes `%27q%27%22`), and `?` alone when the query is empty or absent
+  (RFC 9421 section 2.2.7). The signer and the client compute both from the URL
+  that the client sends, parsed the same way, not from raw request bytes. Every
+  corpus URL is already in its parsed form. The `?` rule differs from the
+  custom-transcript design, which signs `lp("")` when the URL has no `?`.
 - Header values are trimmed of leading and trailing whitespace (RFC 9421 section 2.1).
 - The `@signature-params` line is the parsed `feature-flags` member serialized again
   (RFC 8941 section 4.1). It is not a copy of the raw `Signature-Input` bytes. So
