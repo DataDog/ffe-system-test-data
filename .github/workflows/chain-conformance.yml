@@ -181,7 +181,7 @@ jobs:
     name: ios (dd-sdk-ios)
     needs: pins
     runs-on: macos-26
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - name: Select Xcode 26
         # dd-sdk-swift-testing 2.7.11 needs Swift tools 6.2.
@@ -197,6 +197,11 @@ jobs:
           ref: ${{ needs.pins.outputs.ios_branch }}
           path: sdk
           persist-credentials: false
+      - name: Prepare the SDK checkout
+        # The repo's own setup: CI xcconfigs, then the Carthage XCFrameworks that the Xcode
+        # project links (iOS only, as this job tests on an iOS simulator).
+        working-directory: sdk
+        run: make repo-setup ENV=ci && ./tools/carthage-shim.sh bootstrap --platform iOS --use-xcframeworks
       - name: Use this corpus
         run: python3 ci/conformance/export_chain_cases.py ios sdk
       - name: Run the chain conformance test
