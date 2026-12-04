@@ -15,10 +15,11 @@ rules. Two come with the code and reason codes of
   (`signature-high-s`), then the ECDSA P-256 SHA-256 check
   (`signature-mismatch`).
 
-The third rule is an ffe-v1 addition (RFC 5280 section 4.1.2.2): the serial of
-every certificate (leaf, intermediates, pinned root) is a positive, non-zero
-INTEGER with 1 to 20 content octets (`certificate-serial`). It runs after
-`validate_chain` and before the leaf signature.
+The serial rule (RFC 5280 section 4.1.2.2) is `check_serials` of the same
+file: the serial of every certificate (leaf, intermediates, pinned root) is a
+positive, non-zero INTEGER with 1 to 20 content octets (`certificate-serial`).
+It runs after `validate_chain` and before the leaf signature, as in
+`ci/verify-response-signing-v1-vectors.py` step 9.
 
 Usage:
     python3 ci/ffe-v1-reference/run.py check [response-signing/rc-detached/ffe-v1]
@@ -53,16 +54,6 @@ def ecdsa_der(r, s):
     return b"\x30" + bytes([len(content)]) + content
 
 
-def serial_content(der_bytes):
-    """The serialNumber INTEGER content of a certificate that `validate_chain` parsed."""
-    return certs.der(der_bytes).items[0].items[1].content
-
-
-def check_serial(der_bytes):
-    content = serial_content(der_bytes)
-    certs.require(1 <= len(content) <= 20 and content[0] < 0x80 and any(content), "certificate-serial")
-
-
 def verify(case):
     """Returns None (accept) or the rule code of the first failed rule."""
     b64 = lambda value: base64.b64decode(value, validate=True)
@@ -71,8 +62,7 @@ def verify(case):
         certs.require(1 <= len(intermediates) <= 3, "chain-count")
         leaf = certs.validate_chain(b64(case["root_b64"]), intermediates, b64(case["leaf_b64"]),
                                     case["now"], case["created"], case["expires"], case["site"])
-        for item in [b64(case["leaf_b64"])] + intermediates + [b64(case["root_b64"])]:
-            check_serial(item)
+        certs.check_serials([b64(case["leaf_b64"])] + intermediates + [b64(case["root_b64"])])
         signed = case.get("leaf_signature")
         if signed:
             signature = b64(signed["signature_b64"])

@@ -280,6 +280,11 @@ basicConstraints, EKU codeSigning and a SAN.
 - **Time:** for the leaf, each intermediate and the pinned root:
   `not_before <= now < not_after`, `not_before <= created` and
   `expires <= not_after`.
+- **Serial** (`certificate-serial`): the serial of the leaf, each intermediate
+  and the pinned root is a positive, non-zero DER INTEGER with 1 to 20 content
+  octets (RFC 5280 section 4.1.2.2). So a serial of 0, a negative serial, and a
+  positive 20-byte value whose DER has 21 octets (a leading 0x00) cause a
+  reject.
 - The signer credential has `intermediates_der_base64`, an array of 1 to 3
   strings. Index 0 issued the leaf. A credential with the removed
   `intermediate_der_base64` field fails to parse, and the signer does not sign.
@@ -315,6 +320,8 @@ code. `ci/response_signing_certificates.py` `validate_chain` is the reference.
    (`leaf-site-host`).
 6. The leaf lifetime (`leaf-lifetime`), then the time of each certificate
    (`certificate-time`).
+7. The serial of the leaf, each intermediate and the pinned root
+   (`certificate-serial`). `check_serials` is the reference.
 
 ### Expected host
 

@@ -156,8 +156,10 @@ How the three ffe-v1 additions are checked:
 - Additions 1 and 2: the reference already enforces them. Its
   `parse_certificate` requires `ecdsa-with-SHA256` and a P-256 SPKI for every
   certificate (`certificate-encoding`).
-- Addition 3: `run.py` adds the serial rule as a wrapper rule (`check_serial`,
-  `certificate-serial`) after `validate_chain` and before the leaf signature.
+- Addition 3: `run.py` calls `check_serials` of the same file
+  (`certificate-serial`) after `validate_chain` and before the leaf signature,
+  as the v1 verifier step 9 does. The v1 profile has the same rule
+  (PROFILE.md "Check order", step 7).
 
 ```bash
 python3 ci/ffe-v1-reference/run.py check

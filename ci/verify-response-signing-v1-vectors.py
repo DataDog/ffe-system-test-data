@@ -609,6 +609,7 @@ def verify(request, response, now, anchor_der, site):
 
     # Step 9: v1 chain rules (rule 8).
     leaf = certs.validate_chain(anchor_der, chain, leaf_der, now, created, expires, site)
+    certs.check_serials([leaf_der] + chain + [anchor_der])
 
     # Step 10: response body digest.
     digest = parse_digest(proof_lines[RESPONSE_DIGEST][0], "response-digest-syntax")
@@ -677,6 +678,7 @@ def signer_decision(case, anchor_der):
             expires = min(now + 300, leaf["not_after"])
             require(now < expires, "credential")
             leaf = certs.validate_chain(anchor_der, chain, leaf_der, now, now, expires, case["site"])
+            certs.check_serials([leaf_der] + chain + [anchor_der])
         except (Reject, ValueError, TypeError):
             raise Reject("credential")
         require(certs.public_from_private(key) == leaf["spki"], "key-mismatch")

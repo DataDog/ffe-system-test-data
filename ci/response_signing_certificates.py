@@ -408,6 +408,14 @@ def validate_chain(anchor_der, intermediate_ders, leaf_der, now, issued_at, expi
     return leaf
 
 
+def check_serials(certificate_ders):
+    """RFC 5280 section 4.1.2.2: each serial is a positive DER INTEGER with 1 to 20
+    content octets. Run it after `validate_chain`, which parsed each certificate."""
+    for item in certificate_ders:
+        content = der(item).items[0].items[1].content
+        require(1 <= len(content) <= 20 and content[0] < 0x80 and any(content), "certificate-serial")
+
+
 # ---------------------------------------------------------------- transcript
 
 
