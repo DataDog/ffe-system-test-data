@@ -71,7 +71,7 @@ jobs:
         # rc-x509-proto compiles the protobuf types at build time.
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends protobuf-compiler libprotobuf-dev
       - name: Build the libdd-rc harness
-        run: cargo +1.97.1 build --release --manifest-path ci/conformance/libdd-rc-main/Cargo.toml
+        run: cargo +1.97.1 build --locked --release --manifest-path ci/conformance/libdd-rc-main/Cargo.toml
       - name: Compare libdd-rc with the corpus
         run: >-
           python3 ci/conformance/libdd_rc_oracle.py ci/conformance/libdd-rc-main/target/release/libdd-rc-main-adapter
@@ -108,20 +108,20 @@ jobs:
         with:
           repository: ${{ needs.pins.outputs.browser_repository }}
           ref: ${{ needs.pins.outputs.browser_branch }}
-          path: .sdk
+          path: sdk
           persist-credentials: false
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: 24.x
       - name: Install dependencies
-        working-directory: .sdk
+        working-directory: sdk
         run: yarn install --immutable && yarn allow-scripts
       - name: Use this corpus
-        run: python3 ci/conformance/export_chain_cases.py browser .sdk
+        run: python3 ci/conformance/export_chain_cases.py browser sdk
       - name: Run the chain conformance test
         id: test
         continue-on-error: true
-        working-directory: .sdk/packages/browser
+        working-directory: sdk/packages/browser
         run: >-
           yarn jest test/transport/responseSigning/chain/featureFlagsV1Chain.spec.ts
           --json --outputFile="$GITHUB_WORKSPACE/results-browser.json"
@@ -150,25 +150,25 @@ jobs:
         with:
           repository: ${{ needs.pins.outputs.android_repository }}
           ref: ${{ needs.pins.outputs.android_branch }}
-          path: .sdk
+          path: sdk
           persist-credentials: false
       - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
         with:
           distribution: temurin
           java-version: "17"
       - name: Use this corpus
-        run: python3 ci/conformance/export_chain_cases.py android .sdk
+        run: python3 ci/conformance/export_chain_cases.py android sdk
       - name: Run the chain conformance test
         id: test
         continue-on-error: true
-        working-directory: .sdk
+        working-directory: sdk
         run: >-
           ./gradlew --no-daemon :features:dd-sdk-android-flags:testDebugUnitTest
           --tests '*CertificateChainFfeV1ConformanceTest'
       - name: Report
         run: >-
           python3 ci/conformance/sdk_report.py android junit
-          .sdk/features/dd-sdk-android-flags/build/test-results/testDebugUnitTest report-android.json
+          sdk/features/dd-sdk-android-flags/build/test-results/testDebugUnitTest report-android.json
       - name: Upload the report
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -180,9 +180,12 @@ jobs:
   ios:
     name: ios (dd-sdk-ios)
     needs: pins
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 60
     steps:
+      - name: Select Xcode 26
+        # dd-sdk-swift-testing 2.7.11 needs Swift tools 6.2.
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)" && xcodebuild -version
       - name: Check out fixtures
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -192,14 +195,14 @@ jobs:
         with:
           repository: ${{ needs.pins.outputs.ios_repository }}
           ref: ${{ needs.pins.outputs.ios_branch }}
-          path: .sdk
+          path: sdk
           persist-credentials: false
       - name: Use this corpus
-        run: python3 ci/conformance/export_chain_cases.py ios .sdk
+        run: python3 ci/conformance/export_chain_cases.py ios sdk
       - name: Run the chain conformance test
         id: test
         continue-on-error: true
-        working-directory: .sdk
+        working-directory: sdk
         run: |
           set -o pipefail
           device=$(xcrun simctl list devices available -j | python3 -c '
