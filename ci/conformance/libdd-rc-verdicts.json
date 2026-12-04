@@ -1,0 +1,4545 @@
+{
+ "libdd_rc_commit": "1925596023cc897262242fe99173794df4595754",
+ "verdicts": {
+  "v1-alg-mixed/root_ed25519__intermediate_ed25519": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_ed25519__intermediate_p256_sha256": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_ed25519__intermediate_p256_sha384": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_ed25519__intermediate_p256_sha512": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_ed25519__intermediate_p384_sha384": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_ed25519__intermediate_p521_sha512": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_ed25519__intermediate_rsa2048_sha256": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_ed25519__intermediate_rsa2048_sha384": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_ed25519__intermediate_rsa2048_sha512": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p256_sha256__intermediate_ed25519": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p256_sha256__intermediate_p256_sha256": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-alg-mixed/root_p256_sha256__intermediate_p256_sha384": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p256_sha256__intermediate_p256_sha512": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p256_sha256__intermediate_p384_sha384": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p256_sha256__intermediate_p521_sha512": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p256_sha256__intermediate_rsa2048_sha256": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p256_sha256__intermediate_rsa2048_sha384": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p256_sha256__intermediate_rsa2048_sha512": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p256_sha384__intermediate_ed25519": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p256_sha384__intermediate_p256_sha256": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p256_sha384__intermediate_p256_sha384": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p256_sha384__intermediate_p256_sha512": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p256_sha384__intermediate_p384_sha384": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p256_sha384__intermediate_p521_sha512": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p256_sha384__intermediate_rsa2048_sha256": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p256_sha384__intermediate_rsa2048_sha384": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p256_sha384__intermediate_rsa2048_sha512": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p256_sha512__intermediate_ed25519": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p256_sha512__intermediate_p256_sha256": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p256_sha512__intermediate_p256_sha384": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p256_sha512__intermediate_p256_sha512": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p256_sha512__intermediate_p384_sha384": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p256_sha512__intermediate_p521_sha512": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p256_sha512__intermediate_rsa2048_sha256": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p256_sha512__intermediate_rsa2048_sha384": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p256_sha512__intermediate_rsa2048_sha512": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p384_sha384__intermediate_ed25519": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p384_sha384__intermediate_p256_sha256": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p384_sha384__intermediate_p256_sha384": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p384_sha384__intermediate_p256_sha512": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p384_sha384__intermediate_p384_sha384": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p384_sha384__intermediate_p521_sha512": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p384_sha384__intermediate_rsa2048_sha256": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p384_sha384__intermediate_rsa2048_sha384": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p384_sha384__intermediate_rsa2048_sha512": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p521_sha512__intermediate_ed25519": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p521_sha512__intermediate_p256_sha256": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p521_sha512__intermediate_p256_sha384": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p521_sha512__intermediate_p256_sha512": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p521_sha512__intermediate_p384_sha384": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p521_sha512__intermediate_p521_sha512": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p521_sha512__intermediate_rsa2048_sha256": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p521_sha512__intermediate_rsa2048_sha384": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_p521_sha512__intermediate_rsa2048_sha512": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_rsa2048_sha256__intermediate_ed25519": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_rsa2048_sha256__intermediate_p256_sha256": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_rsa2048_sha256__intermediate_p256_sha384": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_rsa2048_sha256__intermediate_p256_sha512": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_rsa2048_sha256__intermediate_p384_sha384": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_rsa2048_sha256__intermediate_p521_sha512": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_rsa2048_sha256__intermediate_rsa2048_sha256": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_rsa2048_sha256__intermediate_rsa2048_sha384": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_rsa2048_sha256__intermediate_rsa2048_sha512": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_rsa2048_sha384__intermediate_ed25519": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_rsa2048_sha384__intermediate_p256_sha256": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_rsa2048_sha384__intermediate_p256_sha384": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_rsa2048_sha384__intermediate_p256_sha512": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_rsa2048_sha384__intermediate_p384_sha384": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_rsa2048_sha384__intermediate_p521_sha512": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_rsa2048_sha384__intermediate_rsa2048_sha256": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_rsa2048_sha384__intermediate_rsa2048_sha384": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_rsa2048_sha384__intermediate_rsa2048_sha512": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_rsa2048_sha512__intermediate_ed25519": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_rsa2048_sha512__intermediate_p256_sha256": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_rsa2048_sha512__intermediate_p256_sha384": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_rsa2048_sha512__intermediate_p256_sha512": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_rsa2048_sha512__intermediate_p384_sha384": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_rsa2048_sha512__intermediate_p521_sha512": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_rsa2048_sha512__intermediate_rsa2048_sha256": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_rsa2048_sha512__intermediate_rsa2048_sha384": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-alg-mixed/root_rsa2048_sha512__intermediate_rsa2048_sha512": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-cert-ecdsa/cert_sig_high_s": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-cert-ecdsa/cert_sig_r_empty": {
+   "error": "ChainVerify:CertSignatureInvalid",
+   "verdict": "reject"
+  },
+  "v1-cert-ecdsa/cert_sig_r_extra_leading_zero": {
+   "error": "ChainVerify:CertSignatureInvalid",
+   "verdict": "reject"
+  },
+  "v1-cert-ecdsa/cert_sig_r_n": {
+   "error": "ChainVerify:CertSignatureInvalid",
+   "verdict": "reject"
+  },
+  "v1-cert-ecdsa/cert_sig_r_s_swapped": {
+   "error": "ChainVerify:CertSignatureInvalid",
+   "verdict": "reject"
+  },
+  "v1-cert-ecdsa/cert_sig_r_zero": {
+   "error": "ChainVerify:CertSignatureInvalid",
+   "verdict": "reject"
+  },
+  "v1-cert-ecdsa/cert_sig_raw_p1363": {
+   "error": "ChainVerify:CertSignatureInvalid",
+   "verdict": "reject"
+  },
+  "v1-cert-ecdsa/cert_sig_s_n": {
+   "error": "ChainVerify:CertSignatureInvalid",
+   "verdict": "reject"
+  },
+  "v1-cert-ecdsa/cert_sig_s_zero": {
+   "error": "ChainVerify:CertSignatureInvalid",
+   "verdict": "reject"
+  },
+  "v1-cert-ecdsa/cert_sig_trailing_byte": {
+   "error": "ChainVerify:CertSignatureInvalid",
+   "verdict": "reject"
+  },
+  "v1-cert-ecdsa/cert_sig_valid": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-der/intermediate_extensions_length_indefinite": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-der/intermediate_extensions_length_indefinite_no_eoc": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-der/intermediate_extensions_length_long_form_0": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-der/intermediate_extensions_length_long_form_1": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/intermediate_extensions_length_long_form_2": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/intermediate_extensions_length_long_form_3": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/intermediate_extensions_length_long_form_4": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/intermediate_extensions_length_long_form_5": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/intermediate_extensions_length_long_form_8": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/intermediate_extensions_length_long_form_9": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/intermediate_extensions_length_past_end": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-der/intermediate_extensions_length_short_by_one": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_extensions_length_indefinite": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_extensions_length_indefinite_no_eoc": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_extensions_length_long_form_0": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_extensions_length_long_form_1": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-der/leaf_extensions_length_long_form_2": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_extensions_length_long_form_3": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_extensions_length_long_form_4": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_extensions_length_long_form_5": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_extensions_length_long_form_8": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_extensions_length_long_form_9": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_extensions_length_past_end": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_extensions_length_short_by_one": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_outer_length_indefinite": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_outer_length_indefinite_no_eoc": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_outer_length_long_form_0": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_outer_length_long_form_1": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_outer_length_long_form_2": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-der/leaf_outer_length_long_form_3": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_outer_length_long_form_4": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_outer_length_long_form_5": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_outer_length_long_form_8": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_outer_length_long_form_9": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_outer_length_past_end": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_outer_length_short_by_one": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_san_extension_length_indefinite": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_san_extension_length_indefinite_no_eoc": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_san_extension_length_long_form_0": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_san_extension_length_long_form_1": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_san_extension_length_long_form_2": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_san_extension_length_long_form_3": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_san_extension_length_long_form_4": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_san_extension_length_long_form_5": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_san_extension_length_long_form_8": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_san_extension_length_long_form_9": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_san_extension_length_past_end": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_san_extension_length_short_by_one": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_serial_length_indefinite": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_serial_length_indefinite_no_eoc": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_serial_length_long_form_0": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_serial_length_long_form_1": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_serial_length_long_form_2": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_serial_length_long_form_3": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_serial_length_long_form_4": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_serial_length_long_form_5": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_serial_length_long_form_8": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_serial_length_long_form_9": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_serial_length_past_end": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_serial_length_short_by_one": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_subject_length_indefinite": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_subject_length_indefinite_no_eoc": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_subject_length_long_form_0": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_subject_length_long_form_1": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_subject_length_long_form_2": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_subject_length_long_form_3": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_subject_length_long_form_4": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_subject_length_long_form_5": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_subject_length_long_form_8": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_subject_length_long_form_9": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_subject_length_past_end": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_subject_length_short_by_one": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_tbs_length_indefinite": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_tbs_length_indefinite_no_eoc": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_tbs_length_long_form_0": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_tbs_length_long_form_1": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_tbs_length_long_form_2": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-der/leaf_tbs_length_long_form_3": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_tbs_length_long_form_4": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_tbs_length_long_form_5": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_tbs_length_long_form_8": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_tbs_length_long_form_9": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_tbs_length_past_end": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_tbs_length_short_by_one": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_trailing_zero_byte": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_validity_length_indefinite": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_validity_length_indefinite_no_eoc": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_validity_length_long_form_0": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_validity_length_long_form_1": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_validity_length_long_form_2": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_validity_length_long_form_3": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_validity_length_long_form_4": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_validity_length_long_form_5": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_validity_length_long_form_8": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_validity_length_long_form_9": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_validity_length_past_end": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-der/leaf_validity_length_short_by_one": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_001": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_002": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_003": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_004": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_005": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_006": {
+   "error": "ChainVerify:CertExpired",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_007": {
+   "error": "ChainVerify:CertExpired",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_008": {
+   "error": "ChainVerify:CertFutureValidity",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_009": {
+   "error": "ChainVerify:CertFutureValidity",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_010": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_011": {
+   "error": "ChainVerify:IntermediateNotCa",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_012": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_013": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_014": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_015": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_016": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_017": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_018": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_019": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_020": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_021": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_022": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_023": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_024": {
+   "error": "ChainVerify:CertSignatureInvalid",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_025": {
+   "error": "ChainVerify:CertSignatureInvalid",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_026": {
+   "error": "ChainVerify:CertSignatureInvalid",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_027": {
+   "error": "ChainVerify:IntermediateNotCa",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_028": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_029": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_030": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_031": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_032": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_033": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_034": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_035": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_036": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_037": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_038": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_039": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_040": {
+   "error": "ChainVerify:LeafNameMismatch",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_041": {
+   "error": "ChainVerify:LeafNameMismatch",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_051": {
+   "error": "ChainVerify:CertExpired",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_052": {
+   "error": "ChainVerify:CertExpired",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_053": {
+   "error": "ChainVerify:CertFutureValidity",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_054": {
+   "error": "ChainVerify:CertFutureValidity",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_055": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_056": {
+   "error": "ChainVerify:SignerIsCa",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_057": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_058": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_059": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_060": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_061": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_062": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_063": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_064": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_065": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_066": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_067": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_068": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_069": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_070": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_071": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_072": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_073": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_074": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_075": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_076": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_078": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_079": {
+   "error": "ChainVerify:LeafNameMismatch",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_080": {
+   "error": "ChainVerify:LeafNameMismatch",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_081": {
+   "error": "ChainVerify:LeafNameMismatch",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_082": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_083": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_084": {
+   "error": "ChainVerify:LeafNameMismatch",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_085": {
+   "error": "ChainVerify:LeafNameMismatch",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_086": {
+   "error": "ChainVerify:LeafNameMismatch",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_087": {
+   "error": "ChainVerify:LeafNameMismatch",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_088": {
+   "error": "ChainVerify:LeafNameMismatch",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_091": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_092": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_093": {
+   "error": "ChainVerify:LeafNameMismatch",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_094": {
+   "error": "ChainVerify:LeafNameMismatch",
+   "verdict": "reject"
+  },
+  "v1-fuzz-regressions/fuzz_095": {
+   "error": "ChainVerify:LeafNameMismatch",
+   "verdict": "reject"
+  },
+  "v1-integers/intermediate_path_length_0": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-integers/intermediate_path_length_1": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-integers/intermediate_path_length_127": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-integers/intermediate_path_length_128": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-integers/intermediate_path_length_255": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-integers/intermediate_path_length_256": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-integers/intermediate_path_length_2_31": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-integers/intermediate_path_length_2_31_minus_1": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-integers/intermediate_path_length_2_32": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-integers/intermediate_path_length_2_32_plus_1": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-integers/intermediate_path_length_2_63": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-integers/intermediate_path_length_2_64": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-integers/intermediate_path_length_2_64_plus_1": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-integers/intermediate_path_length_empty": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-integers/intermediate_path_length_minus_1": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-integers/intermediate_path_length_minus_128": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-integers/intermediate_path_length_minus_2_31": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-integers/intermediate_path_length_non_minimal_0_5_bytes": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-integers/intermediate_path_length_non_minimal_1": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-integers/intermediate_serial_0": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-integers/intermediate_serial_1": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-integers/intermediate_serial_20_bytes": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-integers/intermediate_serial_20_bytes_value_21_bytes_der": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-integers/intermediate_serial_21_bytes": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-integers/intermediate_serial_minus_1": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-integers/intermediate_ski_and_leaf_aki_15_bytes": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-integers/intermediate_ski_and_leaf_aki_16_bytes": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-integers/intermediate_ski_and_leaf_aki_1_bytes": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-integers/intermediate_ski_and_leaf_aki_20_bytes": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-integers/intermediate_ski_and_leaf_aki_32_bytes": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-integers/intermediate_ski_and_leaf_aki_64_bytes": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-integers/intermediate_ski_and_leaf_aki_65_bytes": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-integers/leaf_aki_empty_sequence": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-integers/leaf_aki_with_serial": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-integers/leaf_serial_0": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-integers/leaf_serial_1": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-integers/leaf_serial_20_bytes": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-integers/leaf_serial_20_bytes_value_21_bytes_der": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-integers/leaf_serial_21_bytes": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-integers/leaf_serial_32_bytes": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-integers/leaf_serial_empty": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-integers/leaf_serial_minus_1": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-integers/leaf_serial_minus_2_159": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-integers/leaf_serial_non_minimal": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-integers/leaf_ski_15_bytes": {
+   "error": "Envelope",
+   "verdict": "reject"
+  },
+  "v1-integers/leaf_ski_16_bytes": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-integers/leaf_ski_1_bytes": {
+   "error": "Envelope",
+   "verdict": "reject"
+  },
+  "v1-integers/leaf_ski_20_bytes": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-integers/leaf_ski_32_bytes": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-integers/leaf_ski_64_bytes": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-integers/leaf_ski_65_bytes": {
+   "error": "Envelope",
+   "verdict": "reject"
+  },
+  "v1-integers/leaf_ski_missing": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-integers/root_serial_0": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-integers/root_serial_1": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-integers/root_serial_20_bytes": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-integers/root_serial_20_bytes_value_21_bytes_der": {
+   "error": "Setup:RootRejected",
+   "verdict": "reject"
+  },
+  "v1-integers/root_serial_21_bytes": {
+   "error": "Setup:RootRejected",
+   "verdict": "reject"
+  },
+  "v1-integers/root_serial_minus_1": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc0": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc1033": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc107": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc1105": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc1141": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc1178": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc1213": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc125": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc1286": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc1321": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc1358": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc1394": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc143": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc1466": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc1501": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc1538": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc1574": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc161": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc1646": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc1682": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc1718": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc1754": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc1790": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc1826": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc1862": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc1899": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc1934": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc1970": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc2005": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc2041": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc2078": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc2113": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc215": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc2186": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc2221": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc2258": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc2294": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc233": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc2366": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc2401": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc2438": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc2474": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc251": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc2546": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc2582": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc2618": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc2654": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc2690": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc2726": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc2762": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc2799": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc2834": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc2870": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc2906": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc2942": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc2979": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc3013": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc305": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc3086": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc3121": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc3158": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc3194": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc323": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc3266": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc3301": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc3338": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc3374": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc341": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc3446": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc3482": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc3518": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc3554": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc3590": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc3626": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc3662": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc3699": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc3734": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc3770": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc3806": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc3842": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc3879": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc3914": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc3950": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc3987": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc4021": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc4058": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc4094": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc413": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc4166": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc4201": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc4238": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc4274": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc431": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc4346": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc4382": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc4418": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc4454": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc4490": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc4526": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc4562": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc4599": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc4634": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc4670": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc4706": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc4742": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc4779": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc4814": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc4850": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc4887": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc4922": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc4959": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc4995": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc503": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc5066": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc5101": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc5138": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc5174": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc521": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc5246": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc5282": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc5318": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc5354": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc5390": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc5426": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc5462": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc5499": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc5534": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc5570": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc5606": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc5642": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc5679": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc5714": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc5750": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc5787": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc5822": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc5859": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc5895": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc5930": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc5967": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc6001": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc6038": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc6074": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc611": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc6146": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc6182": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc6218": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc6254": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc6290": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc6326": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc6362": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc6399": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc6434": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc6470": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc6506": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc6542": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc6579": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc6614": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc6650": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc6687": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc6722": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc6759": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc6795": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc6830": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc6867": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc6902": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc6939": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc6975": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc701": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc7046": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc7082": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc7118": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc7154": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc7190": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc7226": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc7262": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc7299": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc7334": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc7370": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc7406": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc7442": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc7479": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc7514": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc7550": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc7587": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc7622": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc7659": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc7695": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc7730": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc7767": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc7802": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc7839": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc7875": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc7910": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc7947": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc7983": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc8018": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc8054": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc8090": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc8126": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc8162": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc8199": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc8234": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc8270": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc8306": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc8342": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc8379": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc8414": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc8450": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc8487": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc8522": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc8559": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc8595": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc8630": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc8667": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc8702": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc8739": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc8775": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc8810": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc8847": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc8883": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc8919": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc8955": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc8991": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc9026": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc9062": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc9099": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc9134": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc9170": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc9206": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc9242": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc9279": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc9314": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc9350": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc9387": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc9422": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc9459": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc953": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/bettertls__nameconstraints__tc99": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-limbo/cve__cve-2024-0567": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/cve__cve-2025-61727": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/cve__cve-2025-61727-nc-permits-variant": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/invalid__invalid-issuer-key": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-limbo/pathlen__ee-with-intermediate-pathlen-0": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/pathlen__ee-with-intermediate-pathlen-1": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/pathlen__ee-with-intermediate-pathlen-2": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/pathlen__intermediate-pathlen-may-increase": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/pathlen__intermediate-pathlen-too-long": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/pathlen__intermediate-violates-pathlen-0": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/pathlen__max-chain-depth-0-exhausted": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/pathlen__max-chain-depth-1": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/pathlen__max-chain-depth-1-exhausted": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/pathlen__max-chain-depth-1-self-issued": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-limbo/pathlen__self-issued-certs-pathlen": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-limbo/pathlen__validation-ignores-pathlen-in-leaf": {
+   "error": "ChainVerify:SignerIsCa",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__aki__intermediate-missing-aki": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__intermediate-ca-without-ca-bit": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__mismatching-signature-algorithm": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__nc__excluded-dns-match": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__nc__excluded-self-issued-leaf": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__nc__intermediate-with-san-rejected-by-intermediate-nc": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__nc__intermediate-with-san-rejected-by-root-nc": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__nc__nc-forbids-alternate-chain-ica": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__nc__nc-forbids-dnsname-wildcard-san": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__nc__nc-forbids-othername": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__nc__nc-forbids-othername-noop": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__nc__nc-forbids-same-chain-ica": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__nc__nc-permits-email-domain-rejects-subdomain": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__nc__nc-permits-email-subdomains-rejects-apex": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__nc__nc-permits-invalid-dns-san": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__nc__nc-permits-invalid-ip-san": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__nc__nc-permits-uri-host-rejects-subdomain": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__nc__nc-permits-uri-subdomains-rejects-apex": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__nc__permitted-empty-sequence-excluded-nonempty": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__nc__permitted-nonempty-excluded-empty-sequence": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__nc__permitted-nonempty-excluded-nonempty": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__nc__permitted-self-issued": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__nc__restrictive-permits-in-intermediates-narrows": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__nc__restrictive-permits-in-intermediates-widens": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__pc__ica-noncritical-pc": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__ski__intermediate-missing-ski": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__unknown-critical-extension-intermediate": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__unknown-critical-extension-unrelated-intermediate": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__validity__expired-1-second": {
+   "error": "ChainVerify:CertExpired",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__validity__expired-5-seconds": {
+   "error": "ChainVerify:CertExpired",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__validity__expired-intermediate": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__validity__expired-leaf": {
+   "error": "ChainVerify:CertExpired",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__validity__expired-root": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__validity__not-yet-valid-1-second": {
+   "error": "ChainVerify:CertFutureValidity",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__validity__not-yet-valid-5-seconds": {
+   "error": "ChainVerify:CertFutureValidity",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__validity__notafter-exact": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__validity__notafter-fractional": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__validity__notbefore-exact": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/rfc5280__validity__notbefore-fractional": {
+   "error": "ChainVerify:CertFutureValidity",
+   "verdict": "reject"
+  },
+  "v1-limbo/webpki__cryptographydotio-chain": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/webpki__nc__intermediate-permitted-excluded-subtrees-both-empty-sequences": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/webpki__nc__intermediate-permitted-excluded-subtrees-both-null": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-limbo/webpki__nc__nc-permits-dns-san-pattern": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_a1_larger_than_4096_bytes": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_der_a1_outer_length_indefinite": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_der_a1_outer_length_nonminimal": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_der_a1_tbs_length_indefinite": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_der_a1_tbs_length_nonminimal": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_der_a1_trailing_byte": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_der_a1_validity_length_nonminimal": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_der_leaf_outer_length_indefinite": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_der_leaf_outer_length_nonminimal": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_der_leaf_tbs_length_indefinite": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_der_leaf_tbs_length_nonminimal": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_der_leaf_trailing_byte": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_der_leaf_validity_length_nonminimal": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_der_root_outer_length_indefinite": {
+   "error": "Setup:RootRejected",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_der_root_outer_length_nonminimal": {
+   "error": "Setup:RootRejected",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_der_root_tbs_length_indefinite": {
+   "error": "Setup:RootRejected",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_der_root_tbs_length_nonminimal": {
+   "error": "Setup:RootRejected",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_der_root_trailing_byte": {
+   "error": "Setup:RootRejected",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_der_root_validity_length_nonminimal": {
+   "error": "Setup:RootRejected",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_der_s1_outer_length_indefinite": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_der_s1_outer_length_nonminimal": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_der_s1_tbs_length_indefinite": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_der_s1_tbs_length_nonminimal": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_der_s1_trailing_byte": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_der_s1_validity_length_nonminimal": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_four_intermediates": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_intermediate_san": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_intermediate_san_critical": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_issuer_eku_any": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_issuer_eku_code_signing": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_issuer_eku_code_signing_and_any": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_issuer_eku_code_signing_and_ffe": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_issuer_eku_ffe": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_issuer_eku_server_auth": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_leaf_bc_ca": {
+   "error": "ChainVerify:SignerIsCa",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_leaf_bc_critical": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_leaf_bc_not_critical": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_leaf_bc_path_length": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_leaf_eku_any": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_leaf_eku_any_only": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_leaf_eku_code_signing_and_ffe": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_leaf_eku_code_signing_and_server_auth": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_leaf_eku_ffe": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_leaf_eku_missing": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_leaf_eku_server_auth": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_nc_absent": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_nc_empty": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_nc_empty_dns": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_nc_empty_label": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_nc_excluded": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_nc_excluded_only": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_nc_hyphen_first": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_nc_hyphen_last": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_nc_ip_subtree": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_nc_label_63": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_nc_label_64": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_nc_label_suffix": {
+   "error": "ChainVerify:ChainNameConstraint",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_nc_leading_dot": {
+   "error": "ChainVerify:ChainNameConstraint",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_nc_maximum": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_nc_minimum": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_nc_name_253": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_nc_name_254": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_nc_non_ascii": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_nc_not_critical": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_nc_on_leaf": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_nc_on_root": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_nc_other_domain": {
+   "error": "ChainVerify:ChainNameConstraint",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_nc_parent_domain": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_nc_s1_disjoint": {
+   "error": "ChainVerify:ChainNameConstraint",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_nc_s1_parent": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_nc_second_leading_dot": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_nc_space": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_nc_trailing_dot": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_nc_two_permitted": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_nc_underscore": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_nc_uppercase": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_nc_uri_subtree": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_nc_wildcard": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_one_intermediate": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_root_larger_than_4096_bytes": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_root_san_critical": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_san_critical": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_san_digits_and_hyphen": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_san_empty": {
+   "error": "ChainVerify:LeafNameMismatch",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_san_empty_dns": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_san_empty_label": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_san_empty_label_in_subtree": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_san_host_and_outside": {
+   "error": "ChainVerify:ChainNameConstraint",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_san_host_and_request_host": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_san_hyphen_first": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_san_hyphen_last": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_san_ip_entry": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_san_label_63": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_san_label_64": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_san_leading_dot": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_san_missing": {
+   "error": "ChainVerify:LeafNameMismatch",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_san_name_253": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_san_name_254": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_san_non_ascii": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_san_other_site": {
+   "error": "ChainVerify:ChainNameConstraint",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_san_request_host": {
+   "error": "ChainVerify:LeafNameMismatch",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_san_request_host_no_nc": {
+   "error": "ChainVerify:LeafNameMismatch",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_san_second_trailing_dot": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_san_space": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_san_trailing_dot": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_san_underscore": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_san_uppercase": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_san_uri_entry": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_san_wildcard": {
+   "error": "ChainVerify:ChainNameConstraint",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_san_wildcard_in_subtree": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_three_intermediates": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_time_a1_generalized_1581": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_time_a1_generalized_fraction": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_time_a1_utc_no_seconds": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_time_in_extension": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_time_in_extension_1581": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_time_in_extension_no_seconds": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_time_leaf_generalized_1581": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_time_leaf_generalized_fraction": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_time_leaf_utc_no_seconds": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_time_root_generalized_1581": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_time_root_generalized_2026": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_time_root_generalized_fraction": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_time_root_utc_1969": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_time_root_utc_1970": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_time_root_utc_no_seconds": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_time_s1_generalized_1581": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_time_s1_generalized_fraction": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_time_s1_utc_no_seconds": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rc-profile/rc_upper_intermediate_san_critical": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rc-profile/rc_valid": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/chain_1_intermediates": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/chain_2_intermediates": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/chain_2_intermediates_reversed": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/chain_2_intermediates_top_path_length_0": {
+   "error": "ChainVerify:PathLen",
+   "verdict": "reject"
+  },
+  "v1-rules/chain_3_intermediates": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/chain_3_intermediates_reversed": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/chain_3_intermediates_top_path_length_0": {
+   "error": "ChainVerify:PathLen",
+   "verdict": "reject"
+  },
+  "v1-rules/chain_4_intermediates": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/chain_4_intermediates_reversed": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/chain_4_intermediates_top_path_length_0": {
+   "error": "ChainVerify:PathLen",
+   "verdict": "reject"
+  },
+  "v1-rules/chain_no_intermediate": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-rules/chain_root_in_chain": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/created_before_leaf_not_before": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/expires_after_leaf_not_after": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/intermediate_aki_mismatch": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-rules/intermediate_aki_missing": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-rules/intermediate_basic_constraints_not_critical": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/intermediate_eku_any": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-rules/intermediate_eku_code_signing": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/intermediate_eku_code_signing_and_any": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/intermediate_eku_code_signing_and_ffe": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/intermediate_eku_ffe": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-rules/intermediate_eku_server_auth": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-rules/intermediate_ends_before_leaf": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/intermediate_inhibit_any_policy": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/intermediate_key_usage_key_cert_sign_only": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/intermediate_key_usage_with_digital_signature": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/intermediate_name_constraints": {
+   "error": "ChainVerify:ChainNameConstraint",
+   "verdict": "reject"
+  },
+  "v1-rules/intermediate_no_path_length": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/intermediate_not_ca": {
+   "error": "ChainVerify:IntermediateNotCa",
+   "verdict": "reject"
+  },
+  "v1-rules/intermediate_policy_constraints": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/intermediate_policy_mappings": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/intermediate_ski_missing": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-rules/intermediate_starts_after_leaf": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/intermediate_starts_before_root": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/leaf_aki_mismatch": {
+   "error": "ChainBuild",
+   "verdict": "reject"
+  },
+  "v1-rules/leaf_aki_missing": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-rules/leaf_basic_constraints_missing": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/leaf_basic_constraints_not_critical": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/leaf_basic_constraints_path_length": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/leaf_duplicate_eku": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rules/leaf_duplicate_ski": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/leaf_eku_any": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-rules/leaf_eku_code_signing_and_any": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/leaf_eku_code_signing_and_server_auth": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/leaf_eku_code_signing_only": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/leaf_eku_empty": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-rules/leaf_eku_ffe_and_any": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-rules/leaf_eku_ffe_and_server_auth": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-rules/leaf_eku_ffe_only": {
+   "error": "ChainVerify:RequiredEKU",
+   "verdict": "reject"
+  },
+  "v1-rules/leaf_eku_missing": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/leaf_inhibit_any_policy_not_critical": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/leaf_is_ca": {
+   "error": "ChainVerify:SignerIsCa",
+   "verdict": "reject"
+  },
+  "v1-rules/leaf_issuer_name_mismatch": {
+   "error": "ChainVerify:ChainBuildingMismatch",
+   "verdict": "reject"
+  },
+  "v1-rules/leaf_key_usage_digital_signature_and_key_encipherment": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/leaf_key_usage_key_cert_sign": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/leaf_key_usage_missing": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/leaf_key_usage_not_critical": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/leaf_larger_than_4096_bytes": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/leaf_lifetime_1_second": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/leaf_lifetime_259500": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/leaf_lifetime_259501": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/leaf_name_constraints_not_critical": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/leaf_policy_constraints_not_critical": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/leaf_policy_mappings_not_critical": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/leaf_ski_empty": {
+   "error": "Envelope",
+   "verdict": "reject"
+  },
+  "v1-rules/leaf_ski_equals_intermediate_ski": {
+   "error": "ChainVerify:SignerIsCa",
+   "verdict": "reject"
+  },
+  "v1-rules/leaf_ski_equals_root_ski": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/leaf_unknown_critical_extension": {
+   "error": "ChainVerify:Unsupported",
+   "verdict": "reject"
+  },
+  "v1-rules/leaf_unknown_extension_not_critical": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/now_equals_leaf_not_after": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/now_equals_leaf_not_before": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/root_aki_missing": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/root_eku_any": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/root_eku_code_signing": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/root_eku_ffe": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/root_eku_server_auth": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/root_path_length_0": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/root_path_length_1": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/root_path_length_255": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/root_path_length_256": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/root_ski_missing": {
+   "error": "Setup:RootRejected",
+   "verdict": "reject"
+  },
+  "v1-rules/v1_valid": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-validity/clock_0": {
+   "error": "ChainVerify:CertFutureValidity",
+   "verdict": "reject"
+  },
+  "v1-validity/clock_2_53_div_1000": {
+   "error": "ChainVerify:CertExpired",
+   "verdict": "reject"
+  },
+  "v1-validity/clock_i64_max_millis": {
+   "error": "ChainVerify:CertExpired",
+   "verdict": "reject"
+  },
+  "v1-validity/leaf_2049_generalized_time": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-validity/leaf_2050_utc_time_is_1950": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-validity/leaf_not_after_2_31_minus_1_at_end": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-validity/leaf_not_after_2_31_minus_1_now_before": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-validity/leaf_not_after_2_32_now_2_32_minus_1": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-validity/leaf_not_after_99991231235959z": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-validity/leaf_not_before_1969_utc": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-validity/leaf_not_before_1970_epoch": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-validity/leaf_not_before_2_32_at_start": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-validity/leaf_not_before_2_32_before_start": {
+   "error": "ChainVerify:CertFutureValidity",
+   "verdict": "reject"
+  },
+  "v1-validity/leaf_not_before_after_not_after": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-validity/leaf_not_before_day_00": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-validity/leaf_not_before_feb_29_2027": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-validity/leaf_not_before_generalized_fraction": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-validity/leaf_not_before_hour_24": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-validity/leaf_not_before_month_13": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-validity/leaf_not_before_non_digit": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-validity/leaf_not_before_second_60": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-validity/leaf_not_before_utc_fraction": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-validity/leaf_not_before_utc_no_seconds": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-validity/leaf_not_before_utc_no_z": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-validity/leaf_not_before_utc_offset": {
+   "error": "ChainVerify:CertMalformed",
+   "verdict": "reject"
+  },
+  "v1-validity/leaf_window_at_2049_end": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-validity/leaf_window_at_2050_start": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-validity/leaf_window_at_2_31": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-validity/leaf_window_at_2_31_minus_1": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-validity/leaf_window_at_2_32": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-validity/leaf_window_at_9998_end": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-validity/leaf_zero_length_window": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc001": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc002": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc003": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc004": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc005": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc006": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc007": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc008": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc009": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc010": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc011": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc012": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc013": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc014": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc015": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc016": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc017": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc018": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc019": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc020": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc021": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc022": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc023": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc024": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc025": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc026": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc027": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc028": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc029": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc030": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc031": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc032": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc033": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc034": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc035": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc036": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc037": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc038": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc039": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc040": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc041": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc042": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc043": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc044": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc045": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc046": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc047": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc048": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc049": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc050": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc051": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc052": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc053": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc054": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc055": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc056": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc057": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc058": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc059": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc060": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc061": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc062": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc063": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc064": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc065": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc066": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc067": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc068": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc069": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc070": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc071": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc072": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc073": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc074": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc075": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc076": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc077": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc078": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc079": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc080": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc081": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc082": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc083": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc084": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc085": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc086": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc087": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc088": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc089": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc090": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc091": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc092": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc093": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc094": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc095": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc096": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc097": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc098": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc099": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc100": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc101": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc102": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc103": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc104": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc105": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc106": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc107": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc108": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc109": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc110": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc111": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc112": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc113": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc114": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc115": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc116": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc117": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc118": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc119": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc120": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc121": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc122": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc123": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc124": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc125": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc126": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc127": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc128": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc129": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc130": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc131": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc132": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc133": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc134": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc135": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc136": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc137": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc138": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc139": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc140": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc141": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc142": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc143": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc144": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc145": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc146": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc147": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc148": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc149": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc150": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc151": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc152": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc153": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc154": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc155": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc156": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc157": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc158": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc159": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc160": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc161": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc162": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc163": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc164": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc165": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc166": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc167": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc168": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc169": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc170": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc171": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc172": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc173": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc174": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc175": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc176": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc177": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc178": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc179": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc180": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc181": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc182": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc183": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc184": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc185": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc186": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc187": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc188": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc189": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc190": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc191": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc192": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc193": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc194": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc195": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc196": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc197": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc198": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc199": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc200": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc201": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc202": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc203": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc204": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc205": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc206": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc207": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc208": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc209": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc210": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc211": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc212": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc213": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc214": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc215": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc216": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc217": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc218": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc219": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc220": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc221": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc222": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc223": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc224": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc225": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc226": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc227": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc228": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc229": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc230": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc231": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc232": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc233": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc234": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc235": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc236": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc237": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc238": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc239": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc240": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc241": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc242": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc243": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc244": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc245": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc246": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc247": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc248": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc249": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc250": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc251": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc252": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc253": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc254": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc255": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc256": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc257": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc258": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc259": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc260": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc261": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-wycheproof-p1363/tc262": {
+   "error": "Signature",
+   "verdict": "accept"
+  }
+ }
+}

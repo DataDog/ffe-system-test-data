@@ -17,6 +17,24 @@ that the SDK sent. The time rules and the client state (high-water mark and leaf
 floor) do not change from the custom-transcript design. The X.509 chain rules add
 the RC certificate profile (see "Chain and certificate rules").
 
+## Sources of truth
+
+- **Chain layer: libdd-rc.** Remote Config issues the intermediates and
+  validates chains with libdd-rc, so libdd-rc is canonical for the chain and
+  certificate rules. The feature-flags-v1 chain corpus
+  (`../rc-detached/feature-flags-v1/`) is downstream of libdd-rc, and the
+  Kotlin, Swift and TypeScript verifiers are downstream of the corpus. The SDKs
+  do not embed libdd-rc.
+- **Message layer: this profile.** The RFC 9421 rules (the nonce, the body
+  digests, low-s, the proof window and the covered components) are owned here.
+  For them, this profile and the v1 corpus are canonical, and libdd-rc is not
+  consulted.
+- CI checks the chain layer: `.github/workflows/chain-conformance.yml` runs
+  libdd-rc and the three verifiers on every chain case and fails on any verdict
+  that differs from the corpus. The pins are in `ci/conformance/pins.json`, and
+  the libdd-rc verdicts in `ci/conformance/libdd-rc-verdicts.json`, so a pin
+  change shows its verdict diff.
+
 ## What changes from the custom-transcript design
 
 | Custom-transcript design | v1 |

@@ -1,0 +1,243 @@
+name: Chain corpus conformance
+
+# libdd-rc and the three SDK verifiers run every feature-flags-v1 chain case of
+# this checkout. Any verdict that differs from the corpus fails the run.
+# ci/conformance/pins.json holds every pin.
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/chain-conformance.yml
+      - ci/conformance/**
+      - response-signing/rc-detached/feature-flags-v1/**
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/chain-conformance.yml
+      - ci/conformance/**
+      - response-signing/rc-detached/feature-flags-v1/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chain-conformance-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pins:
+    name: Read the pins
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      libdd_rc_repository: ${{ steps.pins.outputs.libdd_rc_repository }}
+      libdd_rc_commit: ${{ steps.pins.outputs.libdd_rc_commit }}
+      libdd_rc_adapter: ${{ steps.pins.outputs.libdd_rc_adapter }}
+      browser_repository: ${{ steps.pins.outputs.browser_repository }}
+      browser_branch: ${{ steps.pins.outputs.browser_branch }}
+      android_repository: ${{ steps.pins.outputs.android_repository }}
+      android_branch: ${{ steps.pins.outputs.android_branch }}
+      ios_repository: ${{ steps.pins.outputs.ios_repository }}
+      ios_branch: ${{ steps.pins.outputs.ios_branch }}
+    steps:
+      - name: Check out fixtures
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: pins
+        name: Export the pins
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json
+          pins = json.load(open("ci/conformance/pins.json"))
+          rc = pins["libdd_rc"]
+          print(f"libdd_rc_repository={rc['repository']}")
+          print(f"libdd_rc_commit={rc['commit']}")
+          print(f"libdd_rc_adapter={rc['adapter']}")
+          for name, sdk in pins["sdks"].items():
+              print(f"{name}_repository={sdk['repository']}")
+              print(f"{name}_branch={sdk['branch']}")
+          EOF
+
+  libdd-rc:
+    name: libdd-rc
+    needs: pins
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out fixtures
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check out libdd-rc
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ needs.pins.outputs.libdd_rc_repository }}
+          ref: ${{ needs.pins.outputs.libdd_rc_commit }}
+          path: .libdd-rc
+          persist-credentials: false
+      - name: Install Rust
+        run: rustup toolchain install 1.97.1 --profile minimal
+      - name: Build the webpki adapter
+        env:
+          ADAPTER: ${{ needs.pins.outputs.libdd_rc_adapter }}
+        run: cargo +1.97.1 build --release --manifest-path ".libdd-rc/$ADAPTER/Cargo.toml"
+      - name: Compare libdd-rc with the corpus
+        env:
+          ADAPTER: ${{ needs.pins.outputs.libdd_rc_adapter }}
+        run: >-
+          python3 ci/conformance/libdd_rc_oracle.py ".libdd-rc/$ADAPTER/target/release/webpki-adapter"
+          --report report-libdd-rc.json
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: report-libdd-rc
+          path: report-libdd-rc.json
+          if-no-files-found: ignore
+
+  browser:
+    name: browser (openfeature-js-client)
+    needs: pins
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out fixtures
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check out the SDK branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ needs.pins.outputs.browser_repository }}
+          ref: ${{ needs.pins.outputs.browser_branch }}
+          path: .sdk
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24.x
+      - name: Install dependencies
+        working-directory: .sdk
+        run: yarn install --immutable && yarn allow-scripts
+      - name: Use this corpus
+        run: python3 ci/conformance/export_chain_cases.py browser .sdk
+      - name: Run the chain conformance test
+        id: test
+        continue-on-error: true
+        working-directory: .sdk/packages/browser
+        run: >-
+          yarn jest test/transport/responseSigning/chain/featureFlagsV1Chain.spec.ts
+          --json --outputFile="$GITHUB_WORKSPACE/results-browser.json"
+      - name: Report
+        run: python3 ci/conformance/sdk_report.py browser jest results-browser.json report-browser.json
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: report-browser
+          path: report-browser.json
+          if-no-files-found: ignore
+
+  android:
+    name: android (dd-sdk-android)
+    needs: pins
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out fixtures
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check out the SDK branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ needs.pins.outputs.android_repository }}
+          ref: ${{ needs.pins.outputs.android_branch }}
+          path: .sdk
+          persist-credentials: false
+      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Use this corpus
+        run: python3 ci/conformance/export_chain_cases.py android .sdk
+      - name: Run the chain conformance test
+        id: test
+        continue-on-error: true
+        working-directory: .sdk
+        run: >-
+          ./gradlew --no-daemon :features:dd-sdk-android-flags:testDebugUnitTest
+          --tests '*CertificateChainFfeV1ConformanceTest'
+      - name: Report
+        run: >-
+          python3 ci/conformance/sdk_report.py android junit
+          .sdk/features/dd-sdk-android-flags/build/test-results/testDebugUnitTest report-android.json
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: report-android
+          path: report-android.json
+          if-no-files-found: ignore
+
+  ios:
+    name: ios (dd-sdk-ios)
+    needs: pins
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - name: Check out fixtures
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check out the SDK branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ needs.pins.outputs.ios_repository }}
+          ref: ${{ needs.pins.outputs.ios_branch }}
+          path: .sdk
+          persist-credentials: false
+      - name: Use this corpus
+        run: python3 ci/conformance/export_chain_cases.py ios .sdk
+      - name: Run the chain conformance test
+        id: test
+        continue-on-error: true
+        working-directory: .sdk
+        run: |
+          set -o pipefail
+          device=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devices = [d for runtime, items in json.load(sys.stdin)["devices"].items() if "iOS" in runtime for d in items]
+          print(next(d["udid"] for d in devices if d["name"].startswith("iPhone")))')
+          xcodebuild test -project Datadog/Datadog.xcodeproj -scheme DatadogFlags \
+            -destination "id=$device" -only-testing:DatadogFlagsTests/FFEV1ChainCasesTests \
+            2>&1 | tee "$GITHUB_WORKSPACE/results-ios.log"
+      - name: Report
+        run: python3 ci/conformance/sdk_report.py ios xcode results-ios.log report-ios.json
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: report-ios
+          path: report-ios.json
+          if-no-files-found: ignore
+
+  summary:
+    name: Summary
+    needs: [libdd-rc, browser, android, ios]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out fixtures
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3 # v8.0.0
+        with:
+          pattern: report-*
+          path: reports
+      - name: Case counts and differences
+        run: python3 ci/conformance/summary.py reports
