@@ -81,7 +81,7 @@ response to the reference verifier.
 | `expected_signing` | `true` when the signer must sign, `false` when it must refuse |
 | `refusal_reason` | Rule code when `expected_signing` is `false` |
 | `example_response` | When `expected_signing` is `true`: one signed response that the reference verifier accepts |
-| `no_v1_intent` | On an `accept-signature` refusal: `true` when `Accept-Signature` cannot be parsed as RFC 8941 or has no `ffe` member with the v1 `tag`. The request then shows no v1 intent. The edge returns the response unsigned, with no skip header. `false` for a v1 `invalid_request`. |
+| `no_v1_intent` | On an `accept-signature` refusal: `true` when `Accept-Signature` cannot be parsed as RFC 8941 or has no `feature-flags` member with the v1 `tag`. The request then shows no v1 intent. The edge returns the response unsigned, with no skip header. `false` for a v1 `invalid_request`. |
 | `skip_reason` | The value of `x-datadog-feature-flags-signing-skipped` that the edge sends on a refusal (PROFILE.md "Skip reason"). `null` when the signer signs, or when `no_v1_intent` is `true` (no skip header). |
 
 A signer does not need to reproduce `example_response`. ECDSA signatures differ,
@@ -100,7 +100,7 @@ python3 ci/verify-response-signing-v1-vectors.py --signer-output output.json
 
 The reference signer covers these components, in this order:
 
-1. Each component of the request `Accept-Signature` member `ffe`, in its order.
+1. Each component of the request `Accept-Signature` member `feature-flags`, in its order.
 2. Each request header of the rule 2 allowed set that the edge received and that
    step 1 does not list, with `;req`, in the order of the rule 2 list.
 3. `x-datadog-feature-flags-minimum-leaf-not-before` and
@@ -111,12 +111,12 @@ The parameters are `created`, `expires`, `nonce`, `keyid`, `alg` and `tag`, in
 this order. `nonce` is the value from `Accept-Signature`. The signature is low-s
 (`s <= n / 2`). Every Byte Sequence is canonical base64 with padding.
 
-The signer refuses, and the response has no `ffe` signature, when:
+The signer refuses, and the response has no `feature-flags` signature, when:
 
 | `refusal_reason` | Rule |
 | --- | --- |
 | `request-digest` | The request `Content-Digest` is absent, malformed, or does not match the request body. Malformed includes a parameter on the `sha-256` member, missing base64 padding and non-zero pad bits. |
-| `accept-signature` | `Accept-Signature` breaks a rule of the PROFILE.md "Request" section: it is absent or malformed, it does not have exactly one member (label `ffe`), its list is not exactly the required set, its parameters are not exactly `nonce`, `tag` and `alg`, or a value is wrong. |
+| `accept-signature` | `Accept-Signature` breaks a rule of the PROFILE.md "Request" section: it is absent or malformed, it does not have exactly one member (label `feature-flags`), its list is not exactly the required set, its parameters are not exactly `nonce`, `tag` and `alg`, or a value is wrong. |
 | `duplicate-request-header` | A request header of the allowed set has more than one field line. |
 | `request-header-value` | A request header of the allowed set has a value that rule 5 rejects (a character outside 0x20 to 0x7E, or a comma outside `x-dd-feature-flags-capabilities`). |
 | `component-absent` | `Accept-Signature` lists a request header that the request does not have. |
@@ -142,16 +142,16 @@ The verifier applies the checks in this order. Each rejected case breaks one rul
 
 | Step | `rejection_reason` | `sdk_reason` | Check |
 | --- | --- | --- | --- |
-| 1 | `accept-signature` | `unsupported-request` | The SDK's own `Accept-Signature` is absent, has more than one field line, is malformed, does not list exactly the rule 1 required set (each component once), has parameters other than exactly `nonce`, `tag` and `alg`, or has a second member `ffe`. The nonce is 32 lowercase hex digits. `tag` and `alg` have the profile values. |
+| 1 | `accept-signature` | `unsupported-request` | The SDK's own `Accept-Signature` is absent, has more than one field line, is malformed, does not list exactly the rule 1 required set (each component once), has parameters other than exactly `nonce`, `tag` and `alg`, or has a second member `feature-flags`. The nonce is 32 lowercase hex digits. `tag` and `alg` have the profile values. |
 | 1 | `request-digest` | `unsupported-request` | The SDK's own `Content-Digest` is absent, has more than one field line, is not `sha-256=:<base64>:` in canonical base64 with padding and without parameters, or does not match the request body. |
 | 1 | `duplicate-request-header` | `unsupported-request` | A request header of the allowed set has more than one field line. |
 | 1 | `request-header-not-ascii` | `unsupported-request` | A request header of the allowed set has a character outside 0x20 to 0x7E. |
 | 1 | `combined-semantic-header` | `unsupported-request` | A request header of the allowed set, other than `x-dd-feature-flags-capabilities`, contains a comma. |
 | 2 | `response-status` | `invalid-proof` | The status is not 200. |
-| 3 | `signature-input-syntax` | `invalid-proof` | A `Signature-Input` field line is not a valid RFC 8941 dictionary, the `ffe` member is not an inner list of strings, or a parameter key occurs twice. |
-| 3 | `signature-syntax` | `invalid-proof` | A `Signature` field line is not a valid RFC 8941 dictionary, or the `ffe` member is not a byte sequence without parameters. The byte sequence is not canonical base64 with padding. |
-| 3 | `missing-proof` | `missing-proof` | No `Signature-Input` member `ffe`, no `Signature` member `ffe`, or a proof header is absent (certificate, chain, content digest). |
-| 3 | `duplicate-proof` | `invalid-proof` | More than one member `ffe` in `Signature-Input` or `Signature` (on one line or on several lines), or more than one field line of a proof header. |
+| 3 | `signature-input-syntax` | `invalid-proof` | A `Signature-Input` field line is not a valid RFC 8941 dictionary, the `feature-flags` member is not an inner list of strings, or a parameter key occurs twice. |
+| 3 | `signature-syntax` | `invalid-proof` | A `Signature` field line is not a valid RFC 8941 dictionary, or the `feature-flags` member is not a byte sequence without parameters. The byte sequence is not canonical base64 with padding. |
+| 3 | `missing-proof` | `missing-proof` | No `Signature-Input` member `feature-flags`, no `Signature` member `feature-flags`, or a proof header is absent (certificate, chain, content digest). |
+| 3 | `duplicate-proof` | `invalid-proof` | More than one member `feature-flags` in `Signature-Input` or `Signature` (on one line or on several lines), or more than one field line of a proof header. |
 | 4 | `component-not-allowed` | `invalid-proof` | A covered component is not in the rule 2 allowed set. Only `;req` (or `;req=?1`, the same parsed value) is allowed, and only on request components. |
 | 4 | `component-duplicate` | `invalid-proof` | The same component occurs twice. |
 | 4 | `required-component-missing` | `invalid-proof` | Rule 1: a component of the SDK's `Accept-Signature` is not covered. |
@@ -184,9 +184,9 @@ PROFILE.md commits `537cd48` and `3d518bc` decide the earlier open readings. No
 case has `spec_reading` at this revision. The verifier and the corpus follow these
 decisions:
 
-- `@signature-params` is the parsed `ffe` member serialized again (RFC 8941
+- `@signature-params` is the parsed `feature-flags` member serialized again (RFC 8941
   section 4.1). Extra whitespace that RFC 8941 allows does not change the base.
-- A second `ffe` member, on one line or on two lines, and a duplicate parameter
+- A second `feature-flags` member, on one line or on two lines, and a duplicate parameter
   key cause a reject. RFC 8941 keeps the last value of a duplicate key, so these
   cases are signed so that such a parser would accept them.
 - Unknown signature parameters and `Signature` member parameters cause a reject.

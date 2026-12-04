@@ -1,4 +1,4 @@
-//! Generates the chain-only ffe-v1 groups in `ffe-v1/`.
+//! Generates the chain-only feature-flags-v1 groups in `feature-flags-v1/`.
 //!
 //! A chain-only case is a leaf, 1 to 3 ordered intermediates (index 0 issued
 //! the leaf), a pinned root and a clock (`now`, `created`, `expires`). A case
@@ -8,8 +8,8 @@
 //!
 //! The base chain follows the v1 profile (response-signing/v1/PROFILE.md of
 //! DataDog/ffe-system-test-data#91, "Chain and certificate rules"). Each edge
-//! case changes one thing on that base. The `ffe-v1` expected result comes
-//! from the reference verifier `ci/ffe-v1-reference/run.py`, which this tool
+//! case changes one thing on that base. The `feature-flags-v1` expected result comes
+//! from the reference verifier `ci/feature-flags-v1-reference/run.py`, which this tool
 //! runs as an adapter. The `libdd-rc` result is informative.
 //!
 //! ```text
@@ -185,7 +185,7 @@ impl Ctx {
 
 /// Runs the reference verifier on `cases` and returns (verdict, rule code).
 fn reference(cases: &[Value]) -> Vec<(String, Option<String>)> {
-    let script = Path::new(env!("CARGO_MANIFEST_DIR")).join("../ffe-v1-reference/run.py");
+    let script = Path::new(env!("CARGO_MANIFEST_DIR")).join("../feature-flags-v1-reference/run.py");
     let mut child = Command::new("python3")
         .arg(&script)
         .arg("adapter")
@@ -265,7 +265,7 @@ fn write_group(dir: &Path, name: &str, description: &str, source: Option<Value>,
             accept += 1;
         }
         v["expected"] = json!({
-            "ffe-v1": { "verdict": verdict, "rule_code": code },
+            "feature-flags-v1": { "verdict": verdict, "rule_code": code },
             "libdd-rc": libdd_rc(c),
         });
         for (k, x) in &c.info {
@@ -275,7 +275,7 @@ fn write_group(dir: &Path, name: &str, description: &str, source: Option<Value>,
     }
     let mut g = json!({
         "group": name,
-        "profile": "ffe-v1",
+        "profile": "feature-flags-v1",
         "description": description,
         "format": "chain-only: leaf_b64, intermediates_b64 (index 0 issued the leaf), root_b64 (pinned), now, created, expires, site, optional leaf_signature",
         "cases": out,
@@ -283,11 +283,11 @@ fn write_group(dir: &Path, name: &str, description: &str, source: Option<Value>,
     if let Some(s) = source {
         g["source"] = s;
     }
-    let path = dir.join("ffe-v1").join(format!("{name}.json"));
+    let path = dir.join("feature-flags-v1").join(format!("{name}.json"));
     fs::create_dir_all(path.parent().unwrap()).unwrap();
     fs::write(&path, serde_json::to_string_pretty(&g).unwrap() + "\n").unwrap();
     let n = g["cases"].as_array().unwrap().len();
-    println!("ffe-v1/{name}.json: {n} cases ({accept} accept)");
+    println!("feature-flags-v1/{name}.json: {n} cases ({accept} accept)");
     (n, accept)
 }
 
@@ -617,7 +617,7 @@ fn integer_group(cx: &Ctx) -> Vec<V1> {
         s.serial = integer_raw(v);
         out.push(cx.with_leaf_spec(&format!("leaf_serial_{n}"), &format!("The leaf serial is INTEGER {}.", hex::encode(v)), &s).info("integer_hex", hex::encode(v)));
     }
-    // Intermediate and pinned root serials (the ffe-v1 serial rule covers every certificate).
+    // Intermediate and pinned root serials (the feature-flags-v1 serial rule covers every certificate).
     let leaf = pki::issue(&cx.base_leaf(), &iss);
     for (n, v) in serials.iter().filter(|(n, _)| ["0", "1", "minus_1", "20_bytes", "20_bytes_value_21_bytes_der", "21_bytes"].contains(n)) {
         let mut i = cx.base_int();
@@ -1042,5 +1042,5 @@ fn main() {
         fuzz,
     );
     let total: usize = counts.values().map(|c| c.0).sum();
-    println!("total {total} ffe-v1 cases; limbo skipped {ls}, fuzz skipped {fs_}");
+    println!("total {total} feature-flags-v1 cases; limbo skipped {ls}, fuzz skipped {fs_}");
 }

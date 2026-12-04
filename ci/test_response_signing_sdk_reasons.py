@@ -1,8 +1,8 @@
 """Checks that the v1 rule codes map to the same SDK reasons everywhere.
 
 The v1 README table, the generator, and the independent verifier each list the
-mapping. The ffe-v1 chain cases carry a rule code and no SDK reason, so these
-checks are the only ones that see the mapping of a code such as
+mapping. The feature-flags-v1 chain cases carry a rule code and no SDK reason,
+so these checks are the only ones that see the mapping of a code such as
 `certificate-serial`, which no v1 response case uses.
 """
 
@@ -43,8 +43,8 @@ def readme_reasons():
     return reasons
 
 
-def ffe_v1_cases():
-    for path in sorted((ROOT / "response-signing/rc-detached/ffe-v1").glob("*.json")):
+def chain_cases():
+    for path in sorted((ROOT / "response-signing/rc-detached/feature-flags-v1").glob("*.json")):
         yield from json.loads(path.read_bytes())["cases"]
 
 
@@ -58,15 +58,15 @@ class SdkReasonTest(unittest.TestCase):
         for code, reasons in table.items():
             self.assertEqual(reasons, {verifier.SDK_REASON[code]}, code)
 
-    def test_every_ffe_v1_rule_code_has_an_sdk_reason(self):
-        codes = {case["expected"]["ffe-v1"]["rule_code"] for case in ffe_v1_cases()} - {None}
+    def test_every_chain_rule_code_has_an_sdk_reason(self):
+        codes = {case["expected"]["feature-flags-v1"]["rule_code"] for case in chain_cases()} - {None}
         self.assertEqual(codes - set(verifier.SDK_REASON), set())
 
     def test_certificate_serial_is_invalid_certificate(self):
         self.assertEqual(verifier.SDK_REASON["certificate-serial"], "invalid-certificate")
 
     def test_check_serials_rejects_each_serial_case(self):
-        cases = [case for case in ffe_v1_cases() if case["expected"]["ffe-v1"]["rule_code"] == "certificate-serial"]
+        cases = [case for case in chain_cases() if case["expected"]["feature-flags-v1"]["rule_code"] == "certificate-serial"]
         self.assertTrue(cases)
         for case in cases:
             ders = [base64.b64decode(item) for item in [case["leaf_b64"], *case["intermediates_b64"], case["root_b64"]]]

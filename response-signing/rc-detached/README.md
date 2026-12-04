@@ -16,13 +16,13 @@ value is what the real libdd-rc code returns at commit
 same verdict and the same error class as the expected result of its profile
 for every case.
 
-## FFE client profile (ffe-v1)
+## FFE client profile (feature-flags-v1)
 
 The FFE clients do not aim for libdd-rc parity. Each client ships one X.509
-chain verifier, the one of the RFC 9421 v1 stack. Its profile is `ffe-v1`.
-`ffe-v1/` holds 1135 chain-only cases for it (leaf, ordered intermediates,
+chain verifier, the one of the RFC 9421 v1 stack. Its profile is `feature-flags-v1`.
+`feature-flags-v1/` holds 1135 chain-only cases for it (leaf, ordered intermediates,
 pinned root, clock), with the expected result of the v1 reference verifier and
-the libdd-rc result as an informative column. See `ffe-v1/README.md`.
+the libdd-rc result as an informative column. See `feature-flags-v1/README.md`.
 
 The libdd-rc profiles below do not change. libdd-rc is an informative oracle
 for the FFE clients.

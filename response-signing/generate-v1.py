@@ -43,7 +43,7 @@ IGNORED = "dd-flag-selection-ignored"
 SKIPPED = PREFIX + "signing-skipped"
 TAG = "datadog.feature-flags.precomputed-assignments.v1"
 ALG = "ecdsa-p256-sha256"
-LABEL = "ffe"
+LABEL = "feature-flags"
 NOW = json.loads((CHAIN / "manifest.json").read_bytes())["now"]
 SITE = json.loads((CHAIN / "manifest.json").read_bytes())["site"]
 
@@ -335,7 +335,7 @@ def signature_base(request, response, components, member):
 
 
 def accept_signature_components(request):
-    """The components that the request Accept-Signature member `ffe` lists (generated input only)."""
+    """The components that the request Accept-Signature member `feature-flags` lists (generated input only)."""
     value = field_values(request["headers"], "accept-signature")[0]
     inside = value[value.index("(") + 1:value.index(")")]
     result = []
@@ -929,10 +929,10 @@ def parameter_cases(cases):
     add(response_case("valid-req-explicit-true", "parameters", True, None,
                       "Request components carry `;req=?1`. It parses to the same value as `;req` (rule 6), so the "
                       "base has `;req`.",
-                      input_lines=lambda member: ["ffe=" + member.replace(";req", ";req=?1")]))
+                      input_lines=lambda member: ["feature-flags=" + member.replace(";req", ";req=?1")]))
     add(response_case("signature-member-parameter", "parameters", False, "signature-syntax",
                       "The `Signature` member has a parameter. Rule 6 allows none.",
-                      signature_lines=lambda sig: [f'ffe=:{encode(sig)}:;alg="{ALG}"']))
+                      signature_lines=lambda sig: [f'feature-flags=:{encode(sig)}:;alg="{ALG}"']))
 
 
 def label_cases(cases):
@@ -944,19 +944,19 @@ def label_cases(cases):
                       "`Signature-Input` and `Signature` have only the label `sig1`.",
                       input_lines=lambda member: [other_input], signature_lines=lambda sig: [other_signature]))
     add(response_case("signature-input-other-label-only", "labels", False, "missing-proof",
-                      "`Signature-Input` has only `sig1`. `Signature` has `ffe`.",
+                      "`Signature-Input` has only `sig1`. `Signature` has `feature-flags`.",
                       input_lines=lambda member: [other_input]))
     add(response_case("signature-other-label-only", "labels", False, "missing-proof",
-                      "`Signature-Input` has `ffe`. `Signature` has only `sig1`.",
+                      "`Signature-Input` has `feature-flags`. `Signature` has only `sig1`.",
                       signature_lines=lambda sig: [other_signature]))
     add(response_case("valid-other-label-ignored", "labels", True, None,
-                      "Each header has `ffe` and another label `sig1`. The verifier ignores `sig1`.",
-                      input_lines=lambda member: [f"{other_input}, ffe={member}"],
-                      signature_lines=lambda sig: [f"{other_signature}, ffe=:{encode(sig)}:"]))
+                      "Each header has `feature-flags` and another label `sig1`. The verifier ignores `sig1`.",
+                      input_lines=lambda member: [f"{other_input}, feature-flags={member}"],
+                      signature_lines=lambda sig: [f"{other_signature}, feature-flags=:{encode(sig)}:"]))
     add(response_case("valid-other-label-on-second-line", "labels", True, None,
                       "Each header has a second field line with only `sig1`.",
-                      input_lines=lambda member: [f"ffe={member}", other_input],
-                      signature_lines=lambda sig: [f"ffe=:{encode(sig)}:", other_signature]))
+                      input_lines=lambda member: [f"feature-flags={member}", other_input],
+                      signature_lines=lambda sig: [f"feature-flags=:{encode(sig)}:", other_signature]))
     # PROFILE.md "Skip reason": the SDK never trusts the skip header.
     add(response_case("valid-signing-skipped-header-ignored", "labels", True, None,
                       f"A valid proof and an uncovered `{SKIPPED}` header. The SDK ignores the header.",
@@ -971,22 +971,22 @@ def label_cases(cases):
                       "SDK rejects it as a missing proof.", mutate=unsigned_with_skip))
     early =lambda member: member.replace(f"created={NOW}", f"created={NOW - 5}")
     add(response_case("two-ffe-labels-one-line", "labels", False, "duplicate-proof",
-                      "`Signature-Input` has `ffe` twice on one line. The second member is the signed one, so a "
+                      "`Signature-Input` has `feature-flags` twice on one line. The second member is the signed one, so a "
                       "parser that keeps the last value would accept.",
-                      input_lines=lambda member: [f"ffe={early(member)}, ffe={member}"]))
+                      input_lines=lambda member: [f"feature-flags={early(member)}, feature-flags={member}"]))
     add(response_case("two-ffe-labels-two-lines", "labels", False, "duplicate-proof",
-                      "`Signature-Input` has `ffe` on two field lines. The second one is the signed one.",
-                      input_lines=lambda member: [f"ffe={early(member)}", f"ffe={member}"]))
+                      "`Signature-Input` has `feature-flags` on two field lines. The second one is the signed one.",
+                      input_lines=lambda member: [f"feature-flags={early(member)}", f"feature-flags={member}"]))
     add(response_case("two-ffe-signatures", "labels", False, "duplicate-proof",
-                      "`Signature` has `ffe` twice. The second value is the valid one.",
-                      signature_lines=lambda sig: [f"ffe=:{encode(FILLER_B)}:, ffe=:{encode(sig)}:"]))
+                      "`Signature` has `feature-flags` twice. The second value is the valid one.",
+                      signature_lines=lambda sig: [f"feature-flags=:{encode(FILLER_B)}:, feature-flags=:{encode(sig)}:"]))
     add(response_case("duplicate-signature-input-line", "labels", False, "duplicate-proof",
                       "The same `Signature-Input` field line occurs twice.", v1_case="duplicate-proof-header",
-                      input_lines=lambda member: [f"ffe={member}", f"ffe={member}"]))
+                      input_lines=lambda member: [f"feature-flags={member}", f"feature-flags={member}"]))
     add(response_case("comma-combined-signature", "labels", False, "duplicate-proof",
-                      "One `Signature` field line holds the same `ffe` member twice.",
+                      "One `Signature` field line holds the same `feature-flags` member twice.",
                       v1_case="comma-combined-proof-header",
-                      signature_lines=lambda sig: [f"ffe=:{encode(sig)}:, ffe=:{encode(sig)}:"]))
+                      signature_lines=lambda sig: [f"feature-flags=:{encode(sig)}:, feature-flags=:{encode(sig)}:"]))
 
 
 def signature_byte_cases(cases):
@@ -1016,18 +1016,18 @@ def signature_byte_cases(cases):
         add(response_case(case_id, "signature-bytes", False, reason, text, signature_lines=signature_value(transform)))
     add(response_case("signature-not-byte-sequence", "signature-bytes", False, "signature-syntax",
                       "The `Signature` member is a string, not a byte sequence.",
-                      signature_lines=lambda sig: [f'ffe="{encode(sig)}"']))
+                      signature_lines=lambda sig: [f'feature-flags="{encode(sig)}"']))
     add(response_case("signature-bad-base64", "signature-bytes", False, "signature-syntax",
                       "The `Signature` byte sequence has a character outside base64.",
-                      signature_lines=lambda sig: [f"ffe=:{encode(sig)[:-4]}!!!=:"]))
+                      signature_lines=lambda sig: [f"feature-flags=:{encode(sig)[:-4]}!!!=:"]))
     # Byte Sequences must be canonical base64 with padding (red-team F4). A lenient
     # decoder gets the valid signature from both values.
     add(response_case("signature-unpadded", "signature-bytes", False, "signature-syntax",
                       "The valid `Signature` byte sequence without its `==` padding.",
-                      signature_lines=lambda sig: [f"ffe=:{unpadded(sig)}:"]))
+                      signature_lines=lambda sig: [f"feature-flags=:{unpadded(sig)}:"]))
     add(response_case("signature-nonzero-pad-bits", "signature-bytes", False, "signature-syntax",
                       "The valid `Signature` byte sequence with a pad bit set in the last base64 character.",
-                      signature_lines=lambda sig: [f"ffe=:{pad_bits(sig)}:"]))
+                      signature_lines=lambda sig: [f"feature-flags=:{pad_bits(sig)}:"]))
     # Low-s (red-team F5): the signer emits s <= n / 2, and the verifier rejects a high-s
     # signature that is otherwise valid.
     high_s = response_case("signature-high-s", "signature-bytes", False, "signature-high-s",
@@ -1130,14 +1130,14 @@ def structured_field_cases(cases):
 
     def spaced(member):
         inside, params = member[1:].split(")", 1)
-        return [" ffe=(  " + "   ".join(inside.split(" ")) + "  )" + params.replace(";", "; ")]
+        return [" feature-flags=(  " + "   ".join(inside.split(" ")) + "  )" + params.replace(";", "; ")]
     add(response_case("valid-signature-input-extra-whitespace", "structured-fields", True, None,
                       "`Signature-Input` has extra spaces where RFC 8941 allows them: before the member, inside the "
                       "inner list, and after each `;`.", input_lines=spaced))
     add(response_case("valid-signature-input-other-member-whitespace", "structured-fields", True, None,
                       "Spaces and a tab around the comma between two members.",
-                      input_lines=lambda member: [f'sig1=("@status");created=1 ,\t ffe={member}'],
-                      signature_lines=lambda sig: [f"sig1=:{encode(FILLER_A)}:, ffe=:{encode(sig)}:"]))
+                      input_lines=lambda member: [f'sig1=("@status");created=1 ,\t feature-flags={member}'],
+                      signature_lines=lambda sig: [f"sig1=:{encode(FILLER_A)}:, feature-flags=:{encode(sig)}:"]))
     for case_id, transform, text in [
         ("signature-input-space-before-parameter", lambda m: m.replace(";created", " ;created"),
          "A space before `;created`. RFC 8941 does not allow it."),
@@ -1158,7 +1158,7 @@ def structured_field_cases(cases):
         if transform is None:
             lines = lambda member: [f"FFE={member}"]
         else:
-            lines = lambda member, t=transform: [f"ffe={t(member)}"]
+            lines = lambda member, t=transform: [f"feature-flags={t(member)}"]
         add(response_case(case_id, "structured-fields", False, "signature-input-syntax", text, input_lines=lines))
     add(response_case("signature-input-duplicate-parameter", "structured-fields", False, "signature-input-syntax",
                       "`created` occurs twice with different values. The signature covers the last value, so a "
@@ -1320,7 +1320,7 @@ def signing_cases(cases):
         ("signer-accept-signature-wrong-tag", accept_signature(nonce, tag=TAG[:-2] + "v2"), "the prototype `.v2` tag"),
         ("signer-accept-signature-wrong-alg", accept_signature(nonce, alg="ecdsa-p384-sha384"), "another `alg`"),
         ("signer-accept-signature-bad-nonce", accept_signature(nonce.upper()), "an uppercase nonce"),
-        ("signer-accept-signature-other-label", accept_signature(nonce).replace("ffe=", "sig1=", 1),
+        ("signer-accept-signature-other-label", accept_signature(nonce).replace("feature-flags=", "sig1=", 1),
          "only the label `sig1`"),
         ("signer-accept-signature-extra-parameter", accept_signature(nonce) + ";created=1",
          "a `created` parameter"),
@@ -1331,7 +1331,7 @@ def signing_cases(cases):
         ("signer-accept-signature-second-label", accept_signature(nonce) + ', sig1=("@status");nonce="' + nonce + '"',
          "a second member with another label"),
         ("signer-accept-signature-second-ffe-member", accept_signature(nonce) + ", " + accept_signature(nonce),
-         "a second `ffe` member"),
+         "a second `feature-flags` member"),
         ("signer-accept-signature-without-tag", accept_signature(nonce).replace(f';tag="{TAG}"', ""), "no `tag`"),
         ("signer-accept-signature-without-alg", accept_signature(nonce).replace(f';alg="{ALG}"', ""), "no `alg`"),
         ("signer-accept-signature-without-nonce", accept_signature(nonce).replace(f';nonce="{nonce}"', ""),
@@ -1340,7 +1340,7 @@ def signing_cases(cases):
          "an `expires` parameter"),
         ("signer-accept-signature-keyid-parameter", accept_signature(nonce) + ';keyid="synthetic"',
          "a `keyid` parameter"),
-        ("signer-accept-signature-not-rfc8941", accept_signature(nonce).replace("ffe=(", "ffe=((", 1),
+        ("signer-accept-signature-not-rfc8941", accept_signature(nonce).replace("feature-flags=(", "feature-flags=((", 1),
          "a value that is not valid RFC 8941"),
         ("signer-accept-signature-component-not-allowed",
          accept_signature(nonce, REQUIRED + [component("traceparent", True)]), "a component outside the allowed set"),
@@ -1402,7 +1402,7 @@ def signing_cases(cases):
         assert entry["expected_signing"] == ("example_response" in entry)
         if entry["refusal_reason"] == "accept-signature":
             # PROFILE.md "Request": an unparsable Accept-Signature, or one without an
-            # `ffe` member that has the v1 tag, shows no v1 intent (custom-transcript design rules apply).
+            # `feature-flags` member that has the v1 tag, shows no v1 intent (custom-transcript design rules apply).
             entry["no_v1_intent"] = entry["id"] in NO_V1_INTENT
         entry["skip_reason"] = skip_reason(entry)
     assert all(case["id"] not in by_id for case in result)

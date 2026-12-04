@@ -4,7 +4,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 1: signature malleability.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -39,7 +39,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 2: replaced r by r + n.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-length",
           "verdict": "reject"
         },
@@ -74,7 +74,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 3: replaced r by r + 256 * n.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-length",
           "verdict": "reject"
         },
@@ -109,7 +109,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 4: replaced r by n - r.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -144,7 +144,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 5: replaced r by r + 2**256.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-length",
           "verdict": "reject"
         },
@@ -179,7 +179,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 6: replaced r by r + 2**320.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-length",
           "verdict": "reject"
         },
@@ -214,7 +214,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 7: replaced s by s + n.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-length",
           "verdict": "reject"
         },
@@ -249,7 +249,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 8: replaced s by s + 256 * n.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-length",
           "verdict": "reject"
         },
@@ -284,7 +284,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 9: replaced s by s + 2**256.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-length",
           "verdict": "reject"
         },
@@ -319,7 +319,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 10: replaced s by s + 2**320.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-length",
           "verdict": "reject"
         },
@@ -354,7 +354,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 11: Signature with special case values r=0 and s=0.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -389,7 +389,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 12: Signature with special case values r=0 and s=1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -424,7 +424,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 13: Signature with special case values r=0 and s=n.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -459,7 +459,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 14: Signature with special case values r=0 and s=n - 1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -494,7 +494,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 15: Signature with special case values r=0 and s=n + 1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -529,7 +529,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 16: Signature with special case values r=0 and s=p.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -564,7 +564,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 17: Signature with special case values r=0 and s=p + 1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -599,7 +599,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 18: Signature with special case values r=1 and s=0.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -634,7 +634,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 19: Signature with special case values r=1 and s=1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-mismatch",
           "verdict": "reject"
         },
@@ -669,7 +669,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 20: Signature with special case values r=1 and s=n.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -704,7 +704,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 21: Signature with special case values r=1 and s=n - 1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -739,7 +739,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 22: Signature with special case values r=1 and s=n + 1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -774,7 +774,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 23: Signature with special case values r=1 and s=p.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -809,7 +809,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 24: Signature with special case values r=1 and s=p + 1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -844,7 +844,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 25: Signature with special case values r=n and s=0.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -879,7 +879,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 26: Signature with special case values r=n and s=1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -914,7 +914,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 27: Signature with special case values r=n and s=n.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -949,7 +949,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 28: Signature with special case values r=n and s=n - 1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -984,7 +984,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 29: Signature with special case values r=n and s=n + 1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -1019,7 +1019,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 30: Signature with special case values r=n and s=p.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -1054,7 +1054,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 31: Signature with special case values r=n and s=p + 1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -1089,7 +1089,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 32: Signature with special case values r=n - 1 and s=0.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -1124,7 +1124,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 33: Signature with special case values r=n - 1 and s=1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-mismatch",
           "verdict": "reject"
         },
@@ -1159,7 +1159,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 34: Signature with special case values r=n - 1 and s=n.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -1194,7 +1194,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 35: Signature with special case values r=n - 1 and s=n - 1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -1229,7 +1229,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 36: Signature with special case values r=n - 1 and s=n + 1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -1264,7 +1264,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 37: Signature with special case values r=n - 1 and s=p.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -1299,7 +1299,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 38: Signature with special case values r=n - 1 and s=p + 1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -1334,7 +1334,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 39: Signature with special case values r=n + 1 and s=0.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -1369,7 +1369,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 40: Signature with special case values r=n + 1 and s=1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -1404,7 +1404,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 41: Signature with special case values r=n + 1 and s=n.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -1439,7 +1439,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 42: Signature with special case values r=n + 1 and s=n - 1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -1474,7 +1474,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 43: Signature with special case values r=n + 1 and s=n + 1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -1509,7 +1509,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 44: Signature with special case values r=n + 1 and s=p.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -1544,7 +1544,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 45: Signature with special case values r=n + 1 and s=p + 1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -1579,7 +1579,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 46: Signature with special case values r=p and s=0.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -1614,7 +1614,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 47: Signature with special case values r=p and s=1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -1649,7 +1649,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 48: Signature with special case values r=p and s=n.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -1684,7 +1684,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 49: Signature with special case values r=p and s=n - 1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -1719,7 +1719,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 50: Signature with special case values r=p and s=n + 1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -1754,7 +1754,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 51: Signature with special case values r=p and s=p.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -1789,7 +1789,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 52: Signature with special case values r=p and s=p + 1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -1824,7 +1824,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 53: Signature with special case values r=p + 1 and s=0.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -1859,7 +1859,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 54: Signature with special case values r=p + 1 and s=1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -1894,7 +1894,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 55: Signature with special case values r=p + 1 and s=n.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -1929,7 +1929,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 56: Signature with special case values r=p + 1 and s=n - 1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -1964,7 +1964,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 57: Signature with special case values r=p + 1 and s=n + 1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -1999,7 +1999,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 58: Signature with special case values r=p + 1 and s=p.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -2034,7 +2034,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 59: Signature with special case values r=p + 1 and s=p + 1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -2069,7 +2069,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 60: Edge case for Shamir multiplication.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -2104,7 +2104,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 61: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -2139,7 +2139,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 62: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -2174,7 +2174,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 63: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -2209,7 +2209,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 64: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -2244,7 +2244,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 65: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -2279,7 +2279,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 66: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -2314,7 +2314,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 67: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -2349,7 +2349,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 68: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -2384,7 +2384,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 69: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -2419,7 +2419,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 70: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -2454,7 +2454,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 71: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -2489,7 +2489,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 72: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -2524,7 +2524,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 73: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -2559,7 +2559,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 74: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -2594,7 +2594,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 75: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -2629,7 +2629,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 76: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -2664,7 +2664,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 77: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -2699,7 +2699,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 78: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -2734,7 +2734,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 79: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -2769,7 +2769,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 80: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -2804,7 +2804,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 81: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -2839,7 +2839,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 82: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -2874,7 +2874,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 83: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -2909,7 +2909,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 84: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -2944,7 +2944,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 85: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -2979,7 +2979,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 86: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -3014,7 +3014,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 87: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -3049,7 +3049,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 88: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -3084,7 +3084,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 89: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -3119,7 +3119,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 90: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -3154,7 +3154,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 91: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -3189,7 +3189,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 92: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -3224,7 +3224,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 93: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -3259,7 +3259,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 94: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -3294,7 +3294,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 95: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -3329,7 +3329,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 96: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -3364,7 +3364,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 97: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -3399,7 +3399,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 98: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -3434,7 +3434,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 99: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -3469,7 +3469,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 100: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -3504,7 +3504,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 101: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -3539,7 +3539,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 102: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -3574,7 +3574,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 103: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -3609,7 +3609,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 104: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -3644,7 +3644,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 105: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -3679,7 +3679,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 106: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -3714,7 +3714,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 107: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -3749,7 +3749,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 108: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -3784,7 +3784,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 109: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -3819,7 +3819,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 110: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -3854,7 +3854,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 111: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -3889,7 +3889,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 112: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -3924,7 +3924,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 113: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -3959,7 +3959,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 114: special case hash.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -3994,7 +3994,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 115: k*G has a large x-coordinate.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -4029,7 +4029,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 116: r too large.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -4064,7 +4064,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 117: r,s are large.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -4099,7 +4099,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 118: r and s^-1 have a large Hamming weight.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -4134,7 +4134,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 119: r and s^-1 have a large Hamming weight.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -4169,7 +4169,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 120: small r and s.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -4205,7 +4205,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 121: incorrect size of signature.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-length",
           "verdict": "reject"
         },
@@ -4242,7 +4242,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 122: small r and s.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -4278,7 +4278,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 123: incorrect size of signature.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-length",
           "verdict": "reject"
         },
@@ -4315,7 +4315,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 124: small r and s.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -4351,7 +4351,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 125: incorrect size of signature.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-length",
           "verdict": "reject"
         },
@@ -4388,7 +4388,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 126: small r and s.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -4424,7 +4424,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 127: incorrect size of signature.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-length",
           "verdict": "reject"
         },
@@ -4461,7 +4461,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 128: small r and s.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -4497,7 +4497,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 129: incorrect size of signature.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-length",
           "verdict": "reject"
         },
@@ -4534,7 +4534,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 130: small r and s.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -4570,7 +4570,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 131: incorrect size of signature.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-length",
           "verdict": "reject"
         },
@@ -4607,7 +4607,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 132: small r and s.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -4643,7 +4643,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 133: incorrect size of signature.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-length",
           "verdict": "reject"
         },
@@ -4680,7 +4680,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 134: small r and s.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -4716,7 +4716,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 135: incorrect size of signature.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-length",
           "verdict": "reject"
         },
@@ -4753,7 +4753,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 136: r is larger than n.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -4788,7 +4788,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 137: s is larger than n.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -4823,7 +4823,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 138: small r and s^-1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -4858,7 +4858,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 139: smallish r and s^-1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -4893,7 +4893,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 140: 100-bit r and small s^-1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -4928,7 +4928,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 141: small r and 100 bit s^-1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -4963,7 +4963,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 142: 100-bit r and s^-1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -4998,7 +4998,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 143: r and s^-1 are close to n.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -5033,7 +5033,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 144: r and s are 64-bit integer.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -5068,7 +5068,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 145: incorrect size of signature.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-length",
           "verdict": "reject"
         },
@@ -5104,7 +5104,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 146: r and s are 100-bit integer.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -5139,7 +5139,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 147: incorrect size of signature.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-length",
           "verdict": "reject"
         },
@@ -5175,7 +5175,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 148: r and s are 128-bit integer.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -5210,7 +5210,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 149: incorrect size of signature.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-length",
           "verdict": "reject"
         },
@@ -5246,7 +5246,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 150: r and s are 160-bit integer.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -5281,7 +5281,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 151: incorrect size of signature.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-length",
           "verdict": "reject"
         },
@@ -5317,7 +5317,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 152: s == 1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -5352,7 +5352,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 153: s == 0.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -5387,7 +5387,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 154: edge case modular inverse.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -5423,7 +5423,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 155: edge case modular inverse.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -5459,7 +5459,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 156: edge case modular inverse.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -5495,7 +5495,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 157: edge case modular inverse.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -5531,7 +5531,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 158: edge case modular inverse.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -5567,7 +5567,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 159: edge case modular inverse.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -5603,7 +5603,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 160: edge case modular inverse.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -5639,7 +5639,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 161: edge case modular inverse.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -5675,7 +5675,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 162: edge case modular inverse.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -5711,7 +5711,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 163: edge case modular inverse.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -5747,7 +5747,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 164: edge case modular inverse.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -5783,7 +5783,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 165: edge case modular inverse.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -5819,7 +5819,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 166: edge case modular inverse.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -5855,7 +5855,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 167: edge case modular inverse.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -5891,7 +5891,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 168: edge case modular inverse.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -5927,7 +5927,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 169: point at infinity during verify.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-mismatch",
           "verdict": "reject"
         },
@@ -5963,7 +5963,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 170: edge case for signature malleability.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -5998,7 +5998,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 171: edge case for signature malleability.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -6033,7 +6033,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 172: u1 == 1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -6068,7 +6068,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 173: u1 == n - 1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -6103,7 +6103,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 174: u2 == 1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -6138,7 +6138,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 175: u2 == n - 1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -6173,7 +6173,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 176: edge case for u1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -6208,7 +6208,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 177: edge case for u1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -6243,7 +6243,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 178: edge case for u1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -6278,7 +6278,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 179: edge case for u1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -6313,7 +6313,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 180: edge case for u1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -6348,7 +6348,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 181: edge case for u1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -6383,7 +6383,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 182: edge case for u1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -6418,7 +6418,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 183: edge case for u1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -6453,7 +6453,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 184: edge case for u1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -6488,7 +6488,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 185: edge case for u1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -6523,7 +6523,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 186: edge case for u1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -6558,7 +6558,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 187: edge case for u1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -6593,7 +6593,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 188: edge case for u1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -6628,7 +6628,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 189: edge case for u1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -6663,7 +6663,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 190: edge case for u2.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -6698,7 +6698,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 191: edge case for u2.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -6733,7 +6733,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 192: edge case for u2.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -6768,7 +6768,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 193: edge case for u2.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -6803,7 +6803,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 194: edge case for u2.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -6838,7 +6838,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 195: edge case for u2.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -6873,7 +6873,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 196: edge case for u2.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -6908,7 +6908,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 197: edge case for u2.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -6943,7 +6943,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 198: edge case for u2.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -6978,7 +6978,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 199: edge case for u2.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -7013,7 +7013,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 200: edge case for u2.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -7048,7 +7048,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 201: edge case for u2.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -7083,7 +7083,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 202: edge case for u2.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -7118,7 +7118,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 203: edge case for u2.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -7153,7 +7153,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 204: point duplication during verification.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -7188,7 +7188,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 205: duplication bug.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -7223,7 +7223,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 206: point with x-coordinate 0.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-mismatch",
           "verdict": "reject"
         },
@@ -7258,7 +7258,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 207: point with x-coordinate 0.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-length",
           "verdict": "reject"
         },
@@ -7293,7 +7293,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 208: comparison with point at infinity .",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-mismatch",
           "verdict": "reject"
         },
@@ -7328,7 +7328,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 209: extreme value for k and edgecase s.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -7363,7 +7363,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 210: extreme value for k and s^-1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -7398,7 +7398,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 211: extreme value for k and s^-1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -7433,7 +7433,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 212: extreme value for k and s^-1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -7468,7 +7468,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 213: extreme value for k and s^-1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -7503,7 +7503,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 214: extreme value for k.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -7538,7 +7538,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 215: extreme value for k and edgecase s.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -7573,7 +7573,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 216: extreme value for k and s^-1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -7608,7 +7608,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 217: extreme value for k and s^-1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -7643,7 +7643,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 218: extreme value for k and s^-1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -7678,7 +7678,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 219: extreme value for k and s^-1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -7713,7 +7713,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 220: extreme value for k.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -7748,7 +7748,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 221: public key shares x-coordinate with generator.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-mismatch",
           "verdict": "reject"
         },
@@ -7783,7 +7783,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 222: public key shares x-coordinate with generator.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-mismatch",
           "verdict": "reject"
         },
@@ -7818,7 +7818,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 223: public key shares x-coordinate with generator.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-mismatch",
           "verdict": "reject"
         },
@@ -7853,7 +7853,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 224: public key shares x-coordinate with generator.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-mismatch",
           "verdict": "reject"
         },
@@ -7888,7 +7888,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 225: pseudorandom signature.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -7923,7 +7923,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 226: pseudorandom signature.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -7958,7 +7958,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 227: pseudorandom signature.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -7993,7 +7993,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 228: pseudorandom signature.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -8028,7 +8028,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 229: x-coordinate of the public key has many trailing 0's.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -8063,7 +8063,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 230: x-coordinate of the public key has many trailing 0's.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -8098,7 +8098,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 231: x-coordinate of the public key has many trailing 0's.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -8133,7 +8133,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 232: y-coordinate of the public key has many trailing 0's.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -8168,7 +8168,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 233: y-coordinate of the public key has many trailing 0's.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -8203,7 +8203,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 234: y-coordinate of the public key has many trailing 0's.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -8238,7 +8238,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 235: y-coordinate of the public key has many trailing 1's.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -8273,7 +8273,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 236: y-coordinate of the public key has many trailing 1's.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -8308,7 +8308,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 237: y-coordinate of the public key has many trailing 1's.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -8343,7 +8343,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 238: x-coordinate of the public key has many trailing 1's.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -8378,7 +8378,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 239: x-coordinate of the public key has many trailing 1's.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -8413,7 +8413,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 240: x-coordinate of the public key has many trailing 1's.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -8448,7 +8448,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 241: x-coordinate of the public key is large.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -8483,7 +8483,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 242: x-coordinate of the public key is large.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -8518,7 +8518,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 243: x-coordinate of the public key is large.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -8553,7 +8553,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 244: x-coordinate of the public key is small.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -8588,7 +8588,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 245: x-coordinate of the public key is small.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -8623,7 +8623,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 246: x-coordinate of the public key is small.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -8658,7 +8658,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 247: y-coordinate of the public key is small.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -8693,7 +8693,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 248: y-coordinate of the public key is small.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -8728,7 +8728,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 249: y-coordinate of the public key is small.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -8763,7 +8763,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 250: y-coordinate of the public key is large.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -8798,7 +8798,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 251: y-coordinate of the public key is large.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -8833,7 +8833,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 252: y-coordinate of the public key is large.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -8868,7 +8868,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 253: r = 5, x = 5 is valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -8903,7 +8903,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 254: r = 6, x = 5 is invalid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -8938,7 +8938,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 255: r = 5 + n, x = 5 is invalid; r was not reduced mod n.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
         },
@@ -8973,7 +8973,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 256: r = n - 3, x = n - 2 is invalid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -9008,7 +9008,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 257: r = 3, x = n + 3 is the smallest possible x with a reduction.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -9043,7 +9043,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 258: r = 4, x = n + 3 is invalid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -9078,7 +9078,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 259: r = p - n + 5, x = 5 is invalid; r is too large to compare r + n with x.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -9113,7 +9113,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 260: r = 2^256 - n + 5, x = 5 is invalid; r + n is too large to compare r + n with x, and overflows 2^256 bits.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -9148,7 +9148,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 261: s = 2^128.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -9183,7 +9183,7 @@
       "created": 1796083200,
       "description": "Wycheproof P1363 tcId 262: s = n - 2^128.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
         },
@@ -9218,7 +9218,7 @@
   "description": "Wycheproof ECDSA P-256 SHA-256 P1363 (r || s) tests as leaf signatures. Each test group key is the leaf key.",
   "format": "chain-only: leaf_b64, intermediates_b64 (index 0 issued the leaf), root_b64 (pinned), now, created, expires, site, optional leaf_signature",
   "group": "v1-wycheproof-p1363",
-  "profile": "ffe-v1",
+  "profile": "feature-flags-v1",
   "source": {
     "commit": "c0cfeee0654850a5f407628a00381e6e685227cd",
     "license": "Apache-2.0",

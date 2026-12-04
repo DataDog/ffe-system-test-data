@@ -4,7 +4,7 @@
       "created": 1796083200,
       "description": "The v1 base chain: leaf, one intermediate (pathLen 0), the pinned core root.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -29,7 +29,7 @@
       "created": 1796083200,
       "description": "The leaf basicConstraints is not critical.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -54,7 +54,7 @@
       "created": 1796083200,
       "description": "The leaf has no basicConstraints.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -79,7 +79,7 @@
       "created": 1796083200,
       "description": "The leaf basicConstraints has cA FALSE (default) and a pathLen 0.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-basic-constraints",
           "verdict": "reject"
         },
@@ -104,7 +104,7 @@
       "created": 1796083200,
       "description": "The leaf has cA TRUE.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-basic-constraints",
           "verdict": "reject"
         },
@@ -129,7 +129,7 @@
       "created": 1796083200,
       "description": "The leaf keyUsage is digitalSignature, not critical.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -154,7 +154,7 @@
       "created": 1796083200,
       "description": "The leaf keyUsage is digitalSignature and keyEncipherment.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -179,7 +179,7 @@
       "created": 1796083200,
       "description": "The leaf keyUsage is keyCertSign.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -204,7 +204,7 @@
       "created": 1796083200,
       "description": "The leaf has no keyUsage.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -229,7 +229,7 @@
       "created": 1796083200,
       "description": "The leaf EKU is the FFE EKU only.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -254,7 +254,7 @@
       "created": 1796083200,
       "description": "The leaf EKU is codeSigning only (no FFE EKU).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -279,7 +279,7 @@
       "created": 1796083200,
       "description": "The leaf EKU has codeSigning and anyExtendedKeyUsage.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -304,7 +304,7 @@
       "created": 1796083200,
       "description": "The leaf EKU has codeSigning and serverAuth.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -329,7 +329,7 @@
       "created": 1796083200,
       "description": "The leaf EKU is anyExtendedKeyUsage only.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -354,7 +354,7 @@
       "created": 1796083200,
       "description": "The leaf EKU has the FFE EKU and anyExtendedKeyUsage.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -379,7 +379,7 @@
       "created": 1796083200,
       "description": "The leaf EKU has the FFE EKU and serverAuth.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -404,7 +404,7 @@
       "created": 1796083200,
       "description": "The leaf EKU is an empty SEQUENCE.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -429,7 +429,7 @@
       "created": 1796083200,
       "description": "The leaf has no EKU.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -454,7 +454,7 @@
       "created": 1796083200,
       "description": "The leaf lifetime is 259500 s (the v1 limit is 259500 s).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -479,7 +479,7 @@
       "created": 1796083200,
       "description": "The leaf lifetime is 259501 s (the v1 limit is 259500 s).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-lifetime",
           "verdict": "reject"
         },
@@ -504,7 +504,7 @@
       "created": 1796083200,
       "description": "The leaf lifetime is 1 s (the v1 limit is 259500 s).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -529,7 +529,7 @@
       "created": 1796083200,
       "description": "The leaf has a non-critical name constraints extension.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "name-constraints",
           "verdict": "reject"
         },
@@ -554,7 +554,7 @@
       "created": 1796083200,
       "description": "The intermediate has a name constraints extension.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "name-constraints-permitted",
           "verdict": "reject"
         },
@@ -579,7 +579,7 @@
       "created": 1796083200,
       "description": "The leaf has a non-critical policy mappings extension.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "unsupported-constraint",
           "verdict": "reject"
         },
@@ -604,7 +604,7 @@
       "created": 1796083200,
       "description": "The intermediate has a policy mappings extension.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "unsupported-constraint",
           "verdict": "reject"
         },
@@ -629,7 +629,7 @@
       "created": 1796083200,
       "description": "The leaf has a non-critical policy constraints extension.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "unsupported-constraint",
           "verdict": "reject"
         },
@@ -654,7 +654,7 @@
       "created": 1796083200,
       "description": "The intermediate has a policy constraints extension.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "unsupported-constraint",
           "verdict": "reject"
         },
@@ -679,7 +679,7 @@
       "created": 1796083200,
       "description": "The leaf has a non-critical inhibit any policy extension.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "unsupported-constraint",
           "verdict": "reject"
         },
@@ -704,7 +704,7 @@
       "created": 1796083200,
       "description": "The intermediate has a inhibit any policy extension.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "unsupported-constraint",
           "verdict": "reject"
         },
@@ -729,7 +729,7 @@
       "created": 1796083200,
       "description": "The leaf has an unknown critical extension.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "critical-extension",
           "verdict": "reject"
         },
@@ -754,7 +754,7 @@
       "created": 1796083200,
       "description": "The leaf has an unknown non-critical extension.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -779,7 +779,7 @@
       "created": 1796083200,
       "description": "The leaf has two EKU extensions.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -804,7 +804,7 @@
       "created": 1796083200,
       "description": "The leaf has two SKI extensions.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -829,7 +829,7 @@
       "created": 1796083200,
       "description": "The leaf is larger than 4096 bytes (a large unknown extension).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-size",
           "verdict": "reject"
         },
@@ -854,7 +854,7 @@
       "created": 1796083200,
       "description": "The intermediate has no pathLen (v1 requires a pathLen of at least its index).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-path-length",
           "verdict": "reject"
         },
@@ -879,7 +879,7 @@
       "created": 1796083200,
       "description": "The intermediate basicConstraints is not critical.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-basic-constraints",
           "verdict": "reject"
         },
@@ -904,7 +904,7 @@
       "created": 1796083200,
       "description": "The intermediate has cA FALSE.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-basic-constraints",
           "verdict": "reject"
         },
@@ -929,7 +929,7 @@
       "created": 1796083200,
       "description": "The intermediate keyUsage is keyCertSign only.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-key-usage",
           "verdict": "reject"
         },
@@ -954,7 +954,7 @@
       "created": 1796083200,
       "description": "The intermediate keyUsage is digitalSignature, keyCertSign and cRLSign.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-key-usage",
           "verdict": "reject"
         },
@@ -979,7 +979,7 @@
       "created": 1796083200,
       "description": "The intermediate EKU is the FFE EKU only (an issuer EKU must have codeSigning).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-eku",
           "verdict": "reject"
         },
@@ -1004,7 +1004,7 @@
       "created": 1796083200,
       "description": "The intermediate EKU is anyExtendedKeyUsage only (an issuer EKU must have codeSigning).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-eku",
           "verdict": "reject"
         },
@@ -1029,7 +1029,7 @@
       "created": 1796083200,
       "description": "The intermediate EKU is serverAuth only.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-eku",
           "verdict": "reject"
         },
@@ -1054,7 +1054,7 @@
       "created": 1796083200,
       "description": "The intermediate EKU is codeSigning only.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -1079,7 +1079,7 @@
       "created": 1796083200,
       "description": "The intermediate EKU has codeSigning and the FFE EKU.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -1104,7 +1104,7 @@
       "created": 1796083200,
       "description": "The intermediate EKU has codeSigning and anyExtendedKeyUsage.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -1129,7 +1129,7 @@
       "created": 1796083200,
       "description": "The intermediate notBefore (now - 1800 s) is after the leaf notBefore (now - 3600 s).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "validity-containment",
           "verdict": "reject"
         },
@@ -1154,7 +1154,7 @@
       "created": 1796083200,
       "description": "The intermediate notAfter is before the leaf notAfter.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "validity-containment",
           "verdict": "reject"
         },
@@ -1179,7 +1179,7 @@
       "created": 1796083200,
       "description": "The intermediate notBefore is one second before the root notBefore.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "validity-containment",
           "verdict": "reject"
         },
@@ -1204,7 +1204,7 @@
       "created": 1796083200,
       "description": "The leaf issuer name is not the intermediate subject.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "chain-name",
           "verdict": "reject"
         },
@@ -1229,7 +1229,7 @@
       "created": 1796083200,
       "description": "The leaf AKI is not the intermediate SKI.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "key-identifier",
           "verdict": "reject"
         },
@@ -1254,7 +1254,7 @@
       "created": 1796083200,
       "description": "The leaf has no AKI (the leaf and each intermediate need an SKI and an AKI).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "key-identifier",
           "verdict": "reject"
         },
@@ -1279,7 +1279,7 @@
       "created": 1796083200,
       "description": "The leaf SKI is empty.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "key-identifier",
           "verdict": "reject"
         },
@@ -1304,7 +1304,7 @@
       "created": 1796083200,
       "description": "The leaf SKI is the intermediate SKI (libdd-rc selects the leaf by its SKI).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "key-identifier",
           "verdict": "reject"
         },
@@ -1329,7 +1329,7 @@
       "created": 1796083200,
       "description": "The leaf SKI is the pinned root SKI.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "key-identifier",
           "verdict": "reject"
         },
@@ -1354,7 +1354,7 @@
       "created": 1796083200,
       "description": "The intermediate has no SKI.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "key-identifier",
           "verdict": "reject"
         },
@@ -1379,7 +1379,7 @@
       "created": 1796083200,
       "description": "The intermediate has no AKI.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "key-identifier",
           "verdict": "reject"
         },
@@ -1404,7 +1404,7 @@
       "created": 1796083200,
       "description": "The intermediate AKI is not the pinned root SKI.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "key-identifier",
           "verdict": "reject"
         },
@@ -1429,7 +1429,7 @@
       "created": 1796083200,
       "description": "The chain has no intermediate (v1 needs 1 to 3).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "chain-count",
           "verdict": "reject"
         },
@@ -1452,7 +1452,7 @@
       "created": 1796083200,
       "description": "The chain holds the intermediate and the root. The root has no pathLen, so the intermediate path length rule fails first.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-path-length",
           "verdict": "reject"
         },
@@ -1478,7 +1478,7 @@
       "created": 1796083200,
       "description": "1 intermediates. Intermediate i has pathLen i.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -1503,7 +1503,7 @@
       "created": 1796083200,
       "description": "2 intermediates. Intermediate i has pathLen i.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -1529,7 +1529,7 @@
       "created": 1796083200,
       "description": "2 intermediates in the wrong order (root side first).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-path-length",
           "verdict": "reject"
         },
@@ -1555,7 +1555,7 @@
       "created": 1796083200,
       "description": "2 intermediates. The top intermediate has pathLen 0 (v1 needs at least 1).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-path-length",
           "verdict": "reject"
         },
@@ -1581,7 +1581,7 @@
       "created": 1796083200,
       "description": "3 intermediates. Intermediate i has pathLen i.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -1608,7 +1608,7 @@
       "created": 1796083200,
       "description": "3 intermediates in the wrong order (root side first).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-path-length",
           "verdict": "reject"
         },
@@ -1635,7 +1635,7 @@
       "created": 1796083200,
       "description": "3 intermediates. The top intermediate has pathLen 0 (v1 needs at least 2).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-path-length",
           "verdict": "reject"
         },
@@ -1662,7 +1662,7 @@
       "created": 1796083200,
       "description": "4 intermediates. Intermediate i has pathLen i.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "chain-count",
           "verdict": "reject"
         },
@@ -1690,7 +1690,7 @@
       "created": 1796083200,
       "description": "4 intermediates in the wrong order (root side first).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "chain-count",
           "verdict": "reject"
         },
@@ -1718,7 +1718,7 @@
       "created": 1796083200,
       "description": "4 intermediates. The top intermediate has pathLen 0 (v1 needs at least 3).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "chain-count",
           "verdict": "reject"
         },
@@ -1746,7 +1746,7 @@
       "created": 1796083200,
       "description": "The pinned root has an EKU with serverAuth only.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "root-eku",
           "verdict": "reject"
         },
@@ -1771,7 +1771,7 @@
       "created": 1796083200,
       "description": "The pinned root has an EKU with anyExtendedKeyUsage.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -1796,7 +1796,7 @@
       "created": 1796083200,
       "description": "The pinned root has pathLen 0 above one intermediate.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "root-path-length",
           "verdict": "reject"
         },
@@ -1821,7 +1821,7 @@
       "created": 1796083200,
       "description": "The pinned root has pathLen 1 above one intermediate.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -1846,7 +1846,7 @@
       "created": 1796083200,
       "description": "The pinned root has pathLen 255, the largest allowed value.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -1871,7 +1871,7 @@
       "created": 1796083200,
       "description": "The pinned root has pathLen 256 (above 255).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "root-path-length",
           "verdict": "reject"
         },
@@ -1896,7 +1896,7 @@
       "created": 1796083200,
       "description": "The pinned root has an SKI and no AKI (the AKI of a root is optional).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -1921,7 +1921,7 @@
       "created": 1796083200,
       "description": "The pinned root has no SKI (the root needs an SKI).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "key-identifier",
           "verdict": "reject"
         },
@@ -1946,7 +1946,7 @@
       "created": 1796083200,
       "description": "The pinned root EKU is the FFE EKU only (webpki does not check the EKU of a trust anchor).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -1971,7 +1971,7 @@
       "created": 1796083200,
       "description": "The pinned root EKU is codeSigning.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -1996,7 +1996,7 @@
       "created": 1796079599,
       "description": "created is one second before the leaf notBefore.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-time",
           "verdict": "reject"
         },
@@ -2021,7 +2021,7 @@
       "created": 1796083200,
       "description": "expires is one second after the leaf notAfter.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-time",
           "verdict": "reject"
         },
@@ -2046,7 +2046,7 @@
       "created": 1796083200,
       "description": "now is the leaf notAfter (v1: now < notAfter).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-time",
           "verdict": "reject"
         },
@@ -2071,7 +2071,7 @@
       "created": 1796079600,
       "description": "now is the leaf notBefore (v1: notBefore <= now).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -2096,5 +2096,5 @@
   "description": "The v1 chain and certificate rules on the v1 base chain: leaf, intermediate and root rules, forbidden and duplicate extensions, size, validity containment, names, key identifiers, chain count and order, and the time rules.",
   "format": "chain-only: leaf_b64, intermediates_b64 (index 0 issued the leaf), root_b64 (pinned), now, created, expires, site, optional leaf_signature",
   "group": "v1-rules",
-  "profile": "ffe-v1"
+  "profile": "feature-flags-v1"
 }

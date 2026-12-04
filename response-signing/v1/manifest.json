@@ -3,7 +3,7 @@
   "generator": "response-signing/generate-v1.py",
   "files": {
     "corpus.json": {
-      "sha256": "32faadf29d87c379ca6db8a5cdf02e5e4b27e4e66badbc2774e589f050ebd2bb",
+      "sha256": "42dd1e727128dcf1780f545bb331a64fbb3e75880adef81dc9c656ab050f3b1e",
       "response_cases": 264,
       "accepted": 59,
       "spec_reading_cases": 0,

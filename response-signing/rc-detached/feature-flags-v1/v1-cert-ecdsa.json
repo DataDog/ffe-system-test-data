@@ -4,7 +4,7 @@
       "created": 1796083200,
       "description": "A valid intermediate signature on the leaf.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -30,7 +30,7 @@
       "created": 1796083200,
       "description": "s is n - s (still mathematically valid).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -56,7 +56,7 @@
       "created": 1796083200,
       "description": "r = 0.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "chain-link",
           "verdict": "reject"
         },
@@ -82,7 +82,7 @@
       "created": 1796083200,
       "description": "s = 0.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "chain-link",
           "verdict": "reject"
         },
@@ -108,7 +108,7 @@
       "created": 1796083200,
       "description": "r = n.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "chain-link",
           "verdict": "reject"
         },
@@ -134,7 +134,7 @@
       "created": 1796083200,
       "description": "s = n.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "chain-link",
           "verdict": "reject"
         },
@@ -160,7 +160,7 @@
       "created": 1796083200,
       "description": "r has an extra 0x00 byte.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "chain-link",
           "verdict": "reject"
         },
@@ -186,7 +186,7 @@
       "created": 1796083200,
       "description": "r has no content bytes.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "chain-link",
           "verdict": "reject"
         },
@@ -212,7 +212,7 @@
       "created": 1796083200,
       "description": "One 0x00 byte after the signature SEQUENCE.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "chain-link",
           "verdict": "reject"
         },
@@ -238,7 +238,7 @@
       "created": 1796083200,
       "description": "The certificate signature is r || s (64 bytes), not DER.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "chain-link",
           "verdict": "reject"
         },
@@ -264,7 +264,7 @@
       "created": 1796083200,
       "description": "r and s are swapped.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "chain-link",
           "verdict": "reject"
         },
@@ -290,5 +290,5 @@
   "description": "Port of edge-ecdsa as certificate signatures: r and s edges in the intermediate signature on the leaf.",
   "format": "chain-only: leaf_b64, intermediates_b64 (index 0 issued the leaf), root_b64 (pinned), now, created, expires, site, optional leaf_signature",
   "group": "v1-cert-ecdsa",
-  "profile": "ffe-v1"
+  "profile": "feature-flags-v1"
 }

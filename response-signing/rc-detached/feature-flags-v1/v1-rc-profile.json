@@ -4,7 +4,7 @@
       "created": 1793145600,
       "description": "The RC base chain: root R1, S1 (pathLen 1), A1 (pathLen 0, critical nameConstraints permitted DNS:ff-cdn.datad0g.com), and a leaf with no basicConstraints, EKU codeSigning and SAN DNS:ff-cdn.datad0g.com. Two intermediates.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -30,7 +30,7 @@
       "created": 1793145600,
       "description": "A1 directly under the root: one intermediate.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -55,7 +55,7 @@
       "created": 1793145600,
       "description": "Three intermediates (A1, S1, S0): the most the chain header allows.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -82,7 +82,7 @@
       "created": 1793145600,
       "description": "Four intermediates: more than the chain header allows.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "chain-count",
           "verdict": "reject"
         },
@@ -110,7 +110,7 @@
       "created": 1793145600,
       "description": "The A1 nameConstraints is not critical (RFC 5280 section 4.2.1.10: CAs MUST mark it critical).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "name-constraints",
           "verdict": "reject"
         },
@@ -136,7 +136,7 @@
       "created": 1793145600,
       "description": "The A1 nameConstraints has permitted DNS:ff-cdn.datad0g.com and excluded DNS:preview.ff-cdn.datad0g.com.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "name-constraints",
           "verdict": "reject"
         },
@@ -162,7 +162,7 @@
       "created": 1793145600,
       "description": "The A1 nameConstraints has excluded subtrees only.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "name-constraints",
           "verdict": "reject"
         },
@@ -188,7 +188,7 @@
       "created": 1793145600,
       "description": "The A1 permitted subtree is an iPAddress.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "name-constraints",
           "verdict": "reject"
         },
@@ -214,7 +214,7 @@
       "created": 1793145600,
       "description": "The A1 permitted subtree is a uniformResourceIdentifier.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "name-constraints",
           "verdict": "reject"
         },
@@ -240,7 +240,7 @@
       "created": 1793145600,
       "description": "The A1 nameConstraints is an empty SEQUENCE.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "name-constraints",
           "verdict": "reject"
         },
@@ -266,7 +266,7 @@
       "created": 1793145600,
       "description": "The A1 permitted subtree is an empty dNSName.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "name-constraints",
           "verdict": "reject"
         },
@@ -292,7 +292,7 @@
       "created": 1793145600,
       "description": "The A1 permitted subtree is DNS:.ff-cdn.datad0g.com (leading dot).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "name-constraints",
           "verdict": "reject"
         },
@@ -318,7 +318,7 @@
       "created": 1793145600,
       "description": "The A1 permitted subtree is DNS:*.datad0g.com.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "name-constraints",
           "verdict": "reject"
         },
@@ -344,7 +344,7 @@
       "created": 1793145600,
       "description": "The A1 permitted GeneralSubtree has an explicit minimum 0.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "name-constraints",
           "verdict": "reject"
         },
@@ -370,7 +370,7 @@
       "created": 1793145600,
       "description": "The A1 permitted GeneralSubtree has a maximum.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "name-constraints",
           "verdict": "reject"
         },
@@ -396,7 +396,7 @@
       "created": 1793145600,
       "description": "The A1 permitted subtree is DNS:datad0g.com. The leaf name is inside it.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -422,7 +422,7 @@
       "created": 1793145600,
       "description": "The A1 permitted subtrees are DNS:ff-cdn.datad0g.com and DNS:other.example.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -448,7 +448,7 @@
       "created": 1793145600,
       "description": "The A1 permitted subtree is DNS:FF-CDN.DATAD0G.COM (ASCII case-insensitive match).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -474,7 +474,7 @@
       "created": 1793145600,
       "description": "The A1 permitted subtree is DNS:ff-cdn.datadoghq.com. The leaf name is outside it.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "name-constraints-permitted",
           "verdict": "reject"
         },
@@ -500,7 +500,7 @@
       "created": 1793145600,
       "description": "The A1 permitted subtree is DNS:cdn.datad0g.com. ff-cdn.datad0g.com ends with the text but not with a label boundary, so it is outside.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "name-constraints-permitted",
           "verdict": "reject"
         },
@@ -526,7 +526,7 @@
       "created": 1793145600,
       "description": "A1 has no nameConstraints. The leaf SAN still equals the site host.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -552,7 +552,7 @@
       "created": 1793145600,
       "description": "S1 permits DNS:other.example and A1 permits DNS:ff-cdn.datad0g.com. The leaf name is outside the S1 subtree.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "name-constraints-permitted",
           "verdict": "reject"
         },
@@ -578,7 +578,7 @@
       "created": 1793145600,
       "description": "S1 permits DNS:datad0g.com and A1 permits DNS:ff-cdn.datad0g.com.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -604,7 +604,7 @@
       "created": 1793145600,
       "description": "The pinned root has a critical nameConstraints.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "name-constraints",
           "verdict": "reject"
         },
@@ -630,7 +630,7 @@
       "created": 1793145600,
       "description": "The leaf has a critical nameConstraints.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "name-constraints",
           "verdict": "reject"
         },
@@ -656,7 +656,7 @@
       "created": 1793145600,
       "description": "The leaf has no subjectAltName.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -682,7 +682,7 @@
       "created": 1793145600,
       "description": "The leaf SAN is DNS:preview.ff-cdn.datad0g.com, the staging request host. It is inside the A1 subtree, but the expected host is ff-cdn. + site, not the request host.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-site-host",
           "verdict": "reject"
         },
@@ -708,7 +708,7 @@
       "created": 1793145600,
       "description": "The leaf SAN is DNS:ff-cdn.datadoghq.com, the host of another site.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "name-constraints-permitted",
           "verdict": "reject"
         },
@@ -734,7 +734,7 @@
       "created": 1793145600,
       "description": "The leaf SAN is DNS:FF-CDN.DATAD0G.COM (ASCII case-insensitive match).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -760,7 +760,7 @@
       "created": 1793145600,
       "description": "The leaf subjectAltName is critical.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -786,7 +786,7 @@
       "created": 1793145600,
       "description": "The leaf SAN has DNS:ff-cdn.datad0g.com and DNS:preview.ff-cdn.datad0g.com. Both are inside the A1 subtree.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -812,7 +812,7 @@
       "created": 1793145600,
       "description": "The leaf SAN has DNS:ff-cdn.datad0g.com and DNS:other.example. other.example is outside the A1 subtree.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "name-constraints-permitted",
           "verdict": "reject"
         },
@@ -838,7 +838,7 @@
       "created": 1793145600,
       "description": "The leaf SAN has DNS:ff-cdn.datad0g.com and an iPAddress.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -864,7 +864,7 @@
       "created": 1793145600,
       "description": "The leaf SAN has DNS:ff-cdn.datad0g.com and a URI.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -890,7 +890,7 @@
       "created": 1793145600,
       "description": "The leaf subjectAltName is an empty SEQUENCE.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -916,7 +916,7 @@
       "created": 1793145600,
       "description": "The leaf SAN has DNS:ff-cdn.datad0g.com and an empty dNSName.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -942,7 +942,7 @@
       "created": 1793145600,
       "description": "The leaf SAN is DNS:*.datad0g.com.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -968,7 +968,7 @@
       "created": 1793145600,
       "description": "The leaf SAN is DNS:ff-cdn.datad0g.com. (trailing dot).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -994,7 +994,7 @@
       "created": 1793145600,
       "description": "No nameConstraints in the chain, and the leaf SAN is DNS:preview.ff-cdn.datad0g.com.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-site-host",
           "verdict": "reject"
         },
@@ -1020,7 +1020,7 @@
       "created": 1793145600,
       "description": "The leaf has a critical basicConstraints with cA FALSE.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -1046,7 +1046,7 @@
       "created": 1793145600,
       "description": "The leaf has a basicConstraints with cA FALSE that is not critical.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -1072,7 +1072,7 @@
       "created": 1793145600,
       "description": "The leaf basicConstraints has cA TRUE.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-basic-constraints",
           "verdict": "reject"
         },
@@ -1098,7 +1098,7 @@
       "created": 1793145600,
       "description": "The leaf basicConstraints has cA FALSE (default) and a pathLen 0.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-basic-constraints",
           "verdict": "reject"
         },
@@ -1124,7 +1124,7 @@
       "created": 1793145600,
       "description": "The leaf EKU is the FFE OID only.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -1150,7 +1150,7 @@
       "created": 1793145600,
       "description": "The leaf EKU is codeSigning and the FFE OID.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -1176,7 +1176,7 @@
       "created": 1793145600,
       "description": "The leaf EKU is codeSigning and serverAuth. The leaf EKU contains codeSigning, and other OIDs are allowed.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -1202,7 +1202,7 @@
       "created": 1793145600,
       "description": "The leaf EKU is serverAuth only.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -1228,7 +1228,7 @@
       "created": 1793145600,
       "description": "The leaf EKU is codeSigning and anyExtendedKeyUsage.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -1254,7 +1254,7 @@
       "created": 1793145600,
       "description": "The leaf EKU is anyExtendedKeyUsage only.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -1280,7 +1280,7 @@
       "created": 1793145600,
       "description": "The leaf has no EKU.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -1306,7 +1306,7 @@
       "created": 1793145600,
       "description": "A1 has EKU codeSigning.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -1332,7 +1332,7 @@
       "created": 1793145600,
       "description": "A1 has EKU FFE.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-eku",
           "verdict": "reject"
         },
@@ -1358,7 +1358,7 @@
       "created": 1793145600,
       "description": "A1 has EKU anyExtendedKeyUsage.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-eku",
           "verdict": "reject"
         },
@@ -1384,7 +1384,7 @@
       "created": 1793145600,
       "description": "A1 has EKU codeSigning and FFE.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -1410,7 +1410,7 @@
       "created": 1793145600,
       "description": "A1 has EKU codeSigning and anyExtendedKeyUsage.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -1436,7 +1436,7 @@
       "created": 1793145600,
       "description": "A1 has EKU serverAuth only.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-eku",
           "verdict": "reject"
         },
@@ -1462,7 +1462,7 @@
       "created": 1793145600,
       "description": "The second leaf SAN entry is .ff-cdn.datad0g.com (leading dot).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -1488,7 +1488,7 @@
       "created": 1793145600,
       "description": "The second leaf SAN entry is ff-cdn..datad0g.com (empty label).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -1514,7 +1514,7 @@
       "created": 1793145600,
       "description": "The second leaf SAN entry is a..ff-cdn.datad0g.com (empty label).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -1540,7 +1540,7 @@
       "created": 1793145600,
       "description": "The second leaf SAN entry is preview.ff-cdn.datad0g.com. (trailing dot).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -1566,7 +1566,7 @@
       "created": 1793145600,
       "description": "The second leaf SAN entry is a b.ff-cdn.datad0g.com (space).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -1592,7 +1592,7 @@
       "created": 1793145600,
       "description": "The second leaf SAN entry is a_b.ff-cdn.datad0g.com (underscore). webpki allows `_`, but the preferred name syntax does not.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -1618,7 +1618,7 @@
       "created": 1793145600,
       "description": "The second leaf SAN entry is é.ff-cdn.datad0g.com in UTF-8 (bytes above 0x7F).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -1644,7 +1644,7 @@
       "created": 1793145600,
       "description": "The second leaf SAN entry is -a.ff-cdn.datad0g.com (label starts with a hyphen).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -1670,7 +1670,7 @@
       "created": 1793145600,
       "description": "The second leaf SAN entry is a-.ff-cdn.datad0g.com (label ends with a hyphen).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -1696,7 +1696,7 @@
       "created": 1793145600,
       "description": "The second leaf SAN entry is *.ff-cdn.datad0g.com (wildcard).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -1722,7 +1722,7 @@
       "created": 1793145600,
       "description": "The second leaf SAN entry has a 63-byte first label.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -1748,7 +1748,7 @@
       "created": 1793145600,
       "description": "The second leaf SAN entry has a 64-byte first label.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -1774,7 +1774,7 @@
       "created": 1793145600,
       "description": "The second leaf SAN entry has 253 bytes.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -1800,7 +1800,7 @@
       "created": 1793145600,
       "description": "The second leaf SAN entry has 254 bytes.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -1826,7 +1826,7 @@
       "created": 1793145600,
       "description": "The second leaf SAN entry is 1.a-b.ff-cdn.datad0g.com (digit label, inner hyphen).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -1852,7 +1852,7 @@
       "created": 1793145600,
       "description": "A1 permits DNS:ff-cdn.datad0g.com and DNS:ff-cdn..datad0g.com (empty label).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "name-constraints",
           "verdict": "reject"
         },
@@ -1878,7 +1878,7 @@
       "created": 1793145600,
       "description": "A1 permits DNS:ff-cdn.datad0g.com and DNS:ff-cdn.datad0g.com. (trailing dot).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "name-constraints",
           "verdict": "reject"
         },
@@ -1904,7 +1904,7 @@
       "created": 1793145600,
       "description": "A1 permits DNS:ff-cdn.datad0g.com and DNS:.datad0g.com (leading dot).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "name-constraints",
           "verdict": "reject"
         },
@@ -1930,7 +1930,7 @@
       "created": 1793145600,
       "description": "A1 permits DNS:ff-cdn.datad0g.com and DNS:ff cdn.datad0g.com (space).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "name-constraints",
           "verdict": "reject"
         },
@@ -1956,7 +1956,7 @@
       "created": 1793145600,
       "description": "A1 permits DNS:ff-cdn.datad0g.com and DNS:ff_cdn.datad0g.com (underscore).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "name-constraints",
           "verdict": "reject"
         },
@@ -1982,7 +1982,7 @@
       "created": 1793145600,
       "description": "A1 permits DNS:ff-cdn.datad0g.com and DNS:é.datad0g.com in UTF-8.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "name-constraints",
           "verdict": "reject"
         },
@@ -2008,7 +2008,7 @@
       "created": 1793145600,
       "description": "A1 permits DNS:ff-cdn.datad0g.com and DNS:-a.datad0g.com.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "name-constraints",
           "verdict": "reject"
         },
@@ -2034,7 +2034,7 @@
       "created": 1793145600,
       "description": "A1 permits DNS:ff-cdn.datad0g.com and DNS:a-.datad0g.com.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "name-constraints",
           "verdict": "reject"
         },
@@ -2060,7 +2060,7 @@
       "created": 1793145600,
       "description": "A1 permits DNS:ff-cdn.datad0g.com and a name with a 63-byte first label.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -2086,7 +2086,7 @@
       "created": 1793145600,
       "description": "A1 permits DNS:ff-cdn.datad0g.com and a name with a 64-byte first label.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "name-constraints",
           "verdict": "reject"
         },
@@ -2112,7 +2112,7 @@
       "created": 1793145600,
       "description": "A1 permits DNS:ff-cdn.datad0g.com and a 253-byte name.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -2138,7 +2138,7 @@
       "created": 1793145600,
       "description": "A1 permits DNS:ff-cdn.datad0g.com and a 254-byte name.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "name-constraints",
           "verdict": "reject"
         },
@@ -2164,7 +2164,7 @@
       "created": 1793145600,
       "description": "A1 has a critical SAN DNS:ff-cdn.datad0g.com.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-san",
           "verdict": "reject"
         },
@@ -2190,7 +2190,7 @@
       "created": 1793145600,
       "description": "A1 has a noncritical SAN DNS:ff-cdn.datad0g.com.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-san",
           "verdict": "reject"
         },
@@ -2216,7 +2216,7 @@
       "created": 1793145600,
       "description": "S1 has a critical SAN DNS:ff-cdn.datad0g.com.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-san",
           "verdict": "reject"
         },
@@ -2242,7 +2242,7 @@
       "created": 1793145600,
       "description": "The pinned root has a critical SAN DNS:ff-cdn.datad0g.com. The profile does not check the SAN of the pinned root.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -2268,7 +2268,7 @@
       "created": 1793145600,
       "description": "The leaf has a 0x00 byte after the certificate.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -2294,7 +2294,7 @@
       "created": 1793145600,
       "description": "A1 has a 0x00 byte after the certificate.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -2320,7 +2320,7 @@
       "created": 1793145600,
       "description": "S1 has a 0x00 byte after the certificate.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -2346,7 +2346,7 @@
       "created": 1793145600,
       "description": "The pinned root has a 0x00 byte after the certificate.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -2372,7 +2372,7 @@
       "created": 1793145600,
       "description": "The leaf has a nonminimal outer length (a leading 0x00 length octet).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -2398,7 +2398,7 @@
       "created": 1793145600,
       "description": "A1 has a nonminimal outer length (a leading 0x00 length octet).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -2424,7 +2424,7 @@
       "created": 1793145600,
       "description": "S1 has a nonminimal outer length (a leading 0x00 length octet).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -2450,7 +2450,7 @@
       "created": 1793145600,
       "description": "The pinned root has a nonminimal outer length (a leading 0x00 length octet).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -2476,7 +2476,7 @@
       "created": 1793145600,
       "description": "The leaf has an indefinite outer length with end-of-contents octets.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -2502,7 +2502,7 @@
       "created": 1793145600,
       "description": "A1 has an indefinite outer length with end-of-contents octets.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -2528,7 +2528,7 @@
       "created": 1793145600,
       "description": "S1 has an indefinite outer length with end-of-contents octets.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -2554,7 +2554,7 @@
       "created": 1793145600,
       "description": "The pinned root has an indefinite outer length with end-of-contents octets.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -2580,7 +2580,7 @@
       "created": 1793145600,
       "description": "The leaf has a nonminimal TBS length, signed again.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -2606,7 +2606,7 @@
       "created": 1793145600,
       "description": "A1 has a nonminimal TBS length, signed again.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -2632,7 +2632,7 @@
       "created": 1793145600,
       "description": "S1 has a nonminimal TBS length, signed again.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -2658,7 +2658,7 @@
       "created": 1793145600,
       "description": "The pinned root has a nonminimal TBS length, signed again.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -2684,7 +2684,7 @@
       "created": 1793145600,
       "description": "The leaf has an indefinite TBS length, signed again.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -2710,7 +2710,7 @@
       "created": 1793145600,
       "description": "A1 has an indefinite TBS length, signed again.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -2736,7 +2736,7 @@
       "created": 1793145600,
       "description": "S1 has an indefinite TBS length, signed again.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -2762,7 +2762,7 @@
       "created": 1793145600,
       "description": "The pinned root has an indefinite TBS length, signed again.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -2788,7 +2788,7 @@
       "created": 1793145600,
       "description": "The leaf has a Validity length in the long form (0x81), signed again.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -2814,7 +2814,7 @@
       "created": 1793145600,
       "description": "A1 has a Validity length in the long form (0x81), signed again.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -2840,7 +2840,7 @@
       "created": 1793145600,
       "description": "S1 has a Validity length in the long form (0x81), signed again.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -2866,7 +2866,7 @@
       "created": 1793145600,
       "description": "The pinned root has a Validity length in the long form (0x81), signed again.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -2892,7 +2892,7 @@
       "created": 1793145600,
       "description": "The leaf notBefore is GeneralizedTime 15810101000000Z (before 1970).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -2918,7 +2918,7 @@
       "created": 1793145600,
       "description": "A1 notBefore is GeneralizedTime 15810101000000Z (before 1970).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -2944,7 +2944,7 @@
       "created": 1793145600,
       "description": "S1 notBefore is GeneralizedTime 15810101000000Z (before 1970).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -2970,7 +2970,7 @@
       "created": 1793145600,
       "description": "The pinned root notBefore is GeneralizedTime 15810101000000Z (before 1970).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -2996,7 +2996,7 @@
       "created": 1793145600,
       "description": "The leaf notBefore is UTCTime 2609120000Z (no seconds).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -3022,7 +3022,7 @@
       "created": 1793145600,
       "description": "A1 notBefore is UTCTime 2609120000Z (no seconds).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -3048,7 +3048,7 @@
       "created": 1793145600,
       "description": "S1 notBefore is UTCTime 2609120000Z (no seconds).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -3074,7 +3074,7 @@
       "created": 1793145600,
       "description": "The pinned root notBefore is UTCTime 2609120000Z (no seconds).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -3100,7 +3100,7 @@
       "created": 1793145600,
       "description": "The leaf notBefore is GeneralizedTime 20260912000000.5Z (fraction).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -3126,7 +3126,7 @@
       "created": 1793145600,
       "description": "A1 notBefore is GeneralizedTime 20260912000000.5Z (fraction).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -3152,7 +3152,7 @@
       "created": 1793145600,
       "description": "S1 notBefore is GeneralizedTime 20260912000000.5Z (fraction).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -3178,7 +3178,7 @@
       "created": 1793145600,
       "description": "The pinned root notBefore is GeneralizedTime 20260912000000.5Z (fraction).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -3204,7 +3204,7 @@
       "created": 1793145600,
       "description": "The pinned root notBefore is UTCTime 691231235959Z (1969, before the Unix epoch).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -3230,7 +3230,7 @@
       "created": 1793145600,
       "description": "The pinned root notBefore is UTCTime 700101000000Z (the Unix epoch).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -3256,7 +3256,7 @@
       "created": 1793145600,
       "description": "The pinned root notBefore is GeneralizedTime 20260911000000Z. RFC 5280 asks for UTCTime before 2050, but webpki and this profile accept both forms.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -3282,7 +3282,7 @@
       "created": 1793145600,
       "description": "The leaf has a noncritical private extension with UTCTime 261028000000Z.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -3308,7 +3308,7 @@
       "created": 1793145600,
       "description": "The leaf has a noncritical private extension with UTCTime 2610280000Z (no seconds). Every time in a certificate has the strict form.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -3334,7 +3334,7 @@
       "created": 1793145600,
       "description": "The leaf has a noncritical private extension with GeneralizedTime 15810101000000Z.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -3360,7 +3360,7 @@
       "created": 1793145600,
       "description": "A noncritical extension pads A1 past 4096 bytes.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-size",
           "verdict": "reject"
         },
@@ -3386,7 +3386,7 @@
       "created": 1793145600,
       "description": "A noncritical extension pads the pinned root past 4096 bytes.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-size",
           "verdict": "reject"
         },
@@ -3412,5 +3412,5 @@
   "description": "The RC certificate profile on an RC-shaped chain: chain depth, nameConstraints, the leaf SAN and the site host, DNS name syntax, a SAN on a CA, the leaf basicConstraints and EKU, the issuer EKU, strict DER and time forms for each certificate, and the 4096-byte limit for a CA.",
   "format": "chain-only: leaf_b64, intermediates_b64 (index 0 issued the leaf), root_b64 (pinned), now, created, expires, site, optional leaf_signature",
   "group": "v1-rc-profile",
-  "profile": "ffe-v1"
+  "profile": "feature-flags-v1"
 }

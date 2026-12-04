@@ -31,7 +31,7 @@ certs = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(certs)
 Reject = certs.Reject
 
-LABEL = "ffe"
+LABEL = "feature-flags"
 TAG = "datadog.feature-flags.precomputed-assignments.v1"
 ALG = "ecdsa-p256-sha256"
 PROOF = "x-datadog-feature-flags-"
@@ -407,11 +407,11 @@ def parse_accept_signature(headers, reason="accept-signature"):
         members = _top(lines[0], "dictionary")
     except SFError:
         raise Reject(reason)
-    ffe = [value for key, value in members if key == LABEL]
-    # PROFILE.md "Request": exactly one member, label `ffe`. Another label is a reject.
+    labelled = [value for key, value in members if key == LABEL]
+    # PROFILE.md "Request": exactly one member, label `feature-flags`. Another label is a reject.
     require(len(members) == 1, reason)
-    require(len(ffe) == 1 and isinstance(ffe[0], InnerList), reason)
-    inner = ffe[0]
+    require(len(labelled) == 1 and isinstance(labelled[0], InnerList), reason)
+    inner = labelled[0]
     required = [component_key(name, params, reason) for name, params in components(inner, reason)]
     # PROFILE.md "Request" and rule 1: exactly the required set, each component once.
     require(len(set(required)) == len(required), reason)
@@ -454,7 +454,7 @@ def derived_value(name, request, response):
 
 
 def ffe_members(lines, reason):
-    """Parse each field line. Return every `ffe` member value, in order."""
+    """Parse each field line. Return every `feature-flags` member value, in order."""
     found = []
     for line in lines:
         try:
@@ -689,7 +689,7 @@ def signer_decision(case, anchor_der):
 
 def no_v1_intent(headers):
     """PROFILE.md "Request": Accept-Signature cannot be parsed as RFC 8941, or has no
-    `ffe` member with the v1 tag. The request then shows no v1 intent."""
+    `feature-flags` member with the v1 tag. The request then shows no v1 intent."""
     for line in field_values(headers, "accept-signature"):
         try:
             members = _top(line, "dictionary")
@@ -856,7 +856,7 @@ def main():
                 if base64.b64decode(response["body_base64"]) != base64.b64decode(origin["body_base64"]):
                     fail(label, "signed body differs from origin_response body")
             elif response is not None and has_ffe_signature(response):
-                fail(label, "must-refuse case has an ffe signature")
+                fail(label, "must-refuse case has a feature-flags signature")
             elif response is not None:
                 skipped = field_values(response.get("headers", []), SKIPPED)
                 expected = case.get("skip_reason")

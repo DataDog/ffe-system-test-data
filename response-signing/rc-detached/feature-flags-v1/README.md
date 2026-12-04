@@ -1,4 +1,4 @@
-# ffe-v1 chain-only cases
+# feature-flags-v1 chain-only cases
 
 These cases test the one X.509 chain verifier that each FFE client ships in the
 RFC 9421 v1 stack:
@@ -8,7 +8,7 @@ RFC 9421 v1 stack:
 
 **TEST ONLY.** The keys in `../keys/` are public test keys.
 
-## The ffe-v1 profile
+## The feature-flags-v1 profile
 
 The profile is the "Chain and certificate rules" section of
 `response-signing/v1/PROFILE.md`, with the RC certificate profile, and three
@@ -28,7 +28,7 @@ webpki reads it as one octet. A larger value is a reject, and a verifier must
 not overflow on it (the cases go to 2^64 + 1).
 
 The EKU, key identifier and path length rules match libdd-rc and webpki. A
-client that runs the ffe-v1 rules and then the libdd-rc core gets the ffe-v1
+client that runs the feature-flags-v1 rules and then the libdd-rc core gets the feature-flags-v1
 verdict on every case.
 
 The main rules (PROFILE.md has the full text):
@@ -42,7 +42,7 @@ The main rules (PROFILE.md has the full text):
   labels of 1 to 63 letters, digits and hyphens, no hyphen first or last
   (RFC 5280 section 4.2.1.6). So an empty label, a leading or trailing dot, a
   wildcard, `_`, a space and a non-ASCII byte cause a reject. webpki allows `_`,
-  so the ffe-v1 rule is stricter there.
+  so the feature-flags-v1 rule is stricter there.
 - nameConstraints: only on an intermediate, critical, permitted dNSName subtrees
   only (`name-constraints`). Each leaf SAN entry is inside one permitted subtree
   of each name-constrained intermediate (`name-constraints-permitted`).
@@ -72,12 +72,12 @@ The main rules (PROFILE.md has the full text):
 
 The FFE EKU is the placeholder `1.3.6.1.4.1.99999.1.1`, as in #91.
 
-The ffe-v1 profile is normative for the FFE clients. libdd-rc is an informative
+The feature-flags-v1 profile is normative for the FFE clients. libdd-rc is an informative
 oracle only. Its own `libdd-rc` profile (`../groups/`) does not change.
 
 ## Case format
 
-Each file has `group`, `profile` (`ffe-v1`), `description`, an optional
+Each file has `group`, `profile` (`feature-flags-v1`), `description`, an optional
 `source`, and `cases`. Each case has:
 - `leaf_b64`: the leaf (base64 DER).
 - `intermediates_b64`: the intermediates in order. Index 0 issued the leaf.
@@ -90,7 +90,7 @@ Each file has `group`, `profile` (`ffe-v1`), `description`, an optional
 - Optional `leaf_signature`: `message_b64` and `signature_b64` (64 bytes, r || s).
   The verifier checks it with the leaf key after the chain, with the v1 rules:
   64 bytes, `1 <= r, s < n`, low-s only, then ECDSA P-256 SHA-256.
-- `expected.ffe-v1`: `verdict` (`accept` or `reject`) and `rule_code` (the v1
+- `expected.feature-flags-v1`: `verdict` (`accept` or `reject`) and `rule_code` (the v1
   reason code, `null` for accept). The verdict is normative. A client maps its
   own error to the rule code. The SDK reason of each rule code is in the table of
   `../../v1/README.md`. `chain-count` and `certificate-size` map to
@@ -132,7 +132,7 @@ Notes:
   parses them without a crash. 126 limbo cases have no intermediate or no
   ordered chain, and 12 fuzz regressions are not chain cases (envelope, host
   or certificate-set mutations). These stay libdd-rc-only.
-- In Wycheproof, 70 tests that Wycheproof calls valid are rejects in ffe-v1
+- In Wycheproof, 70 tests that Wycheproof calls valid are rejects in feature-flags-v1
   (`signature-high-s`), because v1 accepts only low-s leaf signatures.
 
 ## libdd-rc-only groups
@@ -146,13 +146,13 @@ signatures are the libdd-rc payload signature form; v1 uses
 
 ## Reference verifier
 
-`ci/ffe-v1-reference/run.py` gives every `expected.ffe-v1` value. It calls
+`ci/feature-flags-v1-reference/run.py` gives every `expected.feature-flags-v1` value. It calls
 `validate_chain` of `ci/response_signing_certificates.py`, the same chain rules
-as the RFC 9421 corpus verifier (see `ci/ffe-v1-reference/SOURCE.md`). It adds
+as the RFC 9421 corpus verifier (see `ci/feature-flags-v1-reference/SOURCE.md`). It adds
 two rules from `ci/verify-response-signing-v1-vectors.py`: the chain count
 (step 6, `chain-count`) and the leaf signature (step 11).
 
-How the three ffe-v1 additions are checked:
+How the three feature-flags-v1 additions are checked:
 - Additions 1 and 2: the reference already enforces them. Its
   `parse_certificate` requires `ecdsa-with-SHA256` and a P-256 SPKI for every
   certificate (`certificate-encoding`).
@@ -162,14 +162,14 @@ How the three ffe-v1 additions are checked:
   (PROFILE.md "Check order", step 7).
 
 ```bash
-python3 ci/ffe-v1-reference/run.py check
+python3 ci/feature-flags-v1-reference/run.py check
 ```
 
 The adapter mode reads one case for each line on stdin and writes
 `{"id", "verdict", "rule_code"}` for each line:
 
 ```bash
-python3 ci/ffe-v1-reference/run.py adapter < cases.jsonl
+python3 ci/feature-flags-v1-reference/run.py adapter < cases.jsonl
 ```
 
 Regenerate the cases. It needs the keys of `alg-gen` in `../keys/alg/` and the

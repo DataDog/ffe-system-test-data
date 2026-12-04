@@ -8,7 +8,7 @@ Status: draft for a prototype.
 - It replaces an earlier, unreleased custom-transcript design, whose corpus is
   removed. The chain, certificate and time rules of that design continue here,
   with the RC certificate profile. See "Chain and certificate rules".
-- The `tag` is `datadog.feature-flags.precomputed-assignments.v1`. The label is `ffe`.
+- The `tag` is `datadog.feature-flags.precomputed-assignments.v1`. The label is `feature-flags`.
 
 v1 carries the security properties of the custom-transcript design in the
 standard format of [RFC 9421 HTTP Message Signatures](https://www.rfc-editor.org/rfc/rfc9421).
@@ -38,17 +38,17 @@ intermediates) and `x-datadog-feature-flags-minimum-leaf-not-before`.
 An SDK that wants a signed response sends:
 
 ```
-Accept-Signature: ffe=("@status" "content-type" "x-datadog-feature-flags-content-digest" "x-datadog-feature-flags-signing-certificate" "x-datadog-feature-flags-signing-chain" "@method";req "@authority";req "@path";req "@query";req "content-digest";req "dd-client-token";req);nonce="<nonce>";tag="datadog.feature-flags.precomputed-assignments.v1";alg="ecdsa-p256-sha256"
+Accept-Signature: feature-flags=("@status" "content-type" "x-datadog-feature-flags-content-digest" "x-datadog-feature-flags-signing-certificate" "x-datadog-feature-flags-signing-chain" "@method";req "@authority";req "@path";req "@query";req "content-digest";req "dd-client-token";req);nonce="<nonce>";tag="datadog.feature-flags.precomputed-assignments.v1";alg="ecdsa-p256-sha256"
 Content-Digest: sha-256=:<base64 SHA-256 of the request body>:
 ```
 
-- The label is `ffe`. A response signature with another label is not a v1 proof.
+- The label is `feature-flags`. A response signature with another label is not a v1 proof.
 - `<nonce>` is 32 lowercase hex digits from a CSPRNG (16 bytes). It is a new value for each request.
 - The list in `Accept-Signature` is exactly the required set (rule 1), each component once, with no extra components. The edge adds the other components that rule 3 needs.
-- `Accept-Signature` has exactly one member, label `ffe`. Its parameters are exactly `nonce`, `tag` and `alg`, each once, and all three are required. `tag` and `alg` have the profile values. Any other parameter, including `created`, `expires` and `keyid`, means the edge does not sign.
+- `Accept-Signature` has exactly one member, label `feature-flags`. Its parameters are exactly `nonce`, `tag` and `alg`, each once, and all three are required. `tag` and `alg` have the profile values. Any other parameter, including `created`, `expires` and `keyid`, means the edge does not sign.
 - The edge returns the response unsigned in two cases, and logs them differently:
-  - `Accept-Signature` cannot be parsed as RFC 8941, or has no `ffe` member with the v1 `tag`. The request shows no v1 intent. The edge sends no skip header.
-  - The `ffe` member has the v1 `tag`, but breaks another rule here: a bad nonce, `alg` or parameter, a duplicate component, a second `ffe` member, or a component outside the allowed set. This is a v1 `invalid_request`.
+  - `Accept-Signature` cannot be parsed as RFC 8941, or has no `feature-flags` member with the v1 `tag`. The request shows no v1 intent. The edge sends no skip header.
+  - The `feature-flags` member has the v1 `tag`, but breaks another rule here: a bad nonce, `alg` or parameter, a duplicate component, a second `feature-flags` member, or a component outside the allowed set. This is a v1 `invalid_request`.
   In both cases a `required` SDK rejects the unsigned response.
 - Some staging-only headers are deliberately unbound. See "Unbound staging headers".
 - The edge never emits `x-datadog-feature-flags-minimum-leaf-not-before` in this prototype. It covers `dd-flag-selection-ignored` every time it emits it.
@@ -57,8 +57,8 @@ Content-Digest: sha-256=:<base64 SHA-256 of the request body>:
 ## Response
 
 ```
-Signature-Input: ffe=("@status" "content-type" ... "dd-client-token";req);created=1796140000;expires=1796140300;nonce="<nonce>";keyid="<leaf SHA-256, 64 lowercase hex>";alg="ecdsa-p256-sha256";tag="datadog.feature-flags.precomputed-assignments.v1"
-Signature: ffe=:<base64 of r || s, low-s>:
+Signature-Input: feature-flags=("@status" "content-type" ... "dd-client-token";req);created=1796140000;expires=1796140300;nonce="<nonce>";keyid="<leaf SHA-256, 64 lowercase hex>";alg="ecdsa-p256-sha256";tag="datadog.feature-flags.precomputed-assignments.v1"
+Signature: feature-flags=:<base64 of r || s, low-s>:
 x-datadog-feature-flags-content-digest: sha-256=:<base64 SHA-256 of the decoded response body>:
 x-datadog-feature-flags-signing-certificate: <leaf DER, base64>
 x-datadog-feature-flags-signing-chain: <int[0]>,<int[1]>
@@ -112,7 +112,7 @@ the response it received. It never uses a base that the server sends.
 1. **Required set.** The required set is the component list in the "Request"
    section above. It is fixed by this profile. An SDK must send that full list in
    `Accept-Signature`, and the verifier rejects a configuration that sends less
-   (`accept-signature`). `Signature-Input` label `ffe` must cover every component
+   (`accept-signature`). `Signature-Input` label `feature-flags` must cover every component
    of the required set, in any order. The verifier checks against the profile
    list, not only against the list that it sent.
 2. **Allowed set.** Every covered component must be in this list. Any other
@@ -157,7 +157,7 @@ the response it received. It never uses a base that the server sends.
    causes a reject. `;req` and `;req=?1` have the same parsed value (Boolean true),
    so both are accepted.
 7. **One signature.** The response must have exactly one `Signature-Input` label
-   `ffe` and one `Signature` label `ffe`. Other labels are ignored. A second `ffe`
+   `feature-flags` and one `Signature` label `feature-flags`. Other labels are ignored. A second `feature-flags`
    member causes a reject, in the same field line or in another one. RFC 8941
    keeps the last value of a duplicate key, so the SDK must use a parser that
    reports duplicate dictionary keys and duplicate parameter keys.
@@ -411,7 +411,7 @@ The base follows RFC 9421 section 2.5. Example for a POST with no query:
   alone when the query is empty or absent (RFC 9421 section 2.2.7). This differs
   from the custom-transcript design, which signs `lp("")` when the URL has no `?`.
 - Header values are trimmed of leading and trailing whitespace (RFC 9421 section 2.1).
-- The `@signature-params` line is the parsed `ffe` member serialized again
+- The `@signature-params` line is the parsed `feature-flags` member serialized again
   (RFC 8941 section 4.1). It is not a copy of the raw `Signature-Input` bytes. So
   extra whitespace that RFC 8941 allows does not change the base.
 - The SDK must not log the signature base, because it contains the client token
@@ -461,6 +461,14 @@ they are not in the rule 2 allowed set. They do not change the response content.
 This list is provisional. A decision on these headers is open. `x-rkyv` is a
 different header: it is in the allowed set, and rule 3 binds it.
 
+The SDKs also send the unbound request header `x-dd-feature-flags-signing`
+with a signed request, for example
+`x-dd-feature-flags-signing: profiles=("feature-flags-v1"), anchors=(:<base64 SHA-256 of the root DER SubjectPublicKeyInfo>:)`,
+so that the edge can learn which roots a client trusts. It is an RFC 9651
+dictionary with one anchor per pinned root, in pin order. It is not a covered
+component: a client verifies against its own pins, so a changed value can only
+cause a reject.
+
 ## Threat coverage
 
 The rows refer to the black-box red-team report of 2026-11-21.
@@ -472,7 +480,7 @@ The rows refer to the black-box red-team report of 2026-11-21.
 | Replay to another subject, env or token (2b to 2d) | `content-digest;req`, `dd-client-token;req`, the edge request-digest check |
 | Replay to another app or host (2e) | `@authority;req`, `dd-application-id;req` with rule 3 |
 | Old response (2f) | rule 9 |
-| Strip proof or downgrade (3a, 3b) | `required` mode rejects a response without label `ffe` |
+| Strip proof or downgrade (3a, 3b) | `required` mode rejects a response without label `feature-flags` |
 | Attacker chain or leaf (4a to 4e) | rule 8, and the chain headers are covered |
 | Proof header tricks (5a) | rules 5 and 7 |
 | Unbound request headers (5e, D2) | rule 3 |

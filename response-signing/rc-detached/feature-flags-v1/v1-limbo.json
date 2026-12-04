@@ -4,7 +4,7 @@
       "created": 1796083200,
       "description": "Tests CVE-2024-0567.\n\nProduces the following **valid** trust graph:\n\n```\nleaf -> A1 -> (A <-> B <-> C) -> Root A\n```\n\nIn other words: `leaf` is signed by intermediate `A1`, which in turn is signed\nby `A`, which is mutually cross-signed by CAs `B` and `C`. This naively results\nin a cycle, which can be resolved because `A` is also present as a self-signed\nroot in the trusted set.\n\n`B` and `C` also h",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -33,7 +33,7 @@
       "created": 1796083200,
       "description": "Tests CVE-2025-61727.\n\nProduces the following chain:\n\n```\nroot -> ICA (NC: forbid: bar.example.com) -> EE (SAN: *.example.com)\n```\n\nThis chain exercises an ambiguity between RFC 5280 and RFC 9525:\nRFC 5280 says that name constraints apply to subjects and SANs,\nwhile RFC 9525 defines wildcard semantics and matching of peer names\nagainst wildcards. Together, neither spec defines how name constraints",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -62,7 +62,7 @@
       "created": 1796083200,
       "description": "Like CVE-2025-61727, but with a single permitted subtree of `foo.example.com`:\n\n```\nroot -> ICA (NC: permit: foo.example.com) -> EE (SAN: *.example.com)\n```\n\nIn practice, like above, validators should behave defensively and reject chains where a subject\nname *might* match a peer name that would violate the name constraint.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -91,7 +91,7 @@
       "created": 1796083200,
       "description": "invalid-issuer-key",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -120,7 +120,7 @@
       "created": 1796083200,
       "description": "Produces the following **valid** chain:\n\n```\nroot -> intermediate (pathlen:0) -> EE\n```\n\nThis is a \"trivial\" verification: the intermediate has a `pathlen:0`\nconstraint, but the leaf is an end entity and is therefore allowed.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -149,7 +149,7 @@
       "created": 1796083200,
       "description": "Produces the following **valid** chain:\n\n```\nroot -> intermediate (pathlen:1) -> EE\n```\n\nThis is a \"trivial\" verification: the intermediate has a `pathlen:1`\nconstraint, but the leaf is an end entity and is therefore allowed.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -178,7 +178,7 @@
       "created": 1796083200,
       "description": "Produces the following **valid** chain:\n\n```\nroot -> intermediate (pathlen:2) -> EE\n```\n\nThis is a \"trivial\" verification: the intermediate has a `pathlen:2`\nconstraint, but the leaf is an end entity and is therefore allowed.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -207,7 +207,7 @@
       "created": 1796083200,
       "description": "Produces the following **valid** chain:\n\n```\nroot -> intermediate (pathlen:1) -> intermediate (pathlen:2) -> EE\n```\n\nThis is a less straightforward case as the second intermediate's `pathlen:2`\nconstraint seems to contradict the first intermediate's `pathlen:1`\nconstraint.\n\nRFC 5280 permits this as part of supporting multiple validation paths.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -237,7 +237,7 @@
       "created": 1796083200,
       "description": "Produces the following **invalid** chain:\n\n```\nroot -> intermediate (pathlen:1) -> intermediate (pathlen:0) -> intermediate (pathlen:0) -> EE\n```\n\nThis violates the second intermediate's `pathlen:0` constraint, which\nforbids any subsequent issuing certificates (which the third intermediate\nis).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -268,7 +268,7 @@
       "created": 1796083200,
       "description": "Produces the following **invalid** chain:\n\n```\nroot -> intermediate (pathlen:0) -> intermediate (pathlen:0) -> EE\n```\n\nThis violates the first intermediate's `pathlen:0` constraint,\nwhich requires that any subsequent certificate be an end-entity and not\na CA itself.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -298,7 +298,7 @@
       "created": 1796083200,
       "description": "Produces the following **invalid** chain:\n\n```\nroot -> ICA' -> leaf\n```\n\nWhen validating with a maximum chain depth of 0, there may not be any\nintermediates.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -327,7 +327,7 @@
       "created": 1796083200,
       "description": "Produces the following **valid** chain:\n\n```\nroot -> ICA' -> leaf\n```\n\nWhen validating with a maximum chain depth of 1, there may only be one\nlogical intermediate.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -356,7 +356,7 @@
       "created": 1796083200,
       "description": "Produces the following **invalid** chain:\n\n```\nroot -> ICA' -> ICA'' -> leaf\n```\n\nWhen validating with a maximum chain depth of 1, there may only be one\nlogical intermediate.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -386,7 +386,7 @@
       "created": 1796083200,
       "description": "Produces the following **valid** chain:\n\n```\nroot -> ICA' -> ICA' -> leaf\n```\n\nWhen validating with a maximum chain depth of 1, there may only be one\nlogical intermediate.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -415,7 +415,7 @@
       "created": 1796083200,
       "description": "Produces the following **valid** chain:\n\n```\nroot -> ICA' (pathlen:1) -> ICA' (pathlen:1) -> ICA'' (pathlen:0) -> EE\n```\n\nThe second ICA' intermediate is a self-issued certificate. Self-issued certificates\nare certificates with identical issuers and subjects. While this chain trivially\nseems to violate the assigned path length constraints, the RFC 5280 4.2.1.9\nstates that self issued certificates ",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -445,7 +445,7 @@
       "created": 1796083200,
       "description": "Produces the following **valid** chain:\n\n```\nroot -> intermediate (pathlen:0) -> intermediate (pathlen:0)\n```\n\nThis is, unintuitively, a valid chain construction: RFC 5280 4.2.1.9\nnotes that the leaf certificate in a validation path is definitionally\nnot an intermediate, meaning that it is not included in the maximum\nnumber of intermediate certificates that may follow a path length\nconstrained CA ",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-basic-constraints",
           "verdict": "reject"
         },
@@ -474,7 +474,7 @@
       "created": 1796083200,
       "description": "Produces the following **invalid** chain:\n\n```\nroot -> intermediate -> EE\n```\n\nThe intermediate is signed by the root but missing the AKI extension, which\nis forbidden under RFC 5280 4.2.1.1.\n\n> The keyIdentifier field of the authorityKeyIdentifier extension MUST\n> be included in all certificates generated by conforming CAs to\n> facilitate certification path construction.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -503,7 +503,7 @@
       "created": 1796083200,
       "description": "Produces the following **invalid** chain:\n\n```\nroot -> intermediate -> EE\n```\n\nThe intermediate CA does not have the cA bit set in BasicConstraints, thus\nno valid chain to the leaf exists per RFC 5280 4.2.1.9:\n\n> If the basic constraints extension is not present in a version 3\n> certificate, or the extension is present but the cA boolean\n> is not asserted, then the certified public key MUST NOT be",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -532,7 +532,7 @@
       "created": 1796083200,
       "description": "Produces the following **invalid** chain:\n\n```\nroot -> ICA -> leaf\n```\n\nThe ICA contains a NameConstraints extension with an excluded dNSName of\n\"example.com\", matching the leaf's SubjectAlternativeName.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -561,7 +561,7 @@
       "created": 1796083200,
       "description": "Produces the following **invalid** chain:\n\n```\nroot -> intermediate -> leaf\n```\n\nThe root contains a NameConstraints extension with a permitted dNSName of\n\"example.com\", whereas the leaf certificate has a SubjectAlternativeName\nwith a dNSName of \"not-example.com\".\n\nIn this case, the chain would still be rejected as name constraints do apply\nto self-issued certificates if they are in the leaf posit",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -590,7 +590,7 @@
       "created": 1796083200,
       "description": "Produces the following **invalid** chain:\n\n```\nroot -> ICA1 -> ICA2 -> EE\n         |       |       |\n         |       |       |\n         NC     SAN1    SAN2\n```\n\nICA1 contains a NameConstraints extension that forbids\nSAN1 (forbidden.example.com) and permits SAN2 (permitted.example.com),\nwhich should be rejected under RFC 5280:\n\n> The name constraints extension, which MUST be used only in a CA\n> ce",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -620,7 +620,7 @@
       "created": 1796083200,
       "description": "Produces the following **invalid** chain:\n\n```\nroot -> ICA1 -> ICA2 -> EE\n |               |       |\n |               |       |\n NC             SAN1    SAN2\n```\n\nThe root contains a NameConstraints extension that forbids\nSAN1 (forbidden.example.com) and permits SAN2 (permitted.example.com),\nwhich should be rejected under RFC 5280:\n\n> The name constraints extension, which MUST be used only in a CA\n",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -650,7 +650,7 @@
       "created": 1796083200,
       "description": "Produces the following **valid** graph:\n\n```\nEE (SAN:X) +-> ICA_B' (SAN:Y) -> No root to chain to\n           |-> ICA_B'' (no SAN) -> ICA_A (NC forbids SAN:Y) -> Root\n```\n\n`ICA_B'` and `ICA_B''` are certificates for the same logical intermediate,\nbut issued by different logical root CAs.\n\nThis graph allows validation through `EE -> ICA_B'' -> Root`.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -679,7 +679,7 @@
       "created": 1796083200,
       "description": "Produces the following chain:\n\n```\nroot -> ICA (forbid: bar.example.com) -> EE (SAN: *.example.com)\n```\n\nThis chain should forbid `bar.example.com`.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -708,7 +708,7 @@
       "created": 1796083200,
       "description": "Produces the following **invalid** graph:\n\n```\nroot -> ICA (forbid: ON) -> EE (SAN: ON)\n```\n\nRFC 5280 does not specify the handling other OtherName constraints,\nbut does specify that implementations must either process (and\ntherefore recognize) all constraints or outright reject the certificate.\n\n> If a name constraints extension that is marked as critical\n> imposes constraints on a particular nam",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -737,7 +737,7 @@
       "created": 1796083200,
       "description": "Produces the following **valid** graph:\n\n```\nroot -> ICA (forbid: ON) -> EE (SAN: no ON)\n```\n\nRFC 5280 does not specify the handling other OtherName constraints,\nbut does specify that implementations are only required to evaluate constraints\nfor names that actually appear on the validation path.\n\nIn this case, ICA contains an OtherName Name Constraint but no actual SANs\non the path contain any Oth",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -766,7 +766,7 @@
       "created": 1796083200,
       "description": "Produces the following **valid** graph:\n\n```\nEE (SAN:X) +-> ICA_B' (SAN:Y) -> ICA_A (forbid: SAN:Y) -> RCA_A\n           |-> ICA_B'' (SAN:Z) -> RCA_B (no NC)\n```\n\n`ICA_B'` and `ICA_B''` are certificates for the same logical intermediate,\nbut chained to different logical root CAs. Both root CAs are trusted,\nbut `ICA_B'` is issued through `ICA_A`, which forbids `ICA_B'`'s SAN.\n\nThis graph allows vali",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -796,7 +796,7 @@
       "created": 1796083200,
       "description": "Produces the following **invalid** graph:\n\n```\nroot -> ICA (permit email: example.com) -> EE\n```\n\nPer RFC 5280 4.2.1.10, a bare email name constraint applies only to\nmailboxes at that exact host, and a leading period is required to cover\nsubdomains. The EE contains an rfc822Name of \"foo@sub.example.com\",\nalongside a dNSName used for server identification.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -825,7 +825,7 @@
       "created": 1796083200,
       "description": "Produces the following **invalid** graph:\n\n```\nroot -> ICA (permit: .example.com) -> EE (SAN: foo@example.com)\n```\n\nPer RFC 5280 4.2.1.10, an email name constraint with a leading period\npermits mailboxes on subdomains but not on the named host itself. The EE\ncontains an rfc822Name of \"foo@example.com\", alongside a dNSName used for\nserver identification.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -854,7 +854,7 @@
       "created": 1796083200,
       "description": "Produces the following **invalid** chain:\n\n```\nroot -> ICA (NC: example.com) -> EE (SAN: .example.com)\n```\n\nThe ICA contains a NC that allows `example.com` and all subdomains,\nbut the EE's SAN contains a malformed DNS name (`.example.com`). This should\nfail per RFC 5280, since all names MUST be located within the\npermitted namespace.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -883,7 +883,7 @@
       "created": 1796083200,
       "description": "Produces the following **invalid** chain:\n\n```\nroot -> ICA (NC: 192.0.2.0/24) -> EE (SAN: 192.0.2.0/24)\n```\n\nThe ICA contains a NC that permits 192.0.2.0/24, but the EE's SAN\nis malformed (containing a CIDR range instead of an IP address). This should\nfail per RFC 5280, since all names MUST be located within the\npermitted namespace.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -912,7 +912,7 @@
       "created": 1796083200,
       "description": "Produces the following **invalid** graph:\n\n```\nroot -> ICA (permit URI: example.com) -> EE\n```\n\nPer RFC 5280 4.2.1.10, a URI name constraint without a leading period\nspecifies one exact host, not a domain. The EE contains one URI on that\nhost and another on \"sub.example.com\", alongside a dNSName used for\nserver identification. The subdomain URI is not permitted.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -941,7 +941,7 @@
       "created": 1796083200,
       "description": "Produces the following **invalid** graph:\n\n```\nroot -> ICA (permit URI: .example.com) -> EE (SAN: https://example.com)\n```\n\nPer RFC 5280 4.2.1.10, a URI name constraint with a leading period permits\nhosts with one or more additional labels but not the named host itself. The\nEE contains a URI on \"example.com\", alongside a dNSName used for server\nidentification.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -970,7 +970,7 @@
       "created": 1796083200,
       "description": "Produces the following **invalid** chain:\n\n```\nroot -> ICA -> leaf\n```\n\nThe ICA contains a NameConstraints extension whose permittedSubtrees is\npresent but empty, alongside an excluded dNSName of \"bad.example\". The\nleaf's SubjectAlternativeName is \"example.com\", which does not match the\nexcluded subtree.\n\nAn empty permittedSubtrees violates RFC 5280 4.2.1.10, and permits nothing:\n\n> GeneralSubtree",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -999,7 +999,7 @@
       "created": 1796083200,
       "description": "Produces the following **invalid** chain:\n\n```\nroot -> ICA -> leaf\n```\n\nThe ICA contains a NameConstraints extension with a permitted dNSName of\n\"example.com\" alongside an excludedSubtrees that is present but empty. The\nleaf's SubjectAlternativeName matches the permitted subtree.\n\nAn excludedSubtrees that is present but empty violates RFC 5280 4.2.1.10.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -1028,7 +1028,7 @@
       "created": 1796083200,
       "description": "Produces the following **valid** chain:\n\n```\nroot -> ICA -> leaf\n```\n\nThe ICA contains a NameConstraints extension with a permitted dNSName of\n\"example.com\" and an excluded dNSName of \"bad.example\". The leaf's\nSubjectAlternativeName matches the permitted subtree and does not match\nthe excluded one.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -1057,7 +1057,7 @@
       "created": 1796083200,
       "description": "Produces the following **valid** chain:\n\n```\nroot -> intermediate -> leaf\n```\n\nThe root contains a NameConstraints extension with a permitted dNSName of\n\"example.com\", whereas the intermediate certificate has a\nSubjectAlternativeName with a dNSName of \"not-example.com\".\n\nNormally, this would mean that the chain would be rejected, however the\nintermediate is self-issued so name constraints don't ap",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -1086,7 +1086,7 @@
       "created": 1796083200,
       "description": "Produces the following **invalid** chain:\n\n```\nroot     ->     ICA1     ->     ICA2     ->     EE\n                 |               |               |\n              permits:        permits:       SAN: foo.example.com\n          foo.example.com   bar.example.com\n          bar.example.com\n```\n\nICA1 contains a NameConstraints extension permitting `foo.example.com`\nand `bar.example.com`, while ICA2 conta",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -1116,7 +1116,7 @@
       "created": 1796083200,
       "description": "Produces the following **invalid** chain:\n\n```\nroot     ->     ICA1     ->     ICA2     ->     EE\n                 |               |               |\n              permits:        permits:       SAN: foo.example.com\n          bar.example.com   foo.example.com\n                            bar.example.com\n```\n\nICA1 contains a NameConstraints extension permitting only `bar.example.com`,\nwhile ICA2 cont",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -1146,7 +1146,7 @@
       "created": 1796083200,
       "description": "Produces the following **invalid** chain:\n\n```\nroot -> ICA -> EE\n```\n\nThe ICA has a `PolicyConstraints` extension marked as non-critical,\nwhich is disallowed under RFC 5280 4.2.1.11:\n\n> Conforming CAs MUST mark this extension as critical.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -1175,7 +1175,7 @@
       "created": 1796083200,
       "description": "Produces the following **invalid** chain:\n\n```\nroot -> ICA -> EE\n```\n\nThe intermediate cert is missing the SKI extension, which is disallowed under\nRFC 5280 4.2.1.2.\n\n> To facilitate certification path construction, this extension MUST\n> appear in all conforming CA certificates, that is, all certificates\n> including the basic constraints extension (Section 4.2.1.9) where the\n> value of cA is TRUE.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -1204,7 +1204,7 @@
       "created": 1796083200,
       "description": "Produces the following **invalid** chain:\n\n```\nroot -> intermediate (pathlen:0) -> EE\n```\n\nThe intermediate has an extension, 1.3.6.1.4.1.55738.666.1, that no implementation\nshould recognize. As this unrecognized extension is marked as critical, a\nchain should not be built with this intermediate.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -1233,7 +1233,7 @@
       "created": 1796083200,
       "description": "Produces the following **valid** graph:\n\n```\nroot -> intermediateA (used) -> EE\nroot -> intermediateB (unused)\n```\n\nThe untrusted intermediate set contains two intermediates: intermediateA is used in the chain,\nwhile intermediateB is not. intermediateB has an extension, 1.3.6.1.4.1.55738.666.1,\nthat no implementation should recognize. However, because the extension is in an unused\nintermediate, it",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -1262,7 +1262,7 @@
       "created": 1711929601,
       "description": "Produces the following **invalid** chain:\n\n```\nroot -> ICA -> EE\n```\n\nThe EE certificate expires at `2024-04-01T00:00:00Z`, and the chain is\nvalidated at `2024-04-01T00:00:01Z`, i.e. exactly 1 second after expiration.\n\nPer RFC 5280 4.1.2.5, the validity period is inclusive of both `notBefore`\nand `notAfter`. However, any time strictly after `notAfter` should result\nin validation failure. This test",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -1291,7 +1291,7 @@
       "created": 1711929605,
       "description": "Produces the following **invalid** chain:\n\n```\nroot -> ICA -> EE\n```\n\nThe EE certificate expires at `2024-04-01T00:00:00Z`, and the chain is\nvalidated at `2024-04-01T00:00:05Z`, i.e. 5 seconds after expiration.\n\nThis test ensures implementations strictly reject certificates that have\nexpired by a small number of seconds.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -1320,7 +1320,7 @@
       "created": 1640995200,
       "description": "Produces the following **invalid** chain:\n\n```\nroot -> intermediate -> EE\n```\n\nAll three certificates are well-formed, but the intermediate\n(and only the intermediate) is expired at the validation time.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -1349,7 +1349,7 @@
       "created": 1640995200,
       "description": "Produces the following **invalid** chain:\n\n```\nroot -> intermediate -> EE\n```\n\nAll three certificates are well-formed, but the leaf\n(and only the leaf) is expired at the validation time.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -1378,7 +1378,7 @@
       "created": 1640995200,
       "description": "Produces the following **invalid** chain:\n\n```\nroot -> intermediate -> EE\n```\n\nAll three certificates are well-formed, but the root\n(and only the root) is expired at the validation time.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -1407,7 +1407,7 @@
       "created": 1709251200,
       "description": "Produces the following **invalid** chain:\n\n```\nroot -> ICA -> EE\n```\n\nThe EE certificate becomes valid at `2024-03-01T00:00:01Z`, and the chain\nis validated at `2024-03-01T00:00:00Z`, i.e. 1 second before the certificate\nbecomes valid.\n\nPer RFC 5280 4.1.2.5, the validity period is inclusive of `notBefore`.\nHowever, any time strictly before `notBefore` should result in validation\nfailure. This test",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -1436,7 +1436,7 @@
       "created": 1709251200,
       "description": "Produces the following **invalid** chain:\n\n```\nroot -> ICA -> EE\n```\n\nThe EE certificate becomes valid at `2024-03-01T00:00:05Z`, and the chain\nis validated at `2024-03-01T00:00:00Z`, i.e. 5 seconds before the certificate\nbecomes valid.\n\nThis test ensures implementations strictly reject certificates that are\nnot yet valid by a small number of seconds.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -1465,7 +1465,7 @@
       "created": 1711929600,
       "description": "Produces the following valid chain:\n\n```\nroot -> ICA -> EE\n```\n\nEE expires at `2024-04-01T00:00:00Z`, and the chain is validated at\nexactly `2024-04-01T00:00:00Z`.\n\nRFC 5280 4.1.2.5 says that `notAfter` is inclusive, so this chain should\nvalidate:\n\n> The validity period for a certificate is the period of time from\n> notBefore through notAfter, inclusive.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -1494,7 +1494,7 @@
       "created": 1711929600,
       "description": "Produces the following **ambiguous** chain:\n\n```\nroot -> ICA -> EE\n```\n\nEE expires at `2024-04-01T00:00:00Z`, and the chain is validated at\n`2024-04-01T00:00:00.005Z`, i.e. 5 milliseconds after the `notAfter`\ndate.\n\nRFC 5280 only allows second granularities in the validity interval, with\ntwo conflicting interpretations of how to handle the validity check:\n\n1. Comparisons are performed at the granu",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -1523,7 +1523,7 @@
       "created": 1709251200,
       "description": "Produces the following valid chain:\n\n```\nroot -> ICA -> EE\n```\n\nEE becomes valid at `2024-03-01T00:00:00Z`, and the chain is validated at\nexactly `2024-03-01T00:00:00Z`.\n\nRFC 5280 4.1.2.5 says that `notBefore` is inclusive, so this chain should\nvalidate:\n\n> The validity period for a certificate is the period of time from\n> notBefore through notAfter, inclusive.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -1552,7 +1552,7 @@
       "created": 1709251200,
       "description": "Produces the following **invalid** chain:\n\n```\nroot -> ICA -> EE\n```\n\nEE becomes valid at `2024-03-01T00:00:01Z`, and the chain is validated at\nexactly `2024-03-01T00:00:00.999Z`.\n\nThis is the counterpart to `rfc5280::validity::notafter-fractional`:\ndespite rounding to the `notBefore` date, implementations should\n`floor` the validation time instead and subsequently reject this chain.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -1581,7 +1581,7 @@
       "created": 1796083200,
       "description": "Produces the following **invalid** chain:\n\n```\nroot -> intermediate -> leaf\n```\n\nThe intermediate contains a NameConstraints extension with empty sequences for\nboth permittedSubtrees and excludedSubtrees, which is forbidden under\nCABF 7.1.2.5.2.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -1610,7 +1610,7 @@
       "created": 1796083200,
       "description": "Produces the following **invalid** chain:\n\n```\nroot -> intermediate -> leaf\n```\n\nThe intermediate contains a NameConstraints extension with `ASN.1 NULL` for\nboth permittedSubtrees and excludedSubtrees, which is forbidden under\nCABF 7.1.2.5.2.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -1639,7 +1639,7 @@
       "created": 1796083200,
       "description": "Produces the following **valid** graph:\n\n```\nroot -> ICA (permit: foo.com) -> EE (SAN: *.foo.com)\n```\n\nCABF does not specify how Name Constraints and SAN patterns compose\n(the latter is not specified at all), but their compatibility is a logical\nconclusion of the following rules:\n\n1. A DNS Name Constraint matches `name` as well as zero or more sublabels\n2. A DNS SAN pattern of `*.name` matches exa",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -1668,7 +1668,7 @@
       "created": 1768843550,
       "description": "Testcase `0` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -1698,7 +1698,7 @@
       "created": 1768843551,
       "description": "Testcase `1033` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -1728,7 +1728,7 @@
       "created": 1768843550,
       "description": "Testcase `107` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -1758,7 +1758,7 @@
       "created": 1768843551,
       "description": "Testcase `1105` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -1788,7 +1788,7 @@
       "created": 1768843551,
       "description": "Testcase `1141` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -1818,7 +1818,7 @@
       "created": 1768843551,
       "description": "Testcase `1178` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -1848,7 +1848,7 @@
       "created": 1768843551,
       "description": "Testcase `1213` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -1878,7 +1878,7 @@
       "created": 1768843550,
       "description": "Testcase `125` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -1908,7 +1908,7 @@
       "created": 1768843551,
       "description": "Testcase `1286` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -1938,7 +1938,7 @@
       "created": 1768843551,
       "description": "Testcase `1321` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -1968,7 +1968,7 @@
       "created": 1768843551,
       "description": "Testcase `1358` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -1998,7 +1998,7 @@
       "created": 1768843551,
       "description": "Testcase `1394` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -2028,7 +2028,7 @@
       "created": 1768843550,
       "description": "Testcase `143` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -2058,7 +2058,7 @@
       "created": 1768843551,
       "description": "Testcase `1466` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -2088,7 +2088,7 @@
       "created": 1768843551,
       "description": "Testcase `1501` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -2118,7 +2118,7 @@
       "created": 1768843551,
       "description": "Testcase `1538` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -2148,7 +2148,7 @@
       "created": 1768843551,
       "description": "Testcase `1574` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -2178,7 +2178,7 @@
       "created": 1768843550,
       "description": "Testcase `161` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -2208,7 +2208,7 @@
       "created": 1768843551,
       "description": "Testcase `1646` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -2238,7 +2238,7 @@
       "created": 1768843551,
       "description": "Testcase `1682` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -2268,7 +2268,7 @@
       "created": 1768843551,
       "description": "Testcase `1718` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -2298,7 +2298,7 @@
       "created": 1768843551,
       "description": "Testcase `1754` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -2328,7 +2328,7 @@
       "created": 1768843551,
       "description": "Testcase `1790` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -2358,7 +2358,7 @@
       "created": 1768843551,
       "description": "Testcase `1826` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -2388,7 +2388,7 @@
       "created": 1768843551,
       "description": "Testcase `1862` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -2418,7 +2418,7 @@
       "created": 1768843551,
       "description": "Testcase `1899` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -2448,7 +2448,7 @@
       "created": 1768843551,
       "description": "Testcase `1934` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -2478,7 +2478,7 @@
       "created": 1768843551,
       "description": "Testcase `1970` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -2508,7 +2508,7 @@
       "created": 1768843551,
       "description": "Testcase `2005` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -2538,7 +2538,7 @@
       "created": 1768843551,
       "description": "Testcase `2041` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -2568,7 +2568,7 @@
       "created": 1768843551,
       "description": "Testcase `2078` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -2598,7 +2598,7 @@
       "created": 1768843551,
       "description": "Testcase `2113` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -2628,7 +2628,7 @@
       "created": 1768843550,
       "description": "Testcase `215` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -2658,7 +2658,7 @@
       "created": 1768843551,
       "description": "Testcase `2186` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -2688,7 +2688,7 @@
       "created": 1768843551,
       "description": "Testcase `2221` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -2718,7 +2718,7 @@
       "created": 1768843551,
       "description": "Testcase `2258` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -2748,7 +2748,7 @@
       "created": 1768843551,
       "description": "Testcase `2294` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -2778,7 +2778,7 @@
       "created": 1768843550,
       "description": "Testcase `233` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -2808,7 +2808,7 @@
       "created": 1768843551,
       "description": "Testcase `2366` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -2838,7 +2838,7 @@
       "created": 1768843551,
       "description": "Testcase `2401` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -2868,7 +2868,7 @@
       "created": 1768843551,
       "description": "Testcase `2438` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -2898,7 +2898,7 @@
       "created": 1768843551,
       "description": "Testcase `2474` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -2928,7 +2928,7 @@
       "created": 1768843550,
       "description": "Testcase `251` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -2958,7 +2958,7 @@
       "created": 1768843551,
       "description": "Testcase `2546` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -2988,7 +2988,7 @@
       "created": 1768843551,
       "description": "Testcase `2582` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -3018,7 +3018,7 @@
       "created": 1768843551,
       "description": "Testcase `2618` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -3048,7 +3048,7 @@
       "created": 1768843551,
       "description": "Testcase `2654` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -3078,7 +3078,7 @@
       "created": 1768843551,
       "description": "Testcase `2690` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -3108,7 +3108,7 @@
       "created": 1768843552,
       "description": "Testcase `2726` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -3138,7 +3138,7 @@
       "created": 1768843552,
       "description": "Testcase `2762` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -3168,7 +3168,7 @@
       "created": 1768843552,
       "description": "Testcase `2799` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -3198,7 +3198,7 @@
       "created": 1768843552,
       "description": "Testcase `2834` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -3228,7 +3228,7 @@
       "created": 1768843552,
       "description": "Testcase `2870` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -3258,7 +3258,7 @@
       "created": 1768843552,
       "description": "Testcase `2906` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -3288,7 +3288,7 @@
       "created": 1768843552,
       "description": "Testcase `2942` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -3318,7 +3318,7 @@
       "created": 1768843552,
       "description": "Testcase `2979` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -3348,7 +3348,7 @@
       "created": 1768843552,
       "description": "Testcase `3013` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -3378,7 +3378,7 @@
       "created": 1768843550,
       "description": "Testcase `305` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -3408,7 +3408,7 @@
       "created": 1768843552,
       "description": "Testcase `3086` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -3438,7 +3438,7 @@
       "created": 1768843552,
       "description": "Testcase `3121` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -3468,7 +3468,7 @@
       "created": 1768843552,
       "description": "Testcase `3158` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -3498,7 +3498,7 @@
       "created": 1768843552,
       "description": "Testcase `3194` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -3528,7 +3528,7 @@
       "created": 1768843550,
       "description": "Testcase `323` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -3558,7 +3558,7 @@
       "created": 1768843552,
       "description": "Testcase `3266` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -3588,7 +3588,7 @@
       "created": 1768843552,
       "description": "Testcase `3301` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -3618,7 +3618,7 @@
       "created": 1768843552,
       "description": "Testcase `3338` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -3648,7 +3648,7 @@
       "created": 1768843552,
       "description": "Testcase `3374` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -3678,7 +3678,7 @@
       "created": 1768843550,
       "description": "Testcase `341` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -3708,7 +3708,7 @@
       "created": 1768843552,
       "description": "Testcase `3446` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -3738,7 +3738,7 @@
       "created": 1768843552,
       "description": "Testcase `3482` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -3768,7 +3768,7 @@
       "created": 1768843552,
       "description": "Testcase `3518` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -3798,7 +3798,7 @@
       "created": 1768843552,
       "description": "Testcase `3554` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -3828,7 +3828,7 @@
       "created": 1768843552,
       "description": "Testcase `3590` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -3858,7 +3858,7 @@
       "created": 1768843552,
       "description": "Testcase `3626` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -3888,7 +3888,7 @@
       "created": 1768843552,
       "description": "Testcase `3662` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -3918,7 +3918,7 @@
       "created": 1768843552,
       "description": "Testcase `3699` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -3948,7 +3948,7 @@
       "created": 1768843552,
       "description": "Testcase `3734` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -3978,7 +3978,7 @@
       "created": 1768843552,
       "description": "Testcase `3770` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -4008,7 +4008,7 @@
       "created": 1768843552,
       "description": "Testcase `3806` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -4038,7 +4038,7 @@
       "created": 1768843552,
       "description": "Testcase `3842` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -4068,7 +4068,7 @@
       "created": 1768843552,
       "description": "Testcase `3879` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -4098,7 +4098,7 @@
       "created": 1768843552,
       "description": "Testcase `3914` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -4128,7 +4128,7 @@
       "created": 1768843552,
       "description": "Testcase `3950` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -4158,7 +4158,7 @@
       "created": 1768843552,
       "description": "Testcase `3987` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -4188,7 +4188,7 @@
       "created": 1768843552,
       "description": "Testcase `4021` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -4218,7 +4218,7 @@
       "created": 1768843552,
       "description": "Testcase `4058` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -4248,7 +4248,7 @@
       "created": 1768843552,
       "description": "Testcase `4094` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -4278,7 +4278,7 @@
       "created": 1768843550,
       "description": "Testcase `413` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -4308,7 +4308,7 @@
       "created": 1768843552,
       "description": "Testcase `4166` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -4338,7 +4338,7 @@
       "created": 1768843552,
       "description": "Testcase `4201` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -4368,7 +4368,7 @@
       "created": 1768843552,
       "description": "Testcase `4238` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -4398,7 +4398,7 @@
       "created": 1768843552,
       "description": "Testcase `4274` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -4428,7 +4428,7 @@
       "created": 1768843550,
       "description": "Testcase `431` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -4458,7 +4458,7 @@
       "created": 1768843552,
       "description": "Testcase `4346` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -4488,7 +4488,7 @@
       "created": 1768843552,
       "description": "Testcase `4382` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -4518,7 +4518,7 @@
       "created": 1768843552,
       "description": "Testcase `4418` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -4548,7 +4548,7 @@
       "created": 1768843552,
       "description": "Testcase `4454` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -4578,7 +4578,7 @@
       "created": 1768843552,
       "description": "Testcase `4490` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -4608,7 +4608,7 @@
       "created": 1768843552,
       "description": "Testcase `4526` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -4638,7 +4638,7 @@
       "created": 1768843552,
       "description": "Testcase `4562` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -4668,7 +4668,7 @@
       "created": 1768843552,
       "description": "Testcase `4599` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -4698,7 +4698,7 @@
       "created": 1768843552,
       "description": "Testcase `4634` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -4728,7 +4728,7 @@
       "created": 1768843552,
       "description": "Testcase `4670` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -4758,7 +4758,7 @@
       "created": 1768843552,
       "description": "Testcase `4706` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -4788,7 +4788,7 @@
       "created": 1768843553,
       "description": "Testcase `4742` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -4818,7 +4818,7 @@
       "created": 1768843553,
       "description": "Testcase `4779` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -4848,7 +4848,7 @@
       "created": 1768843553,
       "description": "Testcase `4814` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -4878,7 +4878,7 @@
       "created": 1768843553,
       "description": "Testcase `4850` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -4908,7 +4908,7 @@
       "created": 1768843553,
       "description": "Testcase `4887` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -4938,7 +4938,7 @@
       "created": 1768843553,
       "description": "Testcase `4922` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -4968,7 +4968,7 @@
       "created": 1768843553,
       "description": "Testcase `4959` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -4998,7 +4998,7 @@
       "created": 1768843553,
       "description": "Testcase `4995` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -5028,7 +5028,7 @@
       "created": 1768843550,
       "description": "Testcase `503` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -5058,7 +5058,7 @@
       "created": 1768843553,
       "description": "Testcase `5066` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -5088,7 +5088,7 @@
       "created": 1768843553,
       "description": "Testcase `5101` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -5118,7 +5118,7 @@
       "created": 1768843553,
       "description": "Testcase `5138` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -5148,7 +5148,7 @@
       "created": 1768843553,
       "description": "Testcase `5174` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -5178,7 +5178,7 @@
       "created": 1768843550,
       "description": "Testcase `521` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -5208,7 +5208,7 @@
       "created": 1768843553,
       "description": "Testcase `5246` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -5238,7 +5238,7 @@
       "created": 1768843553,
       "description": "Testcase `5282` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -5268,7 +5268,7 @@
       "created": 1768843553,
       "description": "Testcase `5318` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -5298,7 +5298,7 @@
       "created": 1768843553,
       "description": "Testcase `5354` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -5328,7 +5328,7 @@
       "created": 1768843553,
       "description": "Testcase `5390` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -5358,7 +5358,7 @@
       "created": 1768843553,
       "description": "Testcase `5426` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -5388,7 +5388,7 @@
       "created": 1768843553,
       "description": "Testcase `5462` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -5418,7 +5418,7 @@
       "created": 1768843553,
       "description": "Testcase `5499` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -5448,7 +5448,7 @@
       "created": 1768843553,
       "description": "Testcase `5534` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -5478,7 +5478,7 @@
       "created": 1768843553,
       "description": "Testcase `5570` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -5508,7 +5508,7 @@
       "created": 1768843553,
       "description": "Testcase `5606` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -5538,7 +5538,7 @@
       "created": 1768843553,
       "description": "Testcase `5642` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -5568,7 +5568,7 @@
       "created": 1768843553,
       "description": "Testcase `5679` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -5598,7 +5598,7 @@
       "created": 1768843553,
       "description": "Testcase `5714` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -5628,7 +5628,7 @@
       "created": 1768843553,
       "description": "Testcase `5750` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -5658,7 +5658,7 @@
       "created": 1768843553,
       "description": "Testcase `5787` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -5688,7 +5688,7 @@
       "created": 1768843553,
       "description": "Testcase `5822` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -5718,7 +5718,7 @@
       "created": 1768843553,
       "description": "Testcase `5859` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -5748,7 +5748,7 @@
       "created": 1768843553,
       "description": "Testcase `5895` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -5778,7 +5778,7 @@
       "created": 1768843553,
       "description": "Testcase `5930` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -5808,7 +5808,7 @@
       "created": 1768843553,
       "description": "Testcase `5967` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -5838,7 +5838,7 @@
       "created": 1768843553,
       "description": "Testcase `6001` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -5868,7 +5868,7 @@
       "created": 1768843553,
       "description": "Testcase `6038` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -5898,7 +5898,7 @@
       "created": 1768843553,
       "description": "Testcase `6074` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -5928,7 +5928,7 @@
       "created": 1768843550,
       "description": "Testcase `611` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -5958,7 +5958,7 @@
       "created": 1768843553,
       "description": "Testcase `6146` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -5988,7 +5988,7 @@
       "created": 1768843553,
       "description": "Testcase `6182` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -6018,7 +6018,7 @@
       "created": 1768843553,
       "description": "Testcase `6218` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -6048,7 +6048,7 @@
       "created": 1768843553,
       "description": "Testcase `6254` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -6078,7 +6078,7 @@
       "created": 1768843553,
       "description": "Testcase `6290` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -6108,7 +6108,7 @@
       "created": 1768843553,
       "description": "Testcase `6326` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -6138,7 +6138,7 @@
       "created": 1768843553,
       "description": "Testcase `6362` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -6168,7 +6168,7 @@
       "created": 1768843553,
       "description": "Testcase `6399` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -6198,7 +6198,7 @@
       "created": 1768843553,
       "description": "Testcase `6434` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -6228,7 +6228,7 @@
       "created": 1768843553,
       "description": "Testcase `6470` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -6258,7 +6258,7 @@
       "created": 1768843553,
       "description": "Testcase `6506` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -6288,7 +6288,7 @@
       "created": 1768843553,
       "description": "Testcase `6542` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -6318,7 +6318,7 @@
       "created": 1768843553,
       "description": "Testcase `6579` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -6348,7 +6348,7 @@
       "created": 1768843553,
       "description": "Testcase `6614` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -6378,7 +6378,7 @@
       "created": 1768843553,
       "description": "Testcase `6650` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -6408,7 +6408,7 @@
       "created": 1768843553,
       "description": "Testcase `6687` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -6438,7 +6438,7 @@
       "created": 1768843553,
       "description": "Testcase `6722` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -6468,7 +6468,7 @@
       "created": 1768843554,
       "description": "Testcase `6759` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -6498,7 +6498,7 @@
       "created": 1768843554,
       "description": "Testcase `6795` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -6528,7 +6528,7 @@
       "created": 1768843554,
       "description": "Testcase `6830` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -6558,7 +6558,7 @@
       "created": 1768843554,
       "description": "Testcase `6867` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -6588,7 +6588,7 @@
       "created": 1768843554,
       "description": "Testcase `6902` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -6618,7 +6618,7 @@
       "created": 1768843554,
       "description": "Testcase `6939` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -6648,7 +6648,7 @@
       "created": 1768843554,
       "description": "Testcase `6975` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -6678,7 +6678,7 @@
       "created": 1768843550,
       "description": "Testcase `701` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -6708,7 +6708,7 @@
       "created": 1768843554,
       "description": "Testcase `7046` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -6738,7 +6738,7 @@
       "created": 1768843554,
       "description": "Testcase `7082` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -6768,7 +6768,7 @@
       "created": 1768843554,
       "description": "Testcase `7118` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -6798,7 +6798,7 @@
       "created": 1768843554,
       "description": "Testcase `7154` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -6828,7 +6828,7 @@
       "created": 1768843554,
       "description": "Testcase `7190` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -6858,7 +6858,7 @@
       "created": 1768843554,
       "description": "Testcase `7226` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -6888,7 +6888,7 @@
       "created": 1768843554,
       "description": "Testcase `7262` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -6918,7 +6918,7 @@
       "created": 1768843554,
       "description": "Testcase `7299` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -6948,7 +6948,7 @@
       "created": 1768843554,
       "description": "Testcase `7334` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -6978,7 +6978,7 @@
       "created": 1768843554,
       "description": "Testcase `7370` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -7008,7 +7008,7 @@
       "created": 1768843554,
       "description": "Testcase `7406` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -7038,7 +7038,7 @@
       "created": 1768843554,
       "description": "Testcase `7442` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -7068,7 +7068,7 @@
       "created": 1768843554,
       "description": "Testcase `7479` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -7098,7 +7098,7 @@
       "created": 1768843554,
       "description": "Testcase `7514` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -7128,7 +7128,7 @@
       "created": 1768843554,
       "description": "Testcase `7550` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -7158,7 +7158,7 @@
       "created": 1768843554,
       "description": "Testcase `7587` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -7188,7 +7188,7 @@
       "created": 1768843554,
       "description": "Testcase `7622` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -7218,7 +7218,7 @@
       "created": 1768843554,
       "description": "Testcase `7659` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -7248,7 +7248,7 @@
       "created": 1768843554,
       "description": "Testcase `7695` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -7278,7 +7278,7 @@
       "created": 1768843554,
       "description": "Testcase `7730` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -7308,7 +7308,7 @@
       "created": 1768843554,
       "description": "Testcase `7767` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -7338,7 +7338,7 @@
       "created": 1768843554,
       "description": "Testcase `7802` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -7368,7 +7368,7 @@
       "created": 1768843554,
       "description": "Testcase `7839` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -7398,7 +7398,7 @@
       "created": 1768843554,
       "description": "Testcase `7875` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -7428,7 +7428,7 @@
       "created": 1768843554,
       "description": "Testcase `7910` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -7458,7 +7458,7 @@
       "created": 1768843554,
       "description": "Testcase `7947` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -7488,7 +7488,7 @@
       "created": 1768843554,
       "description": "Testcase `7983` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -7518,7 +7518,7 @@
       "created": 1768843554,
       "description": "Testcase `8018` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -7548,7 +7548,7 @@
       "created": 1768843554,
       "description": "Testcase `8054` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -7578,7 +7578,7 @@
       "created": 1768843554,
       "description": "Testcase `8090` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -7608,7 +7608,7 @@
       "created": 1768843554,
       "description": "Testcase `8126` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -7638,7 +7638,7 @@
       "created": 1768843554,
       "description": "Testcase `8162` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -7668,7 +7668,7 @@
       "created": 1768843554,
       "description": "Testcase `8199` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -7698,7 +7698,7 @@
       "created": 1768843554,
       "description": "Testcase `8234` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -7728,7 +7728,7 @@
       "created": 1768843554,
       "description": "Testcase `8270` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -7758,7 +7758,7 @@
       "created": 1768843554,
       "description": "Testcase `8306` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -7788,7 +7788,7 @@
       "created": 1768843554,
       "description": "Testcase `8342` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -7818,7 +7818,7 @@
       "created": 1768843554,
       "description": "Testcase `8379` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -7848,7 +7848,7 @@
       "created": 1768843554,
       "description": "Testcase `8414` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -7878,7 +7878,7 @@
       "created": 1768843554,
       "description": "Testcase `8450` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -7908,7 +7908,7 @@
       "created": 1768843554,
       "description": "Testcase `8487` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -7938,7 +7938,7 @@
       "created": 1768843554,
       "description": "Testcase `8522` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -7968,7 +7968,7 @@
       "created": 1768843554,
       "description": "Testcase `8559` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -7998,7 +7998,7 @@
       "created": 1768843554,
       "description": "Testcase `8595` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -8028,7 +8028,7 @@
       "created": 1768843554,
       "description": "Testcase `8630` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -8058,7 +8058,7 @@
       "created": 1768843554,
       "description": "Testcase `8667` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -8088,7 +8088,7 @@
       "created": 1768843554,
       "description": "Testcase `8702` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -8118,7 +8118,7 @@
       "created": 1768843555,
       "description": "Testcase `8739` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -8148,7 +8148,7 @@
       "created": 1768843555,
       "description": "Testcase `8775` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -8178,7 +8178,7 @@
       "created": 1768843555,
       "description": "Testcase `8810` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -8208,7 +8208,7 @@
       "created": 1768843555,
       "description": "Testcase `8847` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -8238,7 +8238,7 @@
       "created": 1768843555,
       "description": "Testcase `8883` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -8268,7 +8268,7 @@
       "created": 1768843555,
       "description": "Testcase `8919` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -8298,7 +8298,7 @@
       "created": 1768843555,
       "description": "Testcase `8955` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -8328,7 +8328,7 @@
       "created": 1768843555,
       "description": "Testcase `8991` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -8358,7 +8358,7 @@
       "created": 1768843555,
       "description": "Testcase `9026` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -8388,7 +8388,7 @@
       "created": 1768843555,
       "description": "Testcase `9062` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -8418,7 +8418,7 @@
       "created": 1768843555,
       "description": "Testcase `9099` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -8448,7 +8448,7 @@
       "created": 1768843555,
       "description": "Testcase `9134` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -8478,7 +8478,7 @@
       "created": 1768843555,
       "description": "Testcase `9170` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -8508,7 +8508,7 @@
       "created": 1768843555,
       "description": "Testcase `9206` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -8538,7 +8538,7 @@
       "created": 1768843555,
       "description": "Testcase `9242` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -8568,7 +8568,7 @@
       "created": 1768843555,
       "description": "Testcase `9279` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -8598,7 +8598,7 @@
       "created": 1768843555,
       "description": "Testcase `9314` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -8628,7 +8628,7 @@
       "created": 1768843555,
       "description": "Testcase `9350` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -8658,7 +8658,7 @@
       "created": 1768843555,
       "description": "Testcase `9387` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -8688,7 +8688,7 @@
       "created": 1768843555,
       "description": "Testcase `9422` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -8718,7 +8718,7 @@
       "created": 1768843555,
       "description": "Testcase `9459` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -8748,7 +8748,7 @@
       "created": 1768843551,
       "description": "Testcase `953` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -8778,7 +8778,7 @@
       "created": 1768843550,
       "description": "Testcase `99` from the BetterTLS `nameconstraints` suite.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -8808,7 +8808,7 @@
       "created": 1688947200,
       "description": "Verifies against a saved copy of `cryptography.io`'s chain with\nthe root certificate modified to have mismatched `signatureAlgorithm`\nfields, which is prohibited under RFC 5280 4.2.\n\n> A certificate MUST NOT include more than one instance of a particular\n> extension.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -8837,7 +8837,7 @@
       "created": 1688947200,
       "description": "Verifies against a saved copy of `cryptography.io`'s chain. This should\ntrivially succeed.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -8866,7 +8866,7 @@
   "description": "Port of limbo and limbo-chain: the limbo certificates as an ordered chain (pool order by issuer name). The limbo certificates do not follow the v1 profile, so most cases are rejects.",
   "format": "chain-only: leaf_b64, intermediates_b64 (index 0 issued the leaf), root_b64 (pinned), now, created, expires, site, optional leaf_signature",
   "group": "v1-limbo",
-  "profile": "ffe-v1",
+  "profile": "feature-flags-v1",
   "source": {
     "commit": "b12423782a88abead01141fa6582254e3eb49e74",
     "license": "Apache-2.0",

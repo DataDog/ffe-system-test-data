@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ffe-v1 chain-only reference verifier.
+"""feature-flags-v1 chain-only reference verifier.
 
 The chain rules are the v1 reference rules of `ci/response_signing_certificates.py`
 in this repository. This script imports that file and calls its `validate_chain`
@@ -22,10 +22,10 @@ It runs after `validate_chain` and before the leaf signature, as in
 `ci/verify-response-signing-v1-vectors.py` step 9.
 
 Usage:
-    python3 ci/ffe-v1-reference/run.py check [response-signing/rc-detached/ffe-v1]
-    python3 ci/ffe-v1-reference/run.py adapter < cases.jsonl > results.jsonl
+    python3 ci/feature-flags-v1-reference/run.py check [response-signing/rc-detached/feature-flags-v1]
+    python3 ci/feature-flags-v1-reference/run.py adapter < cases.jsonl > results.jsonl
 
-In adapter mode, each input line is one ffe-v1 case (the fields of a case in
+In adapter mode, each input line is one feature-flags-v1 case (the fields of a case in
 a group file) and each output line is {"id", "verdict", "rule_code"}.
 """
 import base64
@@ -83,14 +83,14 @@ def check(folder):
         group = json.loads(path.read_bytes())
         for case in group["cases"]:
             count += 1
-            want = case["expected"]["ffe-v1"]
+            want = case["expected"]["feature-flags-v1"]
             got = verify(case)
             ok = (got is None) == (want["verdict"] == "accept") and got == want["rule_code"]
             if not ok:
                 failures.append(f"{group['group']}/{case['name']}: want {want}, got {got}")
     for line in failures:
         print("FAIL " + line)
-    print(f"{count} ffe-v1 cases, {len(failures)} failures")
+    print(f"{count} feature-flags-v1 cases, {len(failures)} failures")
     return 1 if failures else 0
 
 
@@ -109,5 +109,5 @@ if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "check"
     if mode == "adapter":
         sys.exit(adapter())
-    folder = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "response-signing/rc-detached/ffe-v1"
+    folder = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "response-signing/rc-detached/feature-flags-v1"
     sys.exit(check(folder))

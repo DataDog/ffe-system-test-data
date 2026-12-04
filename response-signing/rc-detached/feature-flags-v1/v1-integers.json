@@ -4,7 +4,7 @@
       "created": 1796083200,
       "description": "The intermediate pathLenConstraint is INTEGER 00.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -30,7 +30,7 @@
       "created": 1796083200,
       "description": "The intermediate pathLenConstraint is INTEGER 01.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -56,7 +56,7 @@
       "created": 1796083200,
       "description": "The intermediate pathLenConstraint is INTEGER 7f.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -82,7 +82,7 @@
       "created": 1796083200,
       "description": "The intermediate pathLenConstraint is INTEGER 0080.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -108,7 +108,7 @@
       "created": 1796083200,
       "description": "The intermediate pathLenConstraint is INTEGER 00ff.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -134,7 +134,7 @@
       "created": 1796083200,
       "description": "The intermediate pathLenConstraint is INTEGER 0100.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-path-length",
           "verdict": "reject"
         },
@@ -160,7 +160,7 @@
       "created": 1796083200,
       "description": "The intermediate pathLenConstraint is INTEGER 7fffffff.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-path-length",
           "verdict": "reject"
         },
@@ -186,7 +186,7 @@
       "created": 1796083200,
       "description": "The intermediate pathLenConstraint is INTEGER 0080000000.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-path-length",
           "verdict": "reject"
         },
@@ -212,7 +212,7 @@
       "created": 1796083200,
       "description": "The intermediate pathLenConstraint is INTEGER 0100000000.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-path-length",
           "verdict": "reject"
         },
@@ -238,7 +238,7 @@
       "created": 1796083200,
       "description": "The intermediate pathLenConstraint is INTEGER 0100000001.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-path-length",
           "verdict": "reject"
         },
@@ -264,7 +264,7 @@
       "created": 1796083200,
       "description": "The intermediate pathLenConstraint is INTEGER 008000000000000000.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-path-length",
           "verdict": "reject"
         },
@@ -290,7 +290,7 @@
       "created": 1796083200,
       "description": "The intermediate pathLenConstraint is INTEGER 010000000000000000.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-path-length",
           "verdict": "reject"
         },
@@ -316,7 +316,7 @@
       "created": 1796083200,
       "description": "The intermediate pathLenConstraint is INTEGER 010000000000000001.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-path-length",
           "verdict": "reject"
         },
@@ -342,7 +342,7 @@
       "created": 1796083200,
       "description": "The intermediate pathLenConstraint is INTEGER ff.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-basic-constraints",
           "verdict": "reject"
         },
@@ -368,7 +368,7 @@
       "created": 1796083200,
       "description": "The intermediate pathLenConstraint is INTEGER 80.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-basic-constraints",
           "verdict": "reject"
         },
@@ -394,7 +394,7 @@
       "created": 1796083200,
       "description": "The intermediate pathLenConstraint is INTEGER 80000000.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-basic-constraints",
           "verdict": "reject"
         },
@@ -420,7 +420,7 @@
       "created": 1796083200,
       "description": "The intermediate pathLenConstraint is INTEGER 0001.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -446,7 +446,7 @@
       "created": 1796083200,
       "description": "The intermediate pathLenConstraint is INTEGER 0000000000.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -472,7 +472,7 @@
       "created": 1796083200,
       "description": "The intermediate pathLenConstraint is INTEGER .",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -498,7 +498,7 @@
       "created": 1796083200,
       "description": "The leaf serial is INTEGER 00.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-serial",
           "verdict": "reject"
         },
@@ -524,7 +524,7 @@
       "created": 1796083200,
       "description": "The leaf serial is INTEGER 01.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -550,7 +550,7 @@
       "created": 1796083200,
       "description": "The leaf serial is INTEGER ff.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-serial",
           "verdict": "reject"
         },
@@ -576,7 +576,7 @@
       "created": 1796083200,
       "description": "The leaf serial is INTEGER 8000000000000000000000000000000000000000.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-serial",
           "verdict": "reject"
         },
@@ -602,7 +602,7 @@
       "created": 1796083200,
       "description": "The leaf serial is INTEGER 7f11111111111111111111111111111111111111.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -628,7 +628,7 @@
       "created": 1796083200,
       "description": "The leaf serial is INTEGER 008011111111111111111111111111111111111111.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-serial",
           "verdict": "reject"
         },
@@ -654,7 +654,7 @@
       "created": 1796083200,
       "description": "The leaf serial is INTEGER 011111111111111111111111111111111111111111.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-serial",
           "verdict": "reject"
         },
@@ -680,7 +680,7 @@
       "created": 1796083200,
       "description": "The leaf serial is INTEGER 0111111111111111111111111111111111111111111111111111111111111111.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-serial",
           "verdict": "reject"
         },
@@ -706,7 +706,7 @@
       "created": 1796083200,
       "description": "The leaf serial is INTEGER 0001.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -732,7 +732,7 @@
       "created": 1796083200,
       "description": "The leaf serial is INTEGER .",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -758,7 +758,7 @@
       "created": 1796083200,
       "description": "The intermediate serial is INTEGER 00.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-serial",
           "verdict": "reject"
         },
@@ -784,7 +784,7 @@
       "created": 1796083200,
       "description": "The pinned root serial is INTEGER 00 (same key, name and SKI as the core root).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-serial",
           "verdict": "reject"
         },
@@ -810,7 +810,7 @@
       "created": 1796083200,
       "description": "The intermediate serial is INTEGER 01.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -836,7 +836,7 @@
       "created": 1796083200,
       "description": "The pinned root serial is INTEGER 01 (same key, name and SKI as the core root).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -862,7 +862,7 @@
       "created": 1796083200,
       "description": "The intermediate serial is INTEGER ff.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-serial",
           "verdict": "reject"
         },
@@ -888,7 +888,7 @@
       "created": 1796083200,
       "description": "The pinned root serial is INTEGER ff (same key, name and SKI as the core root).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-serial",
           "verdict": "reject"
         },
@@ -914,7 +914,7 @@
       "created": 1796083200,
       "description": "The intermediate serial is INTEGER 7f11111111111111111111111111111111111111.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -940,7 +940,7 @@
       "created": 1796083200,
       "description": "The pinned root serial is INTEGER 7f11111111111111111111111111111111111111 (same key, name and SKI as the core root).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -966,7 +966,7 @@
       "created": 1796083200,
       "description": "The intermediate serial is INTEGER 008011111111111111111111111111111111111111.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-serial",
           "verdict": "reject"
         },
@@ -992,7 +992,7 @@
       "created": 1796083200,
       "description": "The pinned root serial is INTEGER 008011111111111111111111111111111111111111 (same key, name and SKI as the core root).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-serial",
           "verdict": "reject"
         },
@@ -1018,7 +1018,7 @@
       "created": 1796083200,
       "description": "The intermediate serial is INTEGER 011111111111111111111111111111111111111111.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-serial",
           "verdict": "reject"
         },
@@ -1044,7 +1044,7 @@
       "created": 1796083200,
       "description": "The pinned root serial is INTEGER 011111111111111111111111111111111111111111 (same key, name and SKI as the core root).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-serial",
           "verdict": "reject"
         },
@@ -1070,7 +1070,7 @@
       "created": 1796083200,
       "description": "The leaf SKI has 1 bytes.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "key-identifier",
           "verdict": "reject"
         },
@@ -1095,7 +1095,7 @@
       "created": 1796083200,
       "description": "The intermediate SKI and the leaf AKI have 1 bytes.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "key-identifier",
           "verdict": "reject"
         },
@@ -1120,7 +1120,7 @@
       "created": 1796083200,
       "description": "The leaf SKI has 15 bytes.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "key-identifier",
           "verdict": "reject"
         },
@@ -1145,7 +1145,7 @@
       "created": 1796083200,
       "description": "The intermediate SKI and the leaf AKI have 15 bytes.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "key-identifier",
           "verdict": "reject"
         },
@@ -1170,7 +1170,7 @@
       "created": 1796083200,
       "description": "The leaf SKI has 16 bytes.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -1195,7 +1195,7 @@
       "created": 1796083200,
       "description": "The intermediate SKI and the leaf AKI have 16 bytes.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -1220,7 +1220,7 @@
       "created": 1796083200,
       "description": "The leaf SKI has 20 bytes.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -1245,7 +1245,7 @@
       "created": 1796083200,
       "description": "The intermediate SKI and the leaf AKI have 20 bytes.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -1270,7 +1270,7 @@
       "created": 1796083200,
       "description": "The leaf SKI has 32 bytes.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -1295,7 +1295,7 @@
       "created": 1796083200,
       "description": "The intermediate SKI and the leaf AKI have 32 bytes.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -1320,7 +1320,7 @@
       "created": 1796083200,
       "description": "The leaf SKI has 64 bytes.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -1345,7 +1345,7 @@
       "created": 1796083200,
       "description": "The intermediate SKI and the leaf AKI have 64 bytes.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -1370,7 +1370,7 @@
       "created": 1796083200,
       "description": "The leaf SKI has 65 bytes.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "key-identifier",
           "verdict": "reject"
         },
@@ -1395,7 +1395,7 @@
       "created": 1796083200,
       "description": "The intermediate SKI and the leaf AKI have 65 bytes.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "key-identifier",
           "verdict": "reject"
         },
@@ -1420,7 +1420,7 @@
       "created": 1796083200,
       "description": "The leaf has no SKI.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "key-identifier",
           "verdict": "reject"
         },
@@ -1445,7 +1445,7 @@
       "created": 1796083200,
       "description": "The leaf AKI is an empty SEQUENCE.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "key-identifier",
           "verdict": "reject"
         },
@@ -1470,7 +1470,7 @@
       "created": 1796083200,
       "description": "The leaf AKI has keyIdentifier and authorityCertSerialNumber.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "key-identifier",
           "verdict": "reject"
         },
@@ -1495,5 +1495,5 @@
   "description": "Port of edge-integers: pathLenConstraint and serial INTEGER values (leaf, intermediate and root), SKI and AKI lengths.",
   "format": "chain-only: leaf_b64, intermediates_b64 (index 0 issued the leaf), root_b64 (pinned), now, created, expires, site, optional leaf_signature",
   "group": "v1-integers",
-  "profile": "ffe-v1"
+  "profile": "feature-flags-v1"
 }

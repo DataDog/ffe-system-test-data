@@ -4,7 +4,7 @@
       "created": 2147483647,
       "description": "A 259200-second leaf window around the clock. now is 2^31-1 (2038-01-19T03:14:07Z).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -31,7 +31,7 @@
       "created": 2147483648,
       "description": "A 259200-second leaf window around the clock. now is 2^31.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -58,7 +58,7 @@
       "created": 4294967296,
       "description": "A 259200-second leaf window around the clock. now is 2^32 (2106-02-07T06:28:16Z).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -85,7 +85,7 @@
       "created": 2524607999,
       "description": "A 259200-second leaf window around the clock. now is 2049-12-31T23:59:59Z (the last UTCTime second).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -112,7 +112,7 @@
       "created": 2524608000,
       "description": "A 259200-second leaf window around the clock. now is 2050-01-01T00:00:00Z (the first GeneralizedTime second).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -139,7 +139,7 @@
       "created": 253370509198,
       "description": "A 259200-second leaf window around the clock. The leaf notAfter is near 9998-12-31.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -166,7 +166,7 @@
       "created": 2147483647,
       "description": "The leaf notAfter is 2^31-1 and now is the same second (v1: now < notAfter).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-time",
           "verdict": "reject"
         },
@@ -193,7 +193,7 @@
       "created": 2147483646,
       "description": "The leaf notAfter is 2^31-1 and now is one second before it.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -220,7 +220,7 @@
       "created": 4294967295,
       "description": "The leaf notAfter is 2^32 and now is 2^32-1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -247,7 +247,7 @@
       "created": 4294967296,
       "description": "The leaf notBefore is 2^32 and now is the same second.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -274,7 +274,7 @@
       "created": 4294967295,
       "description": "The leaf notBefore is 2^32 and now is one second before it.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-time",
           "verdict": "reject"
         },
@@ -301,7 +301,7 @@
       "created": 2524607989,
       "description": "The leaf notAfter 2049-12-31T23:59:59Z is GeneralizedTime (RFC 5280 requires UTCTime).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -328,7 +328,7 @@
       "created": 2524607990,
       "description": "The leaf notAfter is UTCTime 500101000000Z, which is 1950.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -355,7 +355,7 @@
       "created": 3600,
       "description": "The leaf notBefore is UTCTime 691231235959Z, before the Unix epoch.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -382,7 +382,7 @@
       "created": 3600,
       "description": "The leaf notBefore is 1970-01-01T00:00:00Z.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
         },
@@ -409,7 +409,7 @@
       "created": 253402300789,
       "description": "The leaf notAfter is 99991231235959Z (the RFC 5280 no-expiry value).",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "validity-containment",
           "verdict": "reject"
         },
@@ -436,7 +436,7 @@
       "created": 1796083200,
       "description": "The leaf notBefore is after its notAfter.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -463,7 +463,7 @@
       "created": 1796083200,
       "description": "The leaf notBefore equals its notAfter.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -490,7 +490,7 @@
       "created": 1796083200,
       "description": "The leaf notBefore is UTCTime without seconds.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -517,7 +517,7 @@
       "created": 1796083200,
       "description": "The leaf notBefore is UTCTime with a fraction.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -544,7 +544,7 @@
       "created": 1796083200,
       "description": "The leaf notBefore is UTCTime with a +0000 offset.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -571,7 +571,7 @@
       "created": 1796083200,
       "description": "The leaf notBefore is UTCTime without Z.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -598,7 +598,7 @@
       "created": 1796083200,
       "description": "The leaf notBefore is GeneralizedTime with a fraction.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -625,7 +625,7 @@
       "created": 1796083200,
       "description": "The leaf notBefore is UTCTime month 13.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -652,7 +652,7 @@
       "created": 1796083200,
       "description": "The leaf notBefore is UTCTime day 00.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -679,7 +679,7 @@
       "created": 1796083200,
       "description": "The leaf notBefore is UTCTime 2027-02-29.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -706,7 +706,7 @@
       "created": 1796083200,
       "description": "The leaf notBefore is UTCTime hour 24.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -733,7 +733,7 @@
       "created": 1796083200,
       "description": "The leaf notBefore is UTCTime second 60.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -760,7 +760,7 @@
       "created": 1796083200,
       "description": "The leaf notBefore is UTCTime with a letter.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -787,7 +787,7 @@
       "created": 0,
       "description": "The base leaf window; now is 0.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-time",
           "verdict": "reject"
         },
@@ -814,7 +814,7 @@
       "created": 9007199254740,
       "description": "The base leaf window; now is 9007199254740.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-time",
           "verdict": "reject"
         },
@@ -841,7 +841,7 @@
       "created": 9223372036854775,
       "description": "The base leaf window; now is 9223372036854775.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-time",
           "verdict": "reject"
         },
@@ -868,5 +868,5 @@
   "description": "Port of edge-validity: time encodings and clocks at 32-bit, 2049/2050 and 9999 edges, with leaf windows of at most 259500 s.",
   "format": "chain-only: leaf_b64, intermediates_b64 (index 0 issued the leaf), root_b64 (pinned), now, created, expires, site, optional leaf_signature",
   "group": "v1-validity",
-  "profile": "ffe-v1"
+  "profile": "feature-flags-v1"
 }

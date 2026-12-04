@@ -4,7 +4,7 @@
       "created": 4294967295,
       "description": "Fuzz mutation ca_spec:validity(2524607999,253402214400) of fresh CA under root.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-path-length",
           "verdict": "reject"
         },
@@ -30,7 +30,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation ca_spec:bc(ca=true,pl=Some(\"020101\")),validity(4294967297,253402214400),subca of fresh CA under root.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-path-length",
           "verdict": "reject"
         },
@@ -57,7 +57,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation ca_spec:validity(253402300799,2524608000),unknown_ext,unknown_ext of fresh CA under root.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -83,7 +83,7 @@
       "created": 1796083201,
       "description": "Fuzz mutation ca_spec:validity(1735689600,253402300799),pathlen(8000000000000000),bc_empty,subca of fresh CA under root.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-path-length",
           "verdict": "reject"
         },
@@ -110,7 +110,7 @@
       "created": 2019686400,
       "description": "Fuzz mutation ca_spec:validity(253402214400,4294967297),validity(2524608000,253402300799),unknown_ext of fresh CA under root.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "critical-extension",
           "verdict": "reject"
         },
@@ -136,7 +136,7 @@
       "created": 2524607999,
       "description": "Fuzz mutation ca_spec:pathlen(008000),validity(86399,86399),validity(2147483648,1796083200) of fresh CA under root.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -162,7 +162,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation ca_spec:bc(ca=false,pl=None),validity(1,86399),eku() of fresh CA under root.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-eku",
           "verdict": "reject"
         },
@@ -188,7 +188,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation ca_spec:pathlen(80),validity(1796083201,253402300799) of fresh CA under root.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-basic-constraints",
           "verdict": "reject"
         },
@@ -214,7 +214,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation ca_spec:validity(2524607999,4294967296),eku(),subca of fresh CA under root.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -241,7 +241,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation ca_spec:validity(1,1735689600),validity(1796083201,1),pathlen(0100000000) of fresh CA under root.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -267,7 +267,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation ca_spec:bc_empty,eku(),san(*.datadoghq.com) of fresh CA under root.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-san",
           "verdict": "reject"
         },
@@ -293,7 +293,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation ca_spec:pathlen(0100000001),nc(),unknown_ext,subca of fresh CA under root.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-path-length",
           "verdict": "reject"
         },
@@ -320,7 +320,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation ca_spec:validity(4294967296,2147483647),unknown_ext,subca of fresh CA under root.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -347,7 +347,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:intermediate:delchild0@[0,2]:resigned of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -373,7 +373,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:intermediate:lenIndefiniteNoEoc@[0,6,0,0] of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -399,7 +399,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:intermediate:grow@[0,0,0]:resigned of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -425,7 +425,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:intermediate:dupchild0@[0,4]:resigned of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -451,7 +451,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:leaf:dupchild0@[0,4]:resigned of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -477,7 +477,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:intermediate:tag17@[0,7,0,1,0]:resigned of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -503,7 +503,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:leaf:bitflip2@[0,7,0,2,0] of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "critical-extension",
           "verdict": "reject"
         },
@@ -529,7 +529,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:intermediate:addnull@[0,6]:resigned of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -555,7 +555,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:leaf:constructedbit@[0,7,0,2]:resigned of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -581,7 +581,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:intermediate:bitflip2@[0,7,0,1,0]:resigned of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "critical-extension",
           "verdict": "reject"
         },
@@ -607,7 +607,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:intermediate:grow@[0,7,0,0,1] of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -633,7 +633,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:intermediate:grow@[0,6,1]:resigned of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -659,7 +659,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:leaf:append0@[0,7,0,0,1] of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -685,7 +685,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:intermediate:bitflip2@[0,7,0,4,0]:resigned of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-san",
           "verdict": "reject"
         },
@@ -711,7 +711,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:intermediate:addnull@[0,0]:resigned of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -737,7 +737,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:leaf:constructedbit@[0,0] of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -763,7 +763,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:leaf:lenRaw([132, 255, 255, 255, 255])@[0,2,0]:resigned of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -789,7 +789,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:leaf:lenRaw([132, 255, 255, 255, 255])@[0,6,0,0] of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -815,7 +815,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:leaf:truncate0@[0,0,0]:resigned of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -841,7 +841,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:leaf:lenDelta(1)@[0,6,1]:resigned of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -867,7 +867,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:leaf:lenDelta(1)@[0,6,1]:resigned of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -893,7 +893,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:leaf:lenDelta(1)@[0,6,1]:resigned of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -919,7 +919,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:intermediate:grow@[0,1]:resigned of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-site-host",
           "verdict": "reject"
         },
@@ -945,7 +945,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:leaf:grow@[0,1] of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "chain-link",
           "verdict": "reject"
         },
@@ -971,7 +971,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:leaf:grow@[0,1]:resigned of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-site-host",
           "verdict": "reject"
         },
@@ -997,7 +997,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:leaf:truncate0@[0,1]:resigned of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -1023,7 +1023,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:leaf:grow@[0,6,1]:resigned of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -1049,7 +1049,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:leaf:bitflip51@[0,6,1]:resigned of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-site-host",
           "verdict": "reject"
         },
@@ -1075,7 +1075,7 @@
       "created": 4294967297,
       "description": "Fuzz mutation leaf_spec:eku() of fresh leaf under intermediate_us1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -1101,7 +1101,7 @@
       "created": 253402214400,
       "description": "Fuzz mutation leaf_spec:drop(2.5.29.19),bc(ca=false,pl=Some(\"0202ff7f\")) of fresh leaf under intermediate_us1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-basic-constraints",
           "verdict": "reject"
         },
@@ -1127,7 +1127,7 @@
       "created": 1,
       "description": "Fuzz mutation leaf_spec:eku() of fresh leaf under intermediate_us1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -1153,7 +1153,7 @@
       "created": 1,
       "description": "Fuzz mutation leaf_spec:drop(2.5.29.19),bc(ca=true,pl=Some(\"02050100000000\")),serial(00ffffffff) of fresh leaf under intermediate_us1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-basic-constraints",
           "verdict": "reject"
         },
@@ -1179,7 +1179,7 @@
       "created": 4294967296,
       "description": "Fuzz mutation leaf_spec:serial(0080),serial(0080000000),dup:eku_critical of fresh leaf under intermediate_us1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -1205,7 +1205,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation leaf_spec:drop(2.5.29.15),eku(),bc(ca=true,pl=None) of fresh leaf under intermediate_us1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
         },
@@ -1231,7 +1231,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation leaf_spec:dup:unknown_ext,drop(2.5.29.19),validity(2147483647,1735689600) of fresh leaf under intermediate_us1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -1257,7 +1257,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation leaf_spec:unknown_ext,dup:eku_critical of fresh leaf under intermediate_us1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "critical-extension",
           "verdict": "reject"
         },
@@ -1283,7 +1283,7 @@
       "created": 253402300799,
       "description": "Fuzz mutation leaf_spec:serial(00ff),validity(86399,253402300799) of fresh leaf under intermediate_us1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "validity-containment",
           "verdict": "reject"
         },
@@ -1309,7 +1309,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation leaf_spec:drop(2.5.29.15),validity(2019686400,253402300799),serial(7f) of fresh leaf under intermediate_us1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-key-usage",
           "verdict": "reject"
         },
@@ -1335,7 +1335,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation leaf_spec:serial(00ffffffff),drop(2.5.29.17),validity(253402300799,253402214400) of fresh leaf under intermediate_us1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -1361,7 +1361,7 @@
       "created": 2019686400,
       "description": "Fuzz mutation leaf_spec:validity(1796083200,253402300799),san_ip of fresh leaf under intermediate_us1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -1387,7 +1387,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation leaf_spec:validity(1796083200,253402300799),eku(1.3.6.1.5.5.7.3.1+1.3.6.1.5.5.7.3.3.1+1.3.6.1.5.5.7.3.2),ku(a3,2) of fresh leaf under intermediate_us1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -1413,7 +1413,7 @@
       "created": 4294967295,
       "description": "Fuzz mutation leaf_spec:drop(2.5.29.17),validity(4294967297,253402300799),bc(ca=true,pl=None) of fresh leaf under intermediate_us1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -1439,7 +1439,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation leaf_spec:validity(253402300799,2147483647),unknown_ext of fresh leaf under intermediate_us1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -1465,7 +1465,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation leaf_spec:validity(86399,253402300799),nc(),drop(2.5.29.19) of fresh leaf under intermediate_us1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "name-constraints",
           "verdict": "reject"
         },
@@ -1491,7 +1491,7 @@
       "created": 253402300799,
       "description": "Fuzz mutation leaf_spec:serial(000000000000000000000000000000000000000000) of fresh leaf under intermediate_us1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -1517,7 +1517,7 @@
       "created": 0,
       "description": "Fuzz mutation leaf_spec:serial(111111111111111111111111111111111111111111111111111111111111111111) of fresh leaf under intermediate_us1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-site-host",
           "verdict": "reject"
         },
@@ -1543,7 +1543,7 @@
       "created": 253402214400,
       "description": "Fuzz mutation leaf_spec:serial(000000000000000000000000000000000000000000),validity(2524607999,1),san_ip of fresh leaf under intermediate_us1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -1569,7 +1569,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation leaf_spec:serial(000000000000000000000000000000000000000000),san(config.datadoghq.com|config.datadoghq.com.evil) of fresh leaf under intermediate_us1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -1595,7 +1595,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation leaf_spec:drop(2.5.29.17),serial() of fresh leaf under intermediate_us1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -1621,7 +1621,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation leaf_spec:serial(000000000000000000000000000000000000000000),eku(1.3.6.1.5.5.7.3.3.1+2.5.29.37.0) of fresh leaf under intermediate_us1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -1647,7 +1647,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation leaf_spec:serial(),san(config.datadoghq.com.evil),bc(ca=true,pl=None) of fresh leaf under intermediate_us1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -1673,7 +1673,7 @@
       "created": 2019686400,
       "description": "Fuzz mutation leaf_spec:validity(253370764799,2147483648),unknown_ext,serial(000000000000000000000000000000000000000000) of fresh leaf under intermediate_us1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -1699,7 +1699,7 @@
       "created": 253402300799,
       "description": "Fuzz mutation leaf_spec:dup:san(*.*.com),serial(000000000000000000000000000000000000000000) of fresh leaf under intermediate_us1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -1725,7 +1725,7 @@
       "created": 2019686400,
       "description": "Fuzz mutation leaf_spec:serial(80),unknown_ext,serial() of fresh leaf under intermediate_us1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -1751,7 +1751,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation ca_spec:validity(1,253402300799),san_critical of fresh CA under root.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-san",
           "verdict": "reject"
         },
@@ -1777,7 +1777,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation ca_spec:san(config.datadoghq.com\u0000),ku(5a,1),eku(1.3.6.1.5.5.7.3.3+1.3.6.1.5.5.7.3.3) of fresh CA under root.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "intermediate-san",
           "verdict": "reject"
         },
@@ -1803,7 +1803,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation ca_spec:nc(.datadoghq.com) of fresh CA under root.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "name-constraints",
           "verdict": "reject"
         },
@@ -1829,7 +1829,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation ca_spec:ku(1f,3) of fresh CA under root.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -1855,7 +1855,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:intermediate:bitflip2@[0,7,0,1,0]:resigned of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "critical-extension",
           "verdict": "reject"
         },
@@ -1881,7 +1881,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:intermediate:grow@[0,1]:resigned of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-site-host",
           "verdict": "reject"
         },
@@ -1907,7 +1907,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:intermediate:grow@[0,7,0,3,1]:resigned of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -1933,7 +1933,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:leaf:grow@[0,7,0,0,1]:resigned of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -1959,7 +1959,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:leaf:bitflip3@[0,6,0,0]:resigned of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -1985,7 +1985,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:leaf:constructedbit@[0,5,1,0]:resigned of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -2011,7 +2011,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation cert_tree:leaf:bitflip3@[0,6,0,0]:resigned of core/valid.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -2037,7 +2037,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation leaf_spec:validity(0,253402214400) of fresh leaf under intermediate_us1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "validity-containment",
           "verdict": "reject"
         },
@@ -2063,7 +2063,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation leaf_spec:serial(111111111111111111111111111111111111111111111111111111111111111111),eku_critical of fresh leaf under intermediate_us1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-site-host",
           "verdict": "reject"
         },
@@ -2089,7 +2089,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation leaf_spec:san(*.datadoghq.com) of fresh leaf under intermediate_us1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "leaf-san",
           "verdict": "reject"
         },
@@ -2115,7 +2115,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation leaf_spec:dup:unknown_ext,dup:unknown_ext of fresh leaf under intermediate_us1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
         },
@@ -2141,7 +2141,7 @@
       "created": 1796083200,
       "description": "Fuzz mutation leaf_spec:nc(),drop(2.5.29.37) of fresh leaf under intermediate_us1.",
       "expected": {
-        "ffe-v1": {
+        "feature-flags-v1": {
           "rule_code": "name-constraints",
           "verdict": "reject"
         },
@@ -2167,7 +2167,7 @@
   "description": "Port of fuzz-regressions: the certificate mutations as an ordered chain on the core PKI. The core PKI does not follow the v1 profile (codeSigning EKU, 9-year leaf, name constraints), so these cases are rejects.",
   "format": "chain-only: leaf_b64, intermediates_b64 (index 0 issued the leaf), root_b64 (pinned), now, created, expires, site, optional leaf_signature",
   "group": "v1-fuzz-regressions",
-  "profile": "ffe-v1",
+  "profile": "feature-flags-v1",
   "source": {
     "skipped_not_a_chain_case": 12
   }
