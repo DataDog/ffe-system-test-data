@@ -10,9 +10,9 @@ import calendar
 import hashlib
 import hmac
 
-# PLACEHOLDER: 1.3.6.1.4.1.99999 is not a Datadog-owned arc. Datadog must
-# assign the production FFE assignment-signing EKU OID before release. Change it
-# here only, then regenerate every fixture file.
+# Sample OIDs, not Datadog-owned (1.3.6.1.4.1.99999). The profile has no FFE EKU:
+# these appear in certificates only as other OIDs next to codeSigning, or alone in
+# reject cases.
 FFE_EKU = "1.3.6.1.4.1.99999.1.1"
 OTHER_PRODUCT_EKU = "1.3.6.1.4.1.99999.1.2"
 ANY_EKU = "2.5.29.37.0"

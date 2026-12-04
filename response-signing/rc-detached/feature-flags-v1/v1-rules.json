@@ -430,8 +430,8 @@
       "description": "The leaf has no EKU.",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "leaf-eku",
-          "verdict": "reject"
+          "rule_code": null,
+          "verdict": "accept"
         },
         "libdd-rc": {
           "error": "Signature",
@@ -1947,8 +1947,8 @@
       "description": "The pinned root EKU is the FFE EKU only (webpki does not check the EKU of a trust anchor).",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": null,
-          "verdict": "accept"
+          "rule_code": "root-eku",
+          "verdict": "reject"
         },
         "libdd-rc": {
           "error": "Signature",

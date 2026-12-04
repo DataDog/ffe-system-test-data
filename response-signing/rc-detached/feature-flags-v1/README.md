@@ -49,16 +49,16 @@ The main rules (PROFILE.md has the full text):
 - An intermediate has no subjectAltName, critical or not (`intermediate-san`).
   The SAN of the pinned root is not checked.
 - Leaf: basicConstraints is optional. If present: cA FALSE and no path length,
-  critical or not. Critical keyUsage with digitalSignature only. The EKU is
-  present and contains codeSigning. Other OIDs, for example the FFE EKU, are
-  allowed. A SAN with dNSName entries only
+  critical or not. Critical keyUsage with digitalSignature only. An EKU, when
+  present, contains codeSigning (a leaf without an EKU is accepted, as in
+  libdd-rc). Other OIDs, for example the sample OID, are allowed. A SAN with dNSName entries only
   (`leaf-san`). One entry equals `ff-cdn.` + the case `site`
   (`leaf-site-host`). `not_after - not_before <= 259500`.
 - Intermediate `i` (index 0 issued the leaf): critical basicConstraints with cA
   TRUE and a path length from `i` to 255. Critical keyUsage with keyCertSign and
-  cRLSign. The EKU is absent, or it contains codeSigning. The FFE EKU alone or
+  cRLSign. The EKU is absent, or it contains codeSigning. The sample OID alone or
   anyExtendedKeyUsage alone is a reject.
-- Pinned root: an EKU must have codeSigning, the FFE EKU or anyExtendedKeyUsage
+- Pinned root: an EKU must have codeSigning or anyExtendedKeyUsage
   (webpki does not check the EKU of a trust anchor). A path length is from the
   number of intermediates to 255.
 - Key identifiers (`key-identifier`): the leaf and each intermediate have an SKI
@@ -70,7 +70,8 @@ The main rules (PROFILE.md has the full text):
 - Time, for the leaf, each intermediate and the pinned root:
   `not_before <= now < not_after`, `not_before <= created`, `expires <= not_after`.
 
-The FFE EKU is the placeholder `1.3.6.1.4.1.99999.1.1`, as in #91.
+The profile has no FFE EKU OID. The sample OID `1.3.6.1.4.1.99999.1.1` in some
+certificates is another OID only, as in #91.
 
 The feature-flags-v1 profile is normative for the FFE clients. libdd-rc is an informative
 oracle only. Its own `libdd-rc` profile (`../groups/`) does not change.
@@ -114,7 +115,7 @@ Each file has `group`, `profile` (`feature-flags-v1`), `description`, an optiona
 | `v1-wycheproof-p1363` | 262 | 103 | 159 | Wycheproof ECDSA P-256 SHA-256 P1363 tests (commit `c0cfeee0`) as leaf signatures. |
 | `v1-limbo` | 297 | 0 | 297 | Port of `limbo` and `limbo-chain` (commit `b1242378`) as ordered chains. |
 | `v1-fuzz-regressions` | 83 | 0 | 83 | Port of the certificate mutations in `fuzz-regressions` as ordered chains. |
-| `v1-rc-profile` | 131 | 28 | 103 | The RC certificate profile on an RC-shaped chain (root R1, S1, name-constrained A1, leaf): chain depth, nameConstraints, the leaf SAN and the site host, the DNS name syntax in the SAN and in the permitted subtrees, a SAN on a CA, the leaf basicConstraints and EKU, the issuer EKU, strict DER and time forms for each certificate, a time in an extension, and the 4096-byte limit for A1 and the root. |
+| `v1-rc-profile` | 131 | 29 | 102 | The RC certificate profile on an RC-shaped chain (root R1, S1, name-constrained A1, leaf): chain depth, nameConstraints, the leaf SAN and the site host, the DNS name syntax in the SAN and in the permitted subtrees, a SAN on a CA, the leaf basicConstraints and EKU, the issuer EKU, strict DER and time forms for each certificate, a time in an extension, and the 4096-byte limit for A1 and the root. |
 | **Total** | **1135** | | | |
 
 Notes:

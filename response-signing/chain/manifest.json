@@ -15,7 +15,7 @@
       "note": "codeSigning is the RC leaf EKU, so a leaf with only codeSigning is accepted"
     },
     "generate-chain.py": {
-      "sha256": "8c45f1df5d84e8004358fe6f1e961ff194c490166a155cbefa0ef8ae476602f2",
+      "sha256": "e75f67af281571dbb44a6cdd17bec76526110d94e19c6bf55c79cc41f5bdc027",
       "role": "generator for the credentials, the roots and this manifest"
     },
     "missing-upper-intermediate.json": {
@@ -72,7 +72,8 @@
     "root-eku-ffe.pem": {
       "sha256": "384fd39c0b27b651c71e6b9bf8cc576492710aa95995509b1ec345df86aac265",
       "credential": "root-eku-chain.json",
-      "expected": "accept"
+      "expected": "reject: root EKU",
+      "rejection_reason": "root-eku"
     },
     "root-eku-none.pem": {
       "sha256": "49571cdf48a4ffe64f040dbab21eafae17cfe7db69295e3486dfb05b4e0bec71",

@@ -547,11 +547,10 @@ def ported(cases):
                       credential="rotated-lower-intermediate.json"))
     add(response_case("valid-backup-root", "ported", True, None, "Two intermediates under the backup root B.",
                       credential="backup-root.json", anchor="root-b.pem"))
-    for root, case_id in [("root-eku-none.pem", "valid-root-eku-none"), ("root-eku-ffe.pem", "valid-root-eku-ffe"),
-                          ("root-eku-any.pem", "valid-root-eku-any"),
+    for root, case_id in [("root-eku-none.pem", "valid-root-eku-none"), ("root-eku-any.pem", "valid-root-eku-any"),
                           ("root-eku-codesigning-ffe.pem", "valid-root-eku-codesigning-ffe")]:
         add(response_case(case_id, "ported", True, None, f"The root-eku-chain credential under {root}.",
-                          v1_case=case_id if case_id in ("valid-root-eku-ffe", "valid-root-eku-any") else None,
+                          v1_case=case_id if case_id == "valid-root-eku-any" else None,
                           credential="root-eku-chain.json", anchor=root))
     add(response_case("root-eku-codesigning", "ported", True, None,
                       "The root-eku-chain credential under root-eku-codesigning.pem. An issuer EKU with codeSigning "
@@ -656,6 +655,7 @@ def ported(cases):
          "missing-middle-intermediate"),
         ("unrelated-root", "unrelated-root.json", "root-a.pem", "chain-root", "unrelated-root"),
         ("root-eku-server-auth", "root-eku-chain.json", "root-eku-server-auth.pem", "root-eku", None),
+        ("root-eku-ffe-only", "root-eku-chain.json", "root-eku-ffe.pem", "root-eku", "valid-root-eku-ffe"),
         ("root-pathlen-zero", "root-eku-chain.json", "root-pathlen-0.pem", "root-path-length", "root-pathlen-zero"),
         ("two-intermediates-under-backup-root-pinned-a", "backup-root.json", "root-a.pem", "chain-root", None),
     ]:
@@ -1291,7 +1291,8 @@ def signing_cases(cases):
     add("signer-two-intermediates", "Two intermediates.", "two-intermediates.json", True)
     add("signer-rotated-lower-intermediate", "A rotated lower intermediate.", "rotated-lower-intermediate.json", True)
     add("signer-backup-root", "Two intermediates under root B.", "backup-root.json", True, anchor="root-b.pem")
-    add("signer-root-eku-ffe", "A root with the FFE EKU.", "root-eku-chain.json", True, anchor="root-eku-ffe.pem")
+    add("signer-root-eku-ffe", "A root whose EKU is the FFE EKU only, without codeSigning or anyExtendedKeyUsage.",
+        "root-eku-chain.json", False, "credential", anchor="root-eku-ffe.pem")
     add("signer-flag-selection-ignored", "The origin sends `dd-flag-selection-ignored`. The signer covers it.",
         "one-intermediate.json", True,
         request=make_request("signer-flag-selection-ignored", body=SELECTION_REQUEST_BODY),
@@ -1472,6 +1473,8 @@ def certificate_specs():
         accept = case_id.startswith("valid-")
         spec(case_id, make_leaf(case_id + "-leaf", parent), [parent], accept, None if accept else "intermediate-eku",
              f"The intermediate EKU is {text}." + ("" if accept else " An issuer EKU must have codeSigning."))
+    spec("valid-leaf-eku-missing", make_leaf("valid-leaf-eku-missing", intermediate, purposes=None), [intermediate],
+         True, None, "The leaf has no EKU. An EKU is checked only when it is present, as in libdd-rc.")
     spec("valid-leaf-eku-code-signing-and-ffe",
          make_leaf("valid-leaf-eku-code-signing-and-ffe", intermediate, purposes=(pki.CODE_SIGNING_EKU, pki.FFE_EKU)),
          [intermediate], True, None, "The leaf EKU is codeSigning and the FFE EKU.")
@@ -1519,7 +1522,6 @@ def certificate_specs():
         ("leaf-ski-65-bytes", dict(subject_id=b"\x42" * 65), "key-identifier", "The leaf SKI has 65 bytes."),
         ("leaf-ski-equals-intermediate-ski", dict(subject_id=intermediate.key.identifier), "key-identifier",
          "The leaf SKI is the intermediate SKI."),
-        ("leaf-eku-missing", dict(purposes=None), "leaf-eku", "The leaf has no EKU."),
         ("leaf-unknown-critical-extension",
          dict(extra=[pki.extension(pki.oid("1.2.3.4.5.6.7"), b"\x05\x00", True)]), "critical-extension",
          "The leaf has an unknown critical extension."),

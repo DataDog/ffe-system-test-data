@@ -244,10 +244,10 @@ basicConstraints, EKU codeSigning and a SAN.
   a byte above 0x7F cause a reject. webpki allows `_`, so this rule is stricter.
 - **Leaf:** if it has basicConstraints, cA is FALSE and there is no path length.
   The extension can be critical or not. Critical keyUsage with digitalSignature
-  only. The extended key usage (EKU) is present and contains codeSigning
-  (`1.3.6.1.5.5.7.3.3`), as webpki `required_if_present(codeSigning)` checks it.
-  Other OIDs are allowed, for example the FFE assignment-signing EKU. An EKU
-  without codeSigning causes a reject, also the FFE EKU alone or
+  only. If the leaf has an extended key usage (EKU), it contains codeSigning
+  (`1.3.6.1.5.5.7.3.3`), as libdd-rc and webpki `required_if_present(codeSigning)`
+  check it. A leaf without an EKU is accepted. Other OIDs are allowed next to
+  codeSigning. An EKU without codeSigning causes a reject, also
   anyExtendedKeyUsage (`2.5.29.37.0`) alone: webpki does not treat
   anyExtendedKeyUsage as a wildcard.
   `not_after - not_before <= 259500` (72 hours and 5 minutes).
@@ -270,8 +270,8 @@ basicConstraints, EKU codeSigning and a SAN.
   extension value is `03 02 01 06`). The production intermediates must have this
   value. The EKU is
   absent, or it contains codeSigning, as for the leaf. Other OIDs can be in it too.
-  The FFE EKU alone or anyExtendedKeyUsage alone causes a reject.
-- **Pinned root:** if it has an EKU, the EKU contains codeSigning, the FFE EKU or
+  anyExtendedKeyUsage alone causes a reject.
+- **Pinned root:** if it has an EKU, the EKU contains codeSigning or
   anyExtendedKeyUsage. webpki does not check the EKU of a trust anchor, so this
   rule does not change. If it has a path length, the path length is from the
   number of intermediates to 255.
@@ -341,12 +341,9 @@ The staging edge leaves from tls-vault have no SAN today. The rotator must reque
 the SAN `ff-cdn.<site>`. The SDKs ship these rules in the same release round as
 that rotator change.
 
-The FFE EKU in the fixtures is the placeholder `1.3.6.1.4.1.99999.1.1`. This arc
-does not belong to Datadog. A leaf or an intermediate needs codeSigning, so the FFE
-EKU is never enough alone. Datadog must assign the production OID before it is
-used. Then change `FFE_EKU` in `response-signing/v1_certificates.py` and
-`ci/response_signing_certificates.py`, and regenerate the `chain/` credentials and
-the corpus.
+The profile has no FFE EKU OID. Some fixture certificates carry the sample OID
+`1.3.6.1.4.1.99999.1.1` next to codeSigning, as an example of another OID. No
+rule accepts or requires it.
 
 ## Signer rules
 

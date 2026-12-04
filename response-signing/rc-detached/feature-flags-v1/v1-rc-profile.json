@@ -1281,8 +1281,8 @@
       "description": "The leaf has no EKU.",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "leaf-eku",
-          "verdict": "reject"
+          "rule_code": null,
+          "verdict": "accept"
         },
         "libdd-rc": {
           "error": "Setup:RootRejected",

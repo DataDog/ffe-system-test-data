@@ -17,13 +17,13 @@ import struct
 import subprocess
 import tempfile
 
-FFE_EKU = "1.3.6.1.4.1.99999.1.1"  # Placeholder OID; Datadog assigns the real one.
 ANY_EKU = "2.5.29.37.0"
 CODE_SIGNING_EKU = "1.3.6.1.5.5.7.3.3"
-# The leaf EKU and an intermediate EKU contain codeSigning, as webpki
-# `required_if_present(codeSigning)` checks them. Other OIDs can be in it too.
-# webpki does not check the EKU of a trust anchor, so the root keeps its own rule.
-ROOT_EKUS = {CODE_SIGNING_EKU, FFE_EKU, ANY_EKU}
+# A leaf EKU and an intermediate EKU, when present, contain codeSigning, as
+# libdd-rc and webpki `required_if_present(codeSigning)` check them. Other OIDs
+# can be in it too. webpki does not check the EKU of a trust anchor, so the root
+# keeps its own rule.
+ROOT_EKUS = {CODE_SIGNING_EKU, ANY_EKU}
 # The SKI and the AKI keyIdentifier have 16 to 64 bytes, as libdd-rc requires.
 KEY_IDENTIFIER_SIZES = range(16, 65)
 # webpki reads a pathLenConstraint as one octet.
@@ -295,7 +295,7 @@ def check_profile(certificate, role, index=0, count=0):
             _, ca, path_length = basic("leaf-basic-constraints")
             require(not ca and path_length is None, "leaf-basic-constraints")
         require(values.get("2.5.29.15") == (True, b"\x03\x02\x07\x80"), "leaf-key-usage")
-        require(purposes and CODE_SIGNING_EKU in purposes, "leaf-eku")
+        require(purposes is None or CODE_SIGNING_EKU in purposes, "leaf-eku")
     elif role == "intermediate":
         critical, ca, path_length = basic("intermediate-basic-constraints")
         require(critical and ca, "intermediate-basic-constraints")
