@@ -58,8 +58,12 @@ def xcode(path):
     log = Path(path).read_text(errors="replace")
     total = re.findall(r"total: (\d+) cases, (\d+) differences", log)
     cases = int(total[-1][0]) if total else 0
-    differences = sorted({line.strip() for line in re.findall(r"(v1-[\w.-]+/\S+: .*)", log)})
-    return cases, [{"case": line.split(":")[0], "detail": line} for line in differences]
+    # One line per case: "<group>/<case>: expected ..." at the start of a line, not inside the
+    # failure message that repeats the difference dictionary.
+    differences = {}
+    for match in re.finditer(r"^\s*(v1-[\w.-]+/[\w.-]+): (.*)$", log, re.M):
+        differences.setdefault(match.group(1), match.group(0).strip())
+    return cases, [{"case": case, "detail": line} for case, line in sorted(differences.items())]
 
 
 def first_line(messages):
