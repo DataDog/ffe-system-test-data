@@ -26,7 +26,8 @@
           "splits": [
             {
               "variationKey": "unexpected",
-              "shards": []
+              "shards": [],
+              "reason": "STATIC"
             }
           ]
         }
@@ -50,7 +51,8 @@
           "splits": [
             {
               "variationKey": "unexpected",
-              "shards": []
+              "shards": [],
+              "reason": "STATIC"
             }
           ],
           "doLog": null
@@ -75,7 +77,8 @@
           "splits": [
             {
               "variationKey": "unexpected",
-              "shards": []
+              "shards": [],
+              "reason": "STATIC"
             }
           ],
           "doLog": "true"
@@ -100,7 +103,8 @@
           "splits": [
             {
               "variationKey": "unexpected",
-              "shards": []
+              "shards": [],
+              "reason": "STATIC"
             }
           ],
           "doLog": "false"
@@ -125,7 +129,8 @@
           "splits": [
             {
               "variationKey": "unexpected",
-              "shards": []
+              "shards": [],
+              "reason": "STATIC"
             }
           ],
           "doLog": 0
@@ -150,7 +155,8 @@
           "splits": [
             {
               "variationKey": "unexpected",
-              "shards": []
+              "shards": [],
+              "reason": "STATIC"
             }
           ],
           "doLog": 1
@@ -175,7 +181,8 @@
           "splits": [
             {
               "variationKey": "unexpected",
-              "shards": []
+              "shards": [],
+              "reason": "STATIC"
             }
           ],
           "doLog": []
@@ -200,7 +207,8 @@
           "splits": [
             {
               "variationKey": "unexpected",
-              "shards": []
+              "shards": [],
+              "reason": "STATIC"
             }
           ],
           "doLog": {}
@@ -225,7 +233,8 @@
           "splits": [
             {
               "variationKey": "unexpected",
-              "shards": []
+              "shards": [],
+              "reason": "STATIC"
             }
           ]
         },
@@ -235,7 +244,8 @@
           "splits": [
             {
               "variationKey": "unexpected",
-              "shards": []
+              "shards": [],
+              "reason": "STATIC"
             }
           ],
           "doLog": false
@@ -260,7 +270,8 @@
           "splits": [
             {
               "variationKey": "unexpected",
-              "shards": []
+              "shards": [],
+              "reason": "STATIC"
             }
           ],
           "doLog": false
@@ -271,7 +282,8 @@
           "splits": [
             {
               "variationKey": "unexpected",
-              "shards": []
+              "shards": [],
+              "reason": "STATIC"
             }
           ],
           "doLog": null
