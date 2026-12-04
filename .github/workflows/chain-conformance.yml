@@ -199,9 +199,13 @@ jobs:
           persist-credentials: false
       - name: Prepare the SDK checkout
         # The repo's own setup: CI xcconfigs, then the Carthage XCFrameworks that the Xcode
-        # project links (iOS only, as this job tests on an iOS simulator).
+        # project links (iOS only, as this job tests on an iOS simulator). With CI=true the shim
+        # gets a token from dd-octo-sts, which GitHub-hosted runners do not have, so it runs
+        # without CI and Carthage uses this job's read-only token for the GitHub API.
         working-directory: sdk
-        run: make repo-setup ENV=ci && ./tools/carthage-shim.sh bootstrap --platform iOS --use-xcframeworks
+        env:
+          GITHUB_ACCESS_TOKEN: ${{ github.token }}
+        run: make repo-setup ENV=ci && env -u CI ./tools/carthage-shim.sh bootstrap --platform iOS --use-xcframeworks
       - name: Use this corpus
         run: python3 ci/conformance/export_chain_cases.py ios sdk
       - name: Run the chain conformance test
