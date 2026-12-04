@@ -3,25 +3,28 @@
 with the corpus verdict.
 
 libdd-rc is the canonical chain verifier (PROFILE.md "Sources of truth"). The
-adapter is the `webpki-adapter` of the libdd-rc commit in `pins.json`. It takes
-a detached signature, so each case gets a placeholder payload signature: the
-chain is accepted when the only error is `Signature`.
+harness in `libdd-rc-main/` runs `TrustStore::verify` of libdd-rc main, at the
+`rev` of its Cargo.toml. It takes a detached signature, so each case gets a
+placeholder payload signature: `verify` checks the chain first, so the chain is
+accepted when the only error is `Signature`.
 
 Only the chain layer is compared. The leaf signature rules (`signature-*`) are
 message-layer rules, which PROFILE.md owns and libdd-rc does not check, so a
 case that fails only one of them is a chain accept for the comparison.
 
 Usage:
-    python3 ci/conformance/libdd_rc_oracle.py ADAPTER [--write] [--report FILE]
+    python3 ci/conformance/libdd_rc_oracle.py HARNESS [--write] [--candidate FILE] [--report FILE]
 
 The verdicts are in `libdd-rc-verdicts.json`. Without `--write`, the script
 fails when that file is stale, so a pin bump shows its verdict diff in the PR.
+`--candidate` writes the verdicts of this run, for a CI artifact.
 It also fails on any case where libdd-rc and the corpus differ.
 """
 import argparse
 import base64
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -29,6 +32,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 CASES = ROOT / "response-signing/rc-detached/feature-flags-v1"
 SNAPSHOT = HERE / "libdd-rc-verdicts.json"
+HARNESS_MANIFEST = HERE / "libdd-rc-main/Cargo.toml"
 PROFILE = "feature-flags-v1"
 HOST_PREFIX = "ff-cdn."
 PLACEHOLDER_PAYLOAD = b"feature-flags-v1 chain-only"
@@ -108,12 +112,19 @@ def cases():
             yield f"{group['group']}/{case['name']}", case
 
 
-def run(adapter, args):
+def pinned_commit():
+    """The libdd-rc rev of the harness. Every libdd-rc crate must have the same one."""
+    revs = set(re.findall(r'libdd-rc", rev = "([0-9a-f]{40})"', HARNESS_MANIFEST.read_text()))
+    assert len(revs) == 1, f"libdd-rc-main/Cargo.toml pins more than one libdd-rc rev: {revs}"
+    return revs.pop()
+
+
+def run(adapter):
     inputs, expected = [], {}
     for case_id, case in cases():
         inputs.append(json.dumps(adapter_input(case_id, case)))
         expected[case_id] = chain_expectation(case["expected"][PROFILE])
-    result = subprocess.run([adapter, *args], input="\n".join(inputs) + "\n", capture_output=True, text=True,
+    result = subprocess.run([adapter], input="\n".join(inputs) + "\n", capture_output=True, text=True,
                             check=True)
     verdicts = {}
     for row in map(json.loads, result.stdout.splitlines()):
@@ -126,15 +137,18 @@ def run(adapter, args):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("adapter")
+    parser.add_argument("adapter", help="the libdd-rc-main-adapter binary")
     parser.add_argument("--write", action="store_true", help="rewrite libdd-rc-verdicts.json")
+    parser.add_argument("--candidate", type=Path, help="write the verdicts of this run to this file")
     parser.add_argument("--report", type=Path, help="write a JSON report for the summary step")
     options = parser.parse_args()
-    pins = json.loads((HERE / "pins.json").read_text())["libdd_rc"]
-    verdicts, expected = run(options.adapter, pins["adapter_args"])
-    snapshot = {"libdd_rc_commit": pins["commit"], "verdicts": dict(sorted(verdicts.items()))}
+    commit = pinned_commit()
+    verdicts, expected = run(options.adapter)
+    snapshot = {"libdd_rc_commit": commit, "verdicts": dict(sorted(verdicts.items()))}
     text = json.dumps(snapshot, indent=1, sort_keys=True) + "\n"
     failures = []
+    if options.candidate:
+        options.candidate.write_text(text)
     if options.write:
         SNAPSHOT.write_text(text)
     elif not SNAPSHOT.exists() or SNAPSHOT.read_text() != text:
@@ -147,13 +161,13 @@ def main():
          verdicts[case_id]["error"])
         for case_id in verdicts if verdicts[case_id]["verdict"] != expected[case_id]["verdict"])
     accepts = sum(v["verdict"] == "accept" for v in verdicts.values())
-    print(f"libdd-rc {pins['commit'][:9]}: {len(verdicts)} cases, {accepts} accept, "
+    print(f"libdd-rc {commit[:9]}: {len(verdicts)} cases, {accepts} accept, "
           f"{len(differences)} differ from the corpus")
     for case_id, want, code, got, error in differences:
         print(f"DIFF {case_id}: corpus {want} ({code}), libdd-rc {got} ({error})")
     if options.report:
         options.report.write_text(json.dumps({
-            "implementation": "libdd-rc", "ref": pins["commit"], "cases": len(verdicts), "accept": accepts,
+            "implementation": "libdd-rc", "ref": f"main {commit}", "cases": len(verdicts), "accept": accepts,
             "differences": [{"case": c, "corpus": w, "rule_code": r, "implementation": g, "error": e}
                             for c, w, r, g, e in differences]}, indent=1))
     for line in failures:

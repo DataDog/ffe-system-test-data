@@ -9,6 +9,7 @@ on:
     paths:
       - .github/workflows/chain-conformance.yml
       - ci/conformance/**
+      - ci/rc-detached-vectors/vendor/rustls-pki-types/**
       - response-signing/rc-detached/feature-flags-v1/**
   push:
     branches:
@@ -16,6 +17,7 @@ on:
     paths:
       - .github/workflows/chain-conformance.yml
       - ci/conformance/**
+      - ci/rc-detached-vectors/vendor/rustls-pki-types/**
       - response-signing/rc-detached/feature-flags-v1/**
   workflow_dispatch:
 
@@ -32,9 +34,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
-      libdd_rc_repository: ${{ steps.pins.outputs.libdd_rc_repository }}
-      libdd_rc_commit: ${{ steps.pins.outputs.libdd_rc_commit }}
-      libdd_rc_adapter: ${{ steps.pins.outputs.libdd_rc_adapter }}
       browser_repository: ${{ steps.pins.outputs.browser_repository }}
       browser_branch: ${{ steps.pins.outputs.browser_branch }}
       android_repository: ${{ steps.pins.outputs.android_repository }}
@@ -52,18 +51,13 @@ jobs:
           python3 - <<'EOF' >> "$GITHUB_OUTPUT"
           import json
           pins = json.load(open("ci/conformance/pins.json"))
-          rc = pins["libdd_rc"]
-          print(f"libdd_rc_repository={rc['repository']}")
-          print(f"libdd_rc_commit={rc['commit']}")
-          print(f"libdd_rc_adapter={rc['adapter']}")
           for name, sdk in pins["sdks"].items():
               print(f"{name}_repository={sdk['repository']}")
               print(f"{name}_branch={sdk['branch']}")
           EOF
 
   libdd-rc:
-    name: libdd-rc
-    needs: pins
+    name: libdd-rc main
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -71,31 +65,32 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Check out libdd-rc
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: ${{ needs.pins.outputs.libdd_rc_repository }}
-          ref: ${{ needs.pins.outputs.libdd_rc_commit }}
-          path: .libdd-rc
-          persist-credentials: false
       - name: Install Rust
         run: rustup toolchain install 1.97.1 --profile minimal
-      - name: Build the webpki adapter
-        env:
-          ADAPTER: ${{ needs.pins.outputs.libdd_rc_adapter }}
-        run: cargo +1.97.1 build --release --manifest-path ".libdd-rc/$ADAPTER/Cargo.toml"
+      - name: Install protoc
+        # rc-x509-proto compiles the protobuf types at build time.
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends protobuf-compiler libprotobuf-dev
+      - name: Build the libdd-rc harness
+        run: cargo +1.97.1 build --release --manifest-path ci/conformance/libdd-rc-main/Cargo.toml
       - name: Compare libdd-rc with the corpus
-        env:
-          ADAPTER: ${{ needs.pins.outputs.libdd_rc_adapter }}
         run: >-
-          python3 ci/conformance/libdd_rc_oracle.py ".libdd-rc/$ADAPTER/target/release/webpki-adapter"
-          --report report-libdd-rc.json
+          python3 ci/conformance/libdd_rc_oracle.py ci/conformance/libdd-rc-main/target/release/libdd-rc-main-adapter
+          --candidate libdd-rc-verdicts.json --report report-libdd-rc.json
       - name: Upload the report
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: report-libdd-rc
           path: report-libdd-rc.json
+          if-no-files-found: ignore
+      - name: Upload the verdicts and the lock file
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: libdd-rc-verdicts
+          path: |
+            libdd-rc-verdicts.json
+            ci/conformance/libdd-rc-main/Cargo.lock
           if-no-files-found: ignore
 
   browser:

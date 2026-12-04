@@ -30,10 +30,11 @@ the RC certificate profile (see "Chain and certificate rules").
   For them, this profile and the v1 corpus are canonical, and libdd-rc is not
   consulted.
 - CI checks the chain layer: `.github/workflows/chain-conformance.yml` runs
-  libdd-rc and the three verifiers on every chain case and fails on any verdict
-  that differs from the corpus. The pins are in `ci/conformance/pins.json`, and
-  the libdd-rc verdicts in `ci/conformance/libdd-rc-verdicts.json`, so a pin
-  change shows its verdict diff.
+  libdd-rc main (`TrustStore::verify`, the verifier that Remote Config uses) and
+  the three verifiers on every chain case, and fails on any verdict that differs
+  from the corpus. The libdd-rc pin is in `ci/conformance/libdd-rc-main/Cargo.toml`,
+  the SDK branches in `ci/conformance/pins.json`, and the libdd-rc verdicts in
+  `ci/conformance/libdd-rc-verdicts.json`, so a pin change shows its verdict diff.
 
 ## What changes from the custom-transcript design
 
