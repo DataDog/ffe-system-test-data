@@ -11,6 +11,7 @@ PROFILE.md "Sources of truth" for why libdd-rc is the reference for this layer.
 | `libdd-rc-main/` | The harness: `rc_x509_trust::TrustStore::verify` of libdd-rc main. Its `Cargo.toml` `rev` is the libdd-rc pin. |
 | `libdd_rc_oracle.py` | Runs the harness on each case and compares the chain verdict. |
 | `libdd-rc-verdicts.json` | The libdd-rc verdict of each case. A pin bump changes it, so the PR shows the diff. |
+| `libdd-rc-known-differences.json` | Accepted libdd-rc differences, each with an expiry date and a reason. An unlisted difference, an expired entry, or a listed case that no longer differs fails the job. |
 | `export_chain_cases.py` | Writes this corpus where an SDK branch reads its pinned copy. |
 | `sdk_report.py` | Turns jest, JUnit or xcodebuild output into one report per SDK. |
 | `summary.py` | The table of case counts and the list of differences. |

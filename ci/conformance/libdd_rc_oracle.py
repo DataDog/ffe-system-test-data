@@ -17,11 +17,15 @@ Usage:
 
 The verdicts are in `libdd-rc-verdicts.json`. Without `--write`, the script
 fails when that file is stale, so a pin bump shows its verdict diff in the PR.
+`libdd-rc-known-differences.json` lists accepted differences with an expiry
+date: the script fails on an unlisted difference, on a listed case that no
+longer differs as listed, and on a listed entry after its expiry date.
 `--candidate` writes the verdicts of this run, for a CI artifact.
 It also fails on any case where libdd-rc and the corpus differ.
 """
 import argparse
 import base64
+import datetime
 import json
 from pathlib import Path
 import re
@@ -33,6 +37,7 @@ ROOT = HERE.parents[1]
 CASES = ROOT / "response-signing/rc-detached/feature-flags-v1"
 SNAPSHOT = HERE / "libdd-rc-verdicts.json"
 HARNESS_MANIFEST = HERE / "libdd-rc-main/Cargo.toml"
+KNOWN = HERE / "libdd-rc-known-differences.json"
 PROFILE = "feature-flags-v1"
 HOST_PREFIX = "ff-cdn."
 PLACEHOLDER_PAYLOAD = b"feature-flags-v1 chain-only"
@@ -135,6 +140,19 @@ def run(adapter):
     return verdicts, expected
 
 
+def known_differences(today):
+    """case ID -> (listed libdd-rc result, reason). Expired entries are failures."""
+    known, failures = {}, []
+    for entry in json.loads(KNOWN.read_text())["entries"] if KNOWN.exists() else []:
+        if today > datetime.date.fromisoformat(entry["expires"]):
+            failures.append(f"known differences expired on {entry['expires']} ({len(entry['cases'])} cases): "
+                            f"{entry['reason']}")
+            continue
+        for case_id in entry["cases"]:
+            known[case_id] = (entry["libdd_rc"], entry["reason"])
+    return known, failures
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("adapter", help="the libdd-rc-main-adapter binary")
@@ -156,18 +174,28 @@ def main():
         changed = sorted(k for k in verdicts if old.get(k) != verdicts[k])
         failures.append(f"libdd-rc-verdicts.json is stale for {len(changed)} cases (run with --write): "
                         + ", ".join(changed[:20]))
-    differences = sorted(
+    all_differences = sorted(
         (case_id, expected[case_id]["verdict"], expected[case_id]["rule_code"], verdicts[case_id]["verdict"],
          verdicts[case_id]["error"])
         for case_id in verdicts if verdicts[case_id]["verdict"] != expected[case_id]["verdict"])
+    known, expired = known_differences(datetime.datetime.now(datetime.timezone.utc).date())
+    failures += expired
+    listed = {c for c, _, _, g, e in all_differences
+              if c in known and known[c][0] == {"verdict": g, "error": e}}
+    for case_id in sorted(set(known) - listed):
+        failures.append(f"{case_id} is a known difference, but libdd-rc now gives {verdicts.get(case_id)}: "
+                        "remove it from libdd-rc-known-differences.json")
+    differences = [d for d in all_differences if d[0] not in listed]
     accepts = sum(v["verdict"] == "accept" for v in verdicts.values())
-    print(f"libdd-rc {commit[:9]}: {len(verdicts)} cases, {accepts} accept, "
-          f"{len(differences)} differ from the corpus")
+    print(f"libdd-rc {commit[:9]}: {len(verdicts)} cases, {accepts} accept, {len(all_differences)} differ from "
+          f"the corpus ({len(listed)} known, {len(differences)} not known)")
     for case_id, want, code, got, error in differences:
         print(f"DIFF {case_id}: corpus {want} ({code}), libdd-rc {got} ({error})")
     if options.report:
         options.report.write_text(json.dumps({
             "implementation": "libdd-rc", "ref": f"main {commit}", "cases": len(verdicts), "accept": accepts,
+            "known": [{"case": c, "reason": known[c][1]} for c in sorted(listed)],
+            "failures": failures,
             "differences": [{"case": c, "corpus": w, "rule_code": r, "implementation": g, "error": e}
                             for c, w, r, g, e in differences]}, indent=1))
     for line in failures:

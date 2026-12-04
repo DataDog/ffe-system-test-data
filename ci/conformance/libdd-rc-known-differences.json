@@ -1,0 +1,45 @@
+{
+  "_comment": "libdd-rc main differences that the libdd-rc job accepts until `expires` (UTC date). After that date the job fails until the entry is removed. Each entry must still differ, or the job fails.",
+  "entries": [
+    {
+      "expires": "2026-12-07",
+      "reason": "Root AKI stays optional in PROFILE.md until staging and the browser stop pinning the original test root (SKI, no AKI); rc-crypto on main requires an AKI on every certificate.",
+      "libdd_rc": {
+        "verdict": "reject",
+        "error": "Setup:RootRejected"
+      },
+      "cases": [
+        "v1-rc-profile/rc_issuer_eku_code_signing",
+        "v1-rc-profile/rc_issuer_eku_code_signing_and_any",
+        "v1-rc-profile/rc_issuer_eku_code_signing_and_ffe",
+        "v1-rc-profile/rc_leaf_bc_critical",
+        "v1-rc-profile/rc_leaf_bc_not_critical",
+        "v1-rc-profile/rc_leaf_eku_any",
+        "v1-rc-profile/rc_leaf_eku_code_signing_and_ffe",
+        "v1-rc-profile/rc_leaf_eku_code_signing_and_server_auth",
+        "v1-rc-profile/rc_leaf_eku_missing",
+        "v1-rc-profile/rc_nc_absent",
+        "v1-rc-profile/rc_nc_label_63",
+        "v1-rc-profile/rc_nc_name_253",
+        "v1-rc-profile/rc_nc_parent_domain",
+        "v1-rc-profile/rc_nc_s1_parent",
+        "v1-rc-profile/rc_nc_two_permitted",
+        "v1-rc-profile/rc_nc_uppercase",
+        "v1-rc-profile/rc_one_intermediate",
+        "v1-rc-profile/rc_root_san_critical",
+        "v1-rc-profile/rc_san_critical",
+        "v1-rc-profile/rc_san_digits_and_hyphen",
+        "v1-rc-profile/rc_san_host_and_request_host",
+        "v1-rc-profile/rc_san_label_63",
+        "v1-rc-profile/rc_san_name_253",
+        "v1-rc-profile/rc_san_uppercase",
+        "v1-rc-profile/rc_three_intermediates",
+        "v1-rc-profile/rc_time_in_extension",
+        "v1-rc-profile/rc_time_root_generalized_2026",
+        "v1-rc-profile/rc_time_root_utc_1970",
+        "v1-rc-profile/rc_valid",
+        "v1-rules/root_aki_missing"
+      ]
+    }
+  ]
+}
