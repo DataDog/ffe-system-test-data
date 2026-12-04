@@ -1,0 +1,35 @@
+{
+  "_comment": "One place for every pin of ci/conformance. The libdd-rc commit is the rev in ci/conformance/libdd-rc-main/Cargo.toml (main of DataDog/libdd-rc). The SDK entries name branches so that each one can move to main later. expected_key is the corpus key that the branch reads; export_chain_cases.py adds it when it is not feature-flags-v1. source_json adds the SOURCE.json index that the Android and iOS fixture loaders read.",
+  "libdd_rc": {
+    "repository": "DataDog/libdd-rc",
+    "ref": "main",
+    "harness": "ci/conformance/libdd-rc-main",
+    "commit_in": "ci/conformance/libdd-rc-main/Cargo.toml (rev)"
+  },
+  "sdks": {
+    "browser": {
+      "repository": "DataDog/openfeature-js-client",
+      "pull_request": 511,
+      "branch": "leo.romanovsky/response-signing-chain-verifier-browser",
+      "expected_key": "feature-flags-v1",
+      "fixture_dir": "packages/browser/test/ffe-response-signing-v1-data/response-signing/rc-detached/feature-flags-v1",
+      "source_json": false
+    },
+    "android": {
+      "repository": "DataDog/dd-sdk-android",
+      "pull_request": 4296,
+      "branch": "leo.romanovsky/fflsdk-267/signing-chain-verifier",
+      "expected_key": "ffe-v1",
+      "fixture_dir": "features/dd-sdk-android-flags/src/test/resources/response-signing-ffe-v1",
+      "source_json": true
+    },
+    "ios": {
+      "repository": "DataDog/dd-sdk-ios",
+      "pull_request": 3545,
+      "branch": "leo.romanovsky/ffe-signing-chain-verifier-e9259c",
+      "expected_key": "ffe-v1",
+      "fixture_dir": "DatadogFlags/Fixtures/ffe-v1-chain",
+      "source_json": true
+    }
+  }
+}

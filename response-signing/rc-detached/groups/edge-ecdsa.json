@@ -1,0 +1,344 @@
+{
+  "group": "edge-ecdsa",
+  "description": "payload signature values r and s at 0, n and n + r, high-s, and DER INTEGER forms.",
+  "mode": "verify",
+  "defaults": {
+    "trusted_roots": [
+      "certs/root.der"
+    ],
+    "endpoint_hostname": "config.datadoghq.com",
+    "verification_time_unix": 1796083200
+  },
+  "cases": [
+    {
+      "name": "ecdsa_valid",
+      "description": "A valid signature (the base of this group).",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiBGIeLh+t1iNxMUwVrTh2jP8EGf20HW5kEZRNxc139krgIhANRUPJU3TPmOfSdP9t6mEvSC1cHxaEow0chz6ay9PUw4"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIQDShG9ygPaYmUe5iEYWC1/luAzbXegYmP9Ulvt9H7z3igIgeXIEPOIF3C6O9UQeQ8DrNQqzSsT1TjOVUURkYBSxN+M=",
+      "expected": "accept",
+      "libdd_rc_error": null,
+      "signature_hex": "3045022100d2846f7280f6989947b98846160b5fe5b80cdb5de81898ff5496fb7d1fbcf78a02207972043ce205dc2e8ef5441e43c0eb350ab34ac4f54e33955144646014b137e3"
+    },
+    {
+      "name": "ecdsa_high_s",
+      "description": "s is replaced with n - s. The signature is still mathematically valid.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiBGIeLh+t1iNxMUwVrTh2jP8EGf20HW5kEZRNxc139krgIhANRUPJU3TPmOfSdP9t6mEvSC1cHxaEow0chz6ay9PUw4"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMEYCIQDShG9ygPaYmUe5iEYWC1/luAzbXegYmP9Ulvt9H7z3igIhAIaN+8Id+iPScQq74bw/FMqyM6/osclq76J1ZmLnse1u",
+      "expected": "accept",
+      "libdd_rc_error": null,
+      "signature_hex": "3046022100d2846f7280f6989947b98846160b5fe5b80cdb5de81898ff5496fb7d1fbcf78a022100868dfbc21dfa23d2710abbe1bc3f14cab233afe8b1c96aefa2756662e7b1ed6e"
+    },
+    {
+      "name": "ecdsa_r_zero",
+      "description": "r = 0.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiBGIeLh+t1iNxMUwVrTh2jP8EGf20HW5kEZRNxc139krgIhANRUPJU3TPmOfSdP9t6mEvSC1cHxaEow0chz6ay9PUw4"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhInMCUCAQACIHlyBDziBdwujvVEHkPA6zUKs0rE9U4zlVFEZGAUsTfj",
+      "expected": "reject",
+      "libdd_rc_error": "Signature",
+      "signature_hex": "302502010002207972043ce205dc2e8ef5441e43c0eb350ab34ac4f54e33955144646014b137e3"
+    },
+    {
+      "name": "ecdsa_s_zero",
+      "description": "s = 0.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiBGIeLh+t1iNxMUwVrTh2jP8EGf20HW5kEZRNxc139krgIhANRUPJU3TPmOfSdP9t6mEvSC1cHxaEow0chz6ay9PUw4"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhIoMCYCIQDShG9ygPaYmUe5iEYWC1/luAzbXegYmP9Ulvt9H7z3igIBAA==",
+      "expected": "reject",
+      "libdd_rc_error": "Signature",
+      "signature_hex": "3026022100d2846f7280f6989947b98846160b5fe5b80cdb5de81898ff5496fb7d1fbcf78a020100"
+    },
+    {
+      "name": "ecdsa_r_s_zero",
+      "description": "r = 0 and s = 0.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiBGIeLh+t1iNxMUwVrTh2jP8EGf20HW5kEZRNxc139krgIhANRUPJU3TPmOfSdP9t6mEvSC1cHxaEow0chz6ay9PUw4"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhIIMAYCAQACAQA=",
+      "expected": "reject",
+      "libdd_rc_error": "Signature",
+      "signature_hex": "3006020100020100"
+    },
+    {
+      "name": "ecdsa_r_n",
+      "description": "r = n.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiBGIeLh+t1iNxMUwVrTh2jP8EGf20HW5kEZRNxc139krgIhANRUPJU3TPmOfSdP9t6mEvSC1cHxaEow0chz6ay9PUw4"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIQD/////AAAAAP//////////vOb6racXnoTzucrC/GMlUQIgeXIEPOIF3C6O9UQeQ8DrNQqzSsT1TjOVUURkYBSxN+M=",
+      "expected": "reject",
+      "libdd_rc_error": "Signature",
+      "signature_hex": "3045022100ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc63255102207972043ce205dc2e8ef5441e43c0eb350ab34ac4f54e33955144646014b137e3"
+    },
+    {
+      "name": "ecdsa_s_n",
+      "description": "s = n.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiBGIeLh+t1iNxMUwVrTh2jP8EGf20HW5kEZRNxc139krgIhANRUPJU3TPmOfSdP9t6mEvSC1cHxaEow0chz6ay9PUw4"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMEYCIQDShG9ygPaYmUe5iEYWC1/luAzbXegYmP9Ulvt9H7z3igIhAP////8AAAAA//////////+85vqtpxeehPO5ysL8YyVR",
+      "expected": "reject",
+      "libdd_rc_error": "Signature",
+      "signature_hex": "3046022100d2846f7280f6989947b98846160b5fe5b80cdb5de81898ff5496fb7d1fbcf78a022100ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551"
+    },
+    {
+      "name": "ecdsa_r_plus_n",
+      "description": "r is replaced with r + n (more than 256 bits if r + n >= 2^256).",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiBGIeLh+t1iNxMUwVrTh2jP8EGf20HW5kEZRNxc139krgIhANRUPJU3TPmOfSdP9t6mEvSC1cHxaEow0chz6ay9PUw4"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIQHShG9xgPaYmke5iEYWC1/ldPPWC48wN4RIUMZAHCAc2wIgeXIEPOIF3C6O9UQeQ8DrNQqzSsT1TjOVUURkYBSxN+M=",
+      "expected": "reject",
+      "libdd_rc_error": "Signature",
+      "signature_hex": "3045022101d2846f7180f6989a47b98846160b5fe574f3d60b8f3037844850c6401c201cdb02207972043ce205dc2e8ef5441e43c0eb350ab34ac4f54e33955144646014b137e3"
+    },
+    {
+      "name": "ecdsa_s_plus_n",
+      "description": "s is replaced with s + n.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiBGIeLh+t1iNxMUwVrTh2jP8EGf20HW5kEZRNxc139krgIhANRUPJU3TPmOfSdP9t6mEvSC1cHxaEow0chz6ay9PUw4"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMEYCIQDShG9ygPaYmUe5iEYWC1/luAzbXegYmP9Ulvt9H7z3igIhAXlyBDviBdwvjvVEHkPA6zTHmkVynGXSGkT+LyMRFF00",
+      "expected": "reject",
+      "libdd_rc_error": "Signature",
+      "signature_hex": "3046022100d2846f7280f6989947b98846160b5fe5b80cdb5de81898ff5496fb7d1fbcf78a0221017972043be205dc2f8ef5441e43c0eb34c79a45729c65d21a44fe2f2311145d34"
+    },
+    {
+      "name": "ecdsa_r_one_s_one",
+      "description": "r = 1 and s = 1.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiBGIeLh+t1iNxMUwVrTh2jP8EGf20HW5kEZRNxc139krgIhANRUPJU3TPmOfSdP9t6mEvSC1cHxaEow0chz6ay9PUw4"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhIIMAYCAQECAQE=",
+      "expected": "reject",
+      "libdd_rc_error": "Signature",
+      "signature_hex": "3006020101020101"
+    },
+    {
+      "name": "ecdsa_r_negative",
+      "description": "r has its sign bit set: the leading 0x00 is removed or the top bit is forced.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiBGIeLh+t1iNxMUwVrTh2jP8EGf20HW5kEZRNxc139krgIhANRUPJU3TPmOfSdP9t6mEvSC1cHxaEow0chz6ay9PUw4"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJGMEQCINKEb3KA9piZR7mIRhYLX+W4DNtd6BiY/1SW+30fvPeKAiB5cgQ84gXcLo71RB5DwOs1CrNKxPVOM5VRRGRgFLE34w==",
+      "expected": "reject",
+      "libdd_rc_error": "Signature",
+      "signature_hex": "30440220d2846f7280f6989947b98846160b5fe5b80cdb5de81898ff5496fb7d1fbcf78a02207972043ce205dc2e8ef5441e43c0eb350ab34ac4f54e33955144646014b137e3"
+    },
+    {
+      "name": "ecdsa_r_minus",
+      "description": "r is the two's complement negative -r.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiBGIeLh+t1iNxMUwVrTh2jP8EGf20HW5kEZRNxc139krgIhANRUPJU3TPmOfSdP9t6mEvSC1cHxaEow0chz6ay9PUw4"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIf8te5CNfwlnZrhGd7np9KAaR/MkohfnZwCraQSC4EMIdgIgeXIEPOIF3C6O9UQeQ8DrNQqzSsT1TjOVUURkYBSxN+M=",
+      "expected": "reject",
+      "libdd_rc_error": "Signature",
+      "signature_hex": "30450221ff2d7b908d7f096766b84677b9e9f4a01a47f324a217e76700ab690482e043087602207972043ce205dc2e8ef5441e43c0eb350ab34ac4f54e33955144646014b137e3"
+    },
+    {
+      "name": "ecdsa_r_extra_leading_zero",
+      "description": "r has one extra 0x00 byte (non-minimal INTEGER).",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiBGIeLh+t1iNxMUwVrTh2jP8EGf20HW5kEZRNxc139krgIhANRUPJU3TPmOfSdP9t6mEvSC1cHxaEow0chz6ay9PUw4"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMEYCIgAA0oRvcoD2mJlHuYhGFgtf5bgM213oGJj/VJb7fR+894oCIHlyBDziBdwujvVEHkPA6zUKs0rE9U4zlVFEZGAUsTfj",
+      "expected": "reject",
+      "libdd_rc_error": "Signature",
+      "signature_hex": "304602220000d2846f7280f6989947b98846160b5fe5b80cdb5de81898ff5496fb7d1fbcf78a02207972043ce205dc2e8ef5441e43c0eb350ab34ac4f54e33955144646014b137e3"
+    },
+    {
+      "name": "ecdsa_s_extra_leading_zeros",
+      "description": "s has two extra 0x00 bytes (non-minimal INTEGER).",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiBGIeLh+t1iNxMUwVrTh2jP8EGf20HW5kEZRNxc139krgIhANRUPJU3TPmOfSdP9t6mEvSC1cHxaEow0chz6ay9PUw4"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJJMEcCIQDShG9ygPaYmUe5iEYWC1/luAzbXegYmP9Ulvt9H7z3igIiAAB5cgQ84gXcLo71RB5DwOs1CrNKxPVOM5VRRGRgFLE34w==",
+      "expected": "reject",
+      "libdd_rc_error": "Signature",
+      "signature_hex": "3047022100d2846f7280f6989947b98846160b5fe5b80cdb5de81898ff5496fb7d1fbcf78a022200007972043ce205dc2e8ef5441e43c0eb350ab34ac4f54e33955144646014b137e3"
+    },
+    {
+      "name": "ecdsa_r_empty",
+      "description": "r is an INTEGER with no content bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiBGIeLh+t1iNxMUwVrTh2jP8EGf20HW5kEZRNxc139krgIhANRUPJU3TPmOfSdP9t6mEvSC1cHxaEow0chz6ay9PUw4"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhImMCQCAAIgeXIEPOIF3C6O9UQeQ8DrNQqzSsT1TjOVUURkYBSxN+M=",
+      "expected": "reject",
+      "libdd_rc_error": "Signature",
+      "signature_hex": "3024020002207972043ce205dc2e8ef5441e43c0eb350ab34ac4f54e33955144646014b137e3"
+    },
+    {
+      "name": "ecdsa_r_33_bytes_value",
+      "description": "r is 2^256 (33 bytes).",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiBGIeLh+t1iNxMUwVrTh2jP8EGf20HW5kEZRNxc139krgIhANRUPJU3TPmOfSdP9t6mEvSC1cHxaEow0chz6ay9PUw4"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIgeXIEPOIF3C6O9UQeQ8DrNQqzSsT1TjOVUURkYBSxN+M=",
+      "expected": "reject",
+      "libdd_rc_error": "Signature",
+      "signature_hex": "3045022101000000000000000000000000000000000000000000000000000000000000000002207972043ce205dc2e8ef5441e43c0eb350ab34ac4f54e33955144646014b137e3"
+    },
+    {
+      "name": "ecdsa_trailing_byte",
+      "description": "One 0x00 byte after the signature SEQUENCE.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiBGIeLh+t1iNxMUwVrTh2jP8EGf20HW5kEZRNxc139krgIhANRUPJU3TPmOfSdP9t6mEvSC1cHxaEow0chz6ay9PUw4"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMEUCIQDShG9ygPaYmUe5iEYWC1/luAzbXegYmP9Ulvt9H7z3igIgeXIEPOIF3C6O9UQeQ8DrNQqzSsT1TjOVUURkYBSxN+MA",
+      "expected": "reject",
+      "libdd_rc_error": "Signature",
+      "signature_hex": "3045022100d2846f7280f6989947b98846160b5fe5b80cdb5de81898ff5496fb7d1fbcf78a02207972043ce205dc2e8ef5441e43c0eb350ab34ac4f54e33955144646014b137e300"
+    },
+    {
+      "name": "ecdsa_extra_integer",
+      "description": "A third INTEGER in the SEQUENCE.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiBGIeLh+t1iNxMUwVrTh2jP8EGf20HW5kEZRNxc139krgIhANRUPJU3TPmOfSdP9t6mEvSC1cHxaEow0chz6ay9PUw4"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJKMEgCIQDShG9ygPaYmUe5iEYWC1/luAzbXegYmP9Ulvt9H7z3igIgeXIEPOIF3C6O9UQeQ8DrNQqzSsT1TjOVUURkYBSxN+MCAQE=",
+      "expected": "reject",
+      "libdd_rc_error": "Signature",
+      "signature_hex": "3048022100d2846f7280f6989947b98846160b5fe5b80cdb5de81898ff5496fb7d1fbcf78a02207972043ce205dc2e8ef5441e43c0eb350ab34ac4f54e33955144646014b137e3020101"
+    },
+    {
+      "name": "ecdsa_r_s_swapped",
+      "description": "r and s are swapped.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiBGIeLh+t1iNxMUwVrTh2jP8EGf20HW5kEZRNxc139krgIhANRUPJU3TPmOfSdP9t6mEvSC1cHxaEow0chz6ay9PUw4"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIHlyBDziBdwujvVEHkPA6zUKs0rE9U4zlVFEZGAUsTfjAiEA0oRvcoD2mJlHuYhGFgtf5bgM213oGJj/VJb7fR+894o=",
+      "expected": "reject",
+      "libdd_rc_error": "Signature",
+      "signature_hex": "304502207972043ce205dc2e8ef5441e43c0eb350ab34ac4f54e33955144646014b137e3022100d2846f7280f6989947b98846160b5fe5b80cdb5de81898ff5496fb7d1fbcf78a"
+    },
+    {
+      "name": "ecdsa_raw_p1363",
+      "description": "The signature is r || s (64 bytes, IEEE P1363), not DER.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiBGIeLh+t1iNxMUwVrTh2jP8EGf20HW5kEZRNxc139krgIhANRUPJU3TPmOfSdP9t6mEvSC1cHxaEow0chz6ay9PUw4"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJA0oRvcoD2mJlHuYhGFgtf5bgM213oGJj/VJb7fR+894p5cgQ84gXcLo71RB5DwOs1CrNKxPVOM5VRRGRgFLE34w==",
+      "expected": "reject",
+      "libdd_rc_error": "Signature",
+      "signature_hex": "d2846f7280f6989947b98846160b5fe5b80cdb5de81898ff5496fb7d1fbcf78a7972043ce205dc2e8ef5441e43c0eb350ab34ac4f54e33955144646014b137e3"
+    },
+    {
+      "name": "ecdsa_set_not_sequence",
+      "description": "The outer tag is SET (0x31), not SEQUENCE.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiBGIeLh+t1iNxMUwVrTh2jP8EGf20HW5kEZRNxc139krgIhANRUPJU3TPmOfSdP9t6mEvSC1cHxaEow0chz6ay9PUw4"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMUUCIQDShG9ygPaYmUe5iEYWC1/luAzbXegYmP9Ulvt9H7z3igIgeXIEPOIF3C6O9UQeQ8DrNQqzSsT1TjOVUURkYBSxN+M=",
+      "expected": "reject",
+      "libdd_rc_error": "Signature",
+      "signature_hex": "3145022100d2846f7280f6989947b98846160b5fe5b80cdb5de81898ff5496fb7d1fbcf78a02207972043ce205dc2e8ef5441e43c0eb350ab34ac4f54e33955144646014b137e3"
+    },
+    {
+      "name": "ecdsa_r_tag_bit_string",
+      "description": "The tag of r is BIT STRING (0x03), not INTEGER.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiBGIeLh+t1iNxMUwVrTh2jP8EGf20HW5kEZRNxc139krgIhANRUPJU3TPmOfSdP9t6mEvSC1cHxaEow0chz6ay9PUw4"
+      ],
+      "payload_file": "payloads/ffe_precomputed.json",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUDIQDShG9ygPaYmUe5iEYWC1/luAzbXegYmP9Ulvt9H7z3igIgeXIEPOIF3C6O9UQeQ8DrNQqzSsT1TjOVUURkYBSxN+M=",
+      "expected": "reject",
+      "libdd_rc_error": "Signature",
+      "signature_hex": "3045032100d2846f7280f6989947b98846160b5fe5b80cdb5de81898ff5496fb7d1fbcf78a02207972043ce205dc2e8ef5441e43c0eb350ab34ac4f54e33955144646014b137e3"
+    }
+  ]
+}

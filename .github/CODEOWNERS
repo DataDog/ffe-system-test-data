@@ -1,1 +1,7 @@
 * @DataDog/feature-flagging-and-experimentation-sdk
+
+# Response signing: FFE owns it today. RC (Remote Config) is planned as a
+# co-owner of the conformance corpus. PENDING RC AGREEMENT: add the RC team
+# handle on this line when RC agrees and the team name is confirmed. Do not
+# add a team that does not exist; GitHub ignores an unknown owner.
+/response-signing/ @DataDog/feature-flagging-and-experimentation-sdk

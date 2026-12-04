@@ -3,40 +3,51 @@
   "generator": "response-signing/generate-v1.py",
   "files": {
     "corpus.json": {
-      "sha256": "ab180a3df50b4046cc97b695c1062ae0dc156975dd512987c087335765191972",
-      "response_cases": 96,
-      "accepted": 24,
-      "signing_cases": 12
-    },
-    "isolated-certificate-rules.json": {
-      "sha256": "9d2273e5b9bf940b5dd6a4d9e376853cceafe8a3c4347e761d3e2058a78b0274",
-      "response_cases": 4,
-      "accepted": 1,
-      "signing_cases": 4
-    },
-    "nested-der.json": {
-      "sha256": "978f7494ff59ba49a8f7cdaa2edbed2c8d81b03d0f44a86bafc71c823a9dd540",
-      "response_cases": 2,
-      "accepted": 1,
-      "signing_cases": 2
-    },
-    "subject-der.json": {
-      "sha256": "6dd2616fb9b61794a2bd1511797400902b8403d0887b3845fc096d0a34fb22e6",
-      "response_cases": 2,
-      "accepted": 1,
-      "signing_cases": 2
-    },
-    "near-expiry.json": {
-      "sha256": "bfda185688dafb718f7b0b1c98878a87cd09d64317ec5eb47cf090bd4590e3b1",
-      "response_cases": 6,
-      "accepted": 4,
-      "signing_cases": 6
-    },
-    "extension-profile.json": {
-      "sha256": "0e5d04e6f23810021cf74f2ca84b3dcf036453c2620cfe8171ae7795c160a4ba",
-      "response_cases": 6,
-      "accepted": 2,
-      "signing_cases": 6
+      "sha256": "678f36809ffb38a73c0c37ed14581a04054623217263392261abcf8858d1fd0f",
+      "response_cases": 264,
+      "accepted": 59,
+      "spec_reading_cases": 0,
+      "signing_cases": 67,
+      "signing_accepted": 16,
+      "groups": {
+        "certificates": {
+          "accepted": 20,
+          "rejected": 42
+        },
+        "components": {
+          "accepted": 5,
+          "rejected": 25
+        },
+        "digests": {
+          "accepted": 0,
+          "rejected": 13
+        },
+        "labels": {
+          "accepted": 3,
+          "rejected": 9
+        },
+        "parameters": {
+          "accepted": 1,
+          "rejected": 17
+        },
+        "ported": {
+          "accepted": 26,
+          "rejected": 57
+        },
+        "signature-bytes": {
+          "accepted": 0,
+          "rejected": 16
+        },
+        "structured-fields": {
+          "accepted": 2,
+          "rejected": 14
+        },
+        "values": {
+          "accepted": 2,
+          "rejected": 12
+        }
+      }
     }
-  }
+  },
+  "chain_manifest_sha256": "180c8777911be6ff8322820e27a3af24848f8cd62a40e0c7b38d4b8acc15256e"
 }

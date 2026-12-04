@@ -1,0 +1,164 @@
+{
+  "group": "edge-payload",
+  "description": "payload sizes at 2^16 and 2^24.",
+  "mode": "verify",
+  "defaults": {
+    "trusted_roots": [
+      "certs/root.der"
+    ],
+    "endpoint_hostname": "config.datadoghq.com",
+    "verification_time_unix": 1796083200
+  },
+  "cases": [
+    {
+      "name": "payload_1_bytes",
+      "description": "The payload is 1 bytes of 0x61 ('a').",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiEAvGyYKRgSEek2jNNDaZwFQc5YzPMgy3BmysWUr1zBN7ACIAD4tHzJ1RV9VmbB7vVqnO13gfrJhzZ/k/F42N6pRbJU"
+      ],
+      "payload_repeat": {
+        "byte_hex": "61",
+        "count": 1
+      },
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIAY8kDzIHEkbjpunnUKNgCX4QjRj6AzsI6rRv8hzV38mAiEA9gN3R+FenH4h9FdtBBG4tRMUy043vXcgnx3ajsDt7nk=",
+      "expected": "accept",
+      "libdd_rc_error": null
+    },
+    {
+      "name": "payload_65535_bytes",
+      "description": "The payload is 65535 bytes of 0x61 ('a').",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiEAvGyYKRgSEek2jNNDaZwFQc5YzPMgy3BmysWUr1zBN7ACIAD4tHzJ1RV9VmbB7vVqnO13gfrJhzZ/k/F42N6pRbJU"
+      ],
+      "payload_repeat": {
+        "byte_hex": "61",
+        "count": 65535
+      },
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIGP+MfzCfuxACEfINI/gWaJttmkYA6AhEjIKpXq52whbAiEA4e0YPgUm5X04SyA5eKaNvLM8yUyidMsKGhx6D0aIic8=",
+      "expected": "accept",
+      "libdd_rc_error": null
+    },
+    {
+      "name": "payload_65536_bytes",
+      "description": "The payload is 65536 bytes of 0x61 ('a').",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiEAvGyYKRgSEek2jNNDaZwFQc5YzPMgy3BmysWUr1zBN7ACIAD4tHzJ1RV9VmbB7vVqnO13gfrJhzZ/k/F42N6pRbJU"
+      ],
+      "payload_repeat": {
+        "byte_hex": "61",
+        "count": 65536
+      },
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIE8U/L4P+uY1yP48SlPgTRnplo0Z/lp7JCWtjTodWaKUAiEAhp11vaYRAgSd1muMyQaxtrfLFR5z9SJEcXrzWYep5Bg=",
+      "expected": "accept",
+      "libdd_rc_error": null
+    },
+    {
+      "name": "payload_65537_bytes",
+      "description": "The payload is 65537 bytes of 0x61 ('a').",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiEAvGyYKRgSEek2jNNDaZwFQc5YzPMgy3BmysWUr1zBN7ACIAD4tHzJ1RV9VmbB7vVqnO13gfrJhzZ/k/F42N6pRbJU"
+      ],
+      "payload_repeat": {
+        "byte_hex": "61",
+        "count": 65537
+      },
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIQCUPCLO4MGrJtJj1fIyYRXlCpXN4mEBr1tQRQnJzJHrnwIgOtlmtyXKnYk5zoFaGOEA76rPvRbjUSOTeeq85NFyT7M=",
+      "expected": "accept",
+      "libdd_rc_error": null
+    },
+    {
+      "name": "payload_16777215_bytes",
+      "description": "The payload is 16777215 bytes of 0x61 ('a').",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiEAvGyYKRgSEek2jNNDaZwFQc5YzPMgy3BmysWUr1zBN7ACIAD4tHzJ1RV9VmbB7vVqnO13gfrJhzZ/k/F42N6pRbJU"
+      ],
+      "payload_repeat": {
+        "byte_hex": "61",
+        "count": 16777215
+      },
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIQDTIBC9pEeMaubgMcQiQFjjlXqsn2IVS8wt4Nbqhm+LLAIgd0iIcys9JXCrt9ElwBVZlE955fWa3R/5BPkDO0PoNsA=",
+      "expected": "accept",
+      "libdd_rc_error": null
+    },
+    {
+      "name": "payload_16777216_bytes",
+      "description": "The payload is 16777216 bytes of 0x61 ('a').",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiEAvGyYKRgSEek2jNNDaZwFQc5YzPMgy3BmysWUr1zBN7ACIAD4tHzJ1RV9VmbB7vVqnO13gfrJhzZ/k/F42N6pRbJU"
+      ],
+      "payload_repeat": {
+        "byte_hex": "61",
+        "count": 16777216
+      },
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMEYCIQCpcEREIc8CvlzkTmCwB0ROBSZ7JUaw5ac/Y5WssZQ+TAIhAPQ54WAj7TUEzIEUOIKAKCD9coLSMtySQF4yt1gg+r2M",
+      "expected": "accept",
+      "libdd_rc_error": null
+    },
+    {
+      "name": "payload_16777217_bytes",
+      "description": "The payload is 16777217 bytes of 0x61 ('a').",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiEAvGyYKRgSEek2jNNDaZwFQc5YzPMgy3BmysWUr1zBN7ACIAD4tHzJ1RV9VmbB7vVqnO13gfrJhzZ/k/F42N6pRbJU"
+      ],
+      "payload_repeat": {
+        "byte_hex": "61",
+        "count": 16777217
+      },
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJIMEYCIQDIDFuP6CnxJgH3U/BpMNqZENu/Tkfx47EDc5I3OyPcvQIhAMnXOeCYge0YCflatJvTgSgAteiMnTaNYyLDbaEgIxRt",
+      "expected": "accept",
+      "libdd_rc_error": null
+    },
+    {
+      "name": "payload_65537_bytes_signed_65536",
+      "description": "The payload is 65537 bytes, but the signature covers the first 65536 bytes.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiEAvGyYKRgSEek2jNNDaZwFQc5YzPMgy3BmysWUr1zBN7ACIAD4tHzJ1RV9VmbB7vVqnO13gfrJhzZ/k/F42N6pRbJU"
+      ],
+      "payload_repeat": {
+        "byte_hex": "61",
+        "count": 65537
+      },
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCICS8ibZeSzT40MmEyl9tbwlYJvgc1/o/o2F1SRPFqYefAiEA4Ns0YoVwlFbKag7n+a1B36dpiehTxiOmYNl12KbPDHE=",
+      "expected": "reject",
+      "libdd_rc_error": "Signature"
+    },
+    {
+      "name": "payload_empty_signed_one_byte",
+      "description": "The payload is empty, but the signature covers one 0x00 byte.",
+      "certs": [
+        "certs/intermediate_us1.der"
+      ],
+      "certs_b64": [
+        "MIICPDCCAeKgAwIBAgIQB+nuitQOMf09Xsh+GX+BDTAKBggqhkjOPQQDAjBeMSowKAYDVQQKDCFsaWJkZC1yYyBtb2JpbGUgc3Bpa2UgKFRFU1QgT05MWSkxMDAuBgNVBAMMJ1NwaWtlIFRlc3QgSW50ZXJtZWRpYXRlIChkYXRhZG9naHEuY29tKTAeFw0yNTAxMDEwMDAwMDBaFw0zNDAxMDEwMDAwMDBaMEgxKjAoBgNVBAoMIWxpYmRkLXJjIG1vYmlsZSBzcGlrZSAoVEVTVCBPTkxZKTEaMBgGA1UEAwwRRkZFIHNpZ25lciAoZWRnZSkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARgiUVbASi27HP374jmxjlkE6MWC3BGtHjty5ENktaPwLaAAeMl0InXIJts6yfoCCUFqEE3SGLAZqvyJGx4bT6Yo4GXMIGUMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMDMB8GA1UdEQQYMBaCFGNvbmZpZy5kYXRhZG9naHEuY29tMB0GA1UdDgQWBBRfiSfc+TklMOpYe+QdviM8AoeqmjAfBgNVHSMEGDAWgBT//Y4aOHMDMiwiZeJgiZF9yN+UADAKBggqhkjOPQQDAgNIADBFAiEAvGyYKRgSEek2jNNDaZwFQc5YzPMgy3BmysWUr1zBN7ACIAD4tHzJ1RV9VmbB7vVqnO13gfrJhzZ/k/F42N6pRbJU"
+      ],
+      "payload_file": "payloads/empty.bin",
+      "detached_signature_b64": "ChRfiSfc+TklMOpYe+QdviM8AoeqmhJHMEUCIFAQnvaIfyfAHRryX1ewYqmSkUlz19Sz894in/0E6f9CAiEAv3VfO9u928VqOoqMyFODIxbWcQklkVmYWJoIo1YSDy0=",
+      "expected": "reject",
+      "libdd_rc_error": "Signature"
+    }
+  ]
+}
