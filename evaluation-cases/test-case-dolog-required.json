@@ -8,7 +8,8 @@
     "attributes": {},
     "result": {
       "value": "expected",
-      "reason": "STATIC"
+      "reason": "STATIC",
+      "doLog": true
     }
   },
   {
@@ -23,11 +24,12 @@
     },
     "result": {
       "value": "green",
-      "reason": "TARGETING_MATCH"
+      "reason": "TARGETING_MATCH",
+      "doLog": false
     }
   },
   {
-    "description": "Malformed doLog must reject this flag without affecting other flags.",
+    "description": "An allocation that omits doLog must reject this flag without affecting other flags.",
     "flag": "invalid-dolog-missing",
     "variationType": "STRING",
     "defaultValue": "default",
@@ -40,7 +42,7 @@
     }
   },
   {
-    "description": "Malformed doLog must reject this flag without affecting other flags.",
+    "description": "An allocation with doLog null must reject this flag without affecting other flags.",
     "flag": "invalid-dolog-null",
     "variationType": "STRING",
     "defaultValue": "default",
@@ -53,7 +55,7 @@
     }
   },
   {
-    "description": "Malformed doLog must reject this flag without affecting other flags.",
+    "description": "An allocation with doLog as the string \"true\" must reject this flag; do not coerce it.",
     "flag": "invalid-dolog-string-true",
     "variationType": "STRING",
     "defaultValue": "default",
@@ -66,7 +68,7 @@
     }
   },
   {
-    "description": "Malformed doLog must reject this flag without affecting other flags.",
+    "description": "An allocation with doLog as the string \"false\" must reject this flag; do not coerce it.",
     "flag": "invalid-dolog-string-false",
     "variationType": "STRING",
     "defaultValue": "default",
@@ -79,7 +81,7 @@
     }
   },
   {
-    "description": "Malformed doLog must reject this flag without affecting other flags.",
+    "description": "An allocation with doLog as the number 0 must reject this flag; do not coerce it.",
     "flag": "invalid-dolog-number-zero",
     "variationType": "STRING",
     "defaultValue": "default",
@@ -92,7 +94,7 @@
     }
   },
   {
-    "description": "Malformed doLog must reject this flag without affecting other flags.",
+    "description": "An allocation with doLog as the number 1 must reject this flag; do not coerce it.",
     "flag": "invalid-dolog-number-one",
     "variationType": "STRING",
     "defaultValue": "default",
@@ -105,7 +107,7 @@
     }
   },
   {
-    "description": "Malformed doLog must reject this flag without affecting other flags.",
+    "description": "An allocation with doLog as an array must reject this flag without affecting other flags.",
     "flag": "invalid-dolog-array",
     "variationType": "STRING",
     "defaultValue": "default",
@@ -118,7 +120,7 @@
     }
   },
   {
-    "description": "Malformed doLog must reject this flag without affecting other flags.",
+    "description": "An allocation with doLog as an object must reject this flag without affecting other flags.",
     "flag": "invalid-dolog-object",
     "variationType": "STRING",
     "defaultValue": "default",
@@ -154,33 +156,6 @@
       "value": "default",
       "reason": "ERROR",
       "errorCode": "PARSE_ERROR"
-    }
-  },
-  {
-    "description": "The valid doLog=true flag still evaluates after all malformed flags.",
-    "flag": "valid-flag-after-invalid-config",
-    "variationType": "STRING",
-    "defaultValue": "default",
-    "targetingKey": "dolog-subject",
-    "attributes": {},
-    "result": {
-      "value": "expected",
-      "reason": "STATIC"
-    }
-  },
-  {
-    "description": "The valid doLog=false allocation still evaluates after all malformed flags.",
-    "flag": "new-user-onboarding",
-    "variationType": "STRING",
-    "defaultValue": "default",
-    "targetingKey": "dolog-subject",
-    "attributes": {
-      "email": "alice@mycompany.com",
-      "country": "US"
-    },
-    "result": {
-      "value": "green",
-      "reason": "TARGETING_MATCH"
     }
   }
 ]

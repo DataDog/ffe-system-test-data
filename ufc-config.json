@@ -224,6 +224,10 @@
         "unexpected": {
           "key": "unexpected",
           "value": "unexpected"
+        },
+        "fallback": {
+          "key": "fallback",
+          "value": "fallback"
         }
       },
       "allocations": [
@@ -243,7 +247,7 @@
           "rules": [],
           "splits": [
             {
-              "variationKey": "unexpected",
+              "variationKey": "fallback",
               "shards": [],
               "reason": "STATIC"
             }
