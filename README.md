@@ -54,6 +54,7 @@ behavior and does not need an update whenever a consumer ships support.
 | An SDK or backend that evaluates UFC rules | [`ufc-config.json`](ufc-config.json), [`evaluation-cases/`](evaluation-cases/), and [optional capabilities](#optional-capabilities) | Load the configuration through the real ingestion path and evaluate each case with the native evaluator. |
 | An SDK that consumes precomputed assignments | [Precomputed fixture guide](precomputed-assignments/README.md) and [schema](schemas/precomputed-assignment.schema.json) | Supply the mocked response, run the ordered evaluations, and check results and emitted events. |
 | An assignment signer or response verifier | [Response signing fixtures](response-signing/README.md) and [schema](schemas/response-signing-v1.schema.json) | Check exact request/response transcripts, certificate chains and acceptance results with the native implementation. |
+| An SDK that decodes the rules protobuf (`ufc.pb`) with its own decoder | [UFC protobuf decoding vectors](ufc-protobuf-decoding/README.md) | Decode each input with the production decoder and check that it is accepted or rejected. |
 
 These families have different formats and runners. Passing one does not
 establish coverage of the other. When changing the contract, also read
@@ -112,6 +113,9 @@ ffe-system-test-data/
 ├── flag-selection/
 │   ├── README.md            # Flag selection semantics and vector format
 │   └── selection-vectors.json # Server and SDK flag selection test vectors
+├── ufc-protobuf-decoding/
+│   ├── README.md            # Decoding rules of the rules protobuf and vector format
+│   └── decoding-vectors.json # Bytes that a rules protobuf decoder accepts or rejects
 ├── schemas/                # Precomputed assignment fixture schema
 └── ci/                     # Static validators and downstream comparison runner
 ```
@@ -488,6 +492,19 @@ See [flag-selection/README.md](flag-selection/README.md) for the semantics and
 how to run the cases against each request form. The
 [flag selection suite](#flag-selection-suite) runs selections through an SDK
 end to end.
+
+### UFC Protobuf Decoding Vectors (`ufc-protobuf-decoding/decoding-vectors.json`)
+
+Decoding vectors cover SDKs that decode the rules-based configuration protobuf
+(`FlagsConfiguration` of `ufc.proto`) with their own decoder instead of a
+protobuf library. Each case gives the encoded bytes and whether a decoder must
+accept or reject them: unknown fields and groups, wire type and field header
+rules, invalid UTF-8, truncated data and the nesting limit. The expected
+outcomes are those of SwiftProtobuf 1.41.0. Validate the format locally with
+`python3 ci/validate-ufc-protobuf-decoding.py`.
+
+See [ufc-protobuf-decoding/README.md](ufc-protobuf-decoding/README.md) for the
+rules and how to confirm a new case with the reference decoder.
 
 ## Automated Validation
 
