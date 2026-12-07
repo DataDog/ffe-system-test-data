@@ -9,7 +9,8 @@
   "sdks": {
     "browser": {
       "repository": "DataDog/openfeature-js-client",
-      "branch": "main",
+      "pull_request": 518,
+      "branch": "leo.romanovsky/response-signing-browser-enable",
       "expected_key": "feature-flags-v1",
       "fixture_dir": "packages/browser/test/ffe-response-signing-v1-data/response-signing/rc-detached/feature-flags-v1",
       "source_json": false
