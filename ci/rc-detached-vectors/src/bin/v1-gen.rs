@@ -651,6 +651,23 @@ fn integer_group(cx: &Ctx) -> Vec<V1> {
     let mut s = cx.base_leaf();
     s.set_ext(Ext { oid: "2.5.29.35".into(), critical: false, value: Tlv::seq(vec![Tlv::raw(0x80, cx.int_ski()), Tlv::raw(0x82, vec![1])]) });
     out.push(cx.with_leaf_spec("leaf_aki_with_serial", "The leaf AKI has keyIdentifier and authorityCertSerialNumber.", &s));
+    // libdd-rc (x509-parser) reads the [0] keyIdentifier at the start of the AKI SEQUENCE and ignores what follows.
+    let aki = |before: Vec<Tlv>, after: Vec<Tlv>, trailing: &[u8]| {
+        let mut items = before;
+        items.push(Tlv::raw(0x80, cx.int_ski()));
+        items.extend(after);
+        let mut bytes = Tlv::seq(items).encode();
+        bytes.extend_from_slice(trailing);
+        let mut s = cx.base_leaf();
+        s.set_ext(Ext { oid: "2.5.29.35".into(), critical: false, value: Tlv::verbatim(bytes) });
+        s
+    };
+    let ip = |octets: &[u8]| Tlv::cons(0xa1, vec![Tlv::raw(0x87, octets.to_vec())]);
+    out.push(cx.with_leaf_spec("leaf_aki_issuer_ip_7_bytes", "The leaf AKI has keyIdentifier and an authorityCertIssuer iPAddress of 7 bytes.", &aki(vec![], vec![ip(&[1, 2, 3, 4, 5, 6, 7])], &[])));
+    out.push(cx.with_leaf_spec("leaf_aki_issuer_without_serial", "The leaf AKI has keyIdentifier and authorityCertIssuer, and no authorityCertSerialNumber.", &aki(vec![], vec![ip(&[1, 2, 3, 4])], &[])));
+    out.push(cx.with_leaf_spec("leaf_aki_issuer_not_der", "The leaf AKI has keyIdentifier and an authorityCertIssuer whose content is not DER.", &aki(vec![], vec![Tlv::raw(0xa1, vec![0xff, 0x05, 0x00])], &[])));
+    out.push(cx.with_leaf_spec("leaf_aki_trailing_bytes", "The leaf AKI value has a NULL after the SEQUENCE.", &aki(vec![], vec![], &[0x05, 0x00])));
+    out.push(cx.with_leaf_spec("leaf_aki_issuer_before_key_identifier", "The leaf AKI has authorityCertIssuer before keyIdentifier.", &aki(vec![ip(&[1, 2, 3, 4])], vec![], &[])));
     out
 }
 

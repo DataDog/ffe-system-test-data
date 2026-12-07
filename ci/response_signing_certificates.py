@@ -239,12 +239,45 @@ def in_subtree(name, subtree):
     return name == subtree or name.endswith("." + subtree)
 
 
+def header(data, offset, limit):
+    """The (start, end) content bounds of a minimal DER header at offset, inside limit, or None."""
+    if offset + 2 > limit:
+        return None
+    length, start = data[offset + 1], offset + 2
+    if length & 0x80:
+        count = length & 0x7F
+        if not (1 <= count <= 3 and start + count <= limit and data[start] != 0):
+            return None
+        length = int.from_bytes(data[start:start + count], "big")
+        start += count
+        if length < 128:
+            return None
+    return (start, start + length) if start + length <= limit else None
+
+
+def authority_key_identifier(value):
+    """The AKI keyIdentifier as libdd-rc reads it (x509-parser): a SEQUENCE that starts with [0].
+
+    libdd-rc ignores the fields and bytes after [0] (authorityCertIssuer,
+    authorityCertSerialNumber, other data), so this does not read them. None
+    when the value is not a SEQUENCE or [0] is not its first item.
+    """
+    sequence = header(value, 0, len(value)) if value[:1] == b"\x30" else None
+    if sequence is None or value[sequence[0]:sequence[0] + 1] != b"\x80":
+        return None
+    identifier = header(value, sequence[0], sequence[1])
+    return value[identifier[0]:identifier[1]] if identifier else None
+
+
 def check_profile(certificate, role, index=0, count=0):
     """role is 'leaf', 'intermediate' (index 0 issued the leaf) or 'anchor' (above `count` intermediates)."""
     values = {}
     for identifier, critical, value in certificate["extensions"]:
         require(identifier not in values, "certificate-encoding")
-        der(value)
+        # libdd-rc reads only the start of the AKI (see authority_key_identifier),
+        # so its other bytes have no DER rule.
+        if identifier != "2.5.29.35":
+            der(value)
         require(identifier not in FORBIDDEN_EXTENSIONS, "unsupported-constraint")
         require(identifier in KNOWN_EXTENSIONS or not critical, "critical-extension")
         values[identifier] = (critical, value)
@@ -253,10 +286,9 @@ def check_profile(certificate, role, index=0, count=0):
         require(node.tag == 0x04 and len(node.content) in KEY_IDENTIFIER_SIZES, "key-identifier")
         certificate["ski"] = node.content
     if "2.5.29.35" in values:
-        node = der(values["2.5.29.35"][1])
-        require(node.tag == 0x30 and len(node.items) == 1 and node.items[0].tag == 0x80
-                and len(node.items[0].content) in KEY_IDENTIFIER_SIZES, "key-identifier")
-        certificate["aki"] = node.items[0].content
+        aki = authority_key_identifier(values["2.5.29.35"][1])
+        require(aki is not None and len(aki) in KEY_IDENTIFIER_SIZES, "key-identifier")
+        certificate["aki"] = aki
     if "2.5.29.30" in values:
         require(role == "intermediate", "name-constraints")
         certificate["permitted"] = name_constraints(*values["2.5.29.30"])

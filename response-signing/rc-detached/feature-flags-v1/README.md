@@ -63,7 +63,9 @@ The main rules (PROFILE.md has the full text):
   number of intermediates to 255.
 - Key identifiers (`key-identifier`): the leaf and each intermediate have an SKI
   and an AKI keyIdentifier. The pinned root has an SKI, and its AKI is optional.
-  Each one has 16 to 64 bytes. Each AKI equals the SKI of the issuer. No other
+  Each one has 16 to 64 bytes. The AKI is a SEQUENCE whose first item is the
+  [0] keyIdentifier; what follows it is ignored, as in libdd-rc. Each AKI equals
+  the SKI of the issuer. No other
   certificate in the chain has the leaf SKI.
 - Chain: 1 to 3 ordered intermediates. Each certificate is at most 4096 bytes.
   Names chain, and each certificate lies inside the validity of its issuer.
@@ -108,7 +110,7 @@ Each file has `group`, `profile` (`feature-flags-v1`), `description`, an optiona
 | --- | ---: | ---: | ---: | --- |
 | `v1-rules` | 83 | 22 | 61 | The v1 rules on the v1 base chain: leaf, intermediate and root rules (EKU, path length up to 255), forbidden, unknown and duplicate extensions, the 4096-byte limit, validity containment, names, key identifiers (missing, mismatched, a leaf SKI that another certificate has, a root without AKI or SKI), 0 to 4 intermediates and their order, and the time rules. |
 | `v1-der` | 97 | 3 | 94 | Port of `edge-der`: DER length forms in the leaf TBS, the outer leaf and the intermediate extensions. |
-| `v1-integers` | 58 | 19 | 39 | Port of `edge-integers`: pathLenConstraint values 0 to 2^64+1, negative and non-minimal; leaf, intermediate and root serials; SKI and AKI lengths. |
+| `v1-integers` | 63 | 24 | 39 | Port of `edge-integers`: pathLenConstraint values 0 to 2^64+1, negative and non-minimal; leaf, intermediate and root serials; SKI and AKI lengths; AKI fields after the keyIdentifier. |
 | `v1-validity` | 32 | 11 | 21 | Port of `edge-validity`: windows at 2^31, 2^32, 2049/2050 and 9998, malformed times, clocks at 0, 2^53/1000 and the 64-bit millisecond limit. |
 | `v1-cert-ecdsa` | 11 | 2 | 9 | Port of `edge-ecdsa` as certificate signatures: r and s edges in the intermediate signature on the leaf. |
 | `v1-alg-mixed` | 81 | 1 | 80 | Port of `alg-mixed` on v1-profile certificates. Only P-256 SHA-256 for root and intermediate is accepted. |
@@ -116,7 +118,7 @@ Each file has `group`, `profile` (`feature-flags-v1`), `description`, an optiona
 | `v1-limbo` | 297 | 0 | 297 | Port of `limbo` and `limbo-chain` (commit `b1242378`) as ordered chains. |
 | `v1-fuzz-regressions` | 83 | 0 | 83 | Port of the certificate mutations in `fuzz-regressions` as ordered chains. |
 | `v1-rc-profile` | 131 | 29 | 102 | The RC certificate profile on an RC-shaped chain (root R1, S1, name-constrained A1, leaf): chain depth, nameConstraints, the leaf SAN and the site host, the DNS name syntax in the SAN and in the permitted subtrees, a SAN on a CA, the leaf basicConstraints and EKU, the issuer EKU, strict DER and time forms for each certificate, a time in an extension, and the 4096-byte limit for A1 and the root. |
-| **Total** | **1135** | | | |
+| **Total** | **1140** | | | |
 
 Notes:
 - The edge ports use a v1 base chain: the core root as the pinned root, a v1

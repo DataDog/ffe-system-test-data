@@ -1221,6 +1221,26 @@
    "error": "MissingLeafCert",
    "verdict": "reject"
   },
+  "v1-integers/leaf_aki_issuer_before_key_identifier": {
+   "error": "MissingLeafCert",
+   "verdict": "reject"
+  },
+  "v1-integers/leaf_aki_issuer_ip_7_bytes": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-integers/leaf_aki_issuer_not_der": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-integers/leaf_aki_issuer_without_serial": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-integers/leaf_aki_trailing_bytes": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
   "v1-integers/leaf_aki_with_serial": {
    "error": "Signature",
    "verdict": "accept"

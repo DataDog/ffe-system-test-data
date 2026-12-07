@@ -608,7 +608,7 @@
       "description": "Fuzz mutation cert_tree:intermediate:grow@[0,7,0,0,1] of core/valid.",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "certificate-encoding",
+          "rule_code": "chain-root",
           "verdict": "reject"
         },
         "libdd-rc": {
@@ -660,7 +660,7 @@
       "description": "Fuzz mutation cert_tree:leaf:append0@[0,7,0,0,1] of core/valid.",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "certificate-encoding",
+          "rule_code": "chain-link",
           "verdict": "reject"
         },
         "libdd-rc": {
@@ -1934,7 +1934,7 @@
       "description": "Fuzz mutation cert_tree:leaf:grow@[0,7,0,0,1]:resigned of core/valid.",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "certificate-encoding",
+          "rule_code": "leaf-site-host",
           "verdict": "reject"
         },
         "libdd-rc": {
