@@ -51,8 +51,8 @@ const FFE_EKU: &str = "1.3.6.1.4.1.99999.1.1";
 const ANY_EKU: &str = "2.5.29.37.0";
 /// 2026-12-01T00:00:00Z.
 const NOW: i64 = 1796083200;
-/// The largest v1 leaf lifetime (72 hours and 5 minutes).
-const MAX_LIFETIME: i64 = 259500;
+/// The largest v1 leaf lifetime (120 days and 5 minutes, until the leaf rotator ships).
+const MAX_LIFETIME: i64 = 120 * 86400 + 300;
 /// The leaf lifetime of the base chain (72 hours).
 const BASE_LIFETIME: i64 = 259200;
 const P256_N: [u8; 32] = [
@@ -343,7 +343,7 @@ fn base_group(cx: &Ctx) -> Vec<V1> {
     let mut s = cx.base_leaf();
     s.remove_ext("2.5.29.37");
     out.push(cx.with_leaf_spec("leaf_eku_missing", "The leaf has no EKU.", &s));
-    for (name, life) in [("leaf_lifetime_259500", MAX_LIFETIME), ("leaf_lifetime_259501", MAX_LIFETIME + 1), ("leaf_lifetime_1_second", 1)] {
+    for (name, life) in [("leaf_lifetime_10368300", MAX_LIFETIME), ("leaf_lifetime_10368301", MAX_LIFETIME + 1), ("leaf_lifetime_1_second", 1)] {
         let s = cx.leaf_spec(&iss, NOW, NOW + life);
         out.push(cx.with_leaf_spec(name, &format!("The leaf lifetime is {life} s (the v1 limit is {MAX_LIFETIME} s)."), &s));
     }
@@ -1055,7 +1055,7 @@ fn main() {
     w("v1-rules", "The v1 chain and certificate rules on the v1 base chain: leaf, intermediate and root rules, forbidden and duplicate extensions, size, validity containment, names, key identifiers, chain count and order, and the time rules.", None, base_group(&cx));
     w("v1-der", "Port of edge-der: DER length forms in the leaf TBS, the outer leaf and the intermediate extensions.", None, der_group(&cx));
     w("v1-integers", "Port of edge-integers: pathLenConstraint and serial INTEGER values (leaf, intermediate and root), SKI and AKI lengths.", None, integer_group(&cx));
-    w("v1-validity", "Port of edge-validity: time encodings and clocks at 32-bit, 2049/2050 and 9999 edges, with leaf windows of at most 259500 s.", None, validity_group(&cx));
+    w("v1-validity", "Port of edge-validity: time encodings and clocks at 32-bit, 2049/2050 and 9999 edges, with 72-hour leaf windows.", None, validity_group(&cx));
     w("v1-cert-ecdsa", "Port of edge-ecdsa as certificate signatures: r and s edges in the intermediate signature on the leaf.", None, ecdsa_group(&cx));
     w("v1-alg-mixed", "Port of alg-mixed: 81 root x intermediate signature algorithms on v1-profile certificates.", None, alg_group(&cx));
     w(

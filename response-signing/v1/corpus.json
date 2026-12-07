@@ -18335,7 +18335,7 @@
       "id": "valid-leaf-lifetime-at-limit",
       "group": "certificates",
       "v1_case": "valid-leaf-lifetime-at-limit",
-      "description": "The leaf spans exactly 259500 seconds.",
+      "description": "The leaf spans exactly 10368300 seconds (120 days and 5 minutes).",
       "credential": null,
       "anchor": null,
       "now": 1793062800,
@@ -18392,7 +18392,7 @@
           ],
           [
             "x-datadog-feature-flags-signing-certificate",
-            "MIIB3TCCAYSgAwIBAgIQVA5Xy1jBRE3ZioXmnp9B+DAKBggqhkjOPQQDAjAmMSQwIgYDVQQDDBtTeW50aGV0aWMgSW50ZXJtZWRpYXRlIDIwMjYwHhcNMjYxMDI3MDAwMDAwWhcNMjYxMDMwMDAwNTAwWjAkMSIwIAYDVQQDDBlTeW50aGV0aWMgQXNzaWdubWVudCBMZWFmMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE5gwEHAuiWtFjbw6+DIv2CfpBZAUVafVfBD9PmDmnu5uRC0CLcfnD6XrsosHiib2dSQkJg3RCeyKPODmg3fxXzKOBlTCBkjAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDAdBgNVHQ4EFgQUk6OTdJOH1RH2RHeDtP2Vlwx7h9EwHwYDVR0jBBgwFoAUltpcx2G7HXKZtMkNPh7vP8jbz+4wEwYDVR0lBAwwCgYIKwYBBQUHAwMwHQYDVR0RBBYwFIISZmYtY2RuLmRhdGFkMGcuY29tMAoGCCqGSM49BAMCA0cAMEQCIB2egb3XiT4De4P8CZcCNRt0yR4ohgFfRvzvovbOyS11AiBbT0eRzXRCMmlTUX1DtkG8Sqpb/x/jLZlZ+tXdpfJGzA=="
+            "MIIB3TCCAYSgAwIBAgIQVA5Xy1jBRE3ZioXmnp9B+DAKBggqhkjOPQQDAjAmMSQwIgYDVQQDDBtTeW50aGV0aWMgSW50ZXJtZWRpYXRlIDIwMjYwHhcNMjYxMDI3MDAwMDAwWhcNMjcwMjI0MDAwNTAwWjAkMSIwIAYDVQQDDBlTeW50aGV0aWMgQXNzaWdubWVudCBMZWFmMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE5gwEHAuiWtFjbw6+DIv2CfpBZAUVafVfBD9PmDmnu5uRC0CLcfnD6XrsosHiib2dSQkJg3RCeyKPODmg3fxXzKOBlTCBkjAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDAdBgNVHQ4EFgQUk6OTdJOH1RH2RHeDtP2Vlwx7h9EwHwYDVR0jBBgwFoAUltpcx2G7HXKZtMkNPh7vP8jbz+4wEwYDVR0lBAwwCgYIKwYBBQUHAwMwHQYDVR0RBBYwFIISZmYtY2RuLmRhdGFkMGcuY29tMAoGCCqGSM49BAMCA0cAMEQCIG9kLiaA40sWuF11ihE8sy+hJozQjwtWHUjDaamyVo/RAiAsk1939nnjhEYo6YJu99LhqlZurQfDGetpF7HOaPsMvw=="
           ],
           [
             "x-datadog-feature-flags-signing-chain",
@@ -18400,11 +18400,11 @@
           ],
           [
             "signature-input",
-            "feature-flags=(\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req \"content-type\";req \"dd-application-id\";req \"x-dd-feature-flags-capabilities\";req);created=1793062800;expires=1793063100;nonce=\"71137409e726066aaeea293072d1ba04\";keyid=\"ef8d4dfa5825a96c25be721c64d729457a0a2dcb47650fdba9be3378b047766f\";alg=\"ecdsa-p256-sha256\";tag=\"datadog.feature-flags.precomputed-assignments.v1\""
+            "feature-flags=(\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req \"content-type\";req \"dd-application-id\";req \"x-dd-feature-flags-capabilities\";req);created=1793062800;expires=1793063100;nonce=\"71137409e726066aaeea293072d1ba04\";keyid=\"a84c53f1a2802a512dec7c1005e765f4986a5051f2ec0a2641a104167fbaf413\";alg=\"ecdsa-p256-sha256\";tag=\"datadog.feature-flags.precomputed-assignments.v1\""
           ],
           [
             "signature",
-            "feature-flags=:wmVJGAW1yaekORp4scSE+kZgI5pgMqf0Dtm7v+hHoZsgqs0tiTZ/yUQiocgUPG9uwT+oQD4dFtwCMUEPXAWLBA==:"
+            "feature-flags=:1ZKEjzb6gVO/hj45mrNQRS0noA+R0nxmyK7DrOzOKYtVsxewHUVeLyfVZSJF9YyYA+X0tLxRDPOMn5vVbnIcTw==:"
           ]
         ],
         "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
@@ -18412,7 +18412,7 @@
       "expected_accept": true,
       "rejection_reason": null,
       "anchor_der_base64": "MIIB7zCCAZWgAwIBAgIQVEFCncxAc2HGdmmWzxSOizAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYwOTExMDAwMDAwWhcNMzYwOTA4MDMxODA4WjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARHMbW6NuZn0x1IMfKsacDaNGlO/P0Vv7z/ZUqKbd+BVUdl851m2eG7XxYfT18Fx3QXLsCrdXegOPhgJVZTUEvwo2MwYTAPBgNVHRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUIeUeY+jZaz+6ec56FiRWPt9aVlAwHwYDVR0jBBgwFoAUIeUeY+jZaz+6ec56FiRWPt9aVlAwCgYIKoZIzj0EAwIDSAAwRQIhANE2QLweXwekw1bm0NVYWue0Q0ONDg7UpAeyWX782uIpAiAWG9t+ZYftoIdx0/CSKAWTSbx+1uoq1+bQRwaPJpAhHQ==",
-      "signature_base": "\"@status\": 200\n\"content-type\": application/json\n\"x-datadog-feature-flags-content-digest\": sha-256=:GOijYFWuwUG+xvv+Sd2Ra4Qm6AlyQETrHzI10eo0RUk=:\n\"x-datadog-feature-flags-signing-certificate\": MIIB3TCCAYSgAwIBAgIQVA5Xy1jBRE3ZioXmnp9B+DAKBggqhkjOPQQDAjAmMSQwIgYDVQQDDBtTeW50aGV0aWMgSW50ZXJtZWRpYXRlIDIwMjYwHhcNMjYxMDI3MDAwMDAwWhcNMjYxMDMwMDAwNTAwWjAkMSIwIAYDVQQDDBlTeW50aGV0aWMgQXNzaWdubWVudCBMZWFmMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE5gwEHAuiWtFjbw6+DIv2CfpBZAUVafVfBD9PmDmnu5uRC0CLcfnD6XrsosHiib2dSQkJg3RCeyKPODmg3fxXzKOBlTCBkjAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDAdBgNVHQ4EFgQUk6OTdJOH1RH2RHeDtP2Vlwx7h9EwHwYDVR0jBBgwFoAUltpcx2G7HXKZtMkNPh7vP8jbz+4wEwYDVR0lBAwwCgYIKwYBBQUHAwMwHQYDVR0RBBYwFIISZmYtY2RuLmRhdGFkMGcuY29tMAoGCCqGSM49BAMCA0cAMEQCIB2egb3XiT4De4P8CZcCNRt0yR4ohgFfRvzvovbOyS11AiBbT0eRzXRCMmlTUX1DtkG8Sqpb/x/jLZlZ+tXdpfJGzA==\n\"x-datadog-feature-flags-signing-chain\": MIIB0DCCAXegAwIBAgIQd7LgANxvy4KvrypkCciTDzAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYxMDAxMDAwMDAwWhcNMjcxMDAxMDAwMDAwWjAmMSQwIgYDVQQDDBtTeW50aGV0aWMgSW50ZXJtZWRpYXRlIDIwMjYwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARDi3qvibKpvMuUXU8CxSaiH7ieWdbh7rTsrHVMEsXSWhH/LCuu0OUsRciunvxRimF/woXS2CrNsphOqCgQLeUzo2YwZDASBgNVHRMBAf8ECDAGAQH/AgEAMA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUltpcx2G7HXKZtMkNPh7vP8jbz+4wHwYDVR0jBBgwFoAUIeUeY+jZaz+6ec56FiRWPt9aVlAwCgYIKoZIzj0EAwIDRwAwRAIgaPM24hGfJ2hqMS7t4PPggIPQZx/cPrjFU+L5+KSALF4CIAdEyud4Wv0a5dA8A+fdBl52fQwhPUMYUi7bEuzGIvx2\n\"@method\";req: POST\n\"@authority\";req: flags.example.test\n\"@path\";req: /precompute/assignments\n\"@query\";req: ?dd_env=production&marker=a%2Fb\n\"content-digest\";req: sha-256=:u0U2JDZoMOyJzwb36NWsCm6dCr/aukn8Qh8oDeKXJ4c=:\n\"dd-client-token\";req: synthetic-client-token\n\"content-type\";req: application/json\n\"dd-application-id\";req: synthetic-app\n\"x-dd-feature-flags-capabilities\";req: synthetic-capability-a,synthetic-capability-b\n\"@signature-params\": (\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req \"content-type\";req \"dd-application-id\";req \"x-dd-feature-flags-capabilities\";req);created=1793062800;expires=1793063100;nonce=\"71137409e726066aaeea293072d1ba04\";keyid=\"ef8d4dfa5825a96c25be721c64d729457a0a2dcb47650fdba9be3378b047766f\";alg=\"ecdsa-p256-sha256\";tag=\"datadog.feature-flags.precomputed-assignments.v1\"",
+      "signature_base": "\"@status\": 200\n\"content-type\": application/json\n\"x-datadog-feature-flags-content-digest\": sha-256=:GOijYFWuwUG+xvv+Sd2Ra4Qm6AlyQETrHzI10eo0RUk=:\n\"x-datadog-feature-flags-signing-certificate\": MIIB3TCCAYSgAwIBAgIQVA5Xy1jBRE3ZioXmnp9B+DAKBggqhkjOPQQDAjAmMSQwIgYDVQQDDBtTeW50aGV0aWMgSW50ZXJtZWRpYXRlIDIwMjYwHhcNMjYxMDI3MDAwMDAwWhcNMjcwMjI0MDAwNTAwWjAkMSIwIAYDVQQDDBlTeW50aGV0aWMgQXNzaWdubWVudCBMZWFmMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE5gwEHAuiWtFjbw6+DIv2CfpBZAUVafVfBD9PmDmnu5uRC0CLcfnD6XrsosHiib2dSQkJg3RCeyKPODmg3fxXzKOBlTCBkjAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDAdBgNVHQ4EFgQUk6OTdJOH1RH2RHeDtP2Vlwx7h9EwHwYDVR0jBBgwFoAUltpcx2G7HXKZtMkNPh7vP8jbz+4wEwYDVR0lBAwwCgYIKwYBBQUHAwMwHQYDVR0RBBYwFIISZmYtY2RuLmRhdGFkMGcuY29tMAoGCCqGSM49BAMCA0cAMEQCIG9kLiaA40sWuF11ihE8sy+hJozQjwtWHUjDaamyVo/RAiAsk1939nnjhEYo6YJu99LhqlZurQfDGetpF7HOaPsMvw==\n\"x-datadog-feature-flags-signing-chain\": MIIB0DCCAXegAwIBAgIQd7LgANxvy4KvrypkCciTDzAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYxMDAxMDAwMDAwWhcNMjcxMDAxMDAwMDAwWjAmMSQwIgYDVQQDDBtTeW50aGV0aWMgSW50ZXJtZWRpYXRlIDIwMjYwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARDi3qvibKpvMuUXU8CxSaiH7ieWdbh7rTsrHVMEsXSWhH/LCuu0OUsRciunvxRimF/woXS2CrNsphOqCgQLeUzo2YwZDASBgNVHRMBAf8ECDAGAQH/AgEAMA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUltpcx2G7HXKZtMkNPh7vP8jbz+4wHwYDVR0jBBgwFoAUIeUeY+jZaz+6ec56FiRWPt9aVlAwCgYIKoZIzj0EAwIDRwAwRAIgaPM24hGfJ2hqMS7t4PPggIPQZx/cPrjFU+L5+KSALF4CIAdEyud4Wv0a5dA8A+fdBl52fQwhPUMYUi7bEuzGIvx2\n\"@method\";req: POST\n\"@authority\";req: flags.example.test\n\"@path\";req: /precompute/assignments\n\"@query\";req: ?dd_env=production&marker=a%2Fb\n\"content-digest\";req: sha-256=:u0U2JDZoMOyJzwb36NWsCm6dCr/aukn8Qh8oDeKXJ4c=:\n\"dd-client-token\";req: synthetic-client-token\n\"content-type\";req: application/json\n\"dd-application-id\";req: synthetic-app\n\"x-dd-feature-flags-capabilities\";req: synthetic-capability-a,synthetic-capability-b\n\"@signature-params\": (\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req \"content-type\";req \"dd-application-id\";req \"x-dd-feature-flags-capabilities\";req);created=1793062800;expires=1793063100;nonce=\"71137409e726066aaeea293072d1ba04\";keyid=\"a84c53f1a2802a512dec7c1005e765f4986a5051f2ec0a2641a104167fbaf413\";alg=\"ecdsa-p256-sha256\";tag=\"datadog.feature-flags.precomputed-assignments.v1\"",
       "verified_response_headers": {}
     },
     {
@@ -19582,7 +19582,7 @@
       "id": "leaf-lifetime-over-limit",
       "group": "certificates",
       "v1_case": "leaf-lifetime-over-limit",
-      "description": "The leaf spans 259501 seconds.",
+      "description": "The leaf spans 10368301 seconds.",
       "credential": null,
       "anchor": null,
       "now": 1793062800,
@@ -19639,7 +19639,7 @@
           ],
           [
             "x-datadog-feature-flags-signing-certificate",
-            "MIIB3jCCAYSgAwIBAgIQSixea9AAtrAo4lfVtJ/kFDAKBggqhkjOPQQDAjAmMSQwIgYDVQQDDBtTeW50aGV0aWMgSW50ZXJtZWRpYXRlIDIwMjYwHhcNMjYxMDI3MDAwMDAwWhcNMjYxMDMwMDAwNTAxWjAkMSIwIAYDVQQDDBlTeW50aGV0aWMgQXNzaWdubWVudCBMZWFmMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIcR7nbSjQXZJ5OBLzo/mHQ8H0kaICp/Ao+VRQmWHIIVeIkt+d02KtRlA3hP9XJrCHEv988LuVZqANiRhjGUnR6OBlTCBkjAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDAdBgNVHQ4EFgQUBVuFK8C1e70FMTuXm/b78lnX4DEwHwYDVR0jBBgwFoAUltpcx2G7HXKZtMkNPh7vP8jbz+4wEwYDVR0lBAwwCgYIKwYBBQUHAwMwHQYDVR0RBBYwFIISZmYtY2RuLmRhdGFkMGcuY29tMAoGCCqGSM49BAMCA0gAMEUCIQD0L81X+nHtDJV3I/uQ4fiJh28SfdOxu+NqPuTppNfq4wIge1QqBoNNIL5lfvPEALNsu5qEfFg3Xz5QTBZ8D1tubrI="
+            "MIIB3TCCAYSgAwIBAgIQSixea9AAtrAo4lfVtJ/kFDAKBggqhkjOPQQDAjAmMSQwIgYDVQQDDBtTeW50aGV0aWMgSW50ZXJtZWRpYXRlIDIwMjYwHhcNMjYxMDI3MDAwMDAwWhcNMjcwMjI0MDAwNTAxWjAkMSIwIAYDVQQDDBlTeW50aGV0aWMgQXNzaWdubWVudCBMZWFmMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIcR7nbSjQXZJ5OBLzo/mHQ8H0kaICp/Ao+VRQmWHIIVeIkt+d02KtRlA3hP9XJrCHEv988LuVZqANiRhjGUnR6OBlTCBkjAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDAdBgNVHQ4EFgQUBVuFK8C1e70FMTuXm/b78lnX4DEwHwYDVR0jBBgwFoAUltpcx2G7HXKZtMkNPh7vP8jbz+4wEwYDVR0lBAwwCgYIKwYBBQUHAwMwHQYDVR0RBBYwFIISZmYtY2RuLmRhdGFkMGcuY29tMAoGCCqGSM49BAMCA0cAMEQCIC3hDAWnNhyHpa5cacvEJnuUXPdhWkWG34qmKwbvm8j6AiBrWFdGJNuWJ7ANXksav3IYFQMduJj1vVjZ4qlEz1C1ig=="
           ],
           [
             "x-datadog-feature-flags-signing-chain",
@@ -19647,11 +19647,11 @@
           ],
           [
             "signature-input",
-            "feature-flags=(\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req \"content-type\";req \"dd-application-id\";req \"x-dd-feature-flags-capabilities\";req);created=1793062800;expires=1793063100;nonce=\"acdf7701fe14a56c8ec97c7d981284fd\";keyid=\"313c03518d99f6263eb25a41bf4e276fc14626aa009014afc123bfd04d782ef8\";alg=\"ecdsa-p256-sha256\";tag=\"datadog.feature-flags.precomputed-assignments.v1\""
+            "feature-flags=(\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req \"content-type\";req \"dd-application-id\";req \"x-dd-feature-flags-capabilities\";req);created=1793062800;expires=1793063100;nonce=\"acdf7701fe14a56c8ec97c7d981284fd\";keyid=\"ff2f20a50c8887c756b6c76f933d11808fa9ccde391ab8cbdb4dbcd4a7998f46\";alg=\"ecdsa-p256-sha256\";tag=\"datadog.feature-flags.precomputed-assignments.v1\""
           ],
           [
             "signature",
-            "feature-flags=:t7iVpSS0uyirKUHoVtv7bgkiYGZLhq482wRlL4DR8oIx+PtBbAFA6/fZwlaFncApN+7hKiGaJS3/O/6muY7+aQ==:"
+            "feature-flags=:HaEXDiClt4WQ5X5KTK1YOwkPmWOMux7AD3u3qVaF9bs6hs9fDId8RSRIj43wKDIi5BEg6YWrQ+DgW5JNEol8Ag==:"
           ]
         ],
         "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"

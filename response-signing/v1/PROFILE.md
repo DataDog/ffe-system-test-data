@@ -278,7 +278,10 @@ basicConstraints, EKU codeSigning and a SAN.
   codeSigning. An EKU without codeSigning causes a reject, also
   anyExtendedKeyUsage (`2.5.29.37.0`) alone: webpki does not treat
   anyExtendedKeyUsage as a wildcard.
-  `not_after - not_before <= 259500` (72 hours and 5 minutes).
+  `not_after - not_before <= 10368300` (120 days and 5 minutes). The limit was
+  72 hours and 5 minutes. It is 120 days until the leaf rotator ships, so that one
+  leaf lasts through that work. The proof window, the nonce, the pinned root and
+  `minimum-leaf-not-before` still limit a stolen leaf key.
 - **Leaf SAN** (`leaf-san`): the leaf has a subjectAltName, critical or not. It
   has one or more entries, and each entry is a dNSName with a valid DNS name.
   Another name type causes a reject.

@@ -53,7 +53,7 @@ The main rules (PROFILE.md has the full text):
   present, contains codeSigning (a leaf without an EKU is accepted, as in
   libdd-rc). Other OIDs, for example the sample OID, are allowed. A SAN with dNSName entries only
   (`leaf-san`). One entry equals `ff-cdn.` + the case `site`
-  (`leaf-site-host`). `not_after - not_before <= 259500`.
+  (`leaf-site-host`). `not_after - not_before <= 10368300` (120 days and 5 minutes).
 - Intermediate `i` (index 0 issued the leaf): critical basicConstraints with cA
   TRUE and a path length from `i` to 255. Critical keyUsage with keyCertSign and
   cRLSign. The EKU is absent, or it contains codeSigning. The sample OID alone or

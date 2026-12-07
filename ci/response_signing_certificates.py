@@ -37,8 +37,10 @@ DNS_LABEL = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?")
 MAX_CERTIFICATE = 4096
 MAX_BASE64 = 4 * -(-MAX_CERTIFICATE // 3)
 MAX_SAFE_INTEGER = 2 ** 53 - 1
-# F16: the leaf validity span is at most 72 hours and 5 minutes.
-MAX_LEAF_LIFETIME = 259500
+# F16: the leaf validity span is at most 120 days and 5 minutes. The limit was
+# 72 hours; it is 120 days until the leaf rotator ships, so that one staging leaf
+# lasts through that work.
+MAX_LEAF_LIFETIME = 120 * 86400 + 300
 # libdd-rc MAX_INTERMEDIATES: a built path has at most 6 intermediates. The chain
 # header also has at most 6 entries (`chain-count`).
 MAX_CHAIN = 6

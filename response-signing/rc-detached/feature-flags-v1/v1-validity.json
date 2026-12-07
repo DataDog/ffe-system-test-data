@@ -865,7 +865,7 @@
       "site": "datad0g.com"
     }
   ],
-  "description": "Port of edge-validity: time encodings and clocks at 32-bit, 2049/2050 and 9999 edges, with leaf windows of at most 259500 s.",
+  "description": "Port of edge-validity: time encodings and clocks at 32-bit, 2049/2050 and 9999 edges, with 72-hour leaf windows.",
   "format": "chain-only: leaf_b64, intermediates_b64 (index 0 issued the leaf), root_b64 (pinned), now, created, expires, site, optional leaf_signature",
   "group": "v1-validity",
   "profile": "feature-flags-v1"

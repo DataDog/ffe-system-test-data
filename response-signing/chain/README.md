@@ -42,8 +42,8 @@ certificate and `intermediates_der_base64`. Index 0 issued the leaf. Pin
 | `missing-upper-intermediate.json` | A1 only, without S1 | `root-a.pem` | reject (`chain-root`) |
 | `unrelated-root.json` | a chain under a root that is not pinned | `root-a.pem` | reject (`chain-root`) |
 
-Each leaf spans 72 hours and 30 seconds, at most 259500 seconds (72 hours and 5
-minutes) as rule F16 requires. The leaves start one second apart, from
+Each leaf spans 72 hours and 30 seconds, inside the rule F16 limit of 10368300
+seconds (120 days and 5 minutes). The leaves start one second apart, from
 2026-11-18T04:20:22Z, as in the earlier credentials. So the leaf of
 `rotated-lower-intermediate.json` (04:20:23) is newer than the leaf of
 `two-intermediates.json` (04:20:22), and the pair tests the leaf floor
