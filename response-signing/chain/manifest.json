@@ -22,7 +22,7 @@
       "sha256": "6338a1ae62fb05da24b4fe4873a3b6b983fb1c298a5059b918d3ea0d99de7b24",
       "anchor": "root-a.pem",
       "expected": "reject: no pinned root issued the chain",
-      "rejection_reason": "chain-root"
+      "rejection_reason": "key-identifier"
     },
     "one-intermediate.json": {
       "sha256": "0a760fc3ef751df098b5f87a392f01186a05974f146ec5d5c9f3ed156cd2f25b",
@@ -116,7 +116,7 @@
       "sha256": "9e6d3050a944f18b49451246d68beced36ad1ba13d049742b3fa3aa743e6cf3a",
       "anchor": "root-a.pem",
       "expected": "reject: no pinned root issued the chain",
-      "rejection_reason": "chain-root"
+      "rejection_reason": "key-identifier"
     }
   }
 }

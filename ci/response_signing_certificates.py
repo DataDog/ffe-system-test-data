@@ -39,6 +39,9 @@ MAX_BASE64 = 4 * -(-MAX_CERTIFICATE // 3)
 MAX_SAFE_INTEGER = 2 ** 53 - 1
 # F16: the leaf validity span is at most 72 hours and 5 minutes.
 MAX_LEAF_LIFETIME = 259500
+# libdd-rc MAX_INTERMEDIATES: a built path has at most 6 intermediates. The chain
+# header also has at most 6 entries (`chain-count`).
+MAX_CHAIN = 6
 FORBIDDEN_EXTENSIONS = {"2.5.29.33", "2.5.29.36", "2.5.29.54"}
 KNOWN_EXTENSIONS = {"2.5.29.19", "2.5.29.15", "2.5.29.37", "2.5.29.14", "2.5.29.35", "2.5.29.17", "2.5.29.30"}
 
@@ -405,25 +408,68 @@ def strict_signature(signature):
     return True
 
 
+def cache_identifier(data):
+    """The SKI under which libdd-rc caches a sent certificate, or None.
+
+    libdd-rc caches a certificate only when it has an SKI and an AKI
+    keyIdentifier of 16 to 64 bytes. Other certificates are ignored. A
+    certificate that fails parse_certificate raises its Reject: libdd-rc parses
+    less strictly, caches it, and webpki rejects it on the path.
+    """
+    values = {identifier: value for identifier, _, value in parse_certificate(data)["extensions"]}
+    try:
+        node = der(values["2.5.29.14"])
+        aki = authority_key_identifier(values["2.5.29.35"])
+    except (Reject, KeyError):
+        return None
+    if node.tag != 0x04 or len(node.content) not in KEY_IDENTIFIER_SIZES:
+        return None
+    return node.content if aki is not None and len(aki) in KEY_IDENTIFIER_SIZES else None
+
+
 def validate_chain(anchor_der, intermediate_ders, leaf_der, now, issued_at, expires_at, site):
-    count = len(intermediate_ders)
+    """The chain rules on the path that libdd-rc builds. Returns the leaf; leaf["path"] is the path DER list.
+
+    libdd-rc caches each sent certificate by its SKI (a later one replaces an
+    earlier one with the same SKI). From the leaf, it follows each AKI to the
+    cached certificate with that SKI, until an AKI is the SKI of the pinned root.
+    So the sent order does not matter, and a certificate that is not on the path
+    is not checked.
+    """
     leaf = parse_certificate(leaf_der)
-    intermediates = [parse_certificate(item) for item in intermediate_ders]
-    anchor = parse_certificate(anchor_der)
     check_profile(leaf, "leaf")
-    for index, item in enumerate(intermediates):
-        check_profile(item, "intermediate", index)
-    check_profile(anchor, "anchor", count=count)
+    anchor = parse_certificate(anchor_der)
+    cache, undecoded = {}, None
+    for data in intermediate_ders:
+        try:
+            identifier = cache_identifier(data)
+        except Reject as rejection:
+            # The path may need it: report it if no cached certificate has the next AKI.
+            undecoded = undecoded or rejection
+            continue
+        if identifier is not None:
+            cache[identifier] = data
+    anchor_values = {identifier: value for identifier, _, value in anchor["extensions"]}
+    anchor_ski = der(anchor_values["2.5.29.14"]).content if "2.5.29.14" in anchor_values else None
+    # libdd-rc selects the leaf by its SKI, so no cached certificate can have it.
+    require(leaf["ski"] not in cache, "key-identifier")
+    intermediates, current = [], leaf
+    while current["aki"] != anchor_ski:
+        require(len(intermediates) < MAX_CHAIN, "chain-count")
+        if current["aki"] not in cache and undecoded:
+            raise undecoded
+        require(current["aki"] in cache, "key-identifier")
+        current = parse_certificate(cache[current["aki"]])
+        check_profile(current, "intermediate", len(intermediates))
+        intermediates.append(current)
+    check_profile(anchor, "anchor", count=len(intermediates))
     path = [leaf] + intermediates + [anchor]
-    # libdd-rc selects the leaf by its SKI, so no other certificate can have it.
-    require(all(item["ski"] != leaf["ski"] for item in path[1:]), "key-identifier")
     for position in range(len(path) - 1):
         child, parent = path[position], path[position + 1]
         link = "chain-root" if parent is anchor else "chain-link"
         require(strict_signature(child["signature"])
                 and verify_signature(parent["spki"], child["tbs"], child["signature"]), link)
         require(child["issuer"] == parent["subject"], "chain-name" if parent is not anchor else link)
-        require(child["aki"] == parent["ski"], "key-identifier")
         require(parent["not_before"] <= child["not_before"] and child["not_after"] <= parent["not_after"],
                 "validity-containment")
     # RFC 5280 section 4.2.1.10: each name is inside one of the permitted subtrees of
@@ -437,6 +483,7 @@ def validate_chain(anchor_der, intermediate_ders, leaf_der, now, issued_at, expi
     for item in path:
         require(item["not_before"] <= now < item["not_after"], "certificate-time")
         require(item["not_before"] <= issued_at and expires_at <= item["not_after"], "certificate-time")
+    leaf["path"] = [item["der"] for item in path]
     return leaf
 
 

@@ -511,7 +511,7 @@ def rc_variants():
     s0_four = make_rc_ca("rc-s0-four", "Synthetic Attestation S0", s00, *upper, 2)
     s1_four = make_rc_ca("rc-s1-four", "Synthetic Attestation S1", s0_four, *upper, 1)
     a1_four = make_rc_ca("rc-a1-four", a1_name, s1_four, *window, 0, constraints=nc([host]))
-    add("rc_four_intermediates", "Four intermediates: more than the chain header allows.", root,
+    add("rc_four_intermediates", "Four intermediates (the chain header allows up to six).", root,
         [a1_four, s1_four, s0_four, s00], make_rc_leaf("rc-leaf-four", a1_four))
     # nameConstraints on A1.
     for name, text, options in [

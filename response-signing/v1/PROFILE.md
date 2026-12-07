@@ -49,7 +49,7 @@ the RC certificate profile (see "Chain and certificate rules").
 | `SHA256(request body)`, `SHA256(response body)` in the transcript | Digest headers, covered as components (see "Body digests") |
 
 These headers do not change: `x-datadog-feature-flags-signing-certificate` (leaf
-DER, standard base64), `x-datadog-feature-flags-signing-chain` (1 to 3
+DER, standard base64), `x-datadog-feature-flags-signing-chain` (1 to 6
 intermediates) and `x-datadog-feature-flags-minimum-leaf-not-before`.
 
 ## Request
@@ -222,10 +222,16 @@ the libdd-rc core gets the same verdict. The rule codes are in `README.md`, and
 S1 (pathLen 1), A1 (pathLen 0, critical nameConstraints) and a leaf with no
 basicConstraints, EKU codeSigning and a SAN.
 
-- `x-datadog-feature-flags-signing-chain` holds 1 to 3 intermediate certificates.
+- `x-datadog-feature-flags-signing-chain` holds 1 to 6 intermediate certificates.
   Each entry is canonical standard base64 DER of at most 4096 bytes. A `,` without
-  spaces separates the entries. Index 0 issued the leaf. Index `i + 1` issued
-  index `i`. The pinned root issued the last entry.
+  spaces separates the entries.
+- The path is built as libdd-rc builds it. Each entry that has an SKI and an AKI
+  keyIdentifier of 16 to 64 bytes goes into a set keyed by its SKI; a later entry
+  replaces an earlier one with the same SKI. From the leaf, the path follows each
+  AKI to the entry with that SKI, until an AKI is the SKI of the pinned root. So
+  the order of the entries does not matter, a copy of the pinned root is not
+  used, and an entry that is not on the path is not checked. The path has at most
+  6 intermediates (libdd-rc `MAX_INTERMEDIATES`).
 - `x-datadog-feature-flags-signing-certificate` is the leaf, canonical standard
   base64 DER of at most 4096 bytes.
 - Each issuer signature in the chain verifies with the key of the next
@@ -307,8 +313,8 @@ basicConstraints, EKU codeSigning and a SAN.
   octets (RFC 5280 section 4.1.2.2). So a serial of 0, a negative serial, and a
   positive 20-byte value whose DER has 21 octets (a leading 0x00) cause a
   reject.
-- The signer credential has `intermediates_der_base64`, an array of 1 to 3
-  strings. Index 0 issued the leaf. A credential with the removed
+- The signer credential has `intermediates_der_base64`, an array of 1 to 6
+  strings. A credential with the removed
   `intermediate_der_base64` field fails to parse, and the signer does not sign.
 
 ### Check order
@@ -316,10 +322,15 @@ basicConstraints, EKU codeSigning and a SAN.
 When a chain breaks more than one rule, the first failed check gives the rule
 code. `ci/response_signing_certificates.py` `validate_chain` is the reference.
 
-1. Parse the leaf, each intermediate and the pinned root: size
-   (`certificate-size`) and strict DER structure (`certificate-encoding`).
-2. The certificate profile, for the leaf, then intermediate 0 to `n - 1`, then the
-   pinned root. For each one:
+1. Parse the leaf and the pinned root: size (`certificate-size`) and strict DER
+   structure (`certificate-encoding`).
+2. The certificate profile, for the leaf, then each intermediate on the path in
+   path order (index 0 issued the leaf), then the pinned root. The path is built
+   between the leaf and the root profile: an entry joins the path when it is the
+   issuer of the last certificate, and is parsed and checked then. If no entry has
+   the next AKI, the rule code is the parse failure of the first entry that did not
+   parse, else `key-identifier`. A path longer than 6 intermediates is
+   `chain-count`. For each certificate:
    1. Extensions: each at most once, strict DER values (`certificate-encoding`),
       no forbidden extension (`unsupported-constraint`), no unknown critical
       extension (`critical-extension`).
@@ -333,16 +344,16 @@ code. `ci/response_signing_certificates.py` `validate_chain` is the reference.
       `intermediate-key-usage`, `intermediate-eku`). Root: path length, EKU
       (`root-path-length`, `root-eku`).
    5. The required SKI and AKI (`key-identifier`).
-3. No other certificate in the chain has the leaf SKI (`key-identifier`).
+3. No entry in the set has the leaf SKI (`key-identifier`). This check runs before
+   the path is built.
 4. Each link, from the leaf up to the pinned root: the issuer signature
    (`chain-link`, or `chain-root` for the root), the names (`chain-name`, or
-   `chain-root`), the AKI equals the issuer SKI (`key-identifier`), and the
-   validity containment (`validity-containment`).
+   `chain-root`), and the validity containment (`validity-containment`).
 5. The permitted subtrees (`name-constraints-permitted`), then the site host
    (`leaf-site-host`).
 6. The leaf lifetime (`leaf-lifetime`), then the time of each certificate
    (`certificate-time`).
-7. The serial of the leaf, each intermediate and the pinned root
+7. The serial of the leaf, each intermediate on the path and the pinned root
    (`certificate-serial`). `check_serials` is the reference.
 
 ### Expected host

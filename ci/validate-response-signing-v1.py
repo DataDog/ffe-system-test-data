@@ -55,7 +55,7 @@ def check_messages(case, label, response_key="response"):
         decode(case["anchor_der_base64"], label)
 
 
-MAX_INTERMEDIATES = 3
+MAX_INTERMEDIATES = 6
 
 
 def check_credential(credential, label):

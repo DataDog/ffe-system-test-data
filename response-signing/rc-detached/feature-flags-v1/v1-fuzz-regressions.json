@@ -215,7 +215,7 @@
       "description": "Fuzz mutation ca_spec:validity(2524607999,4294967296),eku(),subca of fresh CA under root.",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "certificate-encoding",
+          "rule_code": "intermediate-path-length",
           "verdict": "reject"
         },
         "libdd-rc": {
@@ -321,7 +321,7 @@
       "description": "Fuzz mutation ca_spec:validity(4294967296,2147483647),unknown_ext,subca of fresh CA under root.",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "certificate-encoding",
+          "rule_code": "intermediate-path-length",
           "verdict": "reject"
         },
         "libdd-rc": {
@@ -1908,7 +1908,7 @@
       "description": "Fuzz mutation cert_tree:intermediate:grow@[0,7,0,3,1]:resigned of core/valid.",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "certificate-encoding",
+          "rule_code": "key-identifier",
           "verdict": "reject"
         },
         "libdd-rc": {

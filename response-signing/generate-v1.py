@@ -651,22 +651,27 @@ def ported(cases):
         ("leaf-eku-other-product-only", "other-product.json", "root-a.pem", "leaf-eku", "leaf-eku-other-product-only"),
         ("leaf-wrong-eku", "server-auth-leaf.json", "root-a.pem", "leaf-eku", "leaf-wrong-eku"),
         ("leaf-san-request-host", "request-host-leaf.json", "root-a.pem", "leaf-site-host", None),
-        ("missing-middle-intermediate", "missing-upper-intermediate.json", "root-a.pem", "chain-root",
+        ("missing-middle-intermediate", "missing-upper-intermediate.json", "root-a.pem", "key-identifier",
          "missing-middle-intermediate"),
-        ("unrelated-root", "unrelated-root.json", "root-a.pem", "chain-root", "unrelated-root"),
+        ("unrelated-root", "unrelated-root.json", "root-a.pem", "key-identifier", "unrelated-root"),
         ("root-eku-server-auth", "root-eku-chain.json", "root-eku-server-auth.pem", "root-eku", None),
         ("root-eku-ffe-only", "root-eku-chain.json", "root-eku-ffe.pem", "root-eku", "valid-root-eku-ffe"),
         ("root-pathlen-zero", "root-eku-chain.json", "root-pathlen-0.pem", "root-path-length", "root-pathlen-zero"),
-        ("two-intermediates-under-backup-root-pinned-a", "backup-root.json", "root-a.pem", "chain-root", None),
+        ("two-intermediates-under-backup-root-pinned-a", "backup-root.json", "root-a.pem", "key-identifier", None),
     ]:
         add(response_case(case_id, "ported", False, reason, f"The {credential} credential under {anchor}.",
                           v1_case=v1_name, credential=credential, anchor=anchor))
     lower, upper = (encode(item) for item in two.chain)
 
+    # libdd-rc builds the path by AKI from the sent certificates, so their order and
+    # repeated or unused entries do not matter. The edge signs the header as sent.
+    add(resigned(response_case, "reversed-chain-order", None, f"{upper},{lower}", "reversed-chain-order",
+                 "The chain header has the intermediates in reverse order. libdd-rc builds the path by AKI."))
+    add(resigned(response_case, "four-intermediates", None, f"{lower},{upper},{upper},{upper}", "four-intermediates",
+                 "The chain header repeats the upper intermediate: four entries, one path."))
     # The edge signs the chain header as sent, so only the chain rule fails.
     for case_id, value, reason, v1_name in [
-        ("reversed-chain-order", f"{upper},{lower}", "intermediate-path-length", "reversed-chain-order"),
-        ("four-intermediates", f"{lower},{upper},{upper},{upper}", "chain-count", "four-intermediates"),
+        ("seven-intermediates", ",".join([lower] + [upper] * 6), "chain-count", None),
         ("chain-empty-entry", f"{lower},,{upper}", "chain-encoding", "chain-empty-entry"),
         ("chain-trailing-comma", f"{lower},{upper},", "chain-encoding", "chain-trailing-comma"),
         ("chain-space-after-comma", f"{lower}, {upper}", "chain-encoding", "chain-space-after-comma"),
@@ -795,9 +800,10 @@ def ported(cases):
                       mutate=set_response(IGNORED, "invalid_tag")))
 
 
-def resigned(build, case_id, reason, chain_value, v1_name):
-    """A two-intermediate response whose signed chain header is `chain_value`."""
-    case = build(case_id, "ported", False, reason, "The chain header is malformed. The edge signed it as sent.",
+def resigned(build, case_id, reason, chain_value, v1_name,
+             description="The chain header is malformed. The edge signed it as sent."):
+    """A two-intermediate response whose signed chain header is `chain_value`. `reason` None is an accept."""
+    case = build(case_id, "ported", reason is None, reason, description,
                  v1_case=v1_name, credential="two-intermediates.json",
                  mutate=None)
     # Sign again over the malformed value, so that only the chain rule fails.
@@ -813,6 +819,8 @@ def resigned(build, case_id, reason, chain_value, v1_name):
     for pair in headers:
         if pair[0] == "signature":
             pair[1] = f"{LABEL}=:{encode(signature)}:"
+    if "signature_base" in case:
+        case["signature_base"] = base
     return case
 
 
@@ -1506,8 +1514,8 @@ def certificate_specs():
          [intermediate], True, None, "The leaf spans exactly 259500 seconds.")
 
     # Certificate-profile rejections.
-    spec("direct-leaf-under-root", make_leaf("direct-leaf", root), [intermediate], False, "chain-link",
-         "The root issued the leaf, but the chain names an intermediate.")
+    spec("direct-leaf-under-root", make_leaf("direct-leaf", root), [intermediate], True, None,
+         "The root issued the leaf, and the chain has an unused intermediate. libdd-rc ignores it.")
     for case_id, options, reason, text in [
         ("leaf-ca-true", dict(basic=pki.ca_basic_constraints(0), usage=pki.CA_KEY_USAGE), "leaf-basic-constraints",
          "The leaf is a CA."),
@@ -1579,9 +1587,10 @@ def certificate_specs():
     q3 = make_ca("four-3", "Synthetic Four Level 3", q2, "2026-09-17T00:00:00", "2028-09-13T00:00:00",
                  path_length=1)
     q4 = make_ca("four-4", "Synthetic Four Level 4", q3, "2026-10-01T00:00:00", "2027-04-01T00:00:00")
-    signer("signer-four-intermediates", make_leaf("leaf-four", q4), [q4, q3, q2, q1], False,
-           "Four intermediates.")
-    signer("signer-reversed-chain", PKI_LOWER_LEAF, [upper, lower_two], False, "The chain is in reverse order.")
+    signer("signer-four-intermediates", make_leaf("leaf-four", q4), [q4, q3, q2, q1], True,
+           "Four intermediates: the chain may have up to six.")
+    signer("signer-reversed-chain", PKI_LOWER_LEAF, [upper, lower_two], True,
+           "The chain is in reverse order. libdd-rc builds the path by AKI.")
 
     # Supplement: isolated certificate rules.
     small_root = pki.small_root("isolated", "SYNTHETIC ISOLATED ROOT")

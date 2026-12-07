@@ -80,11 +80,11 @@
     },
     {
       "created": 1793145600,
-      "description": "Four intermediates: more than the chain header allows.",
+      "description": "Four intermediates (the chain header allows up to six).",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "chain-count",
-          "verdict": "reject"
+          "rule_code": null,
+          "verdict": "accept"
         },
         "libdd-rc": {
           "error": "Setup:RootRejected",

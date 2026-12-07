@@ -448,8 +448,29 @@ fn base_group(cx: &Ctx) -> Vec<V1> {
 
     // Chain count and order.
     let leaf = pki::issue(&cx.base_leaf(), &iss);
-    out.push(V1::new("chain_no_intermediate", "The chain has no intermediate (v1 needs 1 to 3).", leaf.clone(), vec![], &cx.root_der, NOW));
-    out.push(V1::new("chain_root_in_chain", "The chain holds the intermediate and the root. The root has no pathLen, so the intermediate path length rule fails first.", leaf.clone(), vec![cx.base_int_der(), cx.root_der.clone()], &cx.root_der, NOW));
+    out.push(V1::new("chain_no_intermediate", "The chain has no intermediate (v1 needs 1 to 6).", leaf.clone(), vec![], &cx.root_der, NOW));
+    out.push(V1::new("chain_root_in_chain", "The chain holds the intermediate and the root. libdd-rc stops at the pinned root SKI, so the root copy is not used.", leaf.clone(), vec![cx.base_int_der(), cx.root_der.clone()], &cx.root_der, NOW));
+    // libdd-rc caches the sent certificates by SKI (a later one replaces an earlier one) and builds the path by AKI.
+    let mut r = Spec::ca("unused", cx.root.key.spki.clone(), &cx.root.ski, &cx.root);
+    r.subject = Tlv::verbatim(cx.root.subject.clone());
+    r.not_before = pki::time(1735689600);
+    r.not_after = pki::time(2019686400);
+    r.extensions = vec![pki::ext_key_usage(0x06, 1), ext_ski(&cx.root.ski), ext_aki(&cx.root.ski), ext_basic_constraints(true, Some(integer_raw(&[2])))];
+    let path_root = pki::issue(&r, &cx.root);
+    out.push(V1::new("chain_root_with_path_length_in_chain", "The pinned root has pathLen 2, and the chain holds the intermediate and that root. libdd-rc does not use the root copy.", leaf.clone(), vec![cx.base_int_der(), path_root.clone()], &path_root, NOW));
+    let other_ca = |key: &Key, ski: &[u8], cn: &str| {
+        let mut s = cx.int_spec(&cx.root, 1748736000, 1985472000);
+        s.spki = key.spki.clone();
+        s.set_ext(ext_ski(ski));
+        s.subject = pki::name(cn);
+        pki::issue(&s, &cx.root)
+    };
+    let unused = other_ca(&cx.other_keys[0], &pki::key_id(&cx.other_keys[0].spki), "Spike v1 Unused Intermediate");
+    out.push(V1::new("chain_unused_certificate", "The chain holds the intermediate and an unrelated CA under the root. libdd-rc does not use the unrelated CA.", leaf.clone(), vec![cx.base_int_der(), unused.clone()], &cx.root_der, NOW));
+    out.push(V1::new("chain_unused_certificate_first", "The chain holds an unrelated CA under the root, then the intermediate.", leaf.clone(), vec![unused, cx.base_int_der()], &cx.root_der, NOW));
+    let twin = other_ca(&cx.other_keys[1], &cx.int_ski(), "Spike v1 Intermediate");
+    out.push(V1::new("chain_duplicate_ski_later_replaces", "A second CA with the intermediate SKI and another key comes after the intermediate. libdd-rc keeps the later one, so the leaf signature does not verify.", leaf.clone(), vec![cx.base_int_der(), twin.clone()], &cx.root_der, NOW));
+    out.push(V1::new("chain_duplicate_ski_earlier_replaced", "A CA with the intermediate SKI and another key comes before the intermediate. libdd-rc keeps the intermediate.", leaf.clone(), vec![twin, cx.base_int_der()], &cx.root_der, NOW));
     out.extend(chain_depth(cx));
 
     // Root rules.
@@ -499,7 +520,7 @@ fn base_group(cx: &Ctx) -> Vec<V1> {
 /// 1 to 4 intermediates. Intermediate i has pathLen i.
 fn chain_depth(cx: &Ctx) -> Vec<V1> {
     let mut out = vec![];
-    for n in 1..=4usize {
+    for n in 1..=6usize {
         for bad_path_len in [false, true] {
             if bad_path_len && n == 1 {
                 continue;
@@ -527,6 +548,11 @@ fn chain_depth(cx: &Ctx) -> Vec<V1> {
                 (format!("chain_{n}_intermediates"), format!("{n} intermediates. Intermediate i has pathLen i."))
             };
             out.push(V1::new(name.clone(), desc, leaf.clone(), ders.clone(), &cx.root_der, NOW));
+            if n == 6 && !bad_path_len {
+                let mut seven = ders.clone();
+                seven.push(ders[0].clone());
+                out.push(V1::new("chain_7_entries", "6 intermediates and a repeat of the first: 7 entries (the chain has at most 6).", leaf.clone(), seven, &cx.root_der, NOW));
+            }
             if n >= 2 && !bad_path_len {
                 let mut rev = ders.clone();
                 rev.reverse();

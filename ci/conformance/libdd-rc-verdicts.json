@@ -3093,11 +3093,59 @@
    "error": "ChainVerify:PathLen",
    "verdict": "reject"
   },
+  "v1-rules/chain_5_intermediates": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/chain_5_intermediates_reversed": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/chain_5_intermediates_top_path_length_0": {
+   "error": "ChainVerify:PathLen",
+   "verdict": "reject"
+  },
+  "v1-rules/chain_6_intermediates": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/chain_6_intermediates_reversed": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/chain_6_intermediates_top_path_length_0": {
+   "error": "ChainVerify:PathLen",
+   "verdict": "reject"
+  },
+  "v1-rules/chain_7_entries": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/chain_duplicate_ski_earlier_replaced": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/chain_duplicate_ski_later_replaces": {
+   "error": "ChainVerify:CertSignatureInvalid",
+   "verdict": "reject"
+  },
   "v1-rules/chain_no_intermediate": {
    "error": "ChainBuild",
    "verdict": "reject"
   },
   "v1-rules/chain_root_in_chain": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/chain_root_with_path_length_in_chain": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/chain_unused_certificate": {
+   "error": "Signature",
+   "verdict": "accept"
+  },
+  "v1-rules/chain_unused_certificate_first": {
    "error": "Signature",
    "verdict": "accept"
   },

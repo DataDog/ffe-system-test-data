@@ -570,7 +570,7 @@ def verify(request, response, now, anchor_der, site):
     # Step 6: certificate and chain headers.
     leaf_der = certs.canonical_base64(proof_lines[CERTIFICATE][0], "certificate-base64", "certificate-size")
     entries = proof_lines[CHAIN][0].split(",")
-    require(1 <= len(entries) <= 3, "chain-count")
+    require(1 <= len(entries) <= certs.MAX_CHAIN, "chain-count")
     # SPEC: "the v1 chain header rules" are read as the v1 code: each entry is
     # canonical base64 without spaces, and an oversized entry is `certificate-size`.
     chain = [certs.canonical_base64(entry, "chain-encoding") for entry in entries]
@@ -609,7 +609,7 @@ def verify(request, response, now, anchor_der, site):
 
     # Step 9: v1 chain rules (rule 8).
     leaf = certs.validate_chain(anchor_der, chain, leaf_der, now, created, expires, site)
-    certs.check_serials([leaf_der] + chain + [anchor_der])
+    certs.check_serials(leaf["path"])
 
     # Step 10: response body digest.
     digest = parse_digest(proof_lines[RESPONSE_DIGEST][0], "response-digest-syntax")
@@ -669,7 +669,7 @@ def signer_decision(case, anchor_der):
         require(isinstance(credential["generation"], str) and 0 < len(credential["generation"]) <= 128,
                 "credential")
         intermediates = credential["intermediates_der_base64"]
-        require(isinstance(intermediates, list) and 1 <= len(intermediates) <= 3, "credential")
+        require(isinstance(intermediates, list) and 1 <= len(intermediates) <= certs.MAX_CHAIN, "credential")
         try:
             chain = [certs.canonical_base64(item, "credential") for item in intermediates]
             leaf_der = certs.canonical_base64(credential["certificate_der_base64"], "credential")
@@ -678,7 +678,7 @@ def signer_decision(case, anchor_der):
             expires = min(now + 300, leaf["not_after"])
             require(now < expires, "credential")
             leaf = certs.validate_chain(anchor_der, chain, leaf_der, now, now, expires, case["site"])
-            certs.check_serials([leaf_der] + chain + [anchor_der])
+            certs.check_serials(leaf["path"])
         except (Reject, ValueError, TypeError):
             raise Reject("credential")
         require(certs.public_from_private(key) == leaf["spki"], "key-mismatch")

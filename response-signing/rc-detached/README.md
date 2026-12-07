@@ -20,7 +20,7 @@ for every case.
 
 The FFE clients do not aim for libdd-rc parity. Each client ships one X.509
 chain verifier, the one of the RFC 9421 v1 stack. Its profile is `feature-flags-v1`.
-`feature-flags-v1/` holds 1140 chain-only cases for it (leaf, ordered intermediates,
+`feature-flags-v1/` holds 1152 chain-only cases for it (leaf, ordered intermediates,
 pinned root, clock), with the expected result of the v1 reference verifier and
 the libdd-rc result as an informative column. See `feature-flags-v1/README.md`.
 

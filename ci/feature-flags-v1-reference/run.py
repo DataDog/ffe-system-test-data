@@ -9,7 +9,7 @@ case `site` (see SOURCE.md).
 Three rules are not in `validate_chain`. This script adds them as wrapper
 rules. Two come with the code and reason codes of
 `ci/verify-response-signing-v1-vectors.py`:
-- Step 6: 1 to 3 intermediates (`chain-count`).
+- Step 6: 1 to 6 intermediates (`chain-count`).
 - Step 11: the leaf signature, when a case has `leaf_signature`: 64 bytes r||s
   (`signature-length`), 1 <= r, s < n (`signature-encoding`), low-s only
   (`signature-high-s`), then the ECDSA P-256 SHA-256 check
@@ -59,10 +59,10 @@ def verify(case):
     b64 = lambda value: base64.b64decode(value, validate=True)
     try:
         intermediates = [b64(item) for item in case["intermediates_b64"]]
-        certs.require(1 <= len(intermediates) <= 3, "chain-count")
+        certs.require(1 <= len(intermediates) <= certs.MAX_CHAIN, "chain-count")
         leaf = certs.validate_chain(b64(case["root_b64"]), intermediates, b64(case["leaf_b64"]),
                                     case["now"], case["created"], case["expires"], case["site"])
-        certs.check_serials([b64(case["leaf_b64"])] + intermediates + [b64(case["root_b64"])])
+        certs.check_serials(leaf["path"])
         signed = case.get("leaf_signature")
         if signed:
             signature = b64(signed["signature_b64"])

@@ -160,7 +160,7 @@ The verifier applies the checks in this order. Each rejected case breaks one rul
 | 5 | `parameter-alg`, `parameter-tag`, `parameter-nonce`, `parameter-keyid`, `parameter-created`, `parameter-expires` | `invalid-proof` | Rule 6: the parameter is absent, has the wrong type, or has the wrong value. `keyid` is 64 lowercase hex digits. `created` and `expires` are integers of 0 or more. |
 | 5 | `parameter-unknown` | `invalid-proof` | Rule 6: a signature parameter other than these six. |
 | 6 | `certificate-base64`, `certificate-size` | `invalid-proof` | The leaf header is not canonical standard base64, or a certificate is larger than 4096 bytes. `certificate-size` is `invalid-proof` for the leaf, each intermediate and the pinned root, also when the DER parse finds it. |
-| 6 | `chain-count`, `chain-encoding` | `invalid-proof` | The chain header has 1 to 3 entries, each canonical base64 without spaces. |
+| 6 | `chain-count`, `chain-encoding` | `invalid-proof` | The chain header has 1 to 6 entries, each canonical base64 without spaces. |
 | 6 | `parameter-keyid` | `invalid-proof` | `keyid` is not the SHA-256 of the leaf DER. |
 | 7 | `covered-component-absent` | `invalid-proof` | A covered component is absent from the SDK's request or from the response. |
 | 7 | `multiple-field-lines` | `invalid-proof` | Rule 5: a covered response header has more than one field line. |
