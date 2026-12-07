@@ -164,7 +164,7 @@ jobs:
         working-directory: sdk
         run: >-
           ./gradlew --no-daemon :features:dd-sdk-android-flags:testDebugUnitTest
-          --tests '*CertificateChainFfeV1ConformanceTest'
+          --tests '*CertificateChainFeatureFlagsV1ConformanceTest'
       - name: Report
         run: >-
           python3 ci/conformance/sdk_report.py android junit

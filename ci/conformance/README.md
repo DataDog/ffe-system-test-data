@@ -33,5 +33,6 @@ python3 ci/conformance/libdd_rc_oracle.py ci/conformance/libdd-rc-main/target/re
 
 The CI job also uploads the verdicts of each run and the harness `Cargo.lock`.
 
-The iOS and Android branches still read the expected key `ffe-v1`, so the export
-adds it next to `feature-flags-v1` (`expected_key` in `pins.json`).
+Every pinned branch reads the expected key `feature-flags-v1`. If a branch reads
+an older key, set `expected_key` in `pins.json`: the export then adds that key
+next to `feature-flags-v1`. A merged SDK pins `main` and has no `pull_request`.

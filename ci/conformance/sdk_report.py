@@ -76,7 +76,7 @@ def main(sdk, form, results, report):
     spec = json.loads((HERE / "pins.json").read_text())["sdks"][sdk]
     cases, differences = {"jest": jest, "junit": junit, "xcode": xcode}[form](results)
     Path(report).write_text(json.dumps({
-        "implementation": sdk, "ref": f"{spec['repository']}#{spec['pull_request']} {spec['branch']}",
+        "implementation": sdk, "ref": f"{spec['repository']}{'#%s' % spec['pull_request'] if 'pull_request' in spec else ''} {spec['branch']}",
         "cases": cases, "differences": differences}, indent=1))
     print(f"{sdk}: {cases} cases, {len(differences)} differences")
     for item in differences:

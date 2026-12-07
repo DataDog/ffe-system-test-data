@@ -9,8 +9,7 @@
   "sdks": {
     "browser": {
       "repository": "DataDog/openfeature-js-client",
-      "pull_request": 511,
-      "branch": "leo.romanovsky/response-signing-chain-verifier-browser",
+      "branch": "main",
       "expected_key": "feature-flags-v1",
       "fixture_dir": "packages/browser/test/ffe-response-signing-v1-data/response-signing/rc-detached/feature-flags-v1",
       "source_json": false
@@ -19,16 +18,16 @@
       "repository": "DataDog/dd-sdk-android",
       "pull_request": 4296,
       "branch": "leo.romanovsky/fflsdk-267/signing-chain-verifier",
-      "expected_key": "ffe-v1",
-      "fixture_dir": "features/dd-sdk-android-flags/src/test/resources/response-signing-ffe-v1",
+      "expected_key": "feature-flags-v1",
+      "fixture_dir": "features/dd-sdk-android-flags/src/test/resources/response-signing-feature-flags-v1",
       "source_json": true
     },
     "ios": {
       "repository": "DataDog/dd-sdk-ios",
       "pull_request": 3545,
       "branch": "leo.romanovsky/ffe-signing-chain-verifier-e9259c",
-      "expected_key": "ffe-v1",
-      "fixture_dir": "DatadogFlags/Fixtures/ffe-v1-chain",
+      "expected_key": "feature-flags-v1",
+      "fixture_dir": "DatadogFlags/Fixtures/feature-flags-v1-chain",
       "source_json": true
     }
   }
