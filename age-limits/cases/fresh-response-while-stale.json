@@ -1,0 +1,164 @@
+{
+  "name": "fresh-response-while-stale",
+  "description": "A new response younger than staleAfter returns a stale client to ready. The timers of the old flags change nothing.",
+  "caseIds": [
+    "A6",
+    "A8"
+  ],
+  "limits": {
+    "staleAfter": 60,
+    "expireAfter": 120
+  },
+  "cache": null,
+  "steps": [
+    {
+      "op": "launch",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "expected": {
+        "state": "notReady"
+      }
+    },
+    {
+      "op": "setEvaluationContext",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "request": "r1",
+      "context": {
+        "targetingKey": "subject",
+        "attributes": {}
+      },
+      "expected": {
+        "state": "reconciling"
+      }
+    },
+    {
+      "op": "response",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "request": "r1",
+      "result": {
+        "type": "success",
+        "assignments": {
+          "flag": {
+            "allocationKey": "allocation-a",
+            "variationKey": "on",
+            "variationType": "boolean",
+            "variationValue": true,
+            "reason": "TARGETING_MATCH",
+            "doLog": true
+          }
+        }
+      },
+      "expected": {
+        "state": "ready",
+        "completions": {
+          "r1": null
+        }
+      }
+    },
+    {
+      "op": "fireTimers",
+      "at": {
+        "wall": 1060,
+        "mono": 60
+      },
+      "expected": {
+        "state": "stale"
+      }
+    },
+    {
+      "op": "setEvaluationContext",
+      "at": {
+        "wall": 1060,
+        "mono": 60
+      },
+      "request": "r2",
+      "context": {
+        "targetingKey": "subject",
+        "attributes": {}
+      },
+      "expected": {
+        "state": "reconciling"
+      }
+    },
+    {
+      "op": "response",
+      "at": {
+        "wall": 1060,
+        "mono": 60
+      },
+      "request": "r2",
+      "result": {
+        "type": "success",
+        "assignments": {
+          "flag": {
+            "allocationKey": "allocation-a",
+            "variationKey": "on",
+            "variationType": "boolean",
+            "variationValue": true,
+            "reason": "TARGETING_MATCH",
+            "doLog": true
+          }
+        }
+      },
+      "expected": {
+        "state": "ready",
+        "completions": {
+          "r2": null
+        }
+      }
+    },
+    {
+      "op": "evaluate",
+      "at": {
+        "wall": 1060,
+        "mono": 60
+      },
+      "flag": "flag",
+      "variationType": "boolean",
+      "defaultValue": false,
+      "expected": {
+        "value": true,
+        "variant": "on",
+        "reason": "TARGETING_MATCH",
+        "errorCode": null,
+        "state": "ready"
+      }
+    },
+    {
+      "op": "fireTimers",
+      "at": {
+        "wall": 1125,
+        "mono": 125
+      },
+      "comment": "The old expireAfter deadline (120 s) passes. The new flags reach staleAfter at 120 s.",
+      "expected": {
+        "state": "stale"
+      }
+    },
+    {
+      "op": "evaluate",
+      "at": {
+        "wall": 1125,
+        "mono": 125
+      },
+      "flag": "flag",
+      "variationType": "boolean",
+      "defaultValue": false,
+      "expected": {
+        "value": true,
+        "variant": "on",
+        "reason": "STALE",
+        "errorCode": null,
+        "state": "stale"
+      }
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "name": "stored-time-future",
+  "description": "A stored request time after now (a wall clock set back) counts as age 0 for both limits. The timers run from the load on the monotonic clock. Before the first setEvaluationContext, the state stays notReady.",
+  "caseIds": [
+    "K4"
+  ],
+  "limits": {
+    "staleAfter": 60,
+    "expireAfter": 120
+  },
+  "cache": {
+    "storedRequestTime": {
+      "kind": "future",
+      "wall": 2000
+    },
+    "context": {
+      "targetingKey": "subject",
+      "attributes": {}
+    },
+    "assignments": {
+      "flag": {
+        "allocationKey": "allocation-a",
+        "variationKey": "on",
+        "variationType": "boolean",
+        "variationValue": true,
+        "reason": "TARGETING_MATCH",
+        "doLog": true
+      }
+    }
+  },
+  "steps": [
+    {
+      "op": "launch",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "expected": {
+        "state": "notReady"
+      }
+    },
+    {
+      "op": "evaluate",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "flag": "flag",
+      "variationType": "boolean",
+      "defaultValue": false,
+      "expected": {
+        "value": true,
+        "variant": "on",
+        "reason": "CACHED",
+        "errorCode": null,
+        "state": "notReady"
+      }
+    },
+    {
+      "op": "fireTimers",
+      "at": {
+        "wall": 1059,
+        "mono": 59
+      },
+      "expected": {
+        "state": "notReady"
+      }
+    },
+    {
+      "op": "evaluate",
+      "at": {
+        "wall": 1059,
+        "mono": 59
+      },
+      "flag": "flag",
+      "variationType": "boolean",
+      "defaultValue": false,
+      "expected": {
+        "value": true,
+        "variant": "on",
+        "reason": "CACHED",
+        "errorCode": null,
+        "state": "notReady"
+      }
+    },
+    {
+      "op": "fireTimers",
+      "at": {
+        "wall": 1060,
+        "mono": 60
+      },
+      "comment": "staleAfter is reached 60 s after the load.",
+      "expected": {
+        "state": "notReady"
+      }
+    },
+    {
+      "op": "evaluate",
+      "at": {
+        "wall": 1060,
+        "mono": 60
+      },
+      "flag": "flag",
+      "variationType": "boolean",
+      "defaultValue": false,
+      "expected": {
+        "value": true,
+        "variant": "on",
+        "reason": "STALE",
+        "errorCode": null,
+        "state": "notReady"
+      }
+    },
+    {
+      "op": "fireTimers",
+      "at": {
+        "wall": 1120,
+        "mono": 120
+      },
+      "comment": "expireAfter is reached 120 s after the load.",
+      "expected": {
+        "state": "notReady"
+      }
+    },
+    {
+      "op": "evaluate",
+      "at": {
+        "wall": 1120,
+        "mono": 120
+      },
+      "flag": "flag",
+      "variationType": "boolean",
+      "defaultValue": false,
+      "expected": {
+        "value": false,
+        "variant": null,
+        "reason": "ERROR",
+        "errorCode": "PROVIDER_NOT_READY",
+        "state": "notReady"
+      }
+    }
+  ],
+  "knownDivergences": [
+    {
+      "platform": "web",
+      "step": 1,
+      "actual": "No cache loads at launch. The evaluation returns PROVIDER_NOT_READY. Found by reading the code at the pull request head; not run.",
+      "decision": "D5: Does the client load the cache at launch, before the first context? iOS and Android load it with reason CACHED. The browser reads the cache only as a fallback after a failed fetch, and keeps the server reason."
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "name": "stored-time-malformed-boolean",
+  "description": "A cache whose stored request time is a boolean loads no flags.",
+  "limits": {
+    "staleAfter": 60,
+    "expireAfter": 120
+  },
+  "cache": {
+    "storedRequestTime": {
+      "kind": "malformed",
+      "raw": true
+    },
+    "context": {
+      "targetingKey": "subject",
+      "attributes": {}
+    },
+    "assignments": {
+      "flag": {
+        "allocationKey": "allocation-a",
+        "variationKey": "on",
+        "variationType": "boolean",
+        "variationValue": true,
+        "reason": "TARGETING_MATCH",
+        "doLog": true
+      }
+    }
+  },
+  "steps": [
+    {
+      "op": "launch",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "expected": {
+        "state": "notReady"
+      }
+    },
+    {
+      "op": "evaluate",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "comment": "The client loads no flags from the cache.",
+      "flag": "flag",
+      "variationType": "boolean",
+      "defaultValue": false,
+      "expected": {
+        "value": false,
+        "variant": null,
+        "reason": "ERROR",
+        "errorCode": "PROVIDER_NOT_READY",
+        "state": "notReady"
+      }
+    },
+    {
+      "op": "setEvaluationContext",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "request": "r1",
+      "context": {
+        "targetingKey": "subject",
+        "attributes": {}
+      },
+      "expected": {
+        "state": "reconciling"
+      }
+    },
+    {
+      "op": "evaluate",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "flag": "flag",
+      "variationType": "boolean",
+      "defaultValue": false,
+      "expected": {
+        "value": false,
+        "variant": null,
+        "reason": "ERROR",
+        "errorCode": "PROVIDER_NOT_READY",
+        "state": "reconciling"
+      }
+    },
+    {
+      "op": "response",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "comment": "No fallback exists, and no expiry is reported.",
+      "request": "r1",
+      "result": {
+        "type": "networkFailure"
+      },
+      "expected": {
+        "state": "error",
+        "completions": {
+          "r1": "networkError"
+        }
+      }
+    },
+    {
+      "op": "evaluate",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "flag": "flag",
+      "variationType": "boolean",
+      "defaultValue": false,
+      "expected": {
+        "value": false,
+        "variant": null,
+        "reason": "ERROR",
+        "errorCode": "PROVIDER_NOT_READY",
+        "state": "error"
+      }
+    }
+  ],
+  "knownDivergences": [
+    {
+      "platform": "web",
+      "step": 4,
+      "actual": "The cache is treated as expired. The update rejects with the expiry error, and the evaluation returns GENERAL. Found by reading the code at the pull request head; not run.",
+      "decision": "D2: Is a null or malformed stored time a cache that does not load, or an expired cache? iOS and Android do not load it and report no expiry. The browser treats it as expired."
+    }
+  ]
+}

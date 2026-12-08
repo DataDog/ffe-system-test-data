@@ -1,0 +1,347 @@
+{
+  "$id": "age-limits",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Flag Age Limit Case",
+  "description": "One client scenario for the staleAfter and expireAfter flag age limits. See age-limits/README.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "description", "limits", "cache", "steps"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Case identifier. Must match the filename stem."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What the case tests."
+    },
+    "caseIds": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^[A-Z][0-9]+$"},
+      "uniqueItems": true,
+      "description": "IDs from the age-limit case list that this case covers, for example K4."
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["staleAfter", "expireAfter"],
+      "properties": {
+        "staleAfter": {"$ref": "#/$defs/Limit"},
+        "expireAfter": {"$ref": "#/$defs/Limit"}
+      }
+    },
+    "initializationTimeout": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Initialization timeout in seconds. Absent means no timeout."
+    },
+    "cache": {
+      "oneOf": [
+        {"type": "null"},
+        {"$ref": "#/$defs/StoredCache"}
+      ],
+      "description": "The flags that the SDK stored before the launch, or null for an empty store."
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 2,
+      "items": {"$ref": "#/$defs/Step"}
+    },
+    "knownDivergences": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/KnownDivergence"},
+      "description": "SDK results that differ from the expected results. Each entry is an open decision. Runners still run the case."
+    },
+    "_skip": {
+      "$ref": "#/$defs/PlatformFilter",
+      "description": "Skip this case for listed platforms."
+    },
+    "_include": {
+      "$ref": "#/$defs/PlatformFilter",
+      "description": "Run this case only for listed platforms."
+    }
+  },
+  "not": {"required": ["_skip", "_include"]},
+  "$defs": {
+    "Limit": {
+      "oneOf": [
+        {"type": "null"},
+        {"type": "number", "minimum": 0}
+      ],
+      "description": "A limit in seconds, or null for no limit."
+    },
+    "Platform": {
+      "enum": ["web", "ios", "android", "react-native", "flutter", "maui", "kotlin-multiplatform", "electron", "unity"]
+    },
+    "PlatformFilter": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["platform"],
+        "properties": {
+          "platform": {"$ref": "#/$defs/Platform"},
+          "reason": {"type": "string"}
+        }
+      }
+    },
+    "KnownDivergence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["platform", "step", "actual", "decision"],
+      "properties": {
+        "platform": {"$ref": "#/$defs/Platform"},
+        "step": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Index of the first step whose expected result differs."
+        },
+        "actual": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What the SDK does at that step."
+        },
+        "decision": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The open question to decide."
+        }
+      }
+    },
+    "Clock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["wall", "mono"],
+      "properties": {
+        "wall": {
+          "type": "number",
+          "description": "Wall clock: seconds since the Unix epoch."
+        },
+        "mono": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Monotonic clock: seconds since an arbitrary origin. It never decreases."
+        }
+      }
+    },
+    "EvaluationContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["targetingKey", "attributes"],
+      "properties": {
+        "targetingKey": {"type": "string"},
+        "attributes": {"type": "object"}
+      }
+    },
+    "VariationType": {
+      "enum": ["boolean", "string", "integer", "float", "object"]
+    },
+    "FlagAssignment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["allocationKey", "variationKey", "variationType", "variationValue", "reason", "doLog"],
+      "properties": {
+        "allocationKey": {"type": "string"},
+        "variationKey": {"type": "string"},
+        "variationType": {"$ref": "#/$defs/VariationType"},
+        "variationValue": {},
+        "reason": {"type": "string"},
+        "doLog": {"type": "boolean"}
+      }
+    },
+    "Assignments": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"$ref": "#/$defs/FlagAssignment"}
+    },
+    "StoredRequestTime": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "wall"],
+          "properties": {
+            "kind": {"enum": ["valid", "future"]},
+            "wall": {"type": "number", "description": "Request start on the wall clock, in seconds since the Unix epoch."}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": {
+            "kind": {"enum": ["missing", "null"]}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "raw"],
+          "properties": {
+            "kind": {"const": "malformed"},
+            "raw": {
+              "not": {"type": ["number", "null"]},
+              "description": "The JSON value that the runner writes in place of the stored time."
+            }
+          }
+        }
+      ]
+    },
+    "StoredCache": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["storedRequestTime", "context", "assignments"],
+      "properties": {
+        "storedRequestTime": {"$ref": "#/$defs/StoredRequestTime"},
+        "context": {"$ref": "#/$defs/EvaluationContext"},
+        "assignments": {"$ref": "#/$defs/Assignments"}
+      }
+    },
+    "ClientState": {
+      "enum": ["notReady", "ready", "reconciling", "stale", "error"]
+    },
+    "CompletionError": {
+      "oneOf": [
+        {"type": "null"},
+        {"enum": ["flagsExpired", "networkError", "assignmentAuthorizationFailed", "initializationTimedOut"]}
+      ]
+    },
+    "StepExpectation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "state": {"$ref": "#/$defs/ClientState"},
+        "completions": {
+          "type": "object",
+          "additionalProperties": {"$ref": "#/$defs/CompletionError"},
+          "description": "The requests that complete during this step, by request ID, with the completion error or null for success."
+        }
+      }
+    },
+    "ResponseResult": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "assignments"],
+          "properties": {
+            "type": {"const": "success"},
+            "assignments": {"$ref": "#/$defs/Assignments"}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type"],
+          "properties": {
+            "type": {"enum": ["networkFailure", "authorizationRejected"]}
+          }
+        }
+      ]
+    },
+    "EvaluationExpectation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "variant", "reason", "errorCode", "state"],
+      "properties": {
+        "value": {},
+        "variant": {"type": ["string", "null"]},
+        "reason": {"type": "string", "minLength": 1},
+        "errorCode": {
+          "oneOf": [
+            {"type": "null"},
+            {"enum": ["GENERAL", "PROVIDER_NOT_READY"]}
+          ]
+        },
+        "state": {"$ref": "#/$defs/ClientState"}
+      }
+    },
+    "Step": {
+      "type": "object",
+      "required": ["op", "at"],
+      "properties": {
+        "op": {
+          "enum": [
+            "launch",
+            "cacheReadCompletes",
+            "setEvaluationContext",
+            "response",
+            "fireTimers",
+            "wallClockChange",
+            "initializationTimeout",
+            "evaluate"
+          ]
+        },
+        "at": {"$ref": "#/$defs/Clock"},
+        "comment": {"type": "string"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"op": {"const": "launch"}}},
+          "then": {
+            "additionalProperties": false,
+            "properties": {
+              "op": true, "at": true, "comment": true,
+              "cacheRead": {"enum": ["completesAtLaunch", "pending"]},
+              "expected": {"$ref": "#/$defs/StepExpectation"}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"op": {"enum": ["cacheReadCompletes", "fireTimers", "wallClockChange", "initializationTimeout"]}}},
+          "then": {
+            "additionalProperties": false,
+            "properties": {
+              "op": true, "at": true, "comment": true,
+              "expected": {"$ref": "#/$defs/StepExpectation"}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"op": {"const": "setEvaluationContext"}}},
+          "then": {
+            "additionalProperties": false,
+            "required": ["request", "context"],
+            "properties": {
+              "op": true, "at": true, "comment": true,
+              "request": {"type": "string", "pattern": "^r[0-9]+$"},
+              "context": {"$ref": "#/$defs/EvaluationContext"},
+              "expected": {"$ref": "#/$defs/StepExpectation"}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"op": {"const": "response"}}},
+          "then": {
+            "additionalProperties": false,
+            "required": ["request", "result"],
+            "properties": {
+              "op": true, "at": true, "comment": true,
+              "request": {"type": "string", "pattern": "^r[0-9]+$"},
+              "result": {"$ref": "#/$defs/ResponseResult"},
+              "expected": {"$ref": "#/$defs/StepExpectation"}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"op": {"const": "evaluate"}}},
+          "then": {
+            "additionalProperties": false,
+            "required": ["flag", "variationType", "defaultValue", "expected"],
+            "properties": {
+              "op": true, "at": true, "comment": true,
+              "flag": {"type": "string"},
+              "variationType": {"$ref": "#/$defs/VariationType"},
+              "defaultValue": {},
+              "expected": {"$ref": "#/$defs/EvaluationExpectation"}
+            }
+          }
+        }
+      ]
+    }
+  }
+}

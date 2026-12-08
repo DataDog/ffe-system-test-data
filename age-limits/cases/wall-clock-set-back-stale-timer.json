@@ -1,0 +1,113 @@
+{
+  "name": "wall-clock-set-back-stale-timer",
+  "description": "The wall clock goes back. The staleAfter timer decides from the monotonic clock.",
+  "caseIds": [
+    "K7"
+  ],
+  "limits": {
+    "staleAfter": 60,
+    "expireAfter": null
+  },
+  "cache": null,
+  "steps": [
+    {
+      "op": "launch",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "expected": {
+        "state": "notReady"
+      }
+    },
+    {
+      "op": "setEvaluationContext",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "request": "r1",
+      "context": {
+        "targetingKey": "subject",
+        "attributes": {}
+      },
+      "expected": {
+        "state": "reconciling"
+      }
+    },
+    {
+      "op": "response",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "request": "r1",
+      "result": {
+        "type": "success",
+        "assignments": {
+          "flag": {
+            "allocationKey": "allocation-a",
+            "variationKey": "on",
+            "variationType": "boolean",
+            "variationValue": true,
+            "reason": "TARGETING_MATCH",
+            "doLog": true
+          }
+        }
+      },
+      "expected": {
+        "state": "ready",
+        "completions": {
+          "r1": null
+        }
+      }
+    },
+    {
+      "op": "wallClockChange",
+      "at": {
+        "wall": 500,
+        "mono": 20
+      },
+      "expected": {
+        "state": "ready"
+      }
+    },
+    {
+      "op": "fireTimers",
+      "at": {
+        "wall": 500,
+        "mono": 20
+      },
+      "expected": {
+        "state": "ready"
+      }
+    },
+    {
+      "op": "fireTimers",
+      "at": {
+        "wall": 500,
+        "mono": 60
+      },
+      "expected": {
+        "state": "stale"
+      }
+    },
+    {
+      "op": "evaluate",
+      "at": {
+        "wall": 500,
+        "mono": 60
+      },
+      "flag": "flag",
+      "variationType": "boolean",
+      "defaultValue": false,
+      "expected": {
+        "value": true,
+        "variant": "on",
+        "reason": "STALE",
+        "errorCode": null,
+        "state": "stale"
+      }
+    }
+  ]
+}

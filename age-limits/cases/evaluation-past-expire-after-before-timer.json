@@ -1,0 +1,89 @@
+{
+  "name": "evaluation-past-expire-after-before-timer",
+  "description": "An evaluation that finds the flags past expireAfter on the wall clock returns the default, before the timer runs.",
+  "limits": {
+    "staleAfter": null,
+    "expireAfter": 60
+  },
+  "cache": null,
+  "steps": [
+    {
+      "op": "launch",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "expected": {
+        "state": "notReady"
+      }
+    },
+    {
+      "op": "setEvaluationContext",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "request": "r1",
+      "context": {
+        "targetingKey": "subject",
+        "attributes": {}
+      },
+      "expected": {
+        "state": "reconciling"
+      }
+    },
+    {
+      "op": "response",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "request": "r1",
+      "result": {
+        "type": "success",
+        "assignments": {
+          "flag": {
+            "allocationKey": "allocation-a",
+            "variationKey": "on",
+            "variationType": "boolean",
+            "variationValue": true,
+            "reason": "TARGETING_MATCH",
+            "doLog": true
+          }
+        }
+      },
+      "expected": {
+        "state": "ready",
+        "completions": {
+          "r1": null
+        }
+      }
+    },
+    {
+      "op": "evaluate",
+      "at": {
+        "wall": 1060,
+        "mono": 0
+      },
+      "comment": "The monotonic clock has not moved, so no timer is due.",
+      "flag": "flag",
+      "variationType": "boolean",
+      "defaultValue": false,
+      "expected": {
+        "value": false,
+        "variant": null,
+        "reason": "ERROR",
+        "errorCode": "GENERAL",
+        "state": "error"
+      }
+    }
+  ],
+  "knownDivergences": [
+    {
+      "platform": "android",
+      "step": 3,
+      "actual": "Inferred from D6: the evaluation serves the value, and the state stays ready. Found by reading the code at the pull request head; not run.",
+      "decision": "D6: Does an evaluation check the age on the wall clock? iOS and the browser check it. Android checks only the monotonic clock."
+    }
+  ]
+}
