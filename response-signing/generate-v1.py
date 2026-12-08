@@ -72,7 +72,8 @@ REQUIRED = [component("@status"), component("content-type"), component(DIGEST), 
 SDK_REASONS = {
     "accept-signature": "unsupported-request", "request-digest": "unsupported-request",
     "duplicate-request-header": "unsupported-request", "request-header-not-ascii": "unsupported-request",
-    "combined-semantic-header": "unsupported-request", "response-status": "invalid-proof",
+    "combined-semantic-header": "unsupported-request", "request-shape": "unsupported-request",
+    "response-too-large": "response-too-large", "response-status": "invalid-proof",
     "signature-input-syntax": "invalid-proof", "signature-syntax": "invalid-proof",
     "missing-proof": "missing-proof", "duplicate-proof": "invalid-proof",
     "component-not-allowed": "invalid-proof", "component-duplicate": "invalid-proof",
@@ -83,6 +84,7 @@ SDK_REASONS = {
     "certificate-size": "invalid-proof", "chain-count": "invalid-proof", "chain-encoding": "invalid-proof",
     "covered-component-absent": "invalid-proof", "multiple-field-lines": "invalid-proof",
     "header-value-not-ascii": "invalid-proof", "combined-response-header": "invalid-proof",
+    "minimum-leaf-not-before-syntax": "invalid-proof",
     "response-time": "expired-proof",
     "response-digest-syntax": "invalid-proof", "response-digest": "invalid-signature",
     "signature-length": "invalid-proof", "signature-encoding": "invalid-proof", "signature-high-s": "invalid-proof",
@@ -1249,6 +1251,51 @@ def value_cases(cases):
                                                 for line in lines]))
 
 
+def request_cases(cases):
+    """Step 1: the shape of the SDK's own request (README `request-shape`)."""
+    add = cases.append
+    get = make_request("request-shape-get")
+    get["method"] = "GET"
+    add(response_case("request-shape-get", "request", False, "request-shape",
+                      "The SDK's own request is a GET. Only a POST can carry a v1 proof.", request=get))
+    for case_id, url, text in [
+        ("request-shape-http", "http://flags.example.test/precompute/assignments?dd_env=production",
+         "The SDK's own request URL is `http`, not `https`."),
+        ("request-shape-user-info", "https://user@flags.example.test/precompute/assignments?dd_env=production",
+         "The SDK's own request URL has user info."),
+        ("request-shape-fragment", "https://flags.example.test/precompute/assignments?dd_env=production#part",
+         "The SDK's own request URL has a fragment."),
+    ]:
+        add(response_case(case_id, "request", False, "request-shape", text, request=make_request(case_id, url)))
+
+
+def proof_value_cases(cases):
+    """Step 3 (empty proof headers) and step 7 (the leaf floor format)."""
+    add = cases.append
+    for case_id, name in [("empty-signing-certificate", CERTIFICATE), ("empty-signing-chain", SIGNING_CHAIN),
+                          ("empty-response-digest", DIGEST)]:
+        add(response_case(case_id, "values", False, "missing-proof",
+                          f"`{name}` has one field line with an empty value. An empty proof header is absent.",
+                          mutate=set_response(name, "")))
+    for case_id, value, text in [
+        ("minimum-leaf-not-before-leading-zero", "0" + str(NOW - 3600), "has a leading zero."),
+        ("minimum-leaf-not-before-negative", "-1", "is negative."),
+        ("minimum-leaf-not-before-fraction", str(NOW - 3600) + ".5", "has a fraction."),
+        ("minimum-leaf-not-before-17-digits", "10000000000000000", "has 17 digits."),
+        ("minimum-leaf-not-before-over-2-53", str(2 ** 53), "is 2^53, more than 2^53 - 1."),
+    ]:
+        add(response_case(case_id, "values", False, "minimum-leaf-not-before-syntax",
+                          "The covered `x-datadog-feature-flags-minimum-leaf-not-before` " + text,
+                          response_extra=[[MINIMUM_LEAF, value]]))
+    add(response_case("valid-minimum-leaf-not-before-zero", "values", True, None,
+                      "The covered `x-datadog-feature-flags-minimum-leaf-not-before` is `0`.",
+                      response_extra=[[MINIMUM_LEAF, "0"]]))
+    add(response_case("minimum-leaf-not-before-malformed-not-covered", "values", True, None,
+                      "`x-datadog-feature-flags-minimum-leaf-not-before` has a leading zero and is not covered. "
+                      "The SDK does not read it (rule 4).", response_extra=[[MINIMUM_LEAF, "0" + str(NOW - 3600)]],
+                      components=drop((MINIMUM_LEAF, False))))
+
+
 NO_V1_INTENT = {"signer-accept-signature-missing", "signer-accept-signature-wrong-tag",
                 "signer-accept-signature-other-label", "signer-accept-signature-without-tag",
                 "signer-accept-signature-not-rfc8941"}
@@ -1711,6 +1758,8 @@ def corpus():
     digest_cases(cases)
     structured_field_cases(cases)
     value_cases(cases)
+    request_cases(cases)
+    proof_value_cases(cases)
     certificate_cases(cases)
     for case in cases:
         # PROFILE.md rule 6: stacks that join repeated lines can report another

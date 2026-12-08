@@ -44,7 +44,7 @@ that is not final. See [Spec readings](#spec-readings).
 | Field | Content |
 | --- | --- |
 | `id` | Unique case name. A ported case keeps the custom-transcript design name where possible. |
-| `group` | `ported`, `components`, `parameters`, `labels`, `signature-bytes`, `digests`, `structured-fields`, `values` or `certificates` |
+| `group` | `ported`, `components`, `parameters`, `labels`, `signature-bytes`, `digests`, `structured-fields`, `values`, `request` or `certificates` |
 | `v1_case` | The custom-transcript design case that this case ports, or `null` |
 | `description` | What the case tests |
 | `credential` | The `../chain/` file whose key signed the response, or `null` for a `certificates` case (information only) |
@@ -143,15 +143,17 @@ The verifier applies the checks in this order. Each rejected case breaks one rul
 
 | Step | `rejection_reason` | `sdk_reason` | Check |
 | --- | --- | --- | --- |
+| 1 | `request-shape` | `unsupported-request` | The SDK's own request is not a POST, or its URL is not `https`, has user info, has a fragment or has no host, or its body is larger than 1 MiB (1048576 bytes). The verifier checks this first. |
 | 1 | `accept-signature` | `unsupported-request` | The SDK's own `Accept-Signature` is absent, has more than one field line, is malformed, does not list exactly the rule 1 required set (each component once), has parameters other than exactly `nonce`, `tag` and `alg`, or has a second member `feature-flags`. The nonce is 32 lowercase hex digits. `tag` and `alg` have the profile values. |
 | 1 | `request-digest` | `unsupported-request` | The SDK's own `Content-Digest` is absent, has more than one field line, is not `sha-256=:<base64>:` in canonical base64 with padding and without parameters, or does not match the request body. |
 | 1 | `duplicate-request-header` | `unsupported-request` | A request header of the allowed set has more than one field line. |
 | 1 | `request-header-not-ascii` | `unsupported-request` | A request header of the allowed set has a character outside 0x20 to 0x7E. |
 | 1 | `combined-semantic-header` | `unsupported-request` | A request header of the allowed set, other than `x-dd-feature-flags-capabilities`, contains a comma. |
+| 1 | `response-too-large` | `response-too-large` | The response body (`body_base64`, after content decoding) is larger than 2 MiB (2097152 bytes). The verifier checks this after the request checks and before it reads the proof. |
 | 2 | `response-status` | `invalid-proof` | The status is not 200. |
 | 3 | `signature-input-syntax` | `invalid-proof` | A `Signature-Input` field line is not a valid RFC 8941 dictionary, the `feature-flags` member is not an inner list of strings, or a parameter key occurs twice. |
 | 3 | `signature-syntax` | `invalid-proof` | A `Signature` field line is not a valid RFC 8941 dictionary, or the `feature-flags` member is not a byte sequence without parameters. The byte sequence is not canonical base64 with padding. |
-| 3 | `missing-proof` | `missing-proof` | No `Signature-Input` member `feature-flags`, no `Signature` member `feature-flags`, or a proof header is absent (certificate, chain, content digest). |
+| 3 | `missing-proof` | `missing-proof` | No `Signature-Input` member `feature-flags`, no `Signature` member `feature-flags`, or a proof header is absent or empty (certificate, chain, content digest). A value is empty when nothing is left after leading and trailing whitespace is removed. |
 | 3 | `duplicate-proof` | `invalid-proof` | More than one member `feature-flags` in `Signature-Input` or `Signature` (on one line or on several lines), or more than one field line of a proof header. |
 | 4 | `component-not-allowed` | `invalid-proof` | A covered component is not in the rule 2 allowed set. Only `;req` (or `;req=?1`, the same parsed value) is allowed, and only on request components. |
 | 4 | `component-duplicate` | `invalid-proof` | The same component occurs twice. |
@@ -166,6 +168,7 @@ The verifier applies the checks in this order. Each rejected case breaks one rul
 | 7 | `multiple-field-lines` | `invalid-proof` | Rule 5: a covered response header has more than one field line. |
 | 7 | `header-value-not-ascii` | `invalid-proof` | Rule 5: a covered response header value has a character outside 0x20 to 0x7E. |
 | 7 | `combined-response-header` | `invalid-proof` | Rule 5: a covered response header value, other than `x-datadog-feature-flags-signing-chain`, contains a comma. Two field lines that a stack joins with `, ` fail here. |
+| 7 | `minimum-leaf-not-before-syntax` | `invalid-proof` | Rule 10: the covered `x-datadog-feature-flags-minimum-leaf-not-before` is not Unix seconds: 1 to 16 decimal digits, no leading zero (except `0` itself), at most 2^53 - 1 (9007199254740991). The verifier does not read an uncovered value (rule 4). |
 | 8 | `response-time` | `expired-proof` | Rule 9 proof time rules. |
 | 9 | `chain-root`, `chain-link`, `chain-name`, `key-identifier`, `validity-containment`, `certificate-encoding`, `critical-extension`, `unsupported-constraint`, `leaf-basic-constraints`, `leaf-key-usage`, `leaf-eku`, `leaf-lifetime`, `intermediate-basic-constraints`, `intermediate-path-length`, `intermediate-key-usage`, `intermediate-eku`, `root-eku`, `root-path-length`, `name-constraints`, `name-constraints-permitted`, `leaf-san`, `leaf-site-host`, `intermediate-san`, `certificate-serial` | `invalid-certificate` | Rule 8: PROFILE.md "Chain and certificate rules". `certificate-serial` is the serial rule, step 7 of the PROFILE.md check order. |
 | 9 | `certificate-time` | `expired-proof` | Rule 9: a certificate window does not contain `now`, `created` or `expires`. |
@@ -230,22 +233,24 @@ repeated lines still accepts when the lines are joined.
 ## Counts
 
 `response-signing/v1/manifest.json` has the counts by group. At this revision:
-264 response cases (59 accepted, 205 rejected, 16 with
-`rule_code_informative`, 1 with `platform_dependent`) and 67 signer cases (17 sign, 50 refuse).
+279 response cases (64 accepted, 215 rejected, 16 with
+`rule_code_informative`, 1 with `platform_dependent`) and 67 signer cases (18 sign, 49 refuse).
 
 | Group | Accepted | Rejected |
 | --- | --- | --- |
-| `ported` | 27 | 56 |
+| `ported` | 28 | 56 |
 | `components` | 5 | 25 |
 | `parameters` | 1 | 17 |
 | `labels` | 3 | 9 |
 | `signature-bytes` | 0 | 16 |
 | `digests` | 0 | 13 |
 | `structured-fields` | 2 | 14 |
-| `values` | 2 | 12 |
-| `certificates` | 19 | 43 |
+| `values` | 4 | 20 |
+| `request` | 0 | 4 |
+| `certificates` | 21 | 41 |
 
-Rule 10 (client state) and the expiry rule have no cases.
+The client state of rule 10 and the expiry rule have no cases. Only the format of the leaf floor has
+cases. `response-too-large` and the 1 MiB request body limit have no cases yet.
 
 ## Ported custom-transcript design cases
 

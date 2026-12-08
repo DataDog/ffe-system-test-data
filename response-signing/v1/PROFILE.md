@@ -72,6 +72,7 @@ Content-Digest: sha-256=:<base64 SHA-256 of the request body>:
 - Some staging-only headers are deliberately unbound. See "Unbound staging headers".
 - The edge never emits `x-datadog-feature-flags-minimum-leaf-not-before` in this prototype. It covers `dd-flag-selection-ignored` every time it emits it.
 - The SDK sends `Content-Digest` over the exact request body bytes that it sends. The SDK does not compress the request body.
+- The request is a POST to an `https` URL with a host, without user info and without a fragment. Its body is at most 1 MiB (1048576 bytes). The verifier rejects any other request copy of the SDK (`request-shape`) before it checks `Accept-Signature`.
 
 ## Response
 
@@ -179,7 +180,9 @@ the response it received. It never uses a base that the server sends.
    `feature-flags` and one `Signature` label `feature-flags`. Other labels are ignored. A second `feature-flags`
    member causes a reject, in the same field line or in another one. RFC 8941
    keeps the last value of a duplicate key, so the SDK must use a parser that
-   reports duplicate dictionary keys and duplicate parameter keys.
+   reports duplicate dictionary keys and duplicate parameter keys. A proof header
+   (certificate, chain or content digest) with an empty value counts as absent
+   (`missing-proof`).
 8. **Chain.** The rules in "Chain and certificate rules" apply to the leaf and
    the intermediates, under the pinned root.
 9. **Time.** `created <= now + 30`, `now < expires`, `created < expires`,
@@ -188,13 +191,18 @@ the response it received. It never uses a base that the server sends.
 10. **Client state.** The SDK keeps a high-water mark of `created` and the leaf
     floor (`x-datadog-feature-flags-minimum-leaf-not-before`), as the
     custom-transcript design did with `issued-at`. The expiry rule below also applies.
+    A covered leaf floor is Unix seconds: 1 to 16 decimal digits, no leading zero
+    (except `0` itself), at most 2^53 - 1. Any other covered value causes a reject
+    (`minimum-leaf-not-before-syntax`).
 11. **Signature.** Verify `ecdsa-p256-sha256` over the signature base with the leaf
     key. A signature that is not 64 bytes causes a reject. The signature must be
     low-s: `s <= n / 2`, where `n` is the P-256 group order. A high-s signature
     causes a reject (`signature-high-s`), also when it is otherwise valid. This is
     a change from the custom-transcript design, which accepts high-s.
 12. **Body.** The SDK parses the same bytes that it hashed, and only after all
-    checks pass.
+    checks pass. A response body larger than 2 MiB (2097152 bytes) after content
+    decoding causes a reject (`response-too-large`) before the verifier reads the
+    proof.
 
 ### Expiry of verified flags (client state)
 

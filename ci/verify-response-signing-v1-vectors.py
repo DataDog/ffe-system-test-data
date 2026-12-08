@@ -59,11 +59,14 @@ PROFILE_REQUIRED = [("@status", False), ("content-type", False), (RESPONSE_DIGES
 P256_N = 0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551
 NONCE = re.compile(r"[0-9a-f]{32}")
 KEYID = re.compile(r"[0-9a-f]{64}")
+FLOOR = re.compile(r"0|[1-9][0-9]{0,15}")
+MAX_REQUEST_BODY = 1024 * 1024
+MAX_RESPONSE_BODY = 2 * 1024 * 1024
 
 SDK_REASON = {
     **{code: "unsupported-request" for code in [
         "accept-signature", "request-digest", "duplicate-request-header", "request-header-not-ascii",
-        "combined-semantic-header"]},
+        "combined-semantic-header", "request-shape"]},
     **{code: "invalid-proof" for code in [
         "response-status", "signature-input-syntax", "signature-syntax", "duplicate-proof",
         "component-not-allowed", "component-duplicate", "required-component-missing",
@@ -71,9 +74,10 @@ SDK_REASON = {
         "parameter-created", "parameter-expires", "certificate-base64", "certificate-size", "chain-count",
         "chain-encoding", "covered-component-absent", "multiple-field-lines", "header-value-not-ascii",
         "parameter-unknown",
-        "combined-response-header",
+        "combined-response-header", "minimum-leaf-not-before-syntax",
         "response-digest-syntax", "signature-length", "signature-encoding", "signature-high-s"]},
     "missing-proof": "missing-proof",
+    "response-too-large": "response-too-large",
     "response-time": "expired-proof",
     "response-digest": "invalid-signature",
     "signature-mismatch": "invalid-signature",
@@ -507,7 +511,11 @@ def verify(request, response, now, anchor_der, site):
     """Verify as the SDK does. Return (signature base text, verified response headers)."""
     rheaders, sheaders = request["headers"], response["headers"]
 
-    # Step 1: the SDK's own request.
+    # Step 1: the SDK's own request. Its shape comes first.
+    url = urlsplit(request["url"])
+    require(request["method"] == "POST" and url.scheme.lower() == "https" and url.username is None
+            and url.password is None and "#" not in request["url"] and url.hostname
+            and len(base64.b64decode(request["body_base64"])) <= MAX_REQUEST_BODY, "request-shape")
     required, nonce = parse_accept_signature(rheaders)
     check_request_digest(request)
     for name in REQUEST_HEADERS:
@@ -518,6 +526,9 @@ def verify(request, response, now, anchor_der, site):
     for name in REQUEST_HEADERS:
         if name != CAPABILITIES:
             require(not any("," in value for value in field_values(rheaders, name)), "combined-semantic-header")
+
+    # The response body size, after step 1 and before the proof.
+    require(len(base64.b64decode(response["body_base64"])) <= MAX_RESPONSE_BODY, "response-too-large")
 
     # Step 2.
     require(response["status"] == 200, "response-status")
@@ -533,7 +544,9 @@ def verify(request, response, now, anchor_der, site):
         require(isinstance(member, Item) and isinstance(member.value, bytes) and not member.params,
                 "signature-syntax")
     proof_lines = {name: field_values(sheaders, name) for name in (CERTIFICATE, CHAIN, RESPONSE_DIGEST)}
-    require(input_members and signature_members and all(proof_lines.values()), "missing-proof")
+    # An empty proof header is absent.
+    require(input_members and signature_members and all(any(lines) for lines in proof_lines.values()),
+            "missing-proof")
     require(len(input_members) == 1 and len(signature_members) == 1, "duplicate-proof")
     require(all(len(lines) == 1 for lines in proof_lines.values()), "duplicate-proof")
     signature_input, signature = input_members[0], signature_members[0].value
@@ -594,6 +607,10 @@ def verify(request, response, now, anchor_der, site):
         # Rule 5 (PROFILE.md bd4ea68): a comma in a covered response value is a
         # reject, except in the chain header. A joined pair of field lines fails here.
         require(name == CHAIN or "," not in found[0], "combined-response-header")
+    if MINIMUM_LEAF in response_values:
+        # Rule 10: Unix seconds, 1 to 16 digits, no leading zero, at most 2^53 - 1.
+        floor = response_values[MINIMUM_LEAF][0]
+        require(FLOOR.fullmatch(floor) and int(floor) <= 2 ** 53 - 1, "minimum-leaf-not-before-syntax")
     for name, req in covered:
         if name.startswith("@"):
             value = derived_value(name, request, response)

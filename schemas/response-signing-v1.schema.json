@@ -61,7 +61,7 @@
       "properties": {
         "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
         "group": {"enum": ["ported", "components", "parameters", "labels", "signature-bytes", "digests",
-                           "structured-fields", "values", "certificates"]},
+                           "structured-fields", "values", "request", "certificates"]},
         "v1_case": {"type": ["string", "null"]},
         "description": {"type": "string", "minLength": 1},
         "credential": {"type": ["string", "null"], "description": "The chain/ credential file, or null for a certificates case built by v1_certificates.py."},
@@ -74,7 +74,7 @@
         "expected_accept": {"type": "boolean"},
         "rejection_reason": {"type": ["string", "null"]},
         "sdk_reason": {"enum": ["unsupported-request", "missing-proof", "invalid-proof", "invalid-signature",
-                                "invalid-certificate", "expired-proof"]},
+                                "invalid-certificate", "expired-proof", "response-too-large"]},
         "signature_base": {"type": "string"},
         "verified_response_headers": {"type": "object", "additionalProperties": {"type": ["string", "null"]}},
         "spec_reading": {"type": "string"},
