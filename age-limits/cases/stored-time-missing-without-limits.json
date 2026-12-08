@@ -1,0 +1,135 @@
+{
+  "name": "stored-time-missing-without-limits",
+  "description": "A cache with no stored request time loads no flags, also when no age limit is configured.",
+  "caseIds": [
+    "K5"
+  ],
+  "limits": {
+    "staleAfter": null,
+    "expireAfter": null
+  },
+  "cache": {
+    "storedRequestTime": {
+      "kind": "missing"
+    },
+    "context": {
+      "targetingKey": "subject",
+      "attributes": {}
+    },
+    "assignments": {
+      "flag": {
+        "allocationKey": "allocation-a",
+        "variationKey": "on",
+        "variationType": "boolean",
+        "variationValue": true,
+        "reason": "TARGETING_MATCH",
+        "doLog": true
+      }
+    }
+  },
+  "steps": [
+    {
+      "op": "launch",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "expected": {
+        "state": "notReady"
+      }
+    },
+    {
+      "op": "evaluate",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "comment": "The client loads no flags from the cache.",
+      "flag": "flag",
+      "variationType": "boolean",
+      "defaultValue": false,
+      "expected": {
+        "value": false,
+        "variant": null,
+        "reason": "ERROR",
+        "errorCode": "PROVIDER_NOT_READY",
+        "state": "notReady"
+      }
+    },
+    {
+      "op": "setEvaluationContext",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "request": "r1",
+      "context": {
+        "targetingKey": "subject",
+        "attributes": {}
+      },
+      "expected": {
+        "state": "reconciling"
+      }
+    },
+    {
+      "op": "evaluate",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "flag": "flag",
+      "variationType": "boolean",
+      "defaultValue": false,
+      "expected": {
+        "value": false,
+        "variant": null,
+        "reason": "ERROR",
+        "errorCode": "PROVIDER_NOT_READY",
+        "state": "reconciling"
+      }
+    },
+    {
+      "op": "response",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "comment": "No fallback exists, and no expiry is reported.",
+      "request": "r1",
+      "result": {
+        "type": "networkFailure"
+      },
+      "expected": {
+        "state": "error",
+        "completions": {
+          "r1": "networkError"
+        }
+      }
+    },
+    {
+      "op": "evaluate",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "flag": "flag",
+      "variationType": "boolean",
+      "defaultValue": false,
+      "expected": {
+        "value": false,
+        "variant": null,
+        "reason": "ERROR",
+        "errorCode": "PROVIDER_NOT_READY",
+        "state": "error"
+      }
+    }
+  ],
+  "knownDivergences": [
+    {
+      "platform": "web",
+      "step": 4,
+      "actual": "The fallback loads the cache. The update resolves, the state is stale, and the evaluation serves the value with reason TARGETING_MATCH. Found by reading the code at the pull request head; not run.",
+      "decision": "D1: Should a cache with no stored request time load? iOS and Android do not load it. The browser loads it."
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "name": "cached-in-stale-window",
+  "description": "Cached flags past staleAfter load with reason STALE. The client stays notReady.",
+  "caseIds": [
+    "K2"
+  ],
+  "limits": {
+    "staleAfter": 60,
+    "expireAfter": 120
+  },
+  "cache": {
+    "storedRequestTime": {
+      "kind": "valid",
+      "wall": 930
+    },
+    "context": {
+      "targetingKey": "subject",
+      "attributes": {}
+    },
+    "assignments": {
+      "flag": {
+        "allocationKey": "allocation-a",
+        "variationKey": "on",
+        "variationType": "boolean",
+        "variationValue": true,
+        "reason": "TARGETING_MATCH",
+        "doLog": true
+      }
+    }
+  },
+  "steps": [
+    {
+      "op": "launch",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "expected": {
+        "state": "notReady"
+      }
+    },
+    {
+      "op": "evaluate",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "flag": "flag",
+      "variationType": "boolean",
+      "defaultValue": false,
+      "expected": {
+        "value": true,
+        "variant": "on",
+        "reason": "STALE",
+        "errorCode": null,
+        "state": "notReady"
+      }
+    },
+    {
+      "op": "setEvaluationContext",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "request": "r1",
+      "context": {
+        "targetingKey": "subject",
+        "attributes": {}
+      },
+      "expected": {
+        "state": "reconciling"
+      }
+    },
+    {
+      "op": "evaluate",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "flag": "flag",
+      "variationType": "boolean",
+      "defaultValue": false,
+      "expected": {
+        "value": true,
+        "variant": "on",
+        "reason": "STALE",
+        "errorCode": null,
+        "state": "reconciling"
+      }
+    },
+    {
+      "op": "response",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "comment": "The cache of the same context is the fallback.",
+      "request": "r1",
+      "result": {
+        "type": "networkFailure"
+      },
+      "expected": {
+        "state": "stale",
+        "completions": {
+          "r1": "networkError"
+        }
+      }
+    },
+    {
+      "op": "evaluate",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "flag": "flag",
+      "variationType": "boolean",
+      "defaultValue": false,
+      "expected": {
+        "value": true,
+        "variant": "on",
+        "reason": "STALE",
+        "errorCode": null,
+        "state": "stale"
+      }
+    },
+    {
+      "op": "fireTimers",
+      "at": {
+        "wall": 1050,
+        "mono": 50
+      },
+      "comment": "The cache is 120 s old.",
+      "expected": {
+        "state": "error"
+      }
+    },
+    {
+      "op": "evaluate",
+      "at": {
+        "wall": 1050,
+        "mono": 50
+      },
+      "flag": "flag",
+      "variationType": "boolean",
+      "defaultValue": false,
+      "expected": {
+        "value": false,
+        "variant": null,
+        "reason": "ERROR",
+        "errorCode": "GENERAL",
+        "state": "error"
+      }
+    }
+  ],
+  "knownDivergences": [
+    {
+      "platform": "web",
+      "step": 1,
+      "actual": "No cache loads at launch. The evaluation returns PROVIDER_NOT_READY. After the failed request, the update resolves (D4). Found by reading the code at the pull request head; not run.",
+      "decision": "D5: Does the client load the cache at launch, before the first context? iOS and Android load it with reason CACHED. The browser reads the cache only as a fallback after a failed fetch, and keeps the server reason."
+    }
+  ]
+}

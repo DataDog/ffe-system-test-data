@@ -1,0 +1,150 @@
+{
+  "name": "initialization-timeout-retires-startup-cache",
+  "description": "The wall clock stays at the launch time while the monotonic deadline of a startup cache passes. The initialization timeout runs before the age timer and retires the cache instead of serving it as stale.",
+  "limits": {
+    "staleAfter": null,
+    "expireAfter": 60
+  },
+  "initializationTimeout": 5,
+  "cache": {
+    "storedRequestTime": {
+      "kind": "valid",
+      "wall": 990
+    },
+    "context": {
+      "targetingKey": "subject",
+      "attributes": {}
+    },
+    "assignments": {
+      "flag": {
+        "allocationKey": "allocation-a",
+        "variationKey": "on",
+        "variationType": "boolean",
+        "variationValue": true,
+        "reason": "TARGETING_MATCH",
+        "doLog": true
+      }
+    }
+  },
+  "steps": [
+    {
+      "op": "launch",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "expected": {
+        "state": "notReady"
+      }
+    },
+    {
+      "op": "evaluate",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "comment": "The cache is 10 s old, so its monotonic deadline is at 50 s.",
+      "flag": "flag",
+      "variationType": "boolean",
+      "defaultValue": false,
+      "expected": {
+        "value": true,
+        "variant": "on",
+        "reason": "CACHED",
+        "errorCode": null,
+        "state": "notReady"
+      }
+    },
+    {
+      "op": "setEvaluationContext",
+      "at": {
+        "wall": 1000,
+        "mono": 100
+      },
+      "request": "r1",
+      "context": {
+        "targetingKey": "subject",
+        "attributes": {}
+      },
+      "expected": {
+        "state": "reconciling"
+      }
+    },
+    {
+      "op": "initializationTimeout",
+      "at": {
+        "wall": 1000,
+        "mono": 100
+      },
+      "expected": {
+        "state": "error",
+        "completions": {
+          "r1": "initializationTimedOut"
+        }
+      }
+    },
+    {
+      "op": "evaluate",
+      "at": {
+        "wall": 1000,
+        "mono": 100
+      },
+      "flag": "flag",
+      "variationType": "boolean",
+      "defaultValue": false,
+      "expected": {
+        "value": false,
+        "variant": null,
+        "reason": "ERROR",
+        "errorCode": "GENERAL",
+        "state": "error"
+      }
+    },
+    {
+      "op": "response",
+      "at": {
+        "wall": 1000,
+        "mono": 100
+      },
+      "request": "r1",
+      "result": {
+        "type": "networkFailure"
+      },
+      "expected": {
+        "state": "error",
+        "completions": {}
+      }
+    },
+    {
+      "op": "evaluate",
+      "at": {
+        "wall": 1000,
+        "mono": 100
+      },
+      "flag": "flag",
+      "variationType": "boolean",
+      "defaultValue": false,
+      "expected": {
+        "value": false,
+        "variant": null,
+        "reason": "ERROR",
+        "errorCode": "GENERAL",
+        "state": "error"
+      }
+    }
+  ],
+  "_skip": [
+    {
+      "platform": "web",
+      "reason": "The browser provider has no initialization timeout."
+    }
+  ],
+  "knownDivergences": [
+    {
+      "platform": "android",
+      "step": 2,
+      "actual": "The state goes to error when the request starts, before the timeout. Found by reading the code at the pull request head; not run.",
+      "decision": "D8: Does the client check the monotonic age of the fallback when a context update starts? Android does, and goes to error at once. iOS checks it when the request completes."
+    }
+  ]
+}

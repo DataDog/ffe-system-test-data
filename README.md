@@ -54,6 +54,7 @@ behavior and does not need an update whenever a consumer ships support.
 | An SDK or backend that evaluates UFC rules | [`ufc-config.json`](ufc-config.json), [`evaluation-cases/`](evaluation-cases/), and [optional capabilities](#optional-capabilities) | Load the configuration through the real ingestion path and evaluate each case with the native evaluator. |
 | An SDK that consumes precomputed assignments | [Precomputed fixture guide](precomputed-assignments/README.md) and [schema](schemas/precomputed-assignment.schema.json) | Supply the mocked response, run the ordered evaluations, and check results and emitted events. |
 | An assignment signer or response verifier | [Response signing fixtures](response-signing/README.md) and [schema](schemas/response-signing-v1.schema.json) | Check exact request/response transcripts, certificate chains and acceptance results with the native implementation. |
+| A client SDK that applies the `staleAfter` and `expireAfter` flag age limits | [Age limit case guide](age-limits/README.md) and [schema](schemas/age-limits.schema.json) | Run each step with fake clocks, a controlled timer scheduler and a held network response, and check states, completions and evaluations. |
 
 These families have different formats and runners. Passing one does not
 establish coverage of the other. When changing the contract, also read
@@ -109,6 +110,9 @@ ffe-system-test-data/
 ├── precomputed-assignments/
 │   ├── README.md            # Precomputed assignment fixture format
 │   └── cases/               # Precomputed assignment fixtures, discovered recursively
+├── age-limits/
+│   ├── README.md            # Flag age limit case format and contract
+│   └── cases/               # One client scenario for staleAfter and expireAfter per file
 ├── flag-selection/
 │   ├── README.md            # Flag selection semantics and vector format
 │   └── selection-vectors.json # Server and SDK flag selection test vectors
@@ -517,6 +521,20 @@ how to run the cases against each request form. The
 [flag selection suite](#flag-selection-suite) runs selections through an SDK
 end to end.
 
+### Flag Age Limit Cases (`age-limits/cases/*.json`)
+
+Age limit cases cover client SDKs that apply the `staleAfter` and
+`expireAfter` flag age limits. Each case gives the limits, the stored cache at
+launch, and a time-ordered list of steps on a wall clock and a monotonic clock.
+The steps set the evaluation context, deliver responses, run timers, change
+the wall clock, and evaluate a flag. Each step gives the expected client state,
+context update completions, and evaluation results. Cases list known SDK
+differences in `knownDivergences`. Validate them locally with
+`python3 ci/validate-age-limits.py`.
+
+See [age-limits/README.md](age-limits/README.md) for the format and the
+contract.
+
 ## Automated Validation
 
 Pull requests run a blocking static validation check over `ufc-config.json`
@@ -548,7 +566,8 @@ python3 -m unittest discover -s ci -p 'test_*.py'
 ```
 
 For precomputed fixtures, install `jsonschema` and run
-`python3 ci/validate-precomputed-fixtures.py`. See the
+`python3 ci/validate-precomputed-fixtures.py`. For age limit cases, run
+`python3 ci/validate-age-limits.py`. See the
 [precomputed fixture guide](precomputed-assignments/README.md#schema-and-validation).
 Static validation checks fixture structure; it does not execute an SDK or prove
 the expected behavior is correct.

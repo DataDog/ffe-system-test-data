@@ -1,0 +1,127 @@
+{
+  "name": "failed-refresh-past-monotonic-limit-before-timer",
+  "description": "A refresh fails after the monotonic deadline but before the timer runs, while the wall clock shows time left. The fallback is not served, and the context update completes with flagsExpired.",
+  "limits": {
+    "staleAfter": null,
+    "expireAfter": 60
+  },
+  "cache": null,
+  "steps": [
+    {
+      "op": "launch",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "expected": {
+        "state": "notReady"
+      }
+    },
+    {
+      "op": "setEvaluationContext",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "request": "r1",
+      "context": {
+        "targetingKey": "subject",
+        "attributes": {}
+      },
+      "expected": {
+        "state": "reconciling"
+      }
+    },
+    {
+      "op": "response",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "request": "r1",
+      "result": {
+        "type": "success",
+        "assignments": {
+          "flag": {
+            "allocationKey": "allocation-a",
+            "variationKey": "on",
+            "variationType": "boolean",
+            "variationValue": true,
+            "reason": "TARGETING_MATCH",
+            "doLog": true
+          }
+        }
+      },
+      "expected": {
+        "state": "ready",
+        "completions": {
+          "r1": null
+        }
+      }
+    },
+    {
+      "op": "setEvaluationContext",
+      "at": {
+        "wall": 1050,
+        "mono": 50
+      },
+      "request": "r2",
+      "context": {
+        "targetingKey": "subject",
+        "attributes": {}
+      },
+      "expected": {
+        "state": "reconciling"
+      }
+    },
+    {
+      "op": "response",
+      "at": {
+        "wall": 1050,
+        "mono": 61
+      },
+      "comment": "The wall clock shows 50 s. The monotonic clock shows 61 s.",
+      "request": "r2",
+      "result": {
+        "type": "networkFailure"
+      },
+      "expected": {
+        "state": "error",
+        "completions": {
+          "r2": "flagsExpired"
+        }
+      }
+    },
+    {
+      "op": "evaluate",
+      "at": {
+        "wall": 1050,
+        "mono": 61
+      },
+      "flag": "flag",
+      "variationType": "boolean",
+      "defaultValue": false,
+      "expected": {
+        "value": false,
+        "variant": null,
+        "reason": "ERROR",
+        "errorCode": "GENERAL",
+        "state": "error"
+      }
+    }
+  ],
+  "knownDivergences": [
+    {
+      "platform": "android",
+      "step": 4,
+      "actual": "The update completes with the network error. The state agrees. Found by reading the code at the pull request head; not run.",
+      "decision": "D3: After expireAfter retired the flags of a context, does a failed request for that context complete with flagsExpired or with its own error?"
+    },
+    {
+      "platform": "web",
+      "step": 4,
+      "actual": "The wall clock shows 10 s left, so the fallback installs. The update resolves, the state is stale, and the flag is served. Found by reading the code at the pull request head; not run.",
+      "decision": "D7: Do the install check and the fallback check use the monotonic clock? iOS and Android use it. The browser uses the wall clock."
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "name": "over-limit-response-supersedes-pending-cache-read",
+  "description": "A response over expireAfter arrives while the startup cache read is in progress. The cache has a stored time after now. The response releases the requests that wait for the read, and the cache is not served.",
+  "limits": {
+    "staleAfter": null,
+    "expireAfter": 60
+  },
+  "cache": {
+    "storedRequestTime": {
+      "kind": "future",
+      "wall": 2000
+    },
+    "context": {
+      "targetingKey": "subject",
+      "attributes": {}
+    },
+    "assignments": {
+      "flag": {
+        "allocationKey": "allocation-a",
+        "variationKey": "on",
+        "variationType": "boolean",
+        "variationValue": true,
+        "reason": "TARGETING_MATCH",
+        "doLog": true
+      }
+    }
+  },
+  "steps": [
+    {
+      "op": "launch",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "cacheRead": "pending",
+      "expected": {
+        "state": "notReady"
+      }
+    },
+    {
+      "op": "setEvaluationContext",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "request": "r1",
+      "context": {
+        "targetingKey": "subject",
+        "attributes": {}
+      },
+      "expected": {
+        "state": "reconciling"
+      }
+    },
+    {
+      "op": "setEvaluationContext",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "request": "r2",
+      "context": {
+        "targetingKey": "subject",
+        "attributes": {}
+      },
+      "expected": {
+        "state": "reconciling"
+      }
+    },
+    {
+      "op": "response",
+      "at": {
+        "wall": 1000,
+        "mono": 0
+      },
+      "comment": "r1 is superseded by r2. Its completion waits for the cache read.",
+      "request": "r1",
+      "result": {
+        "type": "networkFailure"
+      },
+      "expected": {
+        "state": "reconciling",
+        "completions": {}
+      }
+    },
+    {
+      "op": "response",
+      "at": {
+        "wall": 1000,
+        "mono": 100
+      },
+      "comment": "The response is 100 s old on the monotonic clock.",
+      "request": "r2",
+      "result": {
+        "type": "success",
+        "assignments": {
+          "flag": {
+            "allocationKey": "allocation-a",
+            "variationKey": "on",
+            "variationType": "boolean",
+            "variationValue": true,
+            "reason": "TARGETING_MATCH",
+            "doLog": true
+          }
+        }
+      },
+      "expected": {
+        "state": "error",
+        "completions": {
+          "r1": "networkError",
+          "r2": "flagsExpired"
+        }
+      }
+    },
+    {
+      "op": "cacheReadCompletes",
+      "at": {
+        "wall": 1000,
+        "mono": 100
+      },
+      "expected": {
+        "state": "error",
+        "completions": {}
+      }
+    },
+    {
+      "op": "evaluate",
+      "at": {
+        "wall": 1000,
+        "mono": 100
+      },
+      "flag": "flag",
+      "variationType": "boolean",
+      "defaultValue": false,
+      "expected": {
+        "value": false,
+        "variant": null,
+        "reason": "ERROR",
+        "errorCode": "GENERAL",
+        "state": "error"
+      }
+    },
+    {
+      "op": "setEvaluationContext",
+      "at": {
+        "wall": 1000,
+        "mono": 100
+      },
+      "request": "r3",
+      "context": {
+        "targetingKey": "subject",
+        "attributes": {}
+      },
+      "expected": {
+        "state": "reconciling"
+      }
+    },
+    {
+      "op": "response",
+      "at": {
+        "wall": 1000,
+        "mono": 100
+      },
+      "request": "r3",
+      "result": {
+        "type": "networkFailure"
+      },
+      "expected": {
+        "state": "error",
+        "completions": {
+          "r3": "flagsExpired"
+        }
+      }
+    },
+    {
+      "op": "evaluate",
+      "at": {
+        "wall": 1000,
+        "mono": 100
+      },
+      "flag": "flag",
+      "variationType": "boolean",
+      "defaultValue": false,
+      "expected": {
+        "value": false,
+        "variant": null,
+        "reason": "ERROR",
+        "errorCode": "GENERAL",
+        "state": "error"
+      }
+    }
+  ],
+  "_include": [
+    {
+      "platform": "ios",
+      "reason": "Needs a startup cache read that a runner can hold open."
+    },
+    {
+      "platform": "android",
+      "reason": "Needs a startup cache read that a runner can hold open."
+    }
+  ],
+  "knownDivergences": [
+    {
+      "platform": "android",
+      "step": 3,
+      "actual": "r1 completes with the network error at once. Later, r3 completes with the network error (D3). Found by reading the code at the pull request head; not run.",
+      "decision": "D9: Does a completion of a superseded request wait for a pending startup cache read? iOS waits. Android completes at once."
+    }
+  ]
+}
