@@ -12,6 +12,7 @@ from typing import NoReturn
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 VECTORS_PATH = Path("ufc-protobuf-decoding") / "decoding-vectors.json"
 MESSAGE = "datadog.ffe.flagging.ufc.v1.FlagsConfiguration"
+REFERENCE = {"implementation": "SwiftProtobuf", "version": "1.41.0"}
 OUTCOMES = frozenset({"accepted", "rejected"})
 HEX = re.compile(r"(?:[0-9a-f]{2})*")
 
@@ -63,7 +64,7 @@ def _validate_case(index: int, case: object) -> tuple[str, str]:
     if not isinstance(case["input"], str) or not HEX.fullmatch(case["input"]):
         _fail(f"{location} input must be lowercase hex, two digits for each byte")
     expected = _check_keys(f"{location} expected", case["expected"], {"outcome"})
-    if expected["outcome"] not in OUTCOMES:
+    if not isinstance(expected["outcome"], str) or expected["outcome"] not in OUTCOMES:
         _fail(f"{location} expected.outcome must be accepted or rejected")
     return name, case["input"]
 
@@ -75,6 +76,8 @@ def validate(root: Path) -> int:
     reference = _check_keys("reference", vectors["reference"], {"implementation", "version"})
     if not all(isinstance(reference[key], str) and reference[key] for key in ("implementation", "version")):
         _fail("reference.implementation and reference.version must be non-empty strings")
+    if reference != REFERENCE:
+        _fail(f"reference must be {REFERENCE['implementation']} {REFERENCE['version']}")
 
     cases = vectors["cases"]
     if not isinstance(cases, list) or not cases:

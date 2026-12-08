@@ -7,11 +7,18 @@ configuration protobuf accepts, and which bytes it rejects. The message is
 its own decoder, without a protobuf library, runs these cases, so that all of
 them accept and reject the same bytes.
 
+The schema is `ufc.proto`. A copy is proposed in
+[DataDog/dd-sdk-ios#3498](https://github.com/DataDog/dd-sdk-ios/pull/3498), at
+`DatadogFlags/Protos/ufc.proto`.
+
 The expected outcomes are those of SwiftProtobuf 1.41.0 with its default
-decoding options. The [rules](#rules) below are its rules. A decoder that is
-checked against another protobuf library must add the rules where that library
-is less strict; for example, protobuf-java reads a field header of up to 10
-bytes in every message.
+decoding options, and the [rules](#rules) below are its rules. Other protobuf
+libraries differ from it in both directions. For example, protobuf-java reads a
+field header of up to 10 bytes in every message. `protoc --decode` (protobuf
+C++) rejects some field headers of more than 5 bytes that this file accepts, and
+counts nesting levels differently. A decoder must give the outcomes of this
+file. If it is also compared with another library, that comparison must expect
+different outcomes on the cases where the library differs from SwiftProtobuf.
 
 ## Format
 
@@ -56,7 +63,9 @@ configuration, not part of one. These cases do not check the decoded values.
 - **Strings**, including map keys, must be valid UTF-8. `bytes` fields accept
   any bytes.
 - **Field headers:** in a message, a field header is a varint of at most 5
-  bytes. In a map entry and in a group, it can have up to 10 bytes, but its
+  bytes. In a map entry (the headers of the entry's own fields, including
+  unknown fields, but not the fields of the `Flag` it contains) and in a group
+  (including its end tag), a field header can have up to 10 bytes, but its
   value must fit in 32 bits.
 - **Field numbers** are 1 to 2^29 − 1. Field number 0 is rejected.
 - **Wire types** 6 and 7 are rejected.
@@ -71,13 +80,24 @@ configuration, not part of one. These cases do not check the decoded values.
 
 ## Changing a case
 
-Confirm the outcome with the reference before you add or change a case. The
-dd-sdk-ios tool `tools/flags-protobuf-conformance` decodes each input with
-SwiftProtobuf 1.41.0 and with the iOS decoder:
+Confirm the outcome with SwiftProtobuf before you add or change a case. From a
+dd-sdk-ios checkout that contains `tools/flags-protobuf-conformance` (added in
+[DataDog/dd-sdk-ios#3557](https://github.com/DataDog/dd-sdk-ios/pull/3557)),
+run:
 
 ```sh
 swift run -c release -Xswiftc -enable-testing --package-path tools/flags-protobuf-conformance \
   flags-protobuf-conformance check-vectors /path/to/ffe-system-test-data/ufc-protobuf-decoding/decoding-vectors.json
 ```
 
-Validate the format with `python3 ci/validate-ufc-protobuf-decoding.py`.
+The tool reports each case where SwiftProtobuf or the iOS decoder gives another
+outcome. If only the iOS decoder differs, the iOS decoder has a bug, not the case.
+
+## Validation
+
+```sh
+python3 ci/validate-ufc-protobuf-decoding.py
+```
+
+The validator checks only the format of the file. It does not decode the inputs
+or confirm the outcomes.
