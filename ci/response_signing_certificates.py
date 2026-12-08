@@ -1,0 +1,533 @@
+"""X.509 chain and certificate rules of FFE response signing (PROFILE.md rule 8).
+
+The custom-transcript design verifier had these rules. v1 keeps them unchanged, so
+the independent v1 verifier imports this module. It does not import the
+generator. It has its own strict DER reader, certificate profile and chain rules.
+The OpenSSL command line tool verifies each ECDSA signature and derives public
+keys from private keys.
+"""
+import base64
+import calendar
+import datetime
+import hashlib
+import json
+from pathlib import Path
+import re
+import struct
+import subprocess
+import tempfile
+
+ANY_EKU = "2.5.29.37.0"
+CODE_SIGNING_EKU = "1.3.6.1.5.5.7.3.3"
+# A leaf EKU and an intermediate EKU, when present, contain codeSigning, as
+# libdd-rc and webpki `required_if_present(codeSigning)` check them. Other OIDs
+# can be in it too. webpki does not check the EKU of a trust anchor, so the root
+# keeps its own rule.
+ROOT_EKUS = {CODE_SIGNING_EKU, ANY_EKU}
+# The SKI and the AKI keyIdentifier have 16 to 64 bytes, as libdd-rc requires.
+KEY_IDENTIFIER_SIZES = range(16, 65)
+# webpki reads a pathLenConstraint as one octet.
+MAX_PATH_LENGTH = 255
+# The expected leaf SAN host for each site (PROFILE.md "Expected host"). The
+# production entries wait for RC; a site with no entry fails closed.
+SITE_HOSTS = {"datad0g.com": "ff-cdn.datad0g.com"}
+# A DNS label in the preferred name syntax (RFC 5280 section 4.2.1.6, RFC 1034 and
+# RFC 1123): 1 to 63 letters, digits and hyphens, no hyphen first or last.
+DNS_LABEL = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?")
+MAX_CERTIFICATE = 4096
+MAX_BASE64 = 4 * -(-MAX_CERTIFICATE // 3)
+MAX_SAFE_INTEGER = 2 ** 53 - 1
+# F16: the leaf validity span is at most 120 days and 5 minutes. The limit was
+# 72 hours; it is 120 days until the leaf rotator ships, so that one staging leaf
+# lasts through that work.
+MAX_LEAF_LIFETIME = 120 * 86400 + 300
+# libdd-rc MAX_INTERMEDIATES: a built path has at most 6 intermediates. The chain
+# header also has at most 6 entries (`chain-count`).
+MAX_CHAIN = 6
+FORBIDDEN_EXTENSIONS = {"2.5.29.33", "2.5.29.36", "2.5.29.54"}
+KNOWN_EXTENSIONS = {"2.5.29.19", "2.5.29.15", "2.5.29.37", "2.5.29.14", "2.5.29.35", "2.5.29.17", "2.5.29.30"}
+
+
+class Reject(Exception):
+    def __init__(self, reason):
+        super().__init__(reason)
+        self.reason = reason
+
+
+def require(condition, reason):
+    if not condition:
+        raise Reject(reason)
+
+
+# ---------------------------------------------------------------- strict DER
+
+class Node:
+    def __init__(self, tag, content, items):
+        self.tag, self.content, self.items = tag, content, items
+
+
+def der(data, reason="certificate-encoding"):
+    """Parse one complete strict-DER value. Raise Reject(reason) on any BER form."""
+    budget = [512]
+
+    def read(offset, limit, depth):
+        require(depth <= 24 and budget[0] > 0 and offset + 2 <= limit, reason)
+        budget[0] -= 1
+        tag = data[offset]
+        require(tag & 0x1F != 0x1F, reason)
+        length = data[offset + 1]
+        cursor = offset + 2
+        if length & 0x80:
+            count = length & 0x7F
+            require(1 <= count <= 3 and cursor + count <= limit and data[cursor] != 0, reason)
+            length = int.from_bytes(data[cursor:cursor + count], "big")
+            cursor += count
+            require(length >= 128, reason)
+        end = cursor + length
+        require(end <= limit, reason)
+        content = data[cursor:end]
+        if tag & 0x20:
+            require(tag & 0xC0 or tag in (0x30, 0x31), reason)
+            items, position, previous = [], cursor, None
+            while position < end:
+                child, following = read(position, end, depth + 1)
+                raw = data[position:following]
+                if tag == 0x31:
+                    require(previous is None or previous <= raw, reason)
+                    previous = raw
+                items.append(child)
+                position = following
+            return Node(tag, content, items), end
+        if tag == 0x01:
+            require(content in (b"\x00", b"\xff"), reason)
+        elif tag == 0x02:
+            require(content and not (len(content) > 1 and (
+                (content[0] == 0 and content[1] < 0x80) or (content[0] == 0xFF and content[1] >= 0x80))), reason)
+        elif tag == 0x03:
+            require(content and content[0] <= 7 and (len(content) > 1 or content[0] == 0), reason)
+            require(content[-1] & ((1 << content[0]) - 1) == 0, reason)
+        elif tag == 0x05:
+            require(not content, reason)
+        elif tag == 0x06:
+            require(content and content[-1] < 0x80, reason)
+            require(all(byte != 0x80 or (i and content[i - 1] >= 0x80) for i, byte in enumerate(content)), reason)
+        elif tag in (0x17, 0x18):
+            decode_time(tag, content, reason)
+        return Node(tag, content, None), end
+
+    require(isinstance(data, bytes) and data, reason)
+    node, end = read(0, len(data), 0)
+    require(end == len(data), reason)
+    return node
+
+
+def decode_time(tag, content, reason):
+    text = content.decode("ascii", "replace")
+    width = 2 if tag == 0x17 else 4
+    require(re.fullmatch(r"[0-9]{%d}Z" % (width + 10), text), reason)
+    year = int(text[:width])
+    if width == 2:
+        year += 1900 if year >= 50 else 2000
+    # webpki rejects a time before 1970 (BadDerTime), so no time can be before the Unix epoch.
+    require(year >= 1970, reason)
+    fields = [int(text[width + i:width + i + 2]) for i in range(0, 10, 2)]
+    try:
+        moment = datetime.datetime(year, *fields, tzinfo=datetime.timezone.utc)
+    except ValueError:
+        raise Reject(reason)
+    return calendar.timegm(moment.utctimetuple())
+
+
+def oid_text(content):
+    values, current = [], 0
+    for byte in content:
+        current = (current << 7) | (byte & 0x7F)
+        if not byte & 0x80:
+            values.append(current)
+            current = 0
+    first = min(values[0] // 40, 2)
+    return ".".join(str(v) for v in [first, values[0] - 40 * first] + values[1:])
+
+
+def encoded(node):
+    """Re-encode a parsed node; strict DER makes this the original bytes."""
+    content = node.content
+    size = len(content)
+    length = bytes([size]) if size < 128 else bytes([0x80 | ((size.bit_length() + 7) // 8)]) + \
+        size.to_bytes((size.bit_length() + 7) // 8, "big")
+    return bytes([node.tag]) + length + content
+
+
+# ---------------------------------------------------------------- certificates
+
+P256_SPKI_ALGORITHM = bytes.fromhex("301306072a8648ce3d020106082a8648ce3d030107")
+ECDSA_SHA256 = bytes.fromhex("300a06082a8648ce3d040302")
+
+
+def parse_certificate(data):
+    require(0 < len(data) <= MAX_CERTIFICATE, "certificate-size")
+    root = der(data)
+    bad = "certificate-encoding"
+    require(root.tag == 0x30 and len(root.items) == 3, bad)
+    tbs, algorithm, signature = root.items
+    require(tbs.tag == 0x30 and len(tbs.items) == 8, bad)
+    version, serial, inner_algorithm, issuer, validity, subject, spki, extensions = tbs.items
+    require(encoded(version) == b"\xa0\x03\x02\x01\x02" and serial.tag == 0x02, bad)
+    require(encoded(algorithm) == ECDSA_SHA256 and encoded(inner_algorithm) == ECDSA_SHA256, bad)
+    require(signature.tag == 0x03 and signature.content[:1] == b"\x00", bad)
+    for name in (issuer, subject):
+        require(name.tag == 0x30, bad)
+        for rdn in name.items:
+            require(rdn.tag == 0x31 and rdn.items, bad)
+            for attribute in rdn.items:
+                require(attribute.tag == 0x30 and len(attribute.items) == 2 and attribute.items[0].tag == 0x06, bad)
+    require(validity.tag == 0x30 and len(validity.items) == 2, bad)
+    times = [decode_time(item.tag, item.content, bad) for item in validity.items
+             if item.tag in (0x17, 0x18)]
+    require(len(times) == 2 and times[0] < times[1] <= MAX_SAFE_INTEGER, bad)
+    require(spki.tag == 0x30 and len(spki.items) == 2 and encoded(spki.items[0]) == P256_SPKI_ALGORITHM, bad)
+    point = spki.items[1].content
+    require(spki.items[1].tag == 0x03 and len(point) == 66 and point[:2] == b"\x00\x04", bad)
+    require(extensions.tag == 0xA3 and len(extensions.items) == 1 and extensions.items[0].tag == 0x30, bad)
+    parsed = []
+    for item in extensions.items[0].items:
+        require(item.tag == 0x30 and len(item.items) in (2, 3) and item.items[0].tag == 0x06, bad)
+        critical = False
+        if len(item.items) == 3:
+            require(item.items[1].tag == 0x01 and item.items[1].content == b"\xff", bad)
+            critical = True
+        require(item.items[-1].tag == 0x04, bad)
+        parsed.append((oid_text(item.items[0].content), critical, item.items[-1].content))
+    return {"der": data, "tbs": encoded(tbs), "signature": signature.content[1:],
+            "issuer": encoded(issuer), "subject": encoded(subject), "spki": encoded(spki),
+            "not_before": times[0], "not_after": times[1], "extensions": parsed}
+
+
+def valid_dns_name(raw):
+    """A dNSName: 1 to 253 ASCII bytes, labels in the preferred name syntax.
+
+    So an empty label, a leading or trailing dot, a wildcard, `_`, a space and a
+    byte above 0x7F are rejects.
+    """
+    return 0 < len(raw) <= 253 and raw.isascii() and all(
+        DNS_LABEL.fullmatch(label) for label in raw.decode("ascii").split("."))
+
+
+def name_constraints(critical, value):
+    """The permitted dNSName subtrees of a critical nameConstraints with permitted subtrees only."""
+    require(critical, "name-constraints")
+    node = der(value)
+    require(node.tag == 0x30 and len(node.items) == 1 and node.items[0].tag == 0xA0 and node.items[0].items,
+            "name-constraints")
+    permitted = []
+    for subtree in node.items[0].items:
+        # GeneralSubtree: base only. DER omits minimum 0, and a maximum is not allowed.
+        require(subtree.tag == 0x30 and len(subtree.items) == 1 and subtree.items[0].tag == 0x82, "name-constraints")
+        text = subtree.items[0].content
+        require(valid_dns_name(text), "name-constraints")
+        permitted.append(text.decode().lower())
+    return permitted
+
+
+def subject_alt_names(value):
+    """The leaf SAN: one or more dNSName entries, each a valid DNS name."""
+    node = der(value)
+    require(node.tag == 0x30 and node.items, "leaf-san")
+    names = []
+    for item in node.items:
+        require(item.tag == 0x82 and valid_dns_name(item.content), "leaf-san")
+        names.append(item.content.decode().lower())
+    return names
+
+
+def in_subtree(name, subtree):
+    return name == subtree or name.endswith("." + subtree)
+
+
+def header(data, offset, limit):
+    """The (start, end) content bounds of a minimal DER header at offset, inside limit, or None."""
+    if offset + 2 > limit:
+        return None
+    length, start = data[offset + 1], offset + 2
+    if length & 0x80:
+        count = length & 0x7F
+        if not (1 <= count <= 3 and start + count <= limit and data[start] != 0):
+            return None
+        length = int.from_bytes(data[start:start + count], "big")
+        start += count
+        if length < 128:
+            return None
+    return (start, start + length) if start + length <= limit else None
+
+
+def authority_key_identifier(value):
+    """The AKI keyIdentifier as libdd-rc reads it (x509-parser): a SEQUENCE that starts with [0].
+
+    libdd-rc ignores the fields and bytes after [0] (authorityCertIssuer,
+    authorityCertSerialNumber, other data), so this does not read them. None
+    when the value is not a SEQUENCE or [0] is not its first item.
+    """
+    sequence = header(value, 0, len(value)) if value[:1] == b"\x30" else None
+    if sequence is None or value[sequence[0]:sequence[0] + 1] != b"\x80":
+        return None
+    identifier = header(value, sequence[0], sequence[1])
+    return value[identifier[0]:identifier[1]] if identifier else None
+
+
+def check_profile(certificate, role, index=0, count=0):
+    """role is 'leaf', 'intermediate' (index 0 issued the leaf) or 'anchor' (above `count` intermediates)."""
+    values = {}
+    for identifier, critical, value in certificate["extensions"]:
+        require(identifier not in values, "certificate-encoding")
+        # libdd-rc reads only the start of the AKI (see authority_key_identifier),
+        # so its other bytes have no DER rule.
+        if identifier != "2.5.29.35":
+            der(value)
+        require(identifier not in FORBIDDEN_EXTENSIONS, "unsupported-constraint")
+        require(identifier in KNOWN_EXTENSIONS or not critical, "critical-extension")
+        values[identifier] = (critical, value)
+    if "2.5.29.14" in values:
+        node = der(values["2.5.29.14"][1])
+        require(node.tag == 0x04 and len(node.content) in KEY_IDENTIFIER_SIZES, "key-identifier")
+        certificate["ski"] = node.content
+    if "2.5.29.35" in values:
+        aki = authority_key_identifier(values["2.5.29.35"][1])
+        require(aki is not None and len(aki) in KEY_IDENTIFIER_SIZES, "key-identifier")
+        certificate["aki"] = aki
+    if "2.5.29.30" in values:
+        require(role == "intermediate", "name-constraints")
+        certificate["permitted"] = name_constraints(*values["2.5.29.30"])
+    if role == "leaf":
+        require("2.5.29.17" in values, "leaf-san")
+        certificate["names"] = subject_alt_names(values["2.5.29.17"][1])
+    # The RC CAs have no SAN, so an intermediate SAN is a reject, critical or not.
+    # The pinned root is not checked.
+    require(role != "intermediate" or "2.5.29.17" not in values, "intermediate-san")
+    purposes = None
+    if "2.5.29.37" in values:
+        node = der(values["2.5.29.37"][1])
+        role_reason = {"leaf": "leaf-eku", "intermediate": "intermediate-eku", "anchor": "root-eku"}[role]
+        require(node.tag == 0x30 and node.items and all(item.tag == 0x06 for item in node.items), role_reason)
+        purposes = {oid_text(item.content) for item in node.items}
+
+    def basic(reason):
+        critical, value = values.get("2.5.29.19", (False, None))
+        require(value is not None, reason)
+        node = der(value)
+        require(node.tag == 0x30 and len(node.items) <= 2, reason)
+        items = list(node.items)
+        ca = False
+        if items and items[0].tag == 0x01:
+            require(items[0].content == b"\xff", reason)  # DER omits the default FALSE.
+            ca = True
+            items.pop(0)
+        path_length = None
+        if items:
+            require(len(items) == 1 and items[0].tag == 0x02 and items[0].content[0] < 0x80, reason)
+            path_length = int.from_bytes(items[0].content, "big")
+        return critical, ca, path_length
+
+    if role == "leaf":
+        if "2.5.29.19" in values:
+            _, ca, path_length = basic("leaf-basic-constraints")
+            require(not ca and path_length is None, "leaf-basic-constraints")
+        require(values.get("2.5.29.15") == (True, b"\x03\x02\x07\x80"), "leaf-key-usage")
+        require(purposes is None or CODE_SIGNING_EKU in purposes, "leaf-eku")
+    elif role == "intermediate":
+        critical, ca, path_length = basic("intermediate-basic-constraints")
+        require(critical and ca, "intermediate-basic-constraints")
+        require(path_length is not None and index <= path_length <= MAX_PATH_LENGTH, "intermediate-path-length")
+        require(values.get("2.5.29.15") == (True, b"\x03\x02\x01\x06"), "intermediate-key-usage")
+        require(purposes is None or CODE_SIGNING_EKU in purposes, "intermediate-eku")
+    else:
+        if "2.5.29.19" in values:
+            _, _, path_length = basic("root-path-length")
+            require(path_length is None or count <= path_length <= MAX_PATH_LENGTH, "root-path-length")
+        require(purposes is None or purposes & ROOT_EKUS, "root-eku")
+    # The leaf and each intermediate need an SKI and an AKI keyIdentifier. The
+    # pinned root needs an SKI. Its AKI is optional (RFC 5280 section 4.2.1.1).
+    require("ski" in certificate and (role == "anchor" or "aki" in certificate), "key-identifier")
+
+
+# ---------------------------------------------------------------- signatures
+
+_CACHE = {}
+
+
+def openssl(*arguments, data=None):
+    return subprocess.run(["openssl", *arguments], input=data, capture_output=True)
+
+
+def ecdsa_der(signature):
+    node = der(signature, "signature-encoding")
+    require(node.tag == 0x30 and len(node.items) == 2, "signature-encoding")
+    for item in node.items:
+        require(item.tag == 0x02 and item.content[0] < 0x80 and len(item.content) <= 33
+                and any(item.content), "signature-encoding")
+
+
+def verify_signature(spki, message, signature):
+    key = hashlib.sha256(spki + b"|" + signature + b"|" + message).digest()
+    if key not in _CACHE:
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            (folder / "key.der").write_bytes(spki)
+            (folder / "signature.der").write_bytes(signature)
+            (folder / "message").write_bytes(message)
+            result = openssl("dgst", "-sha256", "-verify", str(folder / "key.der"), "-keyform", "DER",
+                             "-signature", str(folder / "signature.der"), str(folder / "message"))
+            _CACHE[key] = result.returncode == 0
+    return _CACHE[key]
+
+
+def public_from_private(pkcs8):
+    with tempfile.TemporaryDirectory() as directory:
+        path = Path(directory) / "key.der"
+        path.write_bytes(pkcs8)
+        result = openssl("pkey", "-inform", "DER", "-in", str(path), "-pubout", "-outform", "DER")
+    require(result.returncode == 0, "credential")
+    return result.stdout
+
+
+# ---------------------------------------------------------------- chain
+
+def canonical_base64(value, reason, size_reason="certificate-size"):
+    require(isinstance(value, str) and value, reason)
+    require(len(value) <= MAX_BASE64, size_reason)
+    require(re.fullmatch(r"(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?", value), reason)
+    raw = base64.b64decode(value)
+    require(base64.b64encode(raw).decode() == value, reason)
+    require(len(raw) <= MAX_CERTIFICATE, size_reason)
+    return raw
+
+
+def strict_signature(signature):
+    """True when an issuer signature is one strict-DER ECDSA-Sig-Value."""
+    try:
+        ecdsa_der(signature)
+    except Reject:
+        return False
+    return True
+
+
+def cache_identifier(data):
+    """The SKI under which libdd-rc caches a sent certificate, or None.
+
+    libdd-rc caches a certificate only when it has an SKI and an AKI
+    keyIdentifier of 16 to 64 bytes. Other certificates are ignored. A
+    certificate that fails parse_certificate raises its Reject: libdd-rc parses
+    less strictly, caches it, and webpki rejects it on the path.
+    """
+    values = {identifier: value for identifier, _, value in parse_certificate(data)["extensions"]}
+    try:
+        node = der(values["2.5.29.14"])
+        aki = authority_key_identifier(values["2.5.29.35"])
+    except (Reject, KeyError):
+        return None
+    if node.tag != 0x04 or len(node.content) not in KEY_IDENTIFIER_SIZES:
+        return None
+    return node.content if aki is not None and len(aki) in KEY_IDENTIFIER_SIZES else None
+
+
+def validate_chain(anchor_der, intermediate_ders, leaf_der, now, issued_at, expires_at, site):
+    """The chain rules on the path that libdd-rc builds. Returns the leaf; leaf["path"] is the path DER list.
+
+    libdd-rc caches each sent certificate by its SKI (a later one replaces an
+    earlier one with the same SKI). From the leaf, it follows each AKI to the
+    cached certificate with that SKI, until an AKI is the SKI of the pinned root.
+    So the sent order does not matter, and a certificate that is not on the path
+    is not checked.
+    """
+    leaf = parse_certificate(leaf_der)
+    check_profile(leaf, "leaf")
+    anchor = parse_certificate(anchor_der)
+    cache, undecoded = {}, None
+    for data in intermediate_ders:
+        try:
+            identifier = cache_identifier(data)
+        except Reject as rejection:
+            # The path may need it: report it if no cached certificate has the next AKI.
+            undecoded = undecoded or rejection
+            continue
+        if identifier is not None:
+            cache[identifier] = data
+    anchor_values = {identifier: value for identifier, _, value in anchor["extensions"]}
+    anchor_ski = der(anchor_values["2.5.29.14"]).content if "2.5.29.14" in anchor_values else None
+    # libdd-rc selects the leaf by its SKI, so no cached certificate can have it.
+    require(leaf["ski"] not in cache, "key-identifier")
+    intermediates, current = [], leaf
+    while current["aki"] != anchor_ski:
+        require(len(intermediates) < MAX_CHAIN, "chain-count")
+        if current["aki"] not in cache and undecoded:
+            raise undecoded
+        require(current["aki"] in cache, "key-identifier")
+        current = parse_certificate(cache[current["aki"]])
+        check_profile(current, "intermediate", len(intermediates))
+        intermediates.append(current)
+    check_profile(anchor, "anchor", count=len(intermediates))
+    path = [leaf] + intermediates + [anchor]
+    for position in range(len(path) - 1):
+        child, parent = path[position], path[position + 1]
+        link = "chain-root" if parent is anchor else "chain-link"
+        require(strict_signature(child["signature"])
+                and verify_signature(parent["spki"], child["tbs"], child["signature"]), link)
+        require(child["issuer"] == parent["subject"], "chain-name" if parent is not anchor else link)
+        require(parent["not_before"] <= child["not_before"] and child["not_after"] <= parent["not_after"],
+                "validity-containment")
+    # RFC 5280 section 4.2.1.10: each name is inside one of the permitted subtrees of
+    # each intermediate that has nameConstraints.
+    for item in intermediates:
+        if "permitted" in item:
+            require(all(any(in_subtree(name, subtree) for subtree in item["permitted"]) for name in leaf["names"]),
+                    "name-constraints-permitted")
+    require(SITE_HOSTS.get(site) in leaf["names"], "leaf-site-host")
+    require(leaf["not_after"] - leaf["not_before"] <= MAX_LEAF_LIFETIME, "leaf-lifetime")
+    for item in path:
+        require(item["not_before"] <= now < item["not_after"], "certificate-time")
+        require(item["not_before"] <= issued_at and expires_at <= item["not_after"], "certificate-time")
+    leaf["path"] = [item["der"] for item in path]
+    return leaf
+
+
+def check_serials(certificate_ders):
+    """RFC 5280 section 4.1.2.2: each serial is a positive DER INTEGER with 1 to 20
+    content octets. Run it after `validate_chain`, which parsed each certificate."""
+    for item in certificate_ders:
+        content = der(item).items[0].items[1].content
+        require(1 <= len(content) <= 20 and content[0] < 0x80 and any(content), "certificate-serial")
+
+
+# ---------------------------------------------------------------- transcript
+
+
+def pem_der(text):
+    lines = text.strip().splitlines()
+    require(lines[0] == "-----BEGIN CERTIFICATE-----" and lines[-1] == "-----END CERTIFICATE-----", "credential")
+    return base64.b64decode("".join(lines[1:-1]), validate=True)
+
+
+def chain_failures(directory):
+    """Check each response-signing/chain expectation with the chain rules at the manifest `now`."""
+    manifest = json.loads((directory / "manifest.json").read_bytes())
+    now, failures, count = manifest["now"], [], 0
+    for name, entry in sorted(manifest["files"].items()):
+        if "expected" not in entry:
+            continue
+        credential_name = entry.get("credential", name)
+        anchor_name = entry.get("anchor", name)
+        credential = json.loads((directory / credential_name).read_bytes())
+        anchor = pem_der((directory / anchor_name).read_text())
+        leaf_der = base64.b64decode(credential["certificate_der_base64"], validate=True)
+        chain = [base64.b64decode(item, validate=True) for item in credential["intermediates_der_base64"]]
+        count += 1
+        try:
+            expires_at = min(now + 300, parse_certificate(leaf_der)["not_after"])
+            validate_chain(anchor, chain, leaf_der, now, now, expires_at, manifest["site"])
+            reason = None
+        except Reject as rejection:
+            reason = rejection.reason
+        if entry["expected"] == "accept" and reason is not None:
+            failures.append(f"chain/{name}: expected accept, got reason {reason}")
+        elif entry["expected"] != "accept" and reason != entry["rejection_reason"]:
+            failures.append(f"chain/{name}: expected reason {entry['rejection_reason']}, got {reason}")
+    return failures, count
