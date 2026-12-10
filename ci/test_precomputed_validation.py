@@ -38,6 +38,18 @@ class PrecomputedValidationTest(unittest.TestCase):
         evaluation['expectedResult'].update({'reason': 'ERROR', 'errorCode': 'TYPE_MISMATCH'})
         self.assertTrue(any('restoredReason' in error for error in self.validate(self.case)))
 
+    def test_restored_reason_is_rejected_when_only_error_code_is_set(self):
+        evaluation = self.case['evaluations'][0]
+        evaluation['restoredReason'] = 'CACHED'
+        evaluation['expectedResult']['errorCode'] = 'TYPE_MISMATCH'
+        self.assertTrue(any('restoredReason' in error for error in self.validate(self.case)))
+
+    def test_restored_reason_is_rejected_when_only_reason_is_error(self):
+        evaluation = self.case['evaluations'][0]
+        evaluation['restoredReason'] = 'CACHED'
+        evaluation['expectedResult'].update({'reason': 'ERROR', 'errorCode': None})
+        self.assertTrue(any('restoredReason' in error for error in self.validate(self.case)))
+
     def test_unknown_platform_fails(self):
         self.case['_skip'] = [{'platform': 'andriod'}]
         self.assertTrue(self.validate(self.case))

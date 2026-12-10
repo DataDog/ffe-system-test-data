@@ -1,6 +1,6 @@
 {
   "name": "obfuscation-restored-reason",
-  "description": "Generated obfuscated companion: A successful evaluation from a snapshot restored from persistent storage reports the restored reason, CACHED. The evaluation result keeps its value and variant key. An error evaluation keeps reason ERROR. A runner without a restore pass ignores restoredReason and compares reason.",
+  "description": "Generated obfuscated companion: On iOS, Android and Flutter, a successful evaluation from a snapshot restored from persistent storage reports the restored reason, CACHED. The browser keeps the stored reason. The evaluation result keeps its value and variant key. An error evaluation keeps reason ERROR. A runner without a restore pass ignores restoredReason and compares reason.",
   "context": {
     "targetingKey": "restored-user",
     "attributes": {}

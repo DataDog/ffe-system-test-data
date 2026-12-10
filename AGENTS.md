@@ -110,7 +110,7 @@ Each fixture file is a single JSON object. Schema: `schemas/precomputed-assignme
 | `expectedResult.reason` | string? | no | Expected reason code (null if error) |
 | `expectedResult.errorCode` | string? | no | Expected error code (null if success) |
 | `expectedResult.variantKey` | string? | no | Expected variation key (null if error) |
-| `restoredReason` | string | no | Reason expected for a successful result from a snapshot restored from persistent storage (mobile: `CACHED`). Not allowed on an error result. A runner with no restore pass ignores it. |
+| `restoredReason` | string | no | Reason expected for a successful result from a snapshot restored from persistent storage. Defaults to `CACHED` when absent. Web keeps the stored reason and ignores it. Not allowed on an error result. A runner with no restore pass ignores it. |
 | `_skip` | array | no | Skip this evaluation for listed platforms |
 | `_include` | array | no | Run this evaluation only for listed platforms |
 

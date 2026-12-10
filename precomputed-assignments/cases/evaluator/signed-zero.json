@@ -41,16 +41,20 @@
       },
       "_include": [
         {
-          "platform": "ios"
+          "platform": "ios",
+          "reason": "Requires a separate Integer getter."
         },
         {
-          "platform": "android"
+          "platform": "android",
+          "reason": "Requires a separate Integer getter."
         },
         {
-          "platform": "flutter"
+          "platform": "flutter",
+          "reason": "Requires a separate Integer getter."
         },
         {
-          "platform": "unity"
+          "platform": "unity",
+          "reason": "Requires a separate Integer getter."
         }
       ]
     },
@@ -77,16 +81,20 @@
       },
       "_include": [
         {
-          "platform": "ios"
+          "platform": "ios",
+          "reason": "Requires a separate Integer getter."
         },
         {
-          "platform": "android"
+          "platform": "android",
+          "reason": "Requires a separate Integer getter."
         },
         {
-          "platform": "flutter"
+          "platform": "flutter",
+          "reason": "Requires a separate Integer getter."
         },
         {
-          "platform": "unity"
+          "platform": "unity",
+          "reason": "Requires a separate Integer getter."
         }
       ]
     },
@@ -113,16 +121,20 @@
       },
       "_include": [
         {
-          "platform": "ios"
+          "platform": "ios",
+          "reason": "Requires a separate Integer getter."
         },
         {
-          "platform": "android"
+          "platform": "android",
+          "reason": "Requires a separate Integer getter."
         },
         {
-          "platform": "flutter"
+          "platform": "flutter",
+          "reason": "Requires a separate Integer getter."
         },
         {
-          "platform": "unity"
+          "platform": "unity",
+          "reason": "Requires a separate Integer getter."
         }
       ]
     }
@@ -130,9 +142,12 @@
   "expectations": {
     "noUnmatchedEvents": true,
     "evaluationEvents": [
-      {
-        "_count": 3
-      }
+      {"_count": 1, "flag": {"key": "zero-integer-token"}, "evaluation_count": 2, "_include": [{"platform": "ios", "reason": "Requires a separate Integer getter."}, {"platform": "android", "reason": "Requires a separate Integer getter."}, {"platform": "flutter", "reason": "Requires a separate Integer getter."}, {"platform": "unity", "reason": "Requires a separate Integer getter."}]},
+      {"_count": 1, "flag": {"key": "zero-integer-token"}, "evaluation_count": 1, "_skip": [{"platform": "ios", "reason": "Evaluates each flag once, with the float getter."}, {"platform": "android", "reason": "Evaluates each flag once, with the float getter."}, {"platform": "flutter", "reason": "Evaluates each flag once, with the float getter."}, {"platform": "unity", "reason": "Evaluates each flag once, with the float getter."}]},
+      {"_count": 1, "flag": {"key": "zero-fraction-token"}, "evaluation_count": 2, "_include": [{"platform": "ios", "reason": "Requires a separate Integer getter."}, {"platform": "android", "reason": "Requires a separate Integer getter."}, {"platform": "flutter", "reason": "Requires a separate Integer getter."}, {"platform": "unity", "reason": "Requires a separate Integer getter."}]},
+      {"_count": 1, "flag": {"key": "zero-fraction-token"}, "evaluation_count": 1, "_skip": [{"platform": "ios", "reason": "Evaluates each flag once, with the float getter."}, {"platform": "android", "reason": "Evaluates each flag once, with the float getter."}, {"platform": "flutter", "reason": "Evaluates each flag once, with the float getter."}, {"platform": "unity", "reason": "Evaluates each flag once, with the float getter."}]},
+      {"_count": 1, "flag": {"key": "zero-number-token"}, "evaluation_count": 2, "_include": [{"platform": "ios", "reason": "Requires a separate Integer getter."}, {"platform": "android", "reason": "Requires a separate Integer getter."}, {"platform": "flutter", "reason": "Requires a separate Integer getter."}, {"platform": "unity", "reason": "Requires a separate Integer getter."}]},
+      {"_count": 1, "flag": {"key": "zero-number-token"}, "evaluation_count": 1, "_skip": [{"platform": "ios", "reason": "Evaluates each flag once, with the float getter."}, {"platform": "android", "reason": "Evaluates each flag once, with the float getter."}, {"platform": "flutter", "reason": "Evaluates each flag once, with the float getter."}, {"platform": "unity", "reason": "Evaluates each flag once, with the float getter."}]}
     ]
   }
 }
