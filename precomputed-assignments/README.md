@@ -45,6 +45,10 @@ Each fixture file is a single JSON object:
 | `_skip` | array | no | Skip entire fixture for listed platforms |
 | `_include` | array | no | Run fixture only for listed platforms |
 
+The response `data.attributes.createdAt` is a string. The browser SDK rejects a
+response whose `createdAt` is missing or invalid. Mobile SDKs may ignore it.
+Every fixture response should set it.
+
 ### Assignment and evaluation-error maps
 
 `response.data.attributes.flags` contains only complete assignments that legacy
@@ -157,7 +161,23 @@ Each evaluation calls a typed getter on the SDK and asserts the result:
 `float` accepts any JSON number; `integer` accepts only integral JSON numbers
 (including `1.0`). Arrays and null are not valid for either field.
 
+A runner compares numeric values numerically, including numbers inside object
+values. `-0` and `0` are equal. Do not compare `expectedResult.value` with a
+comparison that separates them, such as `Object.is`, Jest `toEqual` or
+`toMatchObject`, or Node `assert.deepStrictEqual`.
+
 Evaluations may carry `_skip` or `_include` to control per-platform applicability.
+
+An evaluation may also carry `restoredReason`. A runner that evaluates a snapshot
+restored from persistent storage compares the reason of a successful result with
+`restoredReason` in place of `expectedResult.reason`. If the field is absent, the
+restored reason of a successful result is `CACHED`. Value, variant key and error
+fields keep their `expectedResult` meaning. Error results keep reason `ERROR`.
+The iOS, Android and Flutter SDKs report `CACHED`. The browser SDK keeps the
+stored reason, so a web restore pass compares `expectedResult.reason` and ignores
+`restoredReason`. Event expectations apply to each pass separately.
+The field is not part of `expectedResult`, so a runner with no restore pass needs
+no change and ignores the field.
 
 ## Expectations and event matchers
 
