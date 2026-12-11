@@ -1,0 +1,15 @@
+<configuration>
+  <appender name="STDERR" class="ch.qos.logback.core.ConsoleAppender">
+    <target>System.err</target>
+    <filter class="ch.qos.logback.classic.filter.ThresholdFilter"><level>WARN</level></filter>
+    <encoder><pattern>%d{HH:mm:ss.SSS} %-5level %logger{36} - %msg%n</pattern></encoder>
+  </appender>
+  <appender name="MARK" class="bench.MarkAppender"/>
+  <!-- Debug only for the CDN source, to time the configuration-applied line. -->
+  <logger name="com.datadog.openfeature.internal.delivery.CdnConfigurationSource" level="DEBUG">
+    <appender-ref ref="MARK"/>
+  </logger>
+  <root level="WARN">
+    <appender-ref ref="STDERR"/>
+  </root>
+</configuration>
