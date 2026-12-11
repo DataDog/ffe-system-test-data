@@ -257,7 +257,7 @@ regardless of where they appear (case, evaluation, or matcher level).
 - `reason` is optional.
 
 Valid platform identifiers: `web`, `ios`, `android`, `react-native`, `flutter`,
-`maui`, `kotlin-multiplatform`, `electron`, `unity`.
+`maui`, `kotlin-multiplatform`, `electron`, `unity`, `roku`.
 
 ## How to implement a test runner
 
@@ -420,7 +420,8 @@ branch before publication. Tests use the checked-in snapshot without networking.
 Fixture PRs can expose existing SDK defects. Record those failures rather than
 changing expectations or adding local skips. Platform filters describe API
 applicability, not temporary implementation failures. `unity` is the identifier
-for the Unity Flags implementation.
+for the Unity Flags implementation. `roku` is the identifier for the Roku Flags
+implementation.
 
 `--verify` checks local file digests and the discovery index without networking.
 Use it in consumer CI. `--check` also verifies upstream provenance. For Unity,
