@@ -1,0 +1,130 @@
+# Workflow flags: 6 real-world targeting patterns. apply.py writes them to every benchmark environment.
+#
+# Each workflow has one matching context and one non-matching context with the expected variant.
+# The backend hashes the targeting key into shards. The shard salt is different in each environment,
+# so the contexts of the two percentage workflows come from a staging check: each one gets the
+# expected variant in both bench-small and bench-large. They are not valid in other environments.
+#
+# values_from expands to a list: pattern.format(i) for i in [start, start + count).
+name: workflows
+key_prefix: bench-wf-
+flags:
+  - key: bench-wf-percentage-rollout
+    description: Percentage rollout to 10% of users by targeting key.
+    value_type: BOOLEAN
+    variants: {"on": "true", "off": "false"}
+    default_variant_key: "off"
+    allocations:
+      - key: rollout-10-percent
+        type: FEATURE_GATE
+        variant_weights: {"on": 10, "off": 90}
+    contexts:
+      matching: {targetingKey: subject-00017, attributes: {}}
+      matching_variant: "on"
+      non_matching: {targetingKey: subject-00002, attributes: {}}
+      non_matching_variant: "off"
+
+  - key: bench-wf-beta-allowlist
+    description: Beta allowlist. user_id is one of 250 IDs.
+    value_type: BOOLEAN
+    variants: {"on": "true", "off": "false"}
+    default_variant_key: "off"
+    allocations:
+      - key: beta-users
+        type: FEATURE_GATE
+        rules:
+          - - attribute: user_id
+              operator: ONE_OF
+              values_from: {pattern: "user-{:06d}", start: 900001, count: 250}
+        variant_weights: {"on": 100}
+    contexts:
+      matching: {targetingKey: user-900123, attributes: {user_id: user-900123}}
+      matching_variant: "on"
+      non_matching: {targetingKey: user-000123, attributes: {user_id: user-000123}}
+      non_matching_variant: "off"
+
+  - key: bench-wf-internal-dogfood
+    description: Internal dogfood. email matches @yourcompany\.com$.
+    value_type: BOOLEAN
+    variants: {"on": "true", "off": "false"}
+    default_variant_key: "off"
+    allocations:
+      - key: employees
+        type: FEATURE_GATE
+        rules:
+          - - attribute: email
+              operator: MATCHES
+              values: ['@yourcompany\.com$']
+        variant_weights: {"on": 100}
+    contexts:
+      matching: {targetingKey: user-000777, attributes: {email: jane.doe@yourcompany.com}}
+      matching_variant: "on"
+      non_matching: {targetingKey: user-000778, attributes: {email: jane.doe@example.com}}
+      non_matching_variant: "off"
+
+  - key: bench-wf-mobile-version-gate
+    description: Mobile app version gate. app_version SEMVER_GTE 25.3.0 and platform is one of ios, android.
+    value_type: STRING
+    variants: {"new-checkout": "new-checkout", "legacy-checkout": "legacy-checkout"}
+    default_variant_key: legacy-checkout
+    allocations:
+      - key: mobile-25-3-plus
+        type: FEATURE_GATE
+        rules:
+          - - attribute: app_version
+              operator: SEMVER_GTE
+              values: ["25.3.0"]
+            - attribute: platform
+              operator: ONE_OF
+              values: [ios, android]
+        variant_weights: {"new-checkout": 100}
+    contexts:
+      matching: {targetingKey: user-000501, attributes: {app_version: "25.4.1", platform: ios}}
+      matching_variant: new-checkout
+      non_matching: {targetingKey: user-000502, attributes: {app_version: "25.2.9", platform: android}}
+      non_matching_variant: legacy-checkout
+
+  - key: bench-wf-ab-holdout
+    description: >-
+      A/B experiment with holdout. 5% holdout, then 3 variants at 33/33/34% of the rest.
+      The public API has no holdout object, so the holdout is a variant that serves the control value.
+    value_type: STRING
+    variants: {"holdout": "control", "control": "control", "treatment-a": "treatment-a", "treatment-b": "treatment-b"}
+    default_variant_key: control
+    allocations:
+      - key: checkout-experiment
+        type: FEATURE_GATE
+        variant_weights: {"holdout": 5, "control": 31.35, "treatment-a": 31.35, "treatment-b": 32.3}
+    contexts:
+      matching: {targetingKey: subject-00002, attributes: {}}
+      matching_variant: treatment-a
+      non_matching: {targetingKey: subject-00189, attributes: {}}
+      non_matching_variant: holdout
+
+  - key: bench-wf-layered-no-match
+    description: Layered rules. 8 rules with 24 conditions. The non-matching context matches none and gets the default.
+    value_type: STRING
+    variants: {"tier-gold": "tier-gold", "tier-silver": "tier-silver", "fallback": "fallback"}
+    default_variant_key: fallback
+    allocations:
+      - key: layered-gold
+        type: FEATURE_GATE
+        rules:
+          - [{attribute: country, operator: ONE_OF, values: [US, CA]}, {attribute: platform, operator: ONE_OF, values: [ios]}, {attribute: account_tier, operator: ONE_OF, values: [enterprise]}]
+          - [{attribute: country, operator: ONE_OF, values: [GB, IE]}, {attribute: platform, operator: ONE_OF, values: [android]}, {attribute: account_tier, operator: ONE_OF, values: [enterprise]}]
+          - [{attribute: country, operator: ONE_OF, values: [DE, AT, CH]}, {attribute: app_version, operator: SEMVER_GTE, values: ["26.0.0"]}, {attribute: account_tier, operator: ONE_OF, values: [business]}]
+          - [{attribute: email, operator: MATCHES, values: ['@partner\.example$']}, {attribute: platform, operator: ONE_OF, values: [web]}, {attribute: account_tier, operator: ONE_OF, values: [business]}]
+        variant_weights: {"tier-gold": 100}
+      - key: layered-silver
+        type: FEATURE_GATE
+        rules:
+          - [{attribute: country, operator: ONE_OF, values: [FR, BE]}, {attribute: platform, operator: ONE_OF, values: [ios, android]}, {attribute: account_tier, operator: ONE_OF, values: [pro]}]
+          - [{attribute: country, operator: ONE_OF, values: [JP, KR]}, {attribute: app_version, operator: SEMVER_LT, values: ["20.0.0"]}, {attribute: account_tier, operator: ONE_OF, values: [pro]}]
+          - [{attribute: country, operator: ONE_OF, values: [BR, MX]}, {attribute: platform, operator: ONE_OF, values: [web]}, {attribute: account_tier, operator: ONE_OF, values: [trial]}]
+          - [{attribute: email, operator: MATCHES, values: ['@reseller\.example$']}, {attribute: country, operator: ONE_OF, values: [AU, NZ]}, {attribute: account_tier, operator: ONE_OF, values: [trial]}]
+        variant_weights: {"tier-silver": 100}
+    contexts:
+      matching: {targetingKey: user-000601, attributes: {country: US, platform: ios, account_tier: enterprise, email: a@example.com, app_version: "25.0.0"}}
+      matching_variant: tier-gold
+      non_matching: {targetingKey: user-000602, attributes: {country: SE, platform: ios, account_tier: free, email: b@example.com, app_version: "25.0.0"}}
+      non_matching_variant: fallback

@@ -1,0 +1,37 @@
+# Small profile: a team that starts with feature flags.
+name: small
+seed: 20261211
+key_prefix: bench-s-
+flags:
+  BOOLEAN: 10
+  STRING: 3
+  JSON: 2
+allocations:
+  total: 18
+  max_per_flag: 2
+  no_rules_fraction: 0.50
+  rules_per_allocation: 1
+  conditions_per_rule: [1, 1]
+  canary_flag_fraction: 0.0
+  experiment_flag_fraction: 0.0
+  holdout_flag_fraction: 0.0
+  rule_heavy_flag_fraction: 0.0
+operators:
+  ONE_OF: 1.0
+one_of_list_size:
+  # [upper bound, cumulative fraction]
+  buckets: [[1, 0.4], [3, 0.8], [5, 1.0]]
+  huge_lists: 0
+  huge_list_size: 0
+json_variant_bytes:
+  p50: 300
+  large_fraction: 0.0
+  large_bytes: 0
+  huge_flags: 0
+  huge_bytes: [0, 0]
+attributes:
+  # Attributes that rules use. Small contexts carry the same 3.
+  rule_attributes: [country, platform, account_tier]
+shards:
+  # Target from production. The backend computes shard ranges from variant weights.
+  target_ranges_per_allocation: 1

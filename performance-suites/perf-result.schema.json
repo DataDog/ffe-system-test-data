@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/DataDog/ffe-system-test-data/performance-suites/perf-result.schema.json",
+  "title": "FFE SDK performance result",
+  "description": "One measurement series from one SDK benchmark run. Write one JSON object per line (JSONL).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sdk", "sdk_version", "sdk_commit", "host", "runtime", "network", "profile", "measurement",
+               "workflow", "exposure_logging", "phases", "n", "p50", "p90", "p99", "unit", "started_at",
+               "load_avg_before", "load_avg_after"],
+  "properties": {
+    "sdk": {
+      "description": "SDK identifier.",
+      "type": "string",
+      "enum": ["ios", "android", "flutter", "react-native", "browser-precompute", "browser-rules",
+               "dd-trace-java", "dd-trace-go", "dd-trace-py", "dd-trace-js", "dd-trace-dotnet", "dd-trace-rb", "dd-trace-php"]
+    },
+    "sdk_version": {"type": "string", "description": "Released version or the version in the build."},
+    "sdk_commit": {"type": "string", "pattern": "^[0-9a-f]{7,40}$", "description": "Commit SHA of the SDK under test."},
+    "host": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "cpu", "cores", "memory_gb", "os"],
+      "properties": {
+        "model": {"type": "string", "description": "Machine model, for example MacBookPro18,3 or m6i.2xlarge."},
+        "cpu": {"type": "string"},
+        "cores": {"type": "integer", "minimum": 1},
+        "memory_gb": {"type": "number", "minimum": 0},
+        "os": {"type": "string", "description": "OS name and version."}
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": {"type": "string", "enum": ["simulator", "emulator", "device", "container", "browser", "process"]},
+        "name": {"type": "string", "description": "Device, simulator, browser or language runtime and version."},
+        "cpu_limit": {"type": ["number", "null"], "description": "CPU limit in cores. Null when no limit."},
+        "memory_limit_mb": {"type": ["number", "null"], "description": "Memory limit in MB. Null when no limit."}
+      }
+    },
+    "network": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": {"type": "string", "enum": ["staging-cdn", "local-mock", "offline", "throttled"]},
+        "endpoint": {"type": "string", "description": "Host that served the configuration."},
+        "rtt_ms": {"type": ["number", "null"], "description": "Measured round-trip time to the endpoint."},
+        "throttle": {"type": ["string", "null"], "description": "Throttle profile, for example 4g or 3g."}
+      }
+    },
+    "profile": {"type": "string", "enum": ["small", "large"]},
+    "measurement": {
+      "type": "string",
+      "enum": ["time_to_ready_cold", "time_to_ready_warm", "evaluation", "lookup"],
+      "description": "time_to_ready_*: provider creation to OpenFeature READY. evaluation: one flag evaluation through the OpenFeature client. lookup: one flag lookup without targeting."
+    },
+    "workflow": {
+      "type": ["string", "null"],
+      "description": "Workflow flag key from workflows.yaml. Required for evaluation; null for all other measurements.",
+      "enum": [null, "bench-wf-percentage-rollout", "bench-wf-beta-allowlist", "bench-wf-internal-dogfood",
+               "bench-wf-mobile-version-gate", "bench-wf-ab-holdout", "bench-wf-layered-no-match"]
+    },
+    "exposure_logging": {"type": "boolean", "description": "True when exposure events were enabled during the run."},
+    "phases": {
+      "type": "object",
+      "description": "Median duration of each phase in milliseconds, for example fetch, parse, store, ready_event.",
+      "additionalProperties": {"type": "number", "minimum": 0}
+    },
+    "n": {"type": "integer", "minimum": 1, "description": "Number of samples."},
+    "p50": {"type": "number", "minimum": 0},
+    "p90": {"type": "number", "minimum": 0},
+    "p99": {"type": "number", "minimum": 0},
+    "unit": {"type": "string", "enum": ["ms", "us", "ns"]},
+    "started_at": {"type": "string", "format": "date-time"},
+    "load_avg_before": {"type": ["number", "null"], "description": "1-minute load average before the run. Null when the host has no load average."},
+    "load_avg_after": {"type": ["number", "null"]}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"measurement": {"const": "evaluation"}}},
+      "then": {"properties": {"workflow": {"type": "string"}}},
+      "else": {"properties": {"workflow": {"type": "null"}}}
+    }
+  ]
+}
