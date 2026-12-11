@@ -1,0 +1,8 @@
+# frozen_string_literal: true
+
+source "https://rubygems.org"
+
+gem "datadog", "2.49.0"
+# 0.5.1 is the newest openfeature-sdk that supports Ruby 3.3; 0.6.0 and later need Ruby 3.4.
+gem "openfeature-sdk", "0.5.1"
+gem "benchmark-ips", "2.15.1"
