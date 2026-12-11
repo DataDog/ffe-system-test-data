@@ -1,0 +1,12 @@
+{
+  "name": "ffe-perf-node",
+  "private": true,
+  "version": "0.0.0",
+  "type": "commonjs",
+  "dependencies": {
+    "dd-trace": "6.27.0",
+    "@openfeature/server-sdk": "1.23.0",
+    "tinybench": "6.2.5",
+    "yaml": "2.8.1"
+  }
+}
