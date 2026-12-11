@@ -93,6 +93,11 @@ class ObfuscatedCompanionsTest(unittest.TestCase):
         self.assertEqual(["ios", "flutter"], [p["platform"] for p in result["_include"]])
         self.assertNotIn("_skip", result)
 
+    def test_roku_is_not_an_obfuscation_consumer(self):
+        self.fixture["_include"] = [{"platform": "roku"}]
+        with self.assertRaises(ValueError):
+            obfuscation.companion(self.fixture)
+
     def test_web_only_fixture_gets_obfuscated_companion(self):
         self.fixture["_include"] = [{"platform": "web"}]
         result = obfuscation.companion(self.fixture)
