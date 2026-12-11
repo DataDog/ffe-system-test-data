@@ -1,0 +1,12 @@
+{
+    "name": "datadog/ffe-perf-php",
+    "description": "FFE performance harness for the PHP OpenFeature provider in dd-trace-php.",
+    "type": "project",
+    "require": {
+        "php": ">=8.3",
+        "open-feature/sdk": "^2.1"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
