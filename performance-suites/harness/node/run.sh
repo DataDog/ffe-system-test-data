@@ -9,7 +9,7 @@
 # EXPECTED_FILE (output of expected_local.py) gives the expected variants of shard-only flags in local files.
 #
 # Every timed run is a container on cores 2,3 (2 vCPU, 4 GB) and runs while this script holds the workspace lock.
-# Before each timed run the script waits until the 1-minute load average is below 2.0.
+# Before each timed run the script waits until cores 2 and 3 are each at least 90% idle over 5 seconds.
 set -euo pipefail
 
 PROFILE=${1:?profile}
@@ -21,8 +21,8 @@ READY_RUNS=${READY_RUNS:-20}
 ITERATIONS=${ITERATIONS:-100000}
 IMAGE=${IMAGE:-ffe-perf-node:latest}
 LOCK=${LOCK:-/tmp/ffe-perf-ws.lock}
-MAX_LOAD=${MAX_LOAD:-2.0}
-LOAD_WAIT_LIMIT_S=${LOAD_WAIT_LIMIT_S:-900}
+MIN_IDLE=${MIN_IDLE:-90}
+IDLE_WAIT_LIMIT_S=${IDLE_WAIT_LIMIT_S:-1800}
 MOCK_NAME=ffe-perf-node-cdn
 NETWORK=ffe-perf-node
 
@@ -59,34 +59,36 @@ else
 fi
 echo "$SOURCE" > "$OUT/source.txt"
 
-wait_for_load () {
+# Waits until cores 2 and 3 are each at least MIN_IDLE % idle over 5 seconds. Prints "<idle 2> <idle 3>",
+# with a "timeout:" prefix when the wait limit ends first.
+wait_for_idle_cores () {
   local start=$SECONDS
   while :; do
-    local load
-    load=$(cut -d' ' -f1 /proc/loadavg)
-    if awk -v l="$load" -v m="$MAX_LOAD" 'BEGIN { exit !(l < m) }'; then
-      echo "$load"
+    local idle
+    idle=$(LC_ALL=C mpstat -P 2,3 5 1 | awk '$1 == "Average:" && ($2 == "2" || $2 == "3") { printf "%s ", $NF }')
+    idle=${idle% }
+    if awk -v i="$idle" -v m="$MIN_IDLE" 'BEGIN { split(i, a, " "); exit !(a[1] >= m && a[2] >= m) }'; then
+      echo "$idle"
       return 0
     fi
-    if (( SECONDS - start > LOAD_WAIT_LIMIT_S )); then
-      echo "load-wait-timeout:$load"
+    if (( SECONDS - start > IDLE_WAIT_LIMIT_S )); then
+      echo "timeout:$idle"
       return 0
     fi
-    sleep 5
   done
 }
 
 # Runs one timed container. Writes <name>.json (stdout of the container) and <name>.env.json.
 timed () {
   local name=$1; shift
-  local load_at_start before after started_at
-  load_at_start=$(wait_for_load)
+  local idle before after started_at
+  idle=$(wait_for_idle_cores)
   started_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)
   before=$(uptime)
   "${DOCKER_RUN[@]}" "$@" > "$OUT/$name.json" 2> "$OUT/$name.stderr" || true
   after=$(uptime)
-  python3 -c 'import json,sys; print(json.dumps({"load_1m_at_start": sys.argv[1], "started_at": sys.argv[2], "uptime_before": sys.argv[3], "uptime_after": sys.argv[4]}))' \
-    "$load_at_start" "$started_at" "$before" "$after" > "$OUT/$name.env.json"
+  python3 -c 'import json,sys; print(json.dumps({"core_2_3_idle_pct_at_start": sys.argv[1], "started_at": sys.argv[2], "uptime_before": sys.argv[3], "uptime_after": sys.argv[4]}))' \
+    "$idle" "$started_at" "$before" "$after" > "$OUT/$name.env.json"
   echo "$name: $(head -c 200 "$OUT/$name.json")"
 }
 

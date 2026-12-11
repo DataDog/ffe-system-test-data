@@ -26,7 +26,8 @@ node summarize.js out/raw out/meta.json ../../results/2026-12-first-pass/node
 ```
 
 `run.sh` holds the workspace lock `/tmp/ffe-perf-ws.lock` during the timed runs. Each timed run is a container on
-cores 2 and 3 with 2 vCPU and 4 GB. Before each run, it waits until the 1-minute load average is below 2.0.
+cores 2 and 3 with 2 vCPU and 4 GB. Before each run, it waits until cores 2 and 3 are each at least 90% idle
+over 5 seconds (`mpstat`). Each result records the load average and the core 2 and 3 idle values.
 
 ## Rules
 
