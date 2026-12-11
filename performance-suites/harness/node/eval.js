@@ -7,6 +7,8 @@
 //   WORKFLOWS_FILE   path to workflows.yaml (default /inputs/workflows.yaml)
 //   ITERATIONS       timed calls per workflow (default 100000)
 //   WARMUP           warmup calls per workflow (default 20000)
+//   EXPECTED_FILE    optional output of expected_local.py: expected variants of shard-only flags in local UFC files.
+//                    It replaces the workflows.yaml expectation for those flags only.
 // Exposure logging is set with DD_FEATURE_FLAGS_EXPOSURES_DATADOG_LOGGING_ENABLED (dd-trace setting).
 
 const { performance } = require('node:perf_hooks')
@@ -92,13 +94,21 @@ async function main () {
   const flagCount = Object.keys(provider.getConfiguration()?.flags ?? {}).length
 
   // Correctness first: check both contexts of each workflow. A workflow with a wrong result gets no number.
+  const overrides = process.env.EXPECTED_FILE
+    ? JSON.parse(require('node:fs').readFileSync(process.env.EXPECTED_FILE, 'utf8'))
+    : {}
   const results = []
   for (const wf of workflows) {
     const checks = {}
-    for (const [kind, { context, expected_variant: expected }] of Object.entries(wf.contexts)) {
+    for (const [kind, { context, expected_variant: yamlExpected }] of Object.entries(wf.contexts)) {
+      const override = overrides[wf.flag_key]?.[kind]
+      const expected = override ?? yamlExpected
+      if (override !== undefined) wf.contexts[kind].expected_variant = override
       const details = await detailsCall(client, wf, context)()
       checks[kind] = {
         expected_variant: expected,
+        expected_source: override === undefined ? 'workflows.yaml' : 'expected_local.py',
+        workflows_yaml_variant: yamlExpected,
         actual_variant: details.variant ?? null,
         reason: details.reason ?? null,
         error_code: details.errorCode ?? null,

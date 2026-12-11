@@ -37,6 +37,18 @@ function readJson (file) {
   }
 }
 
+const LOCAL_NETWORK = { kind: 'local-mock', endpoint: 'cdn-mock.js container (local UFC files)', rtt_ms: null, throttle: null }
+
+function readSource (dir) {
+  try {
+    return fs.readFileSync(path.join(dir, 'source.txt'), 'utf8').trim()
+  } catch {
+    return 'staging-cdn'
+  }
+}
+
+let network = meta.network
+
 function base (profile, runtimeName) {
   return {
     sdk: 'dd-trace-js',
@@ -44,7 +56,7 @@ function base (profile, runtimeName) {
     sdk_commit: meta.sdk_commit,
     host: meta.host,
     runtime: { kind: 'container', name: runtimeName, cpu_limit: 2, memory_limit_mb: 4096 },
-    network: meta.network,
+    network,
     profile,
   }
 }
@@ -57,7 +69,9 @@ function write (file, value) {
 for (const profile of fs.readdirSync(rawDir).sort()) {
   const dir = path.join(rawDir, profile)
   const outDir = path.join(resultsDir, profile)
-  const summary = { profile, ready_runs: [], evaluation: {} }
+  const source = readSource(dir)
+  network = source === 'local-ufc' ? LOCAL_NETWORK : meta.network
+  const summary = { profile, source, ready_runs: [], evaluation: {} }
 
   const readyNames = fs.readdirSync(dir).filter(f => /^ready-\d+\.json$/.test(f)).sort()
   const runs = readyNames.map(f => ({
