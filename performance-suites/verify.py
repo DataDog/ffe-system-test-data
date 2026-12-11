@@ -18,6 +18,8 @@ Usage:
 """
 import argparse
 import gzip
+import hashlib
+import re
 import json
 import os
 import sys
@@ -94,6 +96,89 @@ def ufc_stats(ufc, prefix):
                                       "p99": pick(ranges_per_flag, 99), "max": ranges_per_flag[-1] if ranges_per_flag else 0}}
 
 
+# ---------------------------------------------------------------- local UFC check
+
+def _semver(v):
+    core, _, pre = str(v).partition("-")
+    parts = [int(x) for x in core.split(".")[:3]] + [0] * (3 - len(core.split(".")[:3]))
+    return parts, pre
+
+
+def _semver_cmp(a, b):
+    (ca, pa), (cb, pb) = _semver(a), _semver(b)
+    if ca != cb:
+        return (ca > cb) - (ca < cb)
+    if pa == pb:
+        return 0
+    if not pa or not pb:
+        return 1 if not pa else -1
+    return (pa > pb) - (pa < pb)
+
+
+def _condition(c, attributes):
+    value = attributes.get(c["attribute"])
+    op, target = c["operator"], c["value"]
+    if op == "IS_NULL":
+        return (value is None) == target
+    if value is None:
+        return False
+    text = str(value).lower() if isinstance(value, bool) else str(value)
+    if op == "ONE_OF":
+        return text in target
+    if op == "NOT_ONE_OF":
+        return text not in target
+    if op == "MATCHES":
+        return re.search(target, text) is not None
+    if op == "NOT_MATCHES":
+        return re.search(target, text) is None
+    if op.startswith("SEMVER_"):
+        try:
+            r = _semver_cmp(text, target)
+        except ValueError:
+            return False
+        return {"SEMVER_EQ": r == 0, "SEMVER_NEQ": r != 0, "SEMVER_LT": r < 0, "SEMVER_LTE": r <= 0,
+                "SEMVER_GT": r > 0, "SEMVER_GTE": r >= 0}[op]
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return False
+    return {"LT": number < target, "LTE": number <= target, "GT": number > target, "GTE": number >= target}[op]
+
+
+def local_variant(flag, targeting_key, attributes):
+    """Minimal UFC evaluation: first allocation whose rules match, then first split whose shards match."""
+    attributes = {"id": targeting_key, **attributes}
+    for alloc in flag["allocations"]:
+        rules = alloc.get("rules")
+        if rules and not any(all(_condition(c, attributes) for c in r["conditions"]) for r in rules):
+            continue
+        for split in alloc["splits"]:
+            def hit(shard):
+                digest = hashlib.md5(f"{shard['salt']}-{targeting_key}".encode()).hexdigest()
+                n = int(digest[:8], 16) % shard["totalShards"]
+                return any(r["start"] <= n < r["end"] for r in shard["ranges"])
+            if all(hit(shard) for shard in split["shards"]):
+                return split["variationKey"]
+    return None
+
+
+def check_local_ufc(token, env, path, contexts):
+    """Compares the local UFC file with precompute: same variant for every flag and context."""
+    ufc = json.loads(Path(path).read_text())
+    mismatches, compared = [], 0
+    for ctx in contexts:
+        _, remote = precompute(token, env, ctx)
+        attrs = {k: v for k, v in ctx["attributes"].items()}
+        for key, flag in ufc["flags"].items():
+            local = local_variant(flag, ctx["targetingKey"], attrs)
+            got = (remote.get(key) or {}).get("variationKey")
+            compared += 1
+            if local != got:
+                mismatches.append({"flag": key, "subject": ctx["targetingKey"], "local": local, "staging": got})
+    return {"file": str(path), "contexts": len(contexts), "comparisons": compared, "mismatches": mismatches[:20],
+            "mismatch_count": len(mismatches)}
+
+
 def check_workflows(token, env, find):
     import yaml
     spec = yaml.safe_load((ROOT / "workflows.yaml").read_text())
@@ -121,6 +206,8 @@ def main():
     parser.add_argument("--env", required=True)
     parser.add_argument("--profile", required=True, choices=["small", "large"])
     parser.add_argument("--find-contexts", action="store_true", help="list subjects per variant for each workflow")
+    parser.add_argument("--local-ufc", help="UFC file to compare with precompute, for example ufc/bench-small.json")
+    parser.add_argument("--local-contexts", type=int, default=50, help="profile contexts to compare (plus the workflow contexts)")
     args = parser.parse_args()
     token, api_key = os.environ.get("BENCH_CLIENT_TOKEN"), os.environ.get("DD_API_KEY")
     if not token or not api_key:
@@ -142,12 +229,23 @@ def main():
         "spec": json.loads((BUILD / f"{args.profile}.stats.json").read_text()),
         "workflow_checks": check_workflows(token, args.env, args.find_contexts),
     }
+    if args.local_ufc:
+        import yaml
+        wf_contexts = [wf["contexts"][label] for wf in yaml.safe_load((ROOT / "workflows.yaml").read_text())["flags"]
+                       for label in ("matching", "non_matching")]
+        lines = (ROOT / "contexts" / f"{args.profile}.jsonl").read_text().splitlines()[: args.local_contexts]
+        report["local_ufc_check"] = check_local_ufc(token, args.env, args.local_ufc,
+                                                    wf_contexts + [json.loads(line) for line in lines])
+        print({k: v for k, v in report["local_ufc_check"].items() if k != "mismatches"})
+        for m in report["local_ufc_check"]["mismatches"][:5]:
+            print("  mismatch", m)
     out = BUILD / f"verify-{args.env}.json"
     out.write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps({k: report[k] for k in ("precompute", "server")}, indent=2))
     for r in report["workflow_checks"]:
         print(r)
-    return 0 if all(r.get("ok", True) for r in report["workflow_checks"]) else 1
+    local_ok = report.get("local_ufc_check", {}).get("mismatch_count", 0) == 0
+    return 0 if local_ok and all(r.get("ok", True) for r in report["workflow_checks"]) else 1
 
 
 if __name__ == "__main__":

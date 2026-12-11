@@ -6,10 +6,11 @@ conditions. The same seed always gives the same output, byte for byte.
 
 Outputs:
   build/<profile>.flags.json  Flag model in the public Feature Flags API shape. apply.py reads it.
-  build/<profile>.ufc.json    Local UFC file. Shard ranges come from local math, not from the backend,
-                              so a local assignment can differ from staging. Use it for offline parsing tests.
+  build/<profile>.generated-ufc.json
+                              UFC preview before apply. Its shard salts and allocation keys are not the
+                              staging ones, so shard-based assignments differ from staging. For benchmarks,
+                              use the staging export from export-ufc.mjs (ufc/bench-<env>.json).
   build/<profile>.stats.json  Counts: flags, allocations, conditions, operators, list sizes, bytes.
-  ufc/<profile>.json          Copy of the UFC file when it is 512 KiB or smaller (committed).
   contexts/<profile>.jsonl    1,000 evaluation contexts (small and large only).
 
 Usage:
@@ -29,7 +30,6 @@ import yaml
 ROOT = Path(__file__).resolve().parent
 BUILD = ROOT / "build"
 PROFILES = ("small", "large")
-COMMIT_LIMIT_BYTES = 512 * 1024
 TOTAL_SHARDS = 10_000
 CREATED_AT = "2026-12-11T00:00:00.000Z"
 CONTEXT_COUNT = 1000
@@ -542,11 +542,9 @@ def outputs(name):
     ufc = render_ufc(flags, f"bench-{name}")
     files = {
         BUILD / f"{name}.flags.json": compact(flags) + "\n",
-        BUILD / f"{name}.ufc.json": ufc,
+        BUILD / f"{name}.generated-ufc.json": ufc,
         BUILD / f"{name}.stats.json": json.dumps({**stats(flags), "ufc_bytes": len(ufc.encode())}, indent=2) + "\n",
     }
-    if len(ufc.encode()) <= COMMIT_LIMIT_BYTES:
-        files[ROOT / "ufc" / f"{name}.json"] = ufc
     if name in PROFILES:
         files[ROOT / "contexts" / f"{name}.jsonl"] = generate_contexts(name, spec["seed"])
     return files
