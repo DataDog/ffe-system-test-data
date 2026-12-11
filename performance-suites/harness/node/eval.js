@@ -7,8 +7,8 @@
 //   WORKFLOWS_FILE   path to workflows.yaml (default /inputs/workflows.yaml)
 //   ITERATIONS       timed calls per workflow (default 100000)
 //   WARMUP           warmup calls per workflow (default 20000)
-//   EXPECTED_FILE    optional output of expected_local.py: expected variants of shard-only flags in local UFC files.
-//                    It replaces the workflows.yaml expectation for those flags only.
+//   KEYS_FILE        optional output of expected_local.py: targeting keys of the shard-only flags, chosen for the
+//                    shard salts of local UFC files. They replace the workflows.yaml keys of those flags only.
 // Exposure logging is set with DD_FEATURE_FLAGS_EXPOSURES_DATADOG_LOGGING_ENABLED (dd-trace setting).
 
 const { performance } = require('node:perf_hooks')
@@ -94,21 +94,22 @@ async function main () {
   const flagCount = Object.keys(provider.getConfiguration()?.flags ?? {}).length
 
   // Correctness first: check both contexts of each workflow. A workflow with a wrong result gets no number.
-  const overrides = process.env.EXPECTED_FILE
-    ? JSON.parse(require('node:fs').readFileSync(process.env.EXPECTED_FILE, 'utf8'))
+  const localKeys = process.env.KEYS_FILE
+    ? JSON.parse(require('node:fs').readFileSync(process.env.KEYS_FILE, 'utf8'))
     : {}
   const results = []
   for (const wf of workflows) {
     const checks = {}
-    for (const [kind, { context, expected_variant: yamlExpected }] of Object.entries(wf.contexts)) {
-      const override = overrides[wf.flag_key]?.[kind]
-      const expected = override ?? yamlExpected
-      if (override !== undefined) wf.contexts[kind].expected_variant = override
+    for (const [kind, entry] of Object.entries(wf.contexts)) {
+      const local = localKeys[wf.flag_key]?.[kind]
+      // Offline: the targeting key comes from expected_local.py; the expected variant stays the one of workflows.yaml.
+      if (local) entry.context = { ...entry.context, targetingKey: local.targetingKey }
+      const { context, expected_variant: expected } = entry
       const details = await detailsCall(client, wf, context)()
       checks[kind] = {
         expected_variant: expected,
-        expected_source: override === undefined ? 'workflows.yaml' : 'expected_local.py',
-        workflows_yaml_variant: yamlExpected,
+        targeting_key: context.targetingKey,
+        targeting_key_source: local ? 'keys chosen for local UFC shard salts' : 'workflows.yaml',
         actual_variant: details.variant ?? null,
         reason: details.reason ?? null,
         error_code: details.errorCode ?? null,

@@ -6,7 +6,7 @@
 # Offline mode reads local UFC files through a local CDN stand-in (cdn-mock.js) instead of the staging CDN:
 #   SOURCE=local-ufc UFC_FILES="ufc/small.json ufc/workflows.json" ./run.sh small <inputs dir> <out dir>
 # UFC_FILES are relative to the inputs dir. MEASURE=eval (or ready) runs one part only.
-# EXPECTED_FILE (output of expected_local.py) gives the expected variants of shard-only flags in local files.
+# KEYS_FILE (output of expected_local.py) gives targeting keys of shard-only flags for the local shard salts.
 #
 # Every timed run is a container on cores 2,3 (2 vCPU, 4 GB) and runs while this script holds the workspace lock.
 # Before each timed run the script waits until cores 2 and 3 are each at least 90% idle over 5 seconds.
@@ -103,7 +103,7 @@ locked () {
       timed "eval-exposure-$exposure" \
         -e DD_FEATURE_FLAGS_EXPOSURES_DATADOG_LOGGING_ENABLED=$exposure \
         -e ITERATIONS="$ITERATIONS" -e WORKFLOWS_FILE=/inputs/workflows.yaml \
-        ${EXPECTED_FILE:+-e EXPECTED_FILE=/out/$(basename "$EXPECTED_FILE") -v "$(cd "$(dirname "$EXPECTED_FILE")" && pwd):/out:ro"} \
+        ${KEYS_FILE:+-e KEYS_FILE=/keys/$(basename "$KEYS_FILE") -v "$(cd "$(dirname "$KEYS_FILE")" && pwd):/keys:ro"} \
         "$IMAGE" node --expose-gc eval.js
     done
   fi

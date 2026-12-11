@@ -25,6 +25,16 @@ DD_API_KEY=... ./run.sh large ../.. out/raw
 node summarize.js out/raw out/meta.json ../../results/2026-12-first-pass/node
 ```
 
+Offline, without an API key, `run.sh` serves local UFC files through `cdn-mock.js`. The SDK reads them through its
+normal agentless source. The local files have other shard salts than staging, so `expected_local.py` picks
+targeting keys for the shard-only workflow flags that give the expected variant in the local file:
+
+```bash
+python3 expected_local.py ../../workflows.yaml ../../ufc/small.json ../../ufc/workflows.json > out/local-keys-small.json
+SOURCE=local-ufc MEASURE=eval UFC_FILES="ufc/small.json ufc/workflows.json" \
+  KEYS_FILE=$PWD/out/local-keys-small.json ./run.sh small ../.. out/raw
+```
+
 `run.sh` holds the workspace lock `/tmp/ffe-perf-ws.lock` during the timed runs. Each timed run is a container on
 cores 2 and 3 with 2 vCPU and 4 GB. Before each run, it waits until cores 2 and 3 are each at least 90% idle
 over 5 seconds (`mpstat`). Each result records the load average and the core 2 and 3 idle values.
