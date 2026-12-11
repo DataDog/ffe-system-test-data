@@ -1,0 +1,37 @@
+{
+  "sdk": "dd-trace-js",
+  "sdk_version": "6.27.0",
+  "sdk_commit": "2ddeacc257f3b069917731ee5321897819ac1355",
+  "host": {
+    "model": "AWS EC2 Datadog workspace (instance type not readable)",
+    "cpu": "Intel(R) Xeon(R) Platinum 8175M CPU @ 2.50GHz",
+    "cores": 16,
+    "memory_gb": 61.4,
+    "os": "Ubuntu 22.04.5 LTS, kernel 6.8.0-1069-aws"
+  },
+  "runtime": {
+    "kind": "container",
+    "name": "container 2 vCPU 4 GB; Node.js v26.15.0 (Debian bookworm)",
+    "cpu_limit": 2,
+    "memory_limit_mb": 4096
+  },
+  "network": {
+    "kind": "local-mock",
+    "endpoint": "cdn-mock.js container (local UFC files)",
+    "rtt_ms": null,
+    "throttle": null
+  },
+  "profile": "small",
+  "measurement": "evaluation",
+  "workflow": "bench-wf-beta-allowlist",
+  "exposure_logging": true,
+  "phases": {},
+  "n": 100000,
+  "p50": 36817,
+  "p90": 60732,
+  "p99": 85761.1,
+  "unit": "ns",
+  "started_at": "2026-12-11T01:55:26Z",
+  "load_avg_before": 3.86,
+  "load_avg_after": 4.3
+}

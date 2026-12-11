@@ -1,0 +1,34 @@
+{
+  "bench-wf-percentage-rollout": {
+    "matching": {
+      "targetingKey": "subject-00002",
+      "expected_variant": "on",
+      "workflows_yaml_targeting_key": "subject-00017",
+      "workflows_yaml_key_local_variant": "off",
+      "note": "keys chosen for local UFC shard salts"
+    },
+    "non_matching": {
+      "targetingKey": "subject-00001",
+      "expected_variant": "off",
+      "workflows_yaml_targeting_key": "subject-00002",
+      "workflows_yaml_key_local_variant": "on",
+      "note": "keys chosen for local UFC shard salts"
+    }
+  },
+  "bench-wf-ab-holdout": {
+    "matching": {
+      "targetingKey": "subject-00001",
+      "expected_variant": "treatment-a",
+      "workflows_yaml_targeting_key": "subject-00002",
+      "workflows_yaml_key_local_variant": "treatment-a",
+      "note": "keys chosen for local UFC shard salts"
+    },
+    "non_matching": {
+      "targetingKey": "subject-00036",
+      "expected_variant": "holdout",
+      "workflows_yaml_targeting_key": "subject-00189",
+      "workflows_yaml_key_local_variant": "treatment-b",
+      "note": "keys chosen for local UFC shard salts"
+    }
+  }
+}
