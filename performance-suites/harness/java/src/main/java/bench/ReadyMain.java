@@ -40,7 +40,7 @@ public final class ReadyMain {
 
     LocalUfcServer local = null;
     if (source.equals("local")) {
-      local = new LocalUfcServer(Inputs.cdnBody(Inputs.ufcFile(profile)));
+      local = new LocalUfcServer(Inputs.localCdnBody(profile));
       System.setProperty("dd.feature.flags.configuration.source.agentless.base.url", local.baseUrl());
     }
 

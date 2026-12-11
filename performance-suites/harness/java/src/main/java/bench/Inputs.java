@@ -27,25 +27,27 @@ public final class Inputs {
 
   private Inputs() {}
 
-  /** One workflow flag with its matching and non-matching contexts. */
+  /** One workflow flag of workflows.yaml with its matching and non-matching contexts. */
   public static final class Workflow {
     public final String id;
     public final String flagKey;
+    public final String valueType;
+    public final String defaultVariantKey;
     public final Map<String, Object> matchingContext;
     public final String expectedVariant;
     public final Map<String, Object> nonMatchingContext;
+    public final String nonMatchingVariant;
 
-    Workflow(
-        String id,
-        String flagKey,
-        Map<String, Object> matchingContext,
-        String expectedVariant,
-        Map<String, Object> nonMatchingContext) {
-      this.id = id;
-      this.flagKey = flagKey;
-      this.matchingContext = matchingContext;
-      this.expectedVariant = expectedVariant;
-      this.nonMatchingContext = nonMatchingContext;
+    Workflow(Map<String, Object> flag) {
+      this.flagKey = (String) flag.get("key");
+      this.id = this.flagKey;
+      this.valueType = (String) flag.get("value_type");
+      this.defaultVariantKey = str(flag.get("default_variant_key"));
+      Map<String, Object> c = map(flag.get("contexts"));
+      this.matchingContext = context(map(c.get("matching")));
+      this.expectedVariant = str(c.get("matching_variant"));
+      this.nonMatchingContext = c.get("non_matching") == null ? null : context(map(c.get("non_matching")));
+      this.nonMatchingVariant = str(c.get("non_matching_variant"));
     }
   }
 
@@ -58,25 +60,28 @@ public final class Inputs {
     return Path.of(dir);
   }
 
-  /** The UFC file for a profile: env UFC_FILE_<PROFILE>, else the generated file in the suite. */
+  /** The generated UFC of a profile: ufc/<profile>.json, else build/<profile>.ufc.json. */
   public static Path ufcFile(String profile) {
-    String override = System.getenv("UFC_FILE_" + profile.toUpperCase());
-    if (override != null) {
-      return Path.of(override);
-    }
-    return suitesDir().resolve("generated").resolve(profile).resolve("ufc.json");
+    Path committed = suitesDir().resolve("ufc").resolve(profile + ".json");
+    return Files.exists(committed) ? committed : suitesDir().resolve("build").resolve(profile + ".ufc.json");
   }
 
-  /** Reads the UFC and returns it wrapped as the JSON:API body that the CDN serves. */
-  public static byte[] cdnBody(Path ufc) throws IOException {
-    JsonNode root = JSON.readTree(Files.readAllBytes(ufc));
-    if (root.has("data") && root.get("data").has("attributes")) {
-      return JSON.writeValueAsBytes(root);
+  /**
+   * Builds the body the CDN serves for a benchmark environment: the profile flags plus the
+   * workflow flags (apply.py writes both to each environment), wrapped as JSON:API.
+   */
+  public static byte[] localCdnBody(String profile) throws IOException {
+    ObjectNode ufc = (ObjectNode) JSON.readTree(Files.readAllBytes(ufcFile(profile)));
+    Path wf = suitesDir().resolve("ufc").resolve("workflows.json");
+    if (Files.exists(wf)) {
+      ObjectNode flags = (ObjectNode) ufc.get("flags");
+      JSON.readTree(Files.readAllBytes(wf)).get("flags").fields()
+          .forEachRemaining(e -> flags.set(e.getKey(), e.getValue()));
     }
     ObjectNode data = JSON.createObjectNode();
     data.put("type", "universal-flag-configuration");
-    data.put("id", "1");
-    data.set("attributes", root);
+    data.put("id", "bench-" + profile);
+    data.set("attributes", ufc);
     ObjectNode body = JSON.createObjectNode();
     body.set("data", data);
     return JSON.writeValueAsBytes(body);
@@ -91,101 +96,40 @@ public final class Inputs {
     return root.get("flags");
   }
 
+  /** The workflow flags of workflows.yaml. The same flags are in every profile. */
   @SuppressWarnings("unchecked")
   public static List<Workflow> workflows(String profile) throws IOException {
-    Path file = suitesDir().resolve("workflows.yaml");
-    Object root;
-    try (InputStream in = Files.newInputStream(file)) {
+    Map<String, Object> root;
+    try (InputStream in = Files.newInputStream(suitesDir().resolve("workflows.yaml"))) {
       root = new Yaml(new SafeConstructor(new LoaderOptions())).load(in);
     }
-    List<Object> entries;
-    if (root instanceof Map && ((Map<String, Object>) root).get("workflows") != null) {
-      Object w = ((Map<String, Object>) root).get("workflows");
-      entries =
-          w instanceof Map
-              ? namedEntries((Map<String, Object>) w)
-              : new ArrayList<>((List<Object>) w);
-    } else if (root instanceof List) {
-      entries = new ArrayList<>((List<Object>) root);
-    } else {
-      throw new IOException("Unexpected workflows.yaml layout");
-    }
     List<Workflow> out = new ArrayList<>();
-    for (Object e : entries) {
-      Map<String, Object> m = (Map<String, Object>) e;
-      String id = str(m, "id", "name", "workflow");
-      String flagKey = flagKey(m, profile);
-      Map<String, Object> match =
-          context(first(m, "matching_context", "matching", "match", "context"));
-      String expected =
-          str(m, "expected_variant", "expected", "variant", "expected_variation");
-      if (expected == null && first(m, "matching", "match") instanceof Map) {
-        expected = str((Map<String, Object>) first(m, "matching", "match"), "expected_variant",
-            "expected", "variant");
-      }
-      Map<String, Object> nonMatch =
-          context(first(m, "non_matching_context", "non_matching", "no_match", "nonmatching"));
-      out.add(new Workflow(id, flagKey, match, expected, nonMatch));
-    }
-    return out;
-  }
-
-  private static List<Object> namedEntries(Map<String, Object> byName) {
-    List<Object> out = new ArrayList<>();
-    for (Map.Entry<String, Object> e : byName.entrySet()) {
-      @SuppressWarnings("unchecked")
-      Map<String, Object> m = new LinkedHashMap<>((Map<String, Object>) e.getValue());
-      m.putIfAbsent("id", e.getKey());
-      out.add(m);
+    for (Object f : (List<Object>) root.get("flags")) {
+      out.add(new Workflow((Map<String, Object>) f));
     }
     return out;
   }
 
   @SuppressWarnings("unchecked")
-  private static String flagKey(Map<String, Object> m, String profile) {
-    Object k = first(m, "flag_key", "flagKey", "flag", "key");
-    if (k instanceof Map) {
-      k = ((Map<String, Object>) k).get(profile);
-    }
-    if (k == null) {
-      return null;
-    }
-    return k.toString().replace("{profile}", profile).replace("<profile>", profile);
+  private static Map<String, Object> map(Object o) {
+    return o instanceof Map ? (Map<String, Object>) o : new LinkedHashMap<>();
   }
 
-  @SuppressWarnings("unchecked")
-  private static Map<String, Object> context(Object c) {
-    if (!(c instanceof Map)) {
-      return null;
-    }
-    Map<String, Object> m = (Map<String, Object>) c;
-    // A context may hold its attributes inline or under "attributes".
-    if (m.get("context") instanceof Map) {
-      m = (Map<String, Object>) m.get("context");
-    }
+  private static String str(Object o) {
+    return o == null ? null : o.toString();
+  }
+
+  /** Flattens {targetingKey, attributes: {...}} into one attribute map. */
+  private static Map<String, Object> context(Map<String, Object> c) {
     Map<String, Object> out = new LinkedHashMap<>();
-    for (Map.Entry<String, Object> e : m.entrySet()) {
-      if (e.getKey().equals("attributes") && e.getValue() instanceof Map) {
-        out.putAll((Map<String, Object>) e.getValue());
-      } else if (!e.getKey().startsWith("expected")) {
+    for (Map.Entry<String, Object> e : c.entrySet()) {
+      if (e.getKey().equals("attributes")) {
+        out.putAll(map(e.getValue()));
+      } else {
         out.put(e.getKey(), e.getValue());
       }
     }
     return out;
-  }
-
-  private static Object first(Map<String, Object> m, String... keys) {
-    for (String k : keys) {
-      if (m.get(k) != null) {
-        return m.get(k);
-      }
-    }
-    return null;
-  }
-
-  private static String str(Map<String, Object> m, String... keys) {
-    Object v = first(m, keys);
-    return v == null ? null : v.toString();
   }
 
   /** Builds an OpenFeature context. "targetingKey" (or "targeting_key") is the subject key. */

@@ -58,6 +58,7 @@ public final class Evaluations {
     public final String matchingVariant;
     public final String matchingReason;
     public final String matchingError;
+    public final String expectedNonMatchingVariant;
     public final String nonMatchingVariant;
     public final boolean pass;
     public final String detail;
@@ -75,10 +76,25 @@ public final class Evaluations {
       this.matchingReason = match == null ? null : match.getReason();
       this.matchingError =
           match == null || match.getErrorCode() == null ? null : match.getErrorCode().name();
+      this.expectedNonMatchingVariant = w.nonMatchingVariant;
       this.nonMatchingVariant = nonMatch == null ? null : nonMatch.getVariant();
       this.pass = pass;
       this.detail = detail;
     }
+  }
+
+  /**
+   * A result matches when its variant is the expected variant. When no allocation matches, the
+   * SDK returns the caller default with no variant; that counts as the flag's default variant.
+   */
+  static boolean variantIs(FlagEvaluationDetails<?> d, String expected, String defaultVariantKey) {
+    if (d.getErrorCode() != null) {
+      return false;
+    }
+    if (d.getVariant() == null) {
+      return isDefault(d) && Objects.equals(expected, defaultVariantKey);
+    }
+    return Objects.equals(d.getVariant(), expected);
   }
 
   public static List<Check> check(Client client, JsonNode ufcFlags, List<Inputs.Workflow> wfs) {
@@ -86,7 +102,7 @@ public final class Evaluations {
     for (Inputs.Workflow w : wfs) {
       JsonNode flag = ufcFlags == null ? null : ufcFlags.get(w.flagKey);
       if (flag == null) {
-        out.add(new Check(w, null, null, false, "flag not in UFC"));
+        out.add(new Check(w, null, null, false, "flag not in the served UFC"));
         continue;
       }
       Call call = call(w.flagKey, flag.path("variationType").asText());
@@ -95,14 +111,18 @@ public final class Evaluations {
           w.nonMatchingContext == null
               ? null
               : call.evaluate(client, Inputs.evaluationContext(w.nonMatchingContext));
-      boolean matchOk = m.getErrorCode() == null && Objects.equals(m.getVariant(), w.expectedVariant);
-      boolean nonMatchOk = n == null || (n.getErrorCode() == null && isDefault(n));
-      String detail =
-          matchOk && nonMatchOk
-              ? "ok"
-              : (!matchOk
-                  ? "matching context returned variant=" + m.getVariant() + " error=" + m.getErrorCode()
-                  : "non-matching context returned variant=" + n.getVariant());
+      boolean matchOk = variantIs(m, w.expectedVariant, w.defaultVariantKey);
+      boolean nonMatchOk = n == null || variantIs(n, w.nonMatchingVariant, w.defaultVariantKey);
+      String detail;
+      if (matchOk && nonMatchOk) {
+        detail = "ok";
+      } else if (!matchOk) {
+        detail = "matching context: expected " + w.expectedVariant + ", got variant=" + m.getVariant()
+            + " reason=" + m.getReason() + " error=" + m.getErrorCode();
+      } else {
+        detail = "non-matching context: expected " + w.nonMatchingVariant + ", got variant="
+            + n.getVariant() + " reason=" + n.getReason() + " error=" + n.getErrorCode();
+      }
       out.add(new Check(w, m, n, matchOk && nonMatchOk, detail));
     }
     return out;

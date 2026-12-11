@@ -68,7 +68,7 @@ public class WorkflowEvalBenchmark {
 
     byte[] body;
     if (source.equals("local")) {
-      body = Inputs.cdnBody(Inputs.ufcFile(profile));
+      body = Inputs.localCdnBody(profile);
       server = new LocalUfcServer(body);
       System.setProperty("dd.feature.flags.configuration.source.agentless.base.url", server.baseUrl());
     } else if (source.equals("staging")) {
