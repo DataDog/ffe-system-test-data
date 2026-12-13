@@ -1,0 +1,390 @@
+[
+  {
+    "description": "A flag group in the middle of a pattern applies from there. B and C are after the flag group.",
+    "attributes": {
+      "value": "aBC"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-case-insensitive-from-middle",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "flag-case-insensitive-from-middle-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A flag group in the middle of a pattern applies from there. A is before the flag group.",
+    "attributes": {
+      "value": "ABC"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-case-insensitive-from-middle",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "flag-case-insensitive-from-middle-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "(?i:...) applies the flag inside the group only. A is inside the group.",
+    "attributes": {
+      "value": "Ab"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-case-insensitive-scoped",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "flag-case-insensitive-scoped-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "(?i:...) applies the flag inside the group only. B is outside the group.",
+    "attributes": {
+      "value": "AB"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-case-insensitive-scoped",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "flag-case-insensitive-scoped-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "(?-i:...) turns the flag off inside the group. The group is case sensitive.",
+    "attributes": {
+      "value": "A"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-case-insensitive-off",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "flag-case-insensitive-off-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the s flag, . also matches a line feed. A line feed between a and b.",
+    "attributes": {
+      "value": "a\nb"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-dot-all-unanchored",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "flag-dot-all-unanchored-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "The u flag is accepted. A word boundary uses Unicode word characters. mañana is the last word.",
+    "attributes": {
+      "value": "llega mañana"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-unicode-flag-word-boundary",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "unicode-flag-word-boundary-3",
+    "variationType": "STRING"
+  },
+  {
+    "description": "The U flag swaps greedy and lazy repetitions. It does not change whether a match exists. Two a.",
+    "attributes": {
+      "value": "aa"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-swap-greed",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "flag-swap-greed-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A flag group can have only one -. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-two-negations",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "flag-two-negations-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A flag group cannot repeat a flag. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-repeated",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "flag-repeated-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A - at the end of a flag group is invalid. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-dangling-negation",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "flag-dangling-negation-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "An empty flag group is invalid. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-empty-group",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "flag-empty-group-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "(?-u) turns Unicode mode off. Rust accepts it. a matches.",
+    "_skip": [
+      {
+        "platform": "ios",
+        "reason": "iOS rejects ASCII mode (?-u) on purpose: ICU is always in Unicode mode, so the flag has a parse error."
+      },
+      {
+        "platform": "android",
+        "reason": "Android rejects ASCII mode (?-u) on purpose: the JVM engine has no equivalent, so the flag has a parse error."
+      }
+    ],
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-ascii",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "flag-ascii-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With Unicode mode off, \\w is ASCII-only. An ASCII letter.",
+    "_skip": [
+      {
+        "platform": "ios",
+        "reason": "iOS rejects ASCII mode (?-u) on purpose: ICU is always in Unicode mode, so the flag has a parse error."
+      },
+      {
+        "platform": "android",
+        "reason": "Android rejects ASCII mode (?-u) on purpose: the JVM engine has no equivalent, so the flag has a parse error."
+      }
+    ],
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-ascii-word",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "flag-ascii-word-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With Unicode mode off, \\w is ASCII-only. A Latin letter with an accent is not ASCII.",
+    "_skip": [
+      {
+        "platform": "ios",
+        "reason": "iOS rejects ASCII mode (?-u) on purpose: ICU is always in Unicode mode, so the flag has a parse error."
+      },
+      {
+        "platform": "android",
+        "reason": "Android rejects ASCII mode (?-u) on purpose: the JVM engine has no equivalent, so the flag has a parse error."
+      }
+    ],
+    "attributes": {
+      "value": "é"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-ascii-word",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "flag-ascii-word-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "(?R) is CRLF mode. Rust accepts it. Without the m flag, $ still matches only at the end of the input. \\r\\n follows a.",
+    "_skip": [
+      {
+        "platform": "ios",
+        "reason": "iOS rejects CRLF mode (?R) on purpose: it has no ICU translation, so the flag has a parse error."
+      },
+      {
+        "platform": "android",
+        "reason": "Android rejects CRLF mode (?R) on purpose: it has no java.util.regex translation, so the flag has a parse error."
+      }
+    ],
+    "attributes": {
+      "value": "a\r\n"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-crlf",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "flag-crlf-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "(?R) is CRLF mode. Rust accepts it. Without the m flag, $ still matches only at the end of the input. The input ends after a.",
+    "_skip": [
+      {
+        "platform": "ios",
+        "reason": "iOS rejects CRLF mode (?R) on purpose: it has no ICU translation, so the flag has a parse error."
+      },
+      {
+        "platform": "android",
+        "reason": "Android rejects CRLF mode (?R) on purpose: it has no java.util.regex translation, so the flag has a parse error."
+      }
+    ],
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-crlf",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "flag-crlf-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the m and R flags, \\r\\n, \\r and \\n end a line. a is a whole line between two \\r\\n.",
+    "_skip": [
+      {
+        "platform": "ios",
+        "reason": "iOS rejects CRLF mode (?R) on purpose: it has no ICU translation, so the flag has a parse error."
+      },
+      {
+        "platform": "android",
+        "reason": "Android rejects CRLF mode (?R) on purpose: it has no java.util.regex translation, so the flag has a parse error."
+      }
+    ],
+    "attributes": {
+      "value": "x\r\na\r\ny"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-crlf-multiline",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "flag-crlf-multiline-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the m and R flags, \\r\\n, \\r and \\n end a line. a is a whole line between two \\r.",
+    "_skip": [
+      {
+        "platform": "ios",
+        "reason": "iOS rejects CRLF mode (?R) on purpose: it has no ICU translation, so the flag has a parse error."
+      },
+      {
+        "platform": "android",
+        "reason": "Android rejects CRLF mode (?R) on purpose: it has no java.util.regex translation, so the flag has a parse error."
+      }
+    ],
+    "attributes": {
+      "value": "x\ra\ry"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-crlf-multiline",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "flag-crlf-multiline-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the R flag, . matches neither \\r nor \\n. A carriage return.",
+    "_skip": [
+      {
+        "platform": "ios",
+        "reason": "iOS rejects CRLF mode (?R) on purpose: it has no ICU translation, so the flag has a parse error."
+      },
+      {
+        "platform": "android",
+        "reason": "Android rejects CRLF mode (?R) on purpose: it has no java.util.regex translation, so the flag has a parse error."
+      }
+    ],
+    "attributes": {
+      "value": "a\rb"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-crlf-dot",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "flag-crlf-dot-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the R flag, . matches neither \\r nor \\n. x is not a line terminator.",
+    "_skip": [
+      {
+        "platform": "ios",
+        "reason": "iOS rejects CRLF mode (?R) on purpose: it has no ICU translation, so the flag has a parse error."
+      },
+      {
+        "platform": "android",
+        "reason": "Android rejects CRLF mode (?R) on purpose: it has no java.util.regex translation, so the flag has a parse error."
+      }
+    ],
+    "attributes": {
+      "value": "axb"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-crlf-dot",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "flag-crlf-dot-1",
+    "variationType": "STRING"
+  }
+]

@@ -1,0 +1,393 @@
+[
+  {
+    "description": "A repetition of a repetition repeats it: a*+ is (?:a*)+, not a possessive a*. Three a.",
+    "_skip": [
+      {
+        "platform": "android",
+        "reason": "Android rejects a repetition of a repetition on purpose: java.util.regex reads a*+ as possessive and rejects a** and a+*, where Rust repeats the inner repetition. The flag has a parse error."
+      }
+    ],
+    "attributes": {
+      "value": "aaa"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-star-plus",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "repeat-star-plus-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A repetition of a repetition repeats it: a*+ is (?:a*)+, not a possessive a*. An empty input.",
+    "_skip": [
+      {
+        "platform": "android",
+        "reason": "Android rejects a repetition of a repetition on purpose: java.util.regex reads a*+ as possessive and rejects a** and a+*, where Rust repeats the inner repetition. The flag has a parse error."
+      }
+    ],
+    "attributes": {
+      "value": ""
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-star-plus",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "repeat-star-plus-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A repetition of a repetition repeats it: a*+ is (?:a*)+, not a possessive a*. No a.",
+    "_skip": [
+      {
+        "platform": "android",
+        "reason": "Android rejects a repetition of a repetition on purpose: java.util.regex reads a*+ as possessive and rejects a** and a+*, where Rust repeats the inner repetition. The flag has a parse error."
+      }
+    ],
+    "attributes": {
+      "value": "b"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-star-plus",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "repeat-star-plus-2",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A repetition of a repetition repeats it: a*+ is (?:a*)+. One a.",
+    "_skip": [
+      {
+        "platform": "android",
+        "reason": "Android rejects a repetition of a repetition on purpose: java.util.regex reads a*+ as possessive and rejects a** and a+*, where Rust repeats the inner repetition. The flag has a parse error."
+      }
+    ],
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-star-plus-unanchored",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "repeat-star-plus-unanchored-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A repetition of a repetition repeats it: a** is (?:a*)*. One a.",
+    "_skip": [
+      {
+        "platform": "android",
+        "reason": "Android rejects a repetition of a repetition on purpose: java.util.regex reads a*+ as possessive and rejects a** and a+*, where Rust repeats the inner repetition. The flag has a parse error."
+      }
+    ],
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-star-star",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "repeat-star-star-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A repetition of a repetition repeats it: a+* is (?:a+)*. One a.",
+    "_skip": [
+      {
+        "platform": "android",
+        "reason": "Android rejects a repetition of a repetition on purpose: java.util.regex reads a*+ as possessive and rejects a** and a+*, where Rust repeats the inner repetition. The flag has a parse error."
+      }
+    ],
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-plus-star",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "repeat-plus-star-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A repetition of a repetition repeats it: a{2}{3} is six a. Six a.",
+    "attributes": {
+      "value": "aaaaaa"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-counted-counted",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "repeat-counted-counted-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A repetition of a repetition repeats it: a{2}{3} is six a. Five a.",
+    "attributes": {
+      "value": "aaaaa"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-counted-counted",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "repeat-counted-counted-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A repetition zero times matches the empty string. Any input.",
+    "attributes": {
+      "value": "b"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-zero-times",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "repeat-zero-times-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A counted repetition of a group with a counted repetition: six a. Six a.",
+    "attributes": {
+      "value": "aaaaaa"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-group-counted",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "repeat-group-counted-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A counted repetition of a group with a counted repetition: six a. Four a.",
+    "attributes": {
+      "value": "aaaa"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-group-counted",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "repeat-group-counted-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A counted repetition of a group with a counted repetition: six a. Seven a.",
+    "attributes": {
+      "value": "aaaaaaa"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-group-counted",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "repeat-group-counted-2",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Rust accepts whitespace around the number of a counted repetition, also without the x flag. Two a.",
+    "attributes": {
+      "value": "aa"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-spaced-count",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "repeat-spaced-count-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Rust accepts whitespace around the number of a counted repetition, also without the x flag. One a.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-spaced-count",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "repeat-spaced-count-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A lazy counted repetition still needs its count. Two a.",
+    "attributes": {
+      "value": "aa"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-lazy-counted",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "repeat-lazy-counted-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A lazy counted repetition still needs its count. One a.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-lazy-counted",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "repeat-lazy-counted-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A repeated assertion is the assertion. \\b{2} is \\b twice, not a special word boundary. A word boundary after a.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-boundary",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "repeat-boundary-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A repeated assertion is the assertion. A word boundary before a.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-boundary-plus",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "repeat-boundary-plus-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A repeated assertion is the assertion. An empty input.",
+    "attributes": {
+      "value": ""
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-end-plus",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "repeat-end-plus-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "An assertion repeated possibly zero times matches the empty string. a is not at the start.",
+    "attributes": {
+      "value": "xa"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-start-star",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "repeat-start-star-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A counted repetition needs a minimum. The flag has a parse error.",
+    "attributes": {
+      "value": "aa"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-missing-minimum",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "repeat-missing-minimum-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A counted repetition whose minimum is above its maximum is invalid. The flag has a parse error.",
+    "attributes": {
+      "value": "aaa"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-reversed-bounds",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "repeat-reversed-bounds-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A { that does not start a counted repetition is invalid. The flag has a parse error.",
+    "attributes": {
+      "value": "a{"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-unclosed-brace",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "repeat-unclosed-brace-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A repetition with nothing to repeat is invalid. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-nothing",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "repeat-nothing-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A repetition right after a flag group has nothing to repeat. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-after-flags",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "repeat-after-flags-0",
+    "variationType": "STRING"
+  }
+]

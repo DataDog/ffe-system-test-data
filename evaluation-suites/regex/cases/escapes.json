@@ -1,0 +1,371 @@
+[
+  {
+    "description": "\\x with two hexadecimal digits. \\x41 is A.",
+    "attributes": {
+      "value": "A"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-hex",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "escape-hex-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\x with braces takes any number of hexadecimal digits. \\x{1F600} is an emoji.",
+    "attributes": {
+      "value": "😀"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-hex-braced",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "escape-hex-braced-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\u with braces. \\u{41} is A.",
+    "attributes": {
+      "value": "A"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-unicode-braced",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "escape-unicode-braced-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\U with braces. \\U{41} is A.",
+    "attributes": {
+      "value": "A"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-long-unicode-braced",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "escape-long-unicode-braced-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\v is only the vertical tab (U+000B). A vertical tab.",
+    "attributes": {
+      "value": "\u000b"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-vertical-tab",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "escape-vertical-tab-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\v is only the vertical tab (U+000B). A line feed is not a vertical tab.",
+    "attributes": {
+      "value": "\n"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-vertical-tab",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-vertical-tab-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\< matches at the start of a word. foo starts a word.",
+    "attributes": {
+      "value": " foo"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-word-start",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "escape-word-start-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\< matches at the start of a word. foo is inside a word.",
+    "attributes": {
+      "value": "afoo"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-word-start",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-word-start-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\> matches at the end of a word. foo ends the word.",
+    "attributes": {
+      "value": "foo"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-word-end",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "escape-word-end-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\> matches at the end of a word. foo is inside a word.",
+    "attributes": {
+      "value": "foox"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-word-end",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-word-end-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\< and \\> match at the start and the end of a word. foo is a whole word.",
+    "attributes": {
+      "value": "a foo b"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-whole-word",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "escape-whole-word-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\< and \\> match at the start and the end of a word. foo does not start a word.",
+    "attributes": {
+      "value": "afoo"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-whole-word",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-whole-word-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\< and \\> match at the start and the end of a word. foo does not end a word.",
+    "attributes": {
+      "value": "foob"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-whole-word",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-whole-word-2",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\b{start} matches at the start of a word. foo starts a word.",
+    "attributes": {
+      "value": " foo"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-boundary-start",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "escape-boundary-start-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\b{start-half} matches where no word character comes before. a comes before foo.",
+    "attributes": {
+      "value": "afoo"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-boundary-start-half",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-boundary-start-half-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\b{end} matches at the end of a word. foo ends a word.",
+    "attributes": {
+      "value": "foo bar"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-boundary-end",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "escape-boundary-end-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\b{end} matches at the end of a word. foo does not end a word.",
+    "attributes": {
+      "value": "foobar"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-boundary-end",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-boundary-end-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\b{end-half} matches where no word character comes after. ! is not a word character.",
+    "attributes": {
+      "value": "foo!"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-boundary-end-half",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "escape-boundary-end-half-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\b{end-half} matches where no word character comes after. d is a word character.",
+    "attributes": {
+      "value": "food"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-boundary-end-half",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-boundary-end-half-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "An escaped - is a literal. A hyphen.",
+    "attributes": {
+      "value": "-"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-hyphen",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "escape-hyphen-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Rust accepts an escape of any ASCII character that is not a letter or a digit, such as _. An underscore.",
+    "attributes": {
+      "value": "_"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-underscore",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "escape-underscore-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Rust has no \\e escape. The flag has a parse error.",
+    "attributes": {
+      "value": "\u001b"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-escape-character",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-escape-character-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Rust has no \\Z escape. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-end-before-newline",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-end-before-newline-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Rust has no \\Q...\\E quoting. The flag has a parse error.",
+    "attributes": {
+      "value": "."
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-quote",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-quote-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "An escape of a non-ASCII character is invalid. The flag has a parse error.",
+    "attributes": {
+      "value": "é"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-non-ascii",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-non-ascii-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A surrogate code point is not a Unicode scalar value. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-surrogate",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-surrogate-0",
+    "variationType": "STRING"
+  }
+]

@@ -1398,6 +1398,5548 @@
           "doLog": false
         }
       ]
+    },
+    "regex-fold-sharp-s": {
+      "key": "regex-fold-sharp-s",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?i)^ß$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-fold-sharp-s-escape": {
+      "key": "regex-fold-sharp-s-escape",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?i)^\\x{DF}$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-fold-double-s": {
+      "key": "regex-fold-double-s",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?i)^ss$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-fold-k": {
+      "key": "regex-fold-k",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?i)k"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-fold-kelvin-sign": {
+      "key": "regex-fold-kelvin-sign",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?i)^\\x{212A}$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-fold-s": {
+      "key": "regex-fold-s",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?i)^s$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-fold-sigma": {
+      "key": "regex-fold-sigma",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?i)^σ$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-fold-ligature": {
+      "key": "regex-fold-ligature",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?i)^ﬀ$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-fold-double-f": {
+      "key": "regex-fold-double-f",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?i)^ff$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-fold-n-apostrophe": {
+      "key": "regex-fold-n-apostrophe",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?i)^ŉ$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-fold-dotted-i": {
+      "key": "regex-fold-dotted-i",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?i)^İ$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-fold-sharp-s-class": {
+      "key": "regex-fold-sharp-s-class",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?i)^[ß]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-fold-ligature-class": {
+      "key": "regex-fold-ligature-class",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?i)^[ﬀ]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-fold-st-ligature": {
+      "key": "regex-fold-st-ligature",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?i)^ﬅ$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-fold-titlecase": {
+      "key": "regex-fold-titlecase",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?i)^ǅ$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-fold-capital-sharp-s-escape": {
+      "key": "regex-fold-capital-sharp-s-escape",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?i)^\\u{1E9E}$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-fold-class": {
+      "key": "regex-fold-class",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?i)^[a-z]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-line-dot": {
+      "key": "regex-line-dot",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "a.b"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-line-dot-end": {
+      "key": "regex-line-dot-end",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^a.$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-line-end": {
+      "key": "regex-line-end",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "abc$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-line-end-multiline": {
+      "key": "regex-line-end-multiline",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?m)abc$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-line-start-multiline": {
+      "key": "regex-line-start-multiline",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?m)^abc"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-line-start": {
+      "key": "regex-line-start",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^abc"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-line-text-end": {
+      "key": "regex-line-text-end",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "a\\z"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-line-text-start": {
+      "key": "regex-line-text-start",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "\\Aa"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-space": {
+      "key": "regex-space",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^\\s$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-space-class": {
+      "key": "regex-space-class",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^[\\s]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-posix-space": {
+      "key": "regex-posix-space",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^[[:space:]]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-digit": {
+      "key": "regex-digit",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^\\d$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-digit-class": {
+      "key": "regex-digit-class",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^[\\d]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-posix-digit": {
+      "key": "regex-posix-digit",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^[[:digit:]]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-word": {
+      "key": "regex-word",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^\\w$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-posix-word": {
+      "key": "regex-posix-word",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^[[:word:]]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-posix-alnum": {
+      "key": "regex-posix-alnum",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^[[:alnum:]]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-posix-alpha": {
+      "key": "regex-posix-alpha",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^[[:alpha:]]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-posix-not-alpha": {
+      "key": "regex-posix-not-alpha",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^[[:^alpha:]]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-posix-punct": {
+      "key": "regex-posix-punct",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^[[:punct:]]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-posix-upper-case-insensitive": {
+      "key": "regex-posix-upper-case-insensitive",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?i)^[[:upper:]]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-posix-unknown-name": {
+      "key": "regex-posix-unknown-name",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^[[:foo:]]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-property-letter-class": {
+      "key": "regex-property-letter-class",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^[\\pL]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-property-number": {
+      "key": "regex-property-number",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "\\pN"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-property-script": {
+      "key": "regex-property-script",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "\\p{sc:Greek}"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-class-intersection-negated": {
+      "key": "regex-class-intersection-negated",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^[a-z&&[^aeiou]]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-class-intersection": {
+      "key": "regex-class-intersection",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^[a-z&&[aeiou]]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-class-difference-nested": {
+      "key": "regex-class-difference-nested",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^[a-z--[aeiou]]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-class-word-minus-digit": {
+      "key": "regex-class-word-minus-digit",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^[\\w--\\d]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-class-symmetric-difference": {
+      "key": "regex-class-symmetric-difference",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^[a-c~~b-d]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-class-nested-symmetric-difference": {
+      "key": "regex-class-nested-symmetric-difference",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^[[a~~b]~~[b~~c]]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-class-bracket-first": {
+      "key": "regex-class-bracket-first",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^[]a]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-class-hyphen-first": {
+      "key": "regex-class-hyphen-first",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^[-a]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-class-hyphen-last": {
+      "key": "regex-class-hyphen-last",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^[a-]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-class-range-then-hyphen": {
+      "key": "regex-class-range-then-hyphen",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^[a-c-e]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-class-difference-of-letters": {
+      "key": "regex-class-difference-of-letters",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^[a--b]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-class-hex-range": {
+      "key": "regex-class-hex-range",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^[\\x41-\\x5A]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-class-trailing-difference": {
+      "key": "regex-class-trailing-difference",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^[a--]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-class-empty-intersection": {
+      "key": "regex-class-empty-intersection",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^[a&&]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-class-reversed-range": {
+      "key": "regex-class-reversed-range",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "[z-a]"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-class-range-from-class": {
+      "key": "regex-class-range-from-class",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "[\\d-z]"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-class-word-boundary-escape": {
+      "key": "regex-class-word-boundary-escape",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "[\\b]"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-repeat-star-plus": {
+      "key": "regex-repeat-star-plus",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^a*+$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-repeat-star-plus-unanchored": {
+      "key": "regex-repeat-star-plus-unanchored",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "a*+"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-repeat-star-star": {
+      "key": "regex-repeat-star-star",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "a**"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-repeat-plus-star": {
+      "key": "regex-repeat-plus-star",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "a+*"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-repeat-counted-counted": {
+      "key": "regex-repeat-counted-counted",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "a{2}{3}"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-repeat-zero-times": {
+      "key": "regex-repeat-zero-times",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "a{2}{0}"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-repeat-group-counted": {
+      "key": "regex-repeat-group-counted",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^(?:a{2}){3}$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-repeat-spaced-count": {
+      "key": "regex-repeat-spaced-count",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "a{ 2 }"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-repeat-lazy-counted": {
+      "key": "regex-repeat-lazy-counted",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^a{2}?$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-repeat-boundary": {
+      "key": "regex-repeat-boundary",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "a\\b{2}"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-repeat-boundary-plus": {
+      "key": "regex-repeat-boundary-plus",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "\\b+"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-repeat-end-plus": {
+      "key": "regex-repeat-end-plus",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "$+"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-repeat-start-star": {
+      "key": "regex-repeat-start-star",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^*a"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-repeat-missing-minimum": {
+      "key": "regex-repeat-missing-minimum",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "a{,3}"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-repeat-reversed-bounds": {
+      "key": "regex-repeat-reversed-bounds",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "a{3,2}"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-repeat-unclosed-brace": {
+      "key": "regex-repeat-unclosed-brace",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "a{"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-repeat-nothing": {
+      "key": "regex-repeat-nothing",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "*a"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-repeat-after-flags": {
+      "key": "regex-repeat-after-flags",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?i)*a"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-group-named-p": {
+      "key": "regex-group-named-p",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^(?P<user_id>x)$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-group-named": {
+      "key": "regex-group-named",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^(?<name>x)$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-group-named-p-then-class": {
+      "key": "regex-group-named-p-then-class",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?P<n>a)\\w"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-group-named-short": {
+      "key": "regex-group-named-short",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?<n>a)"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-group-duplicate-name": {
+      "key": "regex-group-duplicate-name",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?<n>a)(?<n>b)"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-group-duplicate-name-p": {
+      "key": "regex-group-duplicate-name-p",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?P<user_id>a)(?P<user_id>b)"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-group-name-digit-first": {
+      "key": "regex-group-name-digit-first",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?<1n>a)"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-group-empty-alternative": {
+      "key": "regex-group-empty-alternative",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(a|)b"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-group-empty": {
+      "key": "regex-group-empty",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "()a"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-group-unclosed": {
+      "key": "regex-group-unclosed",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(a"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-group-unopened": {
+      "key": "regex-group-unopened",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "a)"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-literal-unclosed-class": {
+      "key": "regex-literal-unclosed-class",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "["
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-literal-trailing-backslash": {
+      "key": "regex-literal-trailing-backslash",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "\\"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-literal-close-bracket": {
+      "key": "regex-literal-close-bracket",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-literal-close-brace": {
+      "key": "regex-literal-close-brace",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^}$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-literal-hash": {
+      "key": "regex-literal-hash",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^#$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-literal-dot-emoji": {
+      "key": "regex-literal-dot-emoji",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^.$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-verbose-comment": {
+      "key": "regex-verbose-comment",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?x) a b # comment"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-verbose-multiline-comment": {
+      "key": "regex-verbose-multiline-comment",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?x)^admin # the role\n@ example\\.com$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-verbose-escaped-space": {
+      "key": "regex-verbose-escaped-space",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?x)a\\ b"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-verbose-repetition-comment": {
+      "key": "regex-verbose-repetition-comment",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?x)^a{2 # twice\n}$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-verbose-lazy-counted": {
+      "key": "regex-verbose-lazy-counted",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?x)^ba{2} ?b$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-verbose-hex-escape": {
+      "key": "regex-verbose-hex-escape",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?x)^\\x{ 4 1 }$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-verbose-unicode-escape-comment": {
+      "key": "regex-verbose-unicode-escape-comment",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?x)^\\u{ 1F600 # smile\n}$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-verbose-property": {
+      "key": "regex-verbose-property",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?x)^\\p{ Greek }$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-verbose-word-boundary": {
+      "key": "regex-verbose-word-boundary",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?x)\\b{ start }a"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-verbose-class-leading-space": {
+      "key": "regex-verbose-class-leading-space",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?x)^[  a]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-verbose-class-space-before-caret": {
+      "key": "regex-verbose-class-space-before-caret",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?x)^[ ^a]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-verbose-class-space-after-caret": {
+      "key": "regex-verbose-class-space-after-caret",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?x)^[^  a]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-verbose-class-hyphen-space": {
+      "key": "regex-verbose-class-hyphen-space",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?x)^[a- ]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-verbose-class-spaced-range": {
+      "key": "regex-verbose-class-spaced-range",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?x)^[a  -  c]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-verbose-class-space-hyphen": {
+      "key": "regex-verbose-class-space-hyphen",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?x)^[ - a]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-verbose-class-space-bracket": {
+      "key": "regex-verbose-class-space-bracket",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?x)^[ ] a]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-verbose-class-escaped-space": {
+      "key": "regex-verbose-class-escaped-space",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?x)^[\\ ]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-verbose-class-escaped-space-after": {
+      "key": "regex-verbose-class-escaped-space-after",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?x)^[a\\ ]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-verbose-class-only-spaces": {
+      "key": "regex-verbose-class-only-spaces",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?x)[  ]"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-verbose-class-hyphen-comment": {
+      "key": "regex-verbose-class-hyphen-comment",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?x)^[a- #\n]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-verbose-class-hyphen-comment-text": {
+      "key": "regex-verbose-class-hyphen-comment-text",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?x)[a- #x\n]"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-escape-hex": {
+      "key": "regex-escape-hex",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "\\x41"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-escape-hex-braced": {
+      "key": "regex-escape-hex-braced",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "\\x{1F600}"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-escape-unicode-braced": {
+      "key": "regex-escape-unicode-braced",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "\\u{41}"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-escape-long-unicode-braced": {
+      "key": "regex-escape-long-unicode-braced",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "\\U{41}"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-escape-vertical-tab": {
+      "key": "regex-escape-vertical-tab",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^\\v$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-escape-word-start": {
+      "key": "regex-escape-word-start",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "\\<foo"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-escape-word-end": {
+      "key": "regex-escape-word-end",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "foo\\>"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-escape-whole-word": {
+      "key": "regex-escape-whole-word",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "\\<foo\\>"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-escape-boundary-start": {
+      "key": "regex-escape-boundary-start",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "\\b{start}foo"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-escape-boundary-start-half": {
+      "key": "regex-escape-boundary-start-half",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "\\b{start-half}foo"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-escape-boundary-end": {
+      "key": "regex-escape-boundary-end",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "foo\\b{end}"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-escape-boundary-end-half": {
+      "key": "regex-escape-boundary-end-half",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "foo\\b{end-half}"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-escape-hyphen": {
+      "key": "regex-escape-hyphen",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "\\-"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-escape-underscore": {
+      "key": "regex-escape-underscore",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "\\_"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-escape-escape-character": {
+      "key": "regex-escape-escape-character",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "\\e"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-escape-end-before-newline": {
+      "key": "regex-escape-end-before-newline",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "a\\Z"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-escape-quote": {
+      "key": "regex-escape-quote",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "\\Q.\\E"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-escape-non-ascii": {
+      "key": "regex-escape-non-ascii",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "\\é"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-escape-surrogate": {
+      "key": "regex-escape-surrogate",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^\\x{D800}$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-boundary-word-alone": {
+      "key": "regex-boundary-word-alone",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^\\b\\w\\b$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-boundary-supplementary-letter": {
+      "key": "regex-boundary-supplementary-letter",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "\\b\\x{1D400}"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-boundary-before-letter": {
+      "key": "regex-boundary-before-letter",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "\\ba"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-boundary-before-mark": {
+      "key": "regex-boundary-before-mark",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "\\b\\x{301}"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-boundary-after-letter": {
+      "key": "regex-boundary-after-letter",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "e\\b"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-boundary-join-control": {
+      "key": "regex-boundary-join-control",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "a\\b"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-not-boundary-mark": {
+      "key": "regex-not-boundary-mark",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "a\\B"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-boundary-word-start-mark": {
+      "key": "regex-boundary-word-start-mark",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "\\<\\x{301}"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-flag-case-insensitive-from-middle": {
+      "key": "regex-flag-case-insensitive-from-middle",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "a(?i)bc"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-flag-case-insensitive-scoped": {
+      "key": "regex-flag-case-insensitive-scoped",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?i:a)b"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-flag-case-insensitive-off": {
+      "key": "regex-flag-case-insensitive-off",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?i)(?-i:a)"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-flag-dot-all-unanchored": {
+      "key": "regex-flag-dot-all-unanchored",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?s)a.b"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-flag-swap-greed": {
+      "key": "regex-flag-swap-greed",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?U)a+"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-flag-two-negations": {
+      "key": "regex-flag-two-negations",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?i-m-s)a"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-flag-repeated": {
+      "key": "regex-flag-repeated",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?ii)a"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-flag-dangling-negation": {
+      "key": "regex-flag-dangling-negation",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?i-)a"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-flag-empty-group": {
+      "key": "regex-flag-empty-group",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?)a"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-flag-ascii": {
+      "key": "regex-flag-ascii",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?-u)a"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-flag-ascii-word": {
+      "key": "regex-flag-ascii-word",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?-u)^\\w$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-flag-crlf": {
+      "key": "regex-flag-crlf",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?R)a$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-flag-crlf-multiline": {
+      "key": "regex-flag-crlf-multiline",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?mR)^a$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-flag-crlf-dot": {
+      "key": "regex-flag-crlf-dot",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?R)^a.b$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-empty": {
+      "key": "regex-empty",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-empty-flags": {
+      "key": "regex-empty-flags",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?i)"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-empty-verbose-comment": {
+      "key": "regex-empty-verbose-comment",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?x) # nothing"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-negative-lookahead": {
+      "key": "regex-negative-lookahead",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?!a)b"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-positive-lookbehind": {
+      "key": "regex-positive-lookbehind",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?<=a)b"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-named-backreference": {
+      "key": "regex-named-backreference",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?<a>a)\\k<a>"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-inline-comment": {
+      "key": "regex-inline-comment",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?#c)a"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
     }
   }
 }

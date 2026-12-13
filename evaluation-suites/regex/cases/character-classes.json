@@ -1,0 +1,383 @@
+[
+  {
+    "description": "&& intersects two sets: here, the lowercase ASCII consonants. A consonant.",
+    "attributes": {
+      "value": "b"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-class-intersection-negated",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "class-intersection-negated-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "&& intersects two sets: here, the lowercase ASCII consonants. A vowel.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-class-intersection-negated",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "class-intersection-negated-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "&& intersects two sets: here, the lowercase ASCII consonants. An uppercase letter.",
+    "attributes": {
+      "value": "B"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-class-intersection-negated",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "class-intersection-negated-2",
+    "variationType": "STRING"
+  },
+  {
+    "description": "&& intersects two sets: here, the lowercase ASCII vowels. A consonant.",
+    "attributes": {
+      "value": "b"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-class-intersection",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "class-intersection-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "-- removes a set: here, the vowels from a-z. A consonant.",
+    "attributes": {
+      "value": "b"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-class-difference-nested",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "class-difference-nested-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "-- removes a set: here, the decimal numbers from \\w, both Unicode. A letter.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-class-word-minus-digit",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "class-word-minus-digit-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "-- removes a set: here, the decimal numbers from \\w, both Unicode. An underscore.",
+    "attributes": {
+      "value": "_"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-class-word-minus-digit",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "class-word-minus-digit-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "-- removes a set: here, the decimal numbers from \\w, both Unicode. An ASCII digit.",
+    "attributes": {
+      "value": "5"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-class-word-minus-digit",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "class-word-minus-digit-2",
+    "variationType": "STRING"
+  },
+  {
+    "description": "-- removes a set: here, the decimal numbers from \\w, both Unicode. An Arabic-Indic digit (U+0663) is in \\d too.",
+    "attributes": {
+      "value": "٣"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-class-word-minus-digit",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "class-word-minus-digit-3",
+    "variationType": "STRING"
+  },
+  {
+    "description": "~~ is the symmetric difference: the characters in exactly one of the two sets. a is only in a-c.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-class-symmetric-difference",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "class-symmetric-difference-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "~~ is the symmetric difference: the characters in exactly one of the two sets. b is in both sets.",
+    "attributes": {
+      "value": "b"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-class-symmetric-difference",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "class-symmetric-difference-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "~~ is the symmetric difference: the characters in exactly one of the two sets. d is only in b-d.",
+    "attributes": {
+      "value": "d"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-class-symmetric-difference",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "class-symmetric-difference-2",
+    "variationType": "STRING"
+  },
+  {
+    "description": "~~ is the symmetric difference: the characters in exactly one of the two sets. e is in neither set.",
+    "attributes": {
+      "value": "e"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-class-symmetric-difference",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "class-symmetric-difference-3",
+    "variationType": "STRING"
+  },
+  {
+    "description": "~~ also works on nested classes: a~~b is a and b, b~~c is b and c, and their symmetric difference is a and c. a is only in the first set.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-class-nested-symmetric-difference",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "class-nested-symmetric-difference-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A ] right after the opening bracket is a literal. A closing bracket.",
+    "attributes": {
+      "value": "]"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-class-bracket-first",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "class-bracket-first-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A leading - is a literal. A hyphen.",
+    "attributes": {
+      "value": "-"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-class-hyphen-first",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "class-hyphen-first-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A trailing - is a literal. A hyphen.",
+    "attributes": {
+      "value": "-"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-class-hyphen-last",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "class-hyphen-last-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A - right after a range is a literal. A hyphen.",
+    "attributes": {
+      "value": "-"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-class-range-then-hyphen",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "class-range-then-hyphen-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A - right after a range is a literal. d is not in a-c, and e is a literal.",
+    "attributes": {
+      "value": "d"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-class-range-then-hyphen",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "class-range-then-hyphen-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "-- between two letters is a set difference, not a range. a is not removed.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-class-difference-of-letters",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "class-difference-of-letters-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "-- between two letters is a set difference, not a range. b is removed.",
+    "attributes": {
+      "value": "b"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-class-difference-of-letters",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "class-difference-of-letters-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A range can use hexadecimal escapes. Q is in A-Z.",
+    "attributes": {
+      "value": "Q"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-class-hex-range",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "class-hex-range-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A -- with nothing after it removes the empty set. a is not removed.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-class-trailing-difference",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "class-trailing-difference-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "An && with nothing after it intersects with the empty set. The class is empty.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-class-empty-intersection",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "class-empty-intersection-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A range whose start is after its end is invalid. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-class-reversed-range",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "class-reversed-range-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A range cannot start with a class such as \\d. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-class-range-from-class",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "class-range-from-class-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\b is an assertion, not a character, so it is invalid in a class. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-class-word-boundary-escape",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "class-word-boundary-escape-0",
+    "variationType": "STRING"
+  }
+]

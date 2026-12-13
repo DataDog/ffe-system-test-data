@@ -73,5 +73,65 @@
     },
     "targetingKey": "not-matches-lookahead-0",
     "variationType": "STRING"
+  },
+  {
+    "description": "Negative lookahead is not supported. The flag has a parse error.",
+    "attributes": {
+      "value": "ab"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-negative-lookahead",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "negative-lookahead-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Positive lookbehind is not supported. The flag has a parse error.",
+    "attributes": {
+      "value": "ab"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-positive-lookbehind",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "positive-lookbehind-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Named backreferences are not supported. The flag has a parse error.",
+    "attributes": {
+      "value": "aa"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-named-backreference",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "named-backreference-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Inline comments (?#...) are not supported. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-inline-comment",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "inline-comment-0",
+    "variationType": "STRING"
   }
 ]

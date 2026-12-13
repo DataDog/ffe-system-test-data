@@ -1,0 +1,58 @@
+[
+  {
+    "description": "An empty pattern matches every string. A non-empty input.",
+    "attributes": {
+      "value": "abc"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-empty",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "empty-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "An empty pattern matches every string. An empty input.",
+    "attributes": {
+      "value": ""
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-empty",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "empty-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A pattern with only a flag group matches every string. A non-empty input.",
+    "attributes": {
+      "value": "abc"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-empty-flags",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "empty-flags-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, a pattern with only whitespace and a comment matches every string. A non-empty input.",
+    "attributes": {
+      "value": "abc"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-empty-verbose-comment",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "empty-verbose-comment-0",
+    "variationType": "STRING"
+  }
+]

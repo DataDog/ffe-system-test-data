@@ -494,6 +494,8 @@ class EvaluationPlatformValidationTest(unittest.TestCase):
     def test_canonical_platforms_cover_annotated_sdks(self) -> None:
         self.assertIn("php", validator.CANONICAL_PLATFORMS)
         self.assertIn("python", validator.CANONICAL_PLATFORMS)
+        self.assertIn("ios", validator.CANONICAL_PLATFORMS)
+        self.assertIn("android", validator.CANONICAL_PLATFORMS)
 
     def test_skip_and_include_accept_canonical_platforms(self) -> None:
         self.validate({"_skip": [{"platform": "php", "reason": "Known gap."}]})

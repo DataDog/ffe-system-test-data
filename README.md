@@ -711,12 +711,26 @@ own flag, so cases cannot overlap under first-match semantics.
 | `literals.json` | Patterns that are only text: anchors, escapes, a leading or trailing `.*`, and groups of literal alternatives |
 | `semantics.json` | Places where regex dialects differ: `$` before a final line feed, `.` and line feeds, the `m`, `s`, `i`, and `u` flags, POSIX classes, counted repetition, Unicode word boundaries, Unicode `\d` and `\s`, and NOT_MATCHES with a missing attribute |
 | `backtracking.json` | Nested quantifiers, overlapping alternatives, a leading `.*` on a 20,000-character input, and chains of `.*` |
-| `unsupported-syntax.json` | Lookahead, lookbehind, backreferences, and atomic groups. The Rust `regex` crate rejects them, so the flag has a parse error |
+| `unsupported-syntax.json` | Lookahead, lookbehind, backreferences, atomic groups, and inline comments. The Rust `regex` crate rejects them, so the flag has a parse error |
+| `case-folding.json` | Simple case folding with the `i` flag: `ß` and `ss`, the Kelvin sign, long s, final sigma, ligatures, and one-letter classes |
+| `line-endings.json` | `.`, `^`, `$`, `\A` and `\z` with `\r`, `\r\n` and U+2028, with and without the `m` flag |
+| `unicode-classes.json` | Unicode `\s`, `\d` and `\w` against no-break spaces, U+0085, other digits, non-Latin letters, marks and join controls; ASCII-only POSIX classes; Unicode properties |
+| `character-classes.json` | The class operators `&&`, `--` and `~~`, literal `]` and `-`, ranges, and invalid classes |
+| `repetitions.json` | A repetition of a repetition, such as `a*+` and `a{2}{3}`, repeated assertions, and invalid counted repetitions |
+| `groups-and-literals.json` | Named groups, duplicate names, empty groups and alternatives, and literal `]`, `}` and `#` |
+| `verbose-mode.json` | The `x` flag: comments, escaped spaces, whitespace inside counted repetitions and braced escapes, and whitespace in classes |
+| `escapes.json` | Hexadecimal and Unicode escapes, `\v`, `\<`, `\>`, the `\b{...}` boundaries, and escapes that Rust rejects |
+| `word-boundaries.json` | `\b`, `\B` and `\<` next to combining marks, join controls, and letters outside the Basic Multilingual Plane |
+| `inline-flags.json` | Flags in the middle of a pattern and in scoped groups, invalid flag groups, ASCII mode `(?-u)`, and CRLF mode `(?R)` |
+| `empty-patterns.json` | An empty pattern, and patterns with only flags or a comment, which match every string |
 
 CI evaluates every case with `ci/regex-conformance`, a small evaluator built on
 the Rust `regex` crate at 1.13.1, pinned by its `Cargo.lock`. It fails on a
 different value, reason, or error code, or on a different number of cases; add
-a case and update the count in `.github/workflows/validate-fixtures.yml`. The
+a case and update the count in `.github/workflows/validate-fixtures.yml`. Take
+every expected result from this evaluator, never from an SDK. The backend's
+`regex` 1.12.3 (with `regex-syntax` 0.8.10) gives the same results for all 334
+cases. The
 libdatadog rules-based evaluator also agreed with the 63 cases that predate the
 Unicode `\d` and `\s` cases. The six Unicode cases were checked only against the
 Rust `regex` crate. The
@@ -730,6 +744,22 @@ linear-time engine. Other dialects differ on purpose in `semantics.json` and
 `unsupported-syntax.json`: for example, `java.util.regex`, JavaScript `RegExp`,
 and .NET `Regex` accept lookaround, and `java.util.regex` and .NET match `$`
 before a final line feed.
+
+The iOS and Android SDKs translate the Rust dialect to their platform engines.
+They run every case file except `backtracking.json`, because their engines
+backtrack. A case that an SDK fails on purpose has a `_skip` entry for `ios` or
+`android` with the reason: both reject ASCII mode `(?-u)` and CRLF mode `(?R)`,
+which have no translation, and Android rejects a repetition of a repetition,
+such as `a*+`. Any other difference is a bug in the SDK or in the case.
+
+The [regex suite client preview](.github/workflows/regex-compatibility.yml)
+runs on pull requests that change this suite. It runs the regex suite test of
+the browser SDK, iOS and Android against the base and the proposed fixtures,
+and lists in the job summary each case that an SDK fails. The browser SDK has
+no regex suite runner, so the preview adds
+`ci/regex-compatibility/web-regex-suite.spec.ts` to its checkout. iOS and
+Android run the head branches of their rules-based evaluator pull requests
+until those merge. The results are advisory, like the downstream preview below.
 
 ### Scale suites
 

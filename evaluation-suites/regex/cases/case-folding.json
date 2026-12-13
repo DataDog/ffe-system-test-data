@@ -1,0 +1,492 @@
+[
+  {
+    "description": "With the i flag, Rust uses simple case folding, so ß matches only ß and ẞ, not ss. ss is the full case folding of ß, not the simple one.",
+    "attributes": {
+      "value": "ss"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-sharp-s",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "fold-sharp-s-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, Rust uses simple case folding, so ß matches only ß and ẞ, not ss. SS is not a simple case folding of ß.",
+    "attributes": {
+      "value": "SS"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-sharp-s",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "fold-sharp-s-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, Rust uses simple case folding, so ß matches only ß and ẞ, not ss. The letter itself matches.",
+    "attributes": {
+      "value": "ß"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-sharp-s",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "fold-sharp-s-2",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, Rust uses simple case folding, so ß matches only ß and ẞ, not ss. Capital sharp s (U+1E9E) has the same simple case folding.",
+    "attributes": {
+      "value": "ẞ"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-sharp-s",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "fold-sharp-s-3",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, an escaped ß (\\x{DF}) also uses simple case folding. ss is the full case folding of ß, not the simple one.",
+    "attributes": {
+      "value": "ss"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-sharp-s-escape",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "fold-sharp-s-escape-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, an escaped ß (\\x{DF}) also uses simple case folding. Capital sharp s (U+1E9E) has the same simple case folding.",
+    "attributes": {
+      "value": "ẞ"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-sharp-s-escape",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "fold-sharp-s-escape-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, each s folds on its own, so ss does not match ß. ß is one character, and the pattern needs two.",
+    "attributes": {
+      "value": "ß"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-double-s",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "fold-double-s-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, each s folds on its own, so ss does not match ß. Each letter folds to s.",
+    "attributes": {
+      "value": "SS"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-double-s",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "fold-double-s-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, each s folds on its own, so ss does not match ß. Long s (U+017F) has the simple case folding s.",
+    "attributes": {
+      "value": "\u017f\u017f"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-double-s",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "fold-double-s-2",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, k also matches the Kelvin sign (U+212A), whose simple case folding is k. The Kelvin sign.",
+    "attributes": {
+      "value": "\u212a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-k",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "fold-k-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, k also matches the Kelvin sign (U+212A), whose simple case folding is k. An uppercase K.",
+    "attributes": {
+      "value": "K"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-k",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "fold-k-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, the Kelvin sign (U+212A) matches k and K. A lowercase k.",
+    "attributes": {
+      "value": "k"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-kelvin-sign",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "fold-kelvin-sign-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, the Kelvin sign (U+212A) matches k and K. An uppercase K.",
+    "attributes": {
+      "value": "K"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-kelvin-sign",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "fold-kelvin-sign-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, s also matches long s (U+017F), whose simple case folding is s. Long s (U+017F).",
+    "attributes": {
+      "value": "\u017f"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-s",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "fold-s-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, σ matches Σ and final sigma ς, which have the same simple case folding. Final sigma.",
+    "attributes": {
+      "value": "ς"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-sigma",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "fold-sigma-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, σ matches Σ and final sigma ς, which have the same simple case folding. Capital sigma.",
+    "attributes": {
+      "value": "Σ"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-sigma",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "fold-sigma-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, the ligature ﬀ (U+FB00) has no simple case folding, so it matches only itself. ff is the full case folding of ﬀ, not the simple one.",
+    "attributes": {
+      "value": "ff"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-ligature",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "fold-ligature-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, the ligature ﬀ (U+FB00) has no simple case folding, so it matches only itself. The ligature itself matches.",
+    "attributes": {
+      "value": "ﬀ"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-ligature",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "fold-ligature-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, ff does not match the ligature ﬀ (U+FB00). ﬀ is one character, and the pattern needs two.",
+    "attributes": {
+      "value": "ﬀ"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-double-f",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "fold-double-f-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, ŉ (U+0149) has no simple case folding, so it matches only itself. \u02bcn (U+02BC, n) is the full case folding of ŉ, not the simple one.",
+    "attributes": {
+      "value": "\u02bcn"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-n-apostrophe",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "fold-n-apostrophe-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, ŉ (U+0149) has no simple case folding, so it matches only itself. The letter itself matches.",
+    "attributes": {
+      "value": "ŉ"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-n-apostrophe",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "fold-n-apostrophe-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, İ (U+0130) has no simple case folding, so it matches only itself. i with a combining dot above is the full case folding of İ, not the simple one.",
+    "attributes": {
+      "value": "i\u0307"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-dotted-i",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "fold-dotted-i-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, İ (U+0130) has no simple case folding, so it matches only itself. A dotless i is not a case folding of İ.",
+    "attributes": {
+      "value": "i"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-dotted-i",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "fold-dotted-i-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, a class of ß also uses simple case folding. ss is the full case folding of ß, not the simple one.",
+    "attributes": {
+      "value": "ss"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-sharp-s-class",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "fold-sharp-s-class-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, a class of ß also uses simple case folding. Capital sharp s (U+1E9E) has the same simple case folding.",
+    "attributes": {
+      "value": "ẞ"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-sharp-s-class",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "fold-sharp-s-class-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, a class of the ligature ﬀ (U+FB00) matches only ﬀ, which has no simple case folding. ff is the full case folding of ﬀ, not the simple one.",
+    "attributes": {
+      "value": "ff"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-ligature-class",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "fold-ligature-class-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, a class of the ligature ﬀ (U+FB00) matches only ﬀ, which has no simple case folding. The ligature itself matches.",
+    "attributes": {
+      "value": "ﬀ"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-ligature-class",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "fold-ligature-class-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, the ligature ﬅ (U+FB05) matches ﬆ (U+FB06), which has the same simple case folding. The other st ligature.",
+    "attributes": {
+      "value": "ﬆ"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-st-ligature",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "fold-st-ligature-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, the ligature ﬅ (U+FB05) matches ﬆ (U+FB06), which has the same simple case folding. st is the full case folding of ﬅ, not the simple one.",
+    "attributes": {
+      "value": "st"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-st-ligature",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "fold-st-ligature-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, the titlecase letter ǅ (U+01C5) matches its lowercase and uppercase forms. The lowercase form.",
+    "attributes": {
+      "value": "ǆ"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-titlecase",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "fold-titlecase-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, the titlecase letter ǅ (U+01C5) matches its lowercase and uppercase forms. The uppercase form.",
+    "attributes": {
+      "value": "Ǆ"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-titlecase",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "fold-titlecase-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, an escaped capital sharp s (U+1E9E) matches ß. ß has the same simple case folding.",
+    "attributes": {
+      "value": "ß"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-capital-sharp-s-escape",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "fold-capital-sharp-s-escape-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, an escaped capital sharp s (U+1E9E) matches ß. ss is not a simple case folding of ẞ.",
+    "attributes": {
+      "value": "ss"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-capital-sharp-s-escape",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "fold-capital-sharp-s-escape-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, a class also matches the characters whose simple case folding is in the class. The Kelvin sign (U+212A) folds to k.",
+    "attributes": {
+      "value": "\u212a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-class",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "fold-class-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, a class also matches the characters whose simple case folding is in the class. Long s (U+017F) folds to s.",
+    "attributes": {
+      "value": "\u017f"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-class",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "fold-class-1",
+    "variationType": "STRING"
+  }
+]
