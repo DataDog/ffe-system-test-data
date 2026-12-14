@@ -729,7 +729,7 @@ the Rust `regex` crate at 1.13.1, pinned by its `Cargo.lock`. It fails on a
 different value, reason, or error code, or on a different number of cases; add
 a case and update the count in `.github/workflows/validate-fixtures.yml`. Take
 every expected result from this evaluator, never from an SDK. The backend's
-`regex` 1.12.3 (with `regex-syntax` 0.8.10) gives the same results for all 449
+`regex` 1.12.3 (with `regex-syntax` 0.8.10) gives the same results for all 461
 cases. The
 libdatadog rules-based evaluator also agreed with the 63 cases that predate the
 Unicode `\d` and `\s` cases. The six Unicode cases were checked only against the

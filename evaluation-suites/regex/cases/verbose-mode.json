@@ -490,5 +490,33 @@
     },
     "targetingKey": "verbose-flag-group-space-0",
     "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, Rust skips the space after the -, finds ], and so reads the - as a literal. A literal hyphen.",
+    "attributes": {
+      "value": "-"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-class-escape-hyphen",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "verbose-class-escape-hyphen-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, Rust skips the space after the -, finds ], and so reads the - as a literal. A digit.",
+    "attributes": {
+      "value": "5"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-class-escape-hyphen",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "verbose-class-escape-hyphen-1",
+    "variationType": "STRING"
   }
 ]

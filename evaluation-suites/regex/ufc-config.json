@@ -4085,6 +4085,210 @@
         }
       ]
     },
+    "regex-class-difference-letters": {
+      "key": "regex-class-difference-letters",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^[a-z--aeiou]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-class-symmetric-difference-letters": {
+      "key": "regex-class-symmetric-difference-letters",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^[a-z~~aeiou]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-class-tilde-range": {
+      "key": "regex-class-tilde-range",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^[ñ~-\\x{a0}]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-class-nested-class-then-hyphen": {
+      "key": "regex-class-nested-class-then-hyphen",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^[[\\d]-x]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-class-intersection-leading-caret": {
+      "key": "regex-class-intersection-leading-caret",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^[a&&^a]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-class-intersection-leading-colon": {
+      "key": "regex-class-intersection-leading-colon",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "^[a&&:lower:]$"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
     "regex-repeat-star-plus": {
       "key": "regex-repeat-star-plus",
       "enabled": true,
@@ -6791,6 +6995,40 @@
                   "attribute": "value",
                   "operator": "MATCHES",
                   "value": "(?x)( ?i)ss"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": []
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "regex-verbose-class-escape-hyphen": {
+      "key": "regex-verbose-class-escape-hyphen",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "MATCHES",
+                  "value": "(?x)^[\\d- ]$"
                 }
               ]
             }
