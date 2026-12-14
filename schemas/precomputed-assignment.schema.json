@@ -196,7 +196,7 @@
       "properties": {
         "platform": {
           "type": "string",
-          "description": "Platform identifier (e.g., web, ios, android, flutter, react-native, maui, kotlin-multiplatform, electron).",
+          "description": "Platform identifier (e.g., web, ios, android, flutter, react-native, maui, kotlin-multiplatform, electron, roku).",
           "enum": [
             "web",
             "ios",
@@ -206,7 +206,8 @@
             "unity",
             "maui",
             "kotlin-multiplatform",
-            "electron"
+            "electron",
+            "roku"
           ]
         },
         "reason": {

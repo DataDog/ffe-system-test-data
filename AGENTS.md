@@ -144,7 +144,7 @@ Always `[{"platform": "<id>", "reason": "<optional>"}]`. Mutually exclusive.
 Default (neither present): applies to all platforms.
 
 Valid platforms: `web`, `ios`, `android`, `react-native`, `flutter`, `maui`,
-`kotlin-multiplatform`, `electron`, `unity`.
+`kotlin-multiplatform`, `electron`, `unity`, `roku`.
 
 ## Error codes
 

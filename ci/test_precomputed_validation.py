@@ -50,6 +50,10 @@ class PrecomputedValidationTest(unittest.TestCase):
         evaluation['expectedResult'].update({'reason': 'ERROR', 'errorCode': None})
         self.assertTrue(any('restoredReason' in error for error in self.validate(self.case)))
 
+    def test_roku_platform_is_valid(self):
+        self.case['_skip'] = [{'platform': 'roku', 'reason': 'Plain responses only.'}]
+        self.assertEqual([], self.validate(self.case))
+
     def test_unknown_platform_fails(self):
         self.case['_skip'] = [{'platform': 'andriod'}]
         self.assertTrue(self.validate(self.case))
