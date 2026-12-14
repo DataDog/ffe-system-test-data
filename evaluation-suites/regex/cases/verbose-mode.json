@@ -420,5 +420,75 @@
     },
     "targetingKey": "verbose-class-hyphen-comment-text-0",
     "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, spaces are ignored, and a comment can hold text that looks like a lookahead. The letters without spaces.",
+    "attributes": {
+      "value": "yes"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-spaced-pattern",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "verbose-spaced-pattern-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, spaces are ignored, and a comment can hold text that looks like a lookahead. Spaces in the input are not ignored.",
+    "attributes": {
+      "value": "y e s"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-spaced-pattern",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "verbose-spaced-pattern-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, [[:space:]] still matches a space. A space.",
+    "attributes": {
+      "value": " "
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-posix-space",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "verbose-posix-space-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, white space between \\u and its digits is ignored. A is U+0041.",
+    "attributes": {
+      "value": "A"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-unicode-escape-space",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "verbose-unicode-escape-space-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, white space between ( and ? is ignored, so ( ?i) is a flag group. Both letters are uppercase.",
+    "attributes": {
+      "value": "SS"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-flag-group-space",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "verbose-flag-group-space-0",
+    "variationType": "STRING"
   }
 ]

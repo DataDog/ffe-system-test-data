@@ -379,5 +379,80 @@
     },
     "targetingKey": "class-word-boundary-escape-0",
     "variationType": "STRING"
+  },
+  {
+    "description": "A range cannot end with a class such as \\d. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-class-range-to-class",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "class-range-to-class-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A range cannot start with a class such as \\pL. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-class-range-from-property",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "class-range-from-property-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A range cannot end with an ASCII class such as [:alpha:]. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-class-range-to-ascii-class",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "class-range-to-ascii-class-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A range cannot end with a nested class. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-class-range-to-nested-class",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "class-range-to-nested-class-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A range from U+1044F to z ends before it starts. The flag has a parse error.",
+    "attributes": {
+      "value": "z"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-class-reversed-supplementary-range",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "class-reversed-supplementary-range-0",
+    "variationType": "STRING"
   }
 ]

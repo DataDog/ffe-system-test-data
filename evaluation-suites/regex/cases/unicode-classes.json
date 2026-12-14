@@ -558,5 +558,187 @@
     },
     "targetingKey": "property-script-0",
     "variationType": "STRING"
+  },
+  {
+    "description": "\\D matches a character that is not a Unicode digit. ٣ (U+0663) is an Arabic-Indic digit.",
+    "attributes": {
+      "value": "٣"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-not-digit",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "not-digit-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\w matches letters, marks and digits of any script. A combining tilde (U+0303) is a mark.",
+    "attributes": {
+      "value": "man\u0303ana"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-word-plus",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "word-plus-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\w matches letters, marks and digits of any script. Japanese letters.",
+    "attributes": {
+      "value": "日本"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-word-plus",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "word-plus-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\W matches a character that is not a word character. é is a letter.",
+    "attributes": {
+      "value": "é"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-not-word",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "not-word-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\s matches any Unicode white space. A next-line character (U+0085) is white space.",
+    "attributes": {
+      "value": "a\u0085b"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-unicode-space",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "unicode-space-3",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\s matches any Unicode white space. A vertical tab (U+000B) is white space.",
+    "attributes": {
+      "value": "a\u000bb"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-unicode-space",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "unicode-space-4",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\S matches a character that is not white space. A zero-width space (U+200B) is not white space.",
+    "attributes": {
+      "value": "a\u200bb"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-not-space",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "not-space-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "[\\S] matches a character that is not white space. A no-break space (U+00A0) is white space.",
+    "attributes": {
+      "value": "a\u00a0b"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-not-space-class",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "not-space-class-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\p{L} matches letters of any script. ñ is a letter.",
+    "attributes": {
+      "value": "mañana"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-property-letters",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "property-letters-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\P{L} matches characters that are not letters. Digits are not letters.",
+    "attributes": {
+      "value": "42"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-property-not-letters",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "property-not-letters-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\pL is a letter, and \\PL a character that is not a letter. a, then 1.",
+    "attributes": {
+      "value": "a1"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-property-one-letter-pair",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "property-one-letter-pair-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A bracketed POSIX class. The : of the class syntax is not alphanumeric.",
+    "attributes": {
+      "value": ":"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-posix-class",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "posix-class-2",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A bracketed POSIX class. The class is ASCII-only, and é is not ASCII.",
+    "attributes": {
+      "value": "é"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-posix-class",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "posix-class-3",
+    "variationType": "STRING"
   }
 ]

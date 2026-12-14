@@ -386,5 +386,257 @@
     },
     "targetingKey": "flag-crlf-dot-1",
     "variationType": "STRING"
+  },
+  {
+    "description": "A flag cannot be both on and off. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-on-and-off",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "flag-on-and-off-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A flag group cannot start with two -. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-double-negation",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "flag-double-negation-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A - with no flag after it is invalid. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-only-negation",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "flag-only-negation-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A group whose flags are only - is invalid. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-only-negation-group",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "flag-only-negation-group-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Rust has no d flag. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-unknown-d",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "flag-unknown-d-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Rust has no w flag. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-unknown-w",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "flag-unknown-w-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, white space between ? and a flag is invalid. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-verbose-space-before-flag",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "flag-verbose-space-before-flag-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, white space after a flag of a flag group is invalid. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-verbose-space-after-flag",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "flag-verbose-space-after-flag-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A repetition right after a flag group has nothing to repeat, also after a. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-directive-repeated",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "flag-directive-repeated-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A repetition right after (?u) has nothing to repeat. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-unicode-directive-repeated",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "flag-unicode-directive-repeated-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A counted repetition right after (?x) has nothing to repeat. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-verbose-directive-counted",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "flag-verbose-directive-counted-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, a repetition after (?x) and a space still has nothing to repeat. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-verbose-directive-space",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "flag-verbose-directive-space-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "(?-u:...) turns Unicode mode off inside the group. Rust accepts it. An ASCII letter.",
+    "_skip": [
+      {
+        "platform": "ios",
+        "reason": "iOS rejects ASCII mode (?-u) on purpose: ICU is always in Unicode mode, so the flag has a parse error."
+      },
+      {
+        "platform": "android",
+        "reason": "Android rejects ASCII mode (?-u) on purpose: the JVM engine has no equivalent, so the flag has a parse error."
+      }
+    ],
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-ascii-scoped",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "flag-ascii-scoped-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "(?i-u) turns case-insensitive mode on and Unicode mode off. Rust accepts it. A matches a.",
+    "_skip": [
+      {
+        "platform": "ios",
+        "reason": "iOS rejects ASCII mode (?-u) on purpose: ICU is always in Unicode mode, so the flag has a parse error."
+      },
+      {
+        "platform": "android",
+        "reason": "Android rejects ASCII mode (?-u) on purpose: the JVM engine has no equivalent, so the flag has a parse error."
+      }
+    ],
+    "attributes": {
+      "value": "A"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-ascii-case-insensitive",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "flag-ascii-case-insensitive-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the m and R flags in a group, $ matches before \\r\\n. \\r\\n follows a.",
+    "_skip": [
+      {
+        "platform": "ios",
+        "reason": "iOS rejects CRLF mode (?R) on purpose: it has no ICU translation, so the flag has a parse error."
+      },
+      {
+        "platform": "android",
+        "reason": "Android rejects CRLF mode (?R) on purpose: it has no java.util.regex translation, so the flag has a parse error."
+      }
+    ],
+    "attributes": {
+      "value": "a\r\nb"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-flag-crlf-multiline-scoped",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "flag-crlf-multiline-scoped-0",
+    "variationType": "STRING"
   }
 ]

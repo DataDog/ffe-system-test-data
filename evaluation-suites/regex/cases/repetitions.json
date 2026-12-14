@@ -4,7 +4,7 @@
     "_skip": [
       {
         "platform": "android",
-        "reason": "Android rejects a repetition of a repetition on purpose: java.util.regex reads a*+ as possessive and rejects a** and a+*, where Rust repeats the inner repetition. The flag has a parse error."
+        "reason": "Android rejects `*`, `+` or `{n,}` after a repetition on purpose: java.util.regex reads a*+ as possessive and rejects a** and a+*, where Rust repeats the inner repetition. The flag has a parse error."
       }
     ],
     "attributes": {
@@ -24,7 +24,7 @@
     "_skip": [
       {
         "platform": "android",
-        "reason": "Android rejects a repetition of a repetition on purpose: java.util.regex reads a*+ as possessive and rejects a** and a+*, where Rust repeats the inner repetition. The flag has a parse error."
+        "reason": "Android rejects `*`, `+` or `{n,}` after a repetition on purpose: java.util.regex reads a*+ as possessive and rejects a** and a+*, where Rust repeats the inner repetition. The flag has a parse error."
       }
     ],
     "attributes": {
@@ -44,7 +44,7 @@
     "_skip": [
       {
         "platform": "android",
-        "reason": "Android rejects a repetition of a repetition on purpose: java.util.regex reads a*+ as possessive and rejects a** and a+*, where Rust repeats the inner repetition. The flag has a parse error."
+        "reason": "Android rejects `*`, `+` or `{n,}` after a repetition on purpose: java.util.regex reads a*+ as possessive and rejects a** and a+*, where Rust repeats the inner repetition. The flag has a parse error."
       }
     ],
     "attributes": {
@@ -64,7 +64,7 @@
     "_skip": [
       {
         "platform": "android",
-        "reason": "Android rejects a repetition of a repetition on purpose: java.util.regex reads a*+ as possessive and rejects a** and a+*, where Rust repeats the inner repetition. The flag has a parse error."
+        "reason": "Android rejects `*`, `+` or `{n,}` after a repetition on purpose: java.util.regex reads a*+ as possessive and rejects a** and a+*, where Rust repeats the inner repetition. The flag has a parse error."
       }
     ],
     "attributes": {
@@ -84,7 +84,7 @@
     "_skip": [
       {
         "platform": "android",
-        "reason": "Android rejects a repetition of a repetition on purpose: java.util.regex reads a*+ as possessive and rejects a** and a+*, where Rust repeats the inner repetition. The flag has a parse error."
+        "reason": "Android rejects `*`, `+` or `{n,}` after a repetition on purpose: java.util.regex reads a*+ as possessive and rejects a** and a+*, where Rust repeats the inner repetition. The flag has a parse error."
       }
     ],
     "attributes": {
@@ -104,7 +104,7 @@
     "_skip": [
       {
         "platform": "android",
-        "reason": "Android rejects a repetition of a repetition on purpose: java.util.regex reads a*+ as possessive and rejects a** and a+*, where Rust repeats the inner repetition. The flag has a parse error."
+        "reason": "Android rejects `*`, `+` or `{n,}` after a repetition on purpose: java.util.regex reads a*+ as possessive and rejects a** and a+*, where Rust repeats the inner repetition. The flag has a parse error."
       }
     ],
     "attributes": {
@@ -388,6 +388,206 @@
       "value": "no-match"
     },
     "targetingKey": "repeat-after-flags-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A repetition of a repetition repeats it: a++ is (?:a+)+, not a possessive a+. One a.",
+    "_skip": [
+      {
+        "platform": "android",
+        "reason": "Android rejects `*`, `+` or `{n,}` after a repetition on purpose: java.util.regex reads a*+ as possessive and rejects a** and a+*, where Rust repeats the inner repetition. The flag has a parse error."
+      }
+    ],
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-plus-plus",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "repeat-plus-plus-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A repetition of a repetition repeats it: a?+ is (?:a?)+, not a possessive a?. One a.",
+    "_skip": [
+      {
+        "platform": "android",
+        "reason": "Android rejects `*`, `+` or `{n,}` after a repetition on purpose: java.util.regex reads a*+ as possessive and rejects a** and a+*, where Rust repeats the inner repetition. The flag has a parse error."
+      }
+    ],
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-question-plus",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "repeat-question-plus-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A repetition of a repetition repeats it: a{2}+ is (?:a{2})+, not a possessive a{2}. Two times two a.",
+    "_skip": [
+      {
+        "platform": "android",
+        "reason": "Android rejects `*`, `+` or `{n,}` after a repetition on purpose: java.util.regex reads a*+ as possessive and rejects a** and a+*, where Rust repeats the inner repetition. The flag has a parse error."
+      }
+    ],
+    "attributes": {
+      "value": "aaaa"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-counted-plus",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "repeat-counted-plus-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A repetition of a repetition repeats it: a{2}+ is (?:a{2})+, not a possessive a{2}. One a is not enough.",
+    "_skip": [
+      {
+        "platform": "android",
+        "reason": "Android rejects `*`, `+` or `{n,}` after a repetition on purpose: java.util.regex reads a*+ as possessive and rejects a** and a+*, where Rust repeats the inner repetition. The flag has a parse error."
+      }
+    ],
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-counted-plus",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "repeat-counted-plus-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A counted repetition without a maximum after another repetition repeats it: a{2}{3,} is (?:a{2}){3,}. Three times two a.",
+    "_skip": [
+      {
+        "platform": "android",
+        "reason": "Android rejects `*`, `+` or `{n,}` after a repetition on purpose: java.util.regex reads a*+ as possessive and rejects a** and a+*, where Rust repeats the inner repetition. The flag has a parse error."
+      }
+    ],
+    "attributes": {
+      "value": "aaaaaa"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-counted-unbounded",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "repeat-counted-unbounded-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A counted repetition without a maximum after another repetition repeats it: a{2}{3,} is (?:a{2}){3,}. Two times two a is not enough.",
+    "_skip": [
+      {
+        "platform": "android",
+        "reason": "Android rejects `*`, `+` or `{n,}` after a repetition on purpose: java.util.regex reads a*+ as possessive and rejects a** and a+*, where Rust repeats the inner repetition. The flag has a parse error."
+      }
+    ],
+    "attributes": {
+      "value": "aaaa"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-counted-unbounded",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "repeat-counted-unbounded-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, a space between two repetitions does not end them: a+ + is (?:a+)+. One a.",
+    "_skip": [
+      {
+        "platform": "android",
+        "reason": "Android rejects `*`, `+` or `{n,}` after a repetition on purpose: java.util.regex reads a*+ as possessive and rejects a** and a+*, where Rust repeats the inner repetition. The flag has a parse error."
+      }
+    ],
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-verbose-plus-plus",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "repeat-verbose-plus-plus-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A { must start a counted repetition, and x is not a number. The flag has a parse error.",
+    "attributes": {
+      "value": "a{x}"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-counted-letter",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "repeat-counted-letter-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Without the x flag, a space between the digits of a number is invalid. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-counted-space-in-number",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "repeat-counted-space-in-number-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "After the , of a counted repetition, a space must come before a maximum or the }. The flag has a parse error.",
+    "attributes": {
+      "value": "aa"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-counted-space-after-comma",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "repeat-counted-space-after-comma-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A pattern that starts with *, as a glob does, has nothing to repeat. The flag has a parse error.",
+    "attributes": {
+      "value": "a@datadoghq.com"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-repeat-glob-star",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "repeat-glob-star-0",
     "variationType": "STRING"
   }
 ]

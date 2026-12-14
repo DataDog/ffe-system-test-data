@@ -488,5 +488,131 @@
     },
     "targetingKey": "fold-class-1",
     "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, the ß of a word matches only ß and ẞ, not ss. SS is not a simple case folding of ß.",
+    "attributes": {
+      "value": "STRASSE"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-word-sharp-s",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "fold-word-sharp-s-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, the ß of a word matches only ß and ẞ, not ss. The other letters fold, and ß stays.",
+    "attributes": {
+      "value": "STRAßE"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-word-sharp-s",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "fold-word-sharp-s-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, an escaped ß (\\x{DF}) in a word also uses simple case folding. ss is the full case folding of ß, not the simple one.",
+    "attributes": {
+      "value": "strasse"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-word-sharp-s-escape",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "fold-word-sharp-s-escape-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, an escaped ß (\\x{DF}) in a word also uses simple case folding. The other letters fold, and ß stays.",
+    "attributes": {
+      "value": "STRAßE"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-word-sharp-s-escape",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "fold-word-sharp-s-escape-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, st does not match the ligature ﬆ (U+FB06). ﬆ is one character, and the pattern needs two.",
+    "attributes": {
+      "value": "ﬆ"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-st",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "fold-st-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, i and a combining dot (U+0307) do not match İ (U+0130), which has no simple case folding. İ is one character, and the pattern needs two.",
+    "attributes": {
+      "value": "İ"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-i-combining-dot",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "fold-i-combining-dot-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, a-z also matches A-Z, but not letters with an accent. À has an accent.",
+    "attributes": {
+      "value": "ÀB"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-class-word",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "fold-class-word-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, case folding also applies outside the BMP: 𐐀 (U+10400) matches 𐐨 (U+10428). The lowercase letter.",
+    "attributes": {
+      "value": "𐐨"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-supplementary",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "fold-supplementary-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, é matches É. The uppercase word.",
+    "attributes": {
+      "value": "ÉCOLE"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-fold-accent",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "fold-accent-0",
+    "variationType": "STRING"
   }
 ]

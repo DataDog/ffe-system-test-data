@@ -243,5 +243,168 @@
     },
     "targetingKey": "literal-dot-emoji-0",
     "variationType": "STRING"
+  },
+  {
+    "description": "A group name cannot be empty. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-group-empty-name-p",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "group-empty-name-p-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A group name cannot be empty. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-group-empty-name",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "group-empty-name-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A group name must start with a letter or _, not a dot. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-group-name-dot-first",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "group-name-dot-first-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A group name must start with a letter or _, not [. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-group-name-bracket-first",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "group-name-bracket-first-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A group name can have letters, digits, _, ., [ and ], but not -. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-group-name-hyphen",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "group-name-hyphen-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A group name cannot have a space. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-group-name-space",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "group-name-space-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A group name cannot have a combining mark (U+0301). The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-group-name-combining-mark",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "group-name-combining-mark-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Two groups cannot have the same name, also in two alternatives and in the two spellings. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-group-duplicate-name-mixed",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "group-duplicate-name-mixed-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A group name needs a closing >. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-group-unclosed-name",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "group-unclosed-name-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A group name can have a dot, as in user.id, and a named group can repeat. Three a.",
+    "attributes": {
+      "value": "aaa"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-group-name-with-dot",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "group-name-with-dot-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "An escaped { is a literal, and so is a } that does not end a repetition. A JSON object with a number.",
+    "attributes": {
+      "value": "{\"id\":42}"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-literal-json-braces",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "literal-json-braces-0",
+    "variationType": "STRING"
   }
 ]
