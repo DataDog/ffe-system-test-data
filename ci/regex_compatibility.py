@@ -31,6 +31,9 @@ PLATFORMS = ('web', 'ios', 'android')
 
 
 def run(command, cwd=None, env=None, log=None):
+    if cwd is not None:
+        # The iOS Makefile builds its paths from $(PWD), which a child process otherwise inherits from this one.
+        env = {**(os.environ if env is None else env), 'PWD': str(cwd)}
     return subprocess.run(command, cwd=cwd, env=env, check=True, stdout=log, stderr=subprocess.STDOUT if log else None)
 
 
@@ -136,7 +139,7 @@ def run_revision(args, label, sha):
                 reports = args.sdk / ANDROID_MODULE / 'build/test-results/testDebugUnitTest'
                 if reports.exists():
                     shutil.rmtree(reports)
-            env = {**os.environ, 'REGEX_PREVIEW_RESULTS': str(output / 'results.json'),
+            env = {**os.environ, 'PWD': str(args.sdk), 'REGEX_PREVIEW_RESULTS': str(output / 'results.json'),
                    'SKIP_LINT': '1', 'USE_TEST_VISIBILITY': '0'}
             log.flush()
             result['exit_code'] = subprocess.run(native_command(args.platform, output), cwd=args.sdk, env=env,

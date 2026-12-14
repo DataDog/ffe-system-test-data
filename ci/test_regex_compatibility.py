@@ -5,6 +5,7 @@
 import argparse
 import json
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -74,6 +75,12 @@ class PreviewTests(unittest.TestCase):
         written = json.loads((self.sdk / preview.PIN_FILE).read_text())
         self.assertEqual([source['commit'] for source in written['sources']], ['a' * 40, 'c' * 40])
         self.assertEqual(run.call_args.args[0], ['python3', 'ci/sync-feature-flags-precomputed-fixtures.py'])
+
+    def test_commands_see_their_working_directory_as_pwd(self):
+        # The iOS Makefile reads $(PWD). A shell would correct a wrong PWD, so check it from Python.
+        with (self.root / 'pwd.log').open('w') as log:
+            preview.run([sys.executable, '-c', 'import os; print(os.environ["PWD"])'], cwd=self.sdk, log=log)
+        self.assertEqual((self.root / 'pwd.log').read_text().strip(), str(self.sdk))
 
     def test_comparison_matches_cases_by_flag_and_targeting_key(self):
         base_cases = {('a.json', 0): case('f', 'f-0'), ('a.json', 1): case('g', 'g-0')}
