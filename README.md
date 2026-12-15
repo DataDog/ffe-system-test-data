@@ -292,6 +292,10 @@ Each evaluation case uses a universal schema with the following fields:
 | `_skip` | array | Optional platforms that exclude this case |
 | `_include` | array | Optional exclusive list of platforms that include this case |
 
+The case's `variationType` selects the requested getter. The flag's own
+`variationType` describes its configured value; numeric accessor cases can
+intentionally use different types for these two fields.
+
 Example:
 
 ```json
@@ -598,6 +602,41 @@ fixture defining the intended behavior.
 
 ## Evaluation Cases
 
+### Identity, numeric and shard boundaries
+
+The following core cases cover rules evaluation and typed value reads:
+
+- A rule on `targetingKey` sees the context's targeting key. The `id` alias
+  falls back to that key only when no explicit `id` attribute exists. A missing
+  key does not itself produce an error in an ordinary attribute condition.
+  An empty string is a present key. The fixtures do not supply a separate,
+  conflicting `attributes.targetingKey`, which a single OpenFeature context
+  cannot represent.
+- Literal numeric attribute strings such as `inf`, `Infinity` and `NaN`,
+  including the tested sign and case variants, do not satisfy `GT` or `LT`.
+  The flag remains valid and evaluation returns the normal default. These
+  cases do not define decimal-overflow string coercion or typed nonfinite
+  numeric values.
+- Shard counts and coordinates use the unsigned 32-bit domain. Out-of-domain
+  fields reject the affected flag with `ERROR` / `PARSE_ERROR`; healthy flags
+  remain usable. This domain does not constrain timestamp ranges.
+- Version core components accept decimal values through `18446744073709551615`
+  and reject larger components. Numeric prerelease identifiers have no such
+  bound. An invalid subject version does not match; an invalid configured
+  comparand rejects its flag with `PARSE_ERROR`.
+- An unsharded selected split does not require a targeting key, even if a later
+  split declares a shard dimension. A reached bounded shard still requires one.
+  This does not define key requirements for a bounded full-range shard.
+- Numeric getter cases apply the existing
+  [numeric conversion policy](precomputed-assignments/README.md#mobile-conformance-and-numeric-types)
+  to finite rules results. Integer reads accept whole values within the
+  accessor range and reject fractions. Double/Number reads accept fractional
+  values and exactly representable integers, including `9007199254740992`,
+  but reject inexact whole values with `TYPE_MISMATCH`. Preserve original
+  integer tokens before conversion. There is no global safe-integer limit for
+  native Integer getters. Only the separate Integer-getter cases exclude
+  consumers that expose one Number getter.
+
 ### Time-bounded holdout evaluation
 
 `test-case-time-bounded-holdout-flag.json` exercises both groups of an active
@@ -652,6 +691,7 @@ targeting cases use `frank` and `dave`.
 | `test-case-missing-split-shards-isolation.json` | A flag with a split missing required `shards` is removed without poisoning valid flags |
 | `test-case-mutually-exclusive-layer-allocations.json` | Shared layer sharding selects at most one experiment allocation across multiple flags, with an unallocated subject falling back in every flag |
 | `test-case-new-user-onboarding-flag.json` | Multi-allocation onboarding flag with sharding |
+| `test-case-non-finite-numeric-strings.json` | Literal infinity/NaN strings do not satisfy numeric comparisons; finite strings remain coercible |
 | `test-case-no-allocations-flag.json` | Flag with no allocations (returns default) |
 | `test-case-null-operator-flag.json` | Flag using IS_NULL operator |
 | `test-case-null-shard-range-isolation.json` | A flag with a null shard range is removed without poisoning valid flags |
@@ -662,9 +702,11 @@ targeting cases use `frank` and `dave`.
 | `test-case-numeric-one-of-default.json` | Numeric ONE_OF flag returning the default value when no rule matches |
 | `test-case-reason-shard-shape.json` | Reasons follow the selected split, not how its shards are written: a full-range shard and adjacent covering ranges both give `SPLIT` in a date window; a 0% split beside an unsharded split leaves `STATIC`, or `DEFAULT` in a date window |
 | `test-case-regex-flag.json` | Flag using regex matching operator |
+| `test-case-rules-numeric-accessors.json` | Whole/fractional numeric cross-getter reads and exact/inexact Integer-to-Double conversion |
 | `test-case-semver-comparison-flag.json` | Flag using semver comparison operators (SEMVER_EQ, SEMVER_NEQ, SEMVER_LT, SEMVER_LTE, SEMVER_GT, SEMVER_GTE), including prerelease ordering and invalid/missing attribute handling |
 | `test-case-semver-precedence-flag.json` | SemVer precedence edge cases that are easy to get wrong: multi-digit numeric prerelease ordering (beta.2 < beta.11), build-metadata-ignored across every operator (EQ/NEQ/LT/LTE/GT/GTE), and alphanumeric prerelease ordering (alpha < alpha.1 < alpha.beta < beta < release) |
 | `test-case-semver-version-parts.json` | Extended version-part support: one- and two-part versions normalize to three parts, and four- and five-part versions are accepted, covering both attributes and configured comparands |
+| `test-case-semver-uint64-boundaries.json` | UInt64 core component boundaries, precision above 2^53, unrestricted numeric prerelease identifiers, and invalid configured comparand isolation |
 | `test-case-semver-validation-flag.json` | SemVer 2 syntax boundaries retained by the extended parser, invalid syntax, non-string attributes, and invalid configured comparands |
 | `test-case-semver-invalid-comparand-waterfall.json` | An invalid configured SemVer comparand in a non-last allocation of a waterfall must reject the whole flag at parse time rather than skipping it and falling through to a later valid default |
 | `test-case-semver-invalid-comparand-categories.json` | Configured SemVer comparand boundaries: a valid hyphen-heavy prerelease matches, while invalid syntax (including consecutive dots and a Ruby-style `.DEV` suffix), v-prefixed, leading-zero, and non-string comparands reject their flag at parse time with PARSE_ERROR without poisoning the rest of the configuration |
@@ -673,6 +715,8 @@ targeting cases use `frank` and `dave`.
 | `test-case-start-and-end-date-flag.json` | Flag with start/end date time bounds |
 | `test-case-split-features.json` | Selected-split feature routing, scalar/malformed inputs, first-valid-key handling, and logging decisions |
 | `test-case-time-bounded-holdout-flag.json` | Both time-bounded holdout groups, unbounded rollout fallback, and targeting precedence with reason, serial ID, and logging assertions |
+| `test-case-targeting-key-rule-attributes.json` | Context targetingKey in targeting operators, missing/empty keys, and id fallback with explicit attribute precedence |
+| `test-case-unconstrained-shard-targeting-key.json` | An unsharded first split needs no key even when a later split declares a shard dimension; a reached bounded shard still requires a key |
 | `test-case-unknown-fields-tolerance.json` | Unknown UFC object fields are ignored |
 | `test-case-unknown-operator-isolation.json` | A flag with an unknown operator is removed without poisoning valid flags |
 | `test-flag-that-does-not-exist.json` | Non-existent flag returning the default value with `FLAG_NOT_FOUND` |

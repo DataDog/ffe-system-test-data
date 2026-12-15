@@ -26,6 +26,70 @@
     "variationType": "STRING"
   },
   {
+    "description": "totalShards is negative. Evaluating the rejected flag returns a parse error without poisoning the full configuration.",
+    "attributes": {},
+    "defaultValue": "default",
+    "flag": "negative-total-shards-flag",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "default"
+    },
+    "targetingKey": "alice",
+    "variationType": "STRING"
+  },
+  {
+    "description": "The shard range start exceeds the unsigned 32-bit maximum. Evaluating the rejected flag returns a parse error without poisoning the full configuration.",
+    "attributes": {},
+    "defaultValue": "default",
+    "flag": "overflow-shard-range-start-flag",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "default"
+    },
+    "targetingKey": "alice",
+    "variationType": "STRING"
+  },
+  {
+    "description": "The shard range end exceeds the unsigned 32-bit maximum. Evaluating the rejected flag returns a parse error without poisoning the full configuration.",
+    "attributes": {},
+    "defaultValue": "default",
+    "flag": "overflow-shard-range-end-flag",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "default"
+    },
+    "targetingKey": "alice",
+    "variationType": "STRING"
+  },
+  {
+    "description": "The shard range end is negative. Evaluating the rejected flag returns a parse error without poisoning the full configuration.",
+    "attributes": {},
+    "defaultValue": "default",
+    "flag": "negative-shard-range-end-flag",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "default"
+    },
+    "targetingKey": "alice",
+    "variationType": "STRING"
+  },
+  {
+    "description": "UInt32 maximum totalShards, start, and end are accepted. The empty range at the maximum does not match; the following half-open full range does.",
+    "attributes": {},
+    "defaultValue": "default",
+    "flag": "max-u32-shard-bounds-flag",
+    "result": {
+      "reason": "SPLIT",
+      "value": "match"
+    },
+    "targetingKey": "alice",
+    "variationType": "STRING"
+  },
+  {
     "description": "A valid flag in the same config must still evaluate after invalid shard-bound flags are skipped.",
     "attributes": {},
     "defaultValue": "default",
