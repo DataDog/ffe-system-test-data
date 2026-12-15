@@ -79,18 +79,6 @@
       "cases": [
         "v1-rules/leaf_duplicate_ski"
       ]
-    },
-    {
-      "kind": "libdd-rc-fix",
-      "pull_request": "https://github.com/DataDog/libdd-rc/pull/451",
-      "reason": "libdd-rc accepts a serial number INTEGER that is not DER (a redundant leading octet).",
-      "libdd_rc": {
-        "verdict": "accept",
-        "error": "Signature"
-      },
-      "cases": [
-        "v1-integers/leaf_serial_non_minimal"
-      ]
     }
   ]
 }

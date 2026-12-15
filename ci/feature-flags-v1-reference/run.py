@@ -16,8 +16,9 @@ rules. Two come with the code and reason codes of
   (`signature-mismatch`).
 
 The serial rule (RFC 5280 section 4.1.2.2) is `check_serials` of the same
-file: the serial of every certificate (leaf, intermediates, pinned root) is a
-positive, non-zero INTEGER with 1 to 20 content octets (`certificate-serial`).
+file: the serial of every certificate (leaf, intermediates, pinned root) is an
+INTEGER with 1 to 20 content octets (`certificate-serial`). A serial of 0 or a
+negative serial is accepted, as in libdd-rc.
 It runs after `validate_chain` and before the leaf signature, as in
 `ci/verify-response-signing-v1-vectors.py` step 9.
 

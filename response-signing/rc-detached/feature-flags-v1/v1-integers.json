@@ -545,8 +545,8 @@
       "description": "The leaf serial is INTEGER 0001.",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "certificate-encoding",
-          "verdict": "reject"
+          "rule_code": null,
+          "verdict": "accept"
         }
       },
       "expires": 1796083200,

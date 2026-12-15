@@ -66,14 +66,20 @@ class Node:
         self.tag, self.content, self.items = tag, content, items
 
 
-def der(data, reason="certificate-encoding", times=True):
+# The position of the serial number in a certificate: item 1 of the TBSCertificate.
+SERIAL = (0, 1)
+
+
+def der(data, reason="certificate-encoding", times=True, lenient=()):
     """Parse one complete strict-DER value. Raise Reject(reason) on any BER form.
 
     With `times` False, a UTCTime or GeneralizedTime is not checked: libdd-rc does not
-    read the time form inside an extension or in the pinned root."""
+    read the time form inside an extension or in the pinned root. An INTEGER at a
+    position in `lenient` (a tuple of item indexes from the outer value) may have a
+    redundant leading octet: webpki and x509-parser accept that in a serial number."""
     budget = [512]
 
-    def read(offset, limit, depth):
+    def read(offset, limit, depth, path=()):
         require(depth <= 24 and budget[0] > 0 and offset + 2 <= limit, reason)
         budget[0] -= 1
         tag = data[offset]
@@ -93,7 +99,7 @@ def der(data, reason="certificate-encoding", times=True):
             require(tag & 0xC0 or tag in (0x30, 0x31), reason)
             items, position, previous = [], cursor, None
             while position < end:
-                child, following = read(position, end, depth + 1)
+                child, following = read(position, end, depth + 1, path + (len(items),))
                 raw = data[position:following]
                 if tag == 0x31:
                     require(previous is None or previous <= raw, reason)
@@ -104,8 +110,8 @@ def der(data, reason="certificate-encoding", times=True):
         if tag == 0x01:
             require(content in (b"\x00", b"\xff"), reason)
         elif tag == 0x02:
-            require(content and not (len(content) > 1 and (
-                (content[0] == 0 and content[1] < 0x80) or (content[0] == 0xFF and content[1] >= 0x80))), reason)
+            require(content and (path in lenient or not (len(content) > 1 and (
+                (content[0] == 0 and content[1] < 0x80) or (content[0] == 0xFF and content[1] >= 0x80)))), reason)
         elif tag == 0x03:
             require(content and content[0] <= 7 and (len(content) > 1 or content[0] == 0), reason)
             require(content[-1] & ((1 << content[0]) - 1) == 0, reason)
@@ -171,7 +177,7 @@ def parse_certificate(data, anchor=False):
     """With `anchor`, the validity is not checked: webpki does not check the validity
     of a trust anchor."""
     require(0 < len(data) <= MAX_CERTIFICATE, "certificate-size")
-    root = der(data, times=not anchor)
+    root = der(data, times=not anchor, lenient=(SERIAL,))
     bad = "certificate-encoding"
     require(root.tag == 0x30 and len(root.items) == 3, bad)
     tbs, algorithm, signature = root.items
@@ -524,10 +530,10 @@ def validate_chain(anchor_der, intermediate_ders, leaf_der, now, issued_at, expi
 def check_serials(certificate_ders):
     """Each serial has 1 to 20 content octets, as libdd-rc requires. A serial of 0
     or a negative serial is accepted, as in libdd-rc (RFC 5280 section 4.1.2.2 asks
-    certificate users to tolerate them). Run it after `validate_chain`, which parsed
-    each certificate."""
+    certificate users to tolerate them), and so is a serial with a redundant leading
+    octet. Run it after `validate_chain`, which parsed each certificate."""
     for item in certificate_ders:
-        content = der(item, times=False).items[0].items[1].content
+        content = der(item, times=False, lenient=(SERIAL,)).items[0].items[1].content
         require(1 <= len(content) <= 20, "certificate-serial")
 
 

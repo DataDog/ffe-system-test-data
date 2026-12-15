@@ -50,9 +50,9 @@ and `cases`. Each case has:
 
 | Group | Cases | Accept | Reject | Content |
 | --- | ---: | ---: | ---: | --- |
-| `v1-rules` | 95 | 60 | 35 | The chain rules on the v1 base chain: leaf, intermediate and root rules (EKU, path length up to 255), policy, unknown and duplicate extensions, the 4096-byte limit, names, key identifiers (missing, mismatched, a leaf SKI that another certificate has, a root without AKI or SKI), 0 to 7 entries, their order, a root copy, unused entries and duplicate SKIs, and the time rules. |
+| `v1-rules` | 95 | 59 | 36 | The chain rules on the v1 base chain: leaf, intermediate and root rules (EKU, path length up to 255), policy, unknown and duplicate extensions, the 4096-byte limit, names, key identifiers (missing, mismatched, a leaf SKI that another certificate has, a root without AKI or SKI), 0 to 7 entries, their order, a root copy, unused entries and duplicate SKIs, and the time rules. |
 | `v1-der` | 97 | 3 | 94 | DER length forms in the leaf TBS, the outer leaf and the intermediate extensions. |
-| `v1-integers` | 63 | 31 | 32 | pathLenConstraint values 0 to 2^64+1, negative and non-minimal; leaf, intermediate and root serials; SKI and AKI lengths; AKI fields after the keyIdentifier. |
+| `v1-integers` | 63 | 32 | 31 | pathLenConstraint values 0 to 2^64+1, negative and non-minimal; leaf, intermediate and root serials; SKI and AKI lengths; AKI fields after the keyIdentifier. |
 | `v1-validity` | 32 | 13 | 19 | Windows at 2^31, 2^32, 2049/2050 and 9998, malformed times, clocks at 0, 2^53/1000 and the 64-bit millisecond limit. |
 | `v1-cert-ecdsa` | 11 | 2 | 9 | r and s edges in the intermediate signature on the leaf. |
 | `v1-alg-mixed` | 17 | 1 | 16 | Each other signature algorithm once as the root and once as the intermediate. Only P-256 SHA-256 is accepted (SDK-only rule). |

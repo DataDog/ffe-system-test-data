@@ -326,9 +326,11 @@ basicConstraints, EKU codeSigning and a SAN.
   intermediate, `not_before <= created` and `expires <= not_after` (message
   layer).
 - **Serial** (`certificate-serial`): the serial of the leaf, each intermediate
-  and the pinned root is a DER INTEGER with 1 to 20 content octets. A serial of 0
-  and a negative serial are accepted, as in libdd-rc. A positive 20-byte value
-  whose DER has 21 octets (a leading 0x00) causes a reject.
+  and the pinned root is an INTEGER with 1 to 20 content octets. A serial of 0, a
+  negative serial and a serial with a redundant leading octet (`0001`) are
+  accepted, as in libdd-rc; this is the only INTEGER that need not be in the
+  shortest DER form. A positive 20-byte value whose DER has 21 octets (a leading
+  0x00) causes a reject.
 - The signer credential has `intermediates_der_base64`, an array of 1 to 6
   strings. A credential with the removed
   `intermediate_der_base64` field fails to parse, and the signer does not sign.
