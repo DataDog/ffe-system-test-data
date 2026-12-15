@@ -20,21 +20,28 @@ the RC certificate profile (see "Chain and certificate rules").
 ## Sources of truth
 
 - **Chain layer: libdd-rc.** Remote Config issues the intermediates and
-  validates chains with libdd-rc, so libdd-rc is canonical for the chain and
-  certificate rules. The feature-flags-v1 chain corpus
-  (`../rc-detached/feature-flags-v1/`) is downstream of libdd-rc, and the
-  Kotlin, Swift and TypeScript verifiers are downstream of the corpus. The SDKs
-  do not embed libdd-rc.
+  validates chains with libdd-rc, so libdd-rc decides every chain and
+  certificate verdict. The feature-flags-v1 chain corpus
+  (`../rc-detached/feature-flags-v1/`) takes its verdicts from libdd-rc, and the
+  Kotlin, Swift and TypeScript verifiers follow the corpus. The SDKs do not embed
+  libdd-rc. A chain rule that libdd-rc gets wrong is fixed in libdd-rc; the
+  corpus and then the SDKs follow when the libdd-rc pin moves.
+- **SDK-only chain rules.** The SDKs add three rules on top of libdd-rc: every
+  certificate signature is ECDSA P-256 with SHA-256, the leaf lasts at most 120
+  days and 5 minutes, and the proof carries at most 6 chain entries of at most
+  4096 bytes each. No other chain rule differs from libdd-rc.
 - **Message layer: this profile.** The RFC 9421 rules (the nonce, the body
-  digests, low-s, the proof window and the covered components) are owned here.
-  For them, this profile and the v1 corpus are canonical, and libdd-rc is not
-  consulted.
+  digests, low-s, the proof window, the proof times against the leaf validity
+  and the covered components) are owned here. For them, this profile and the v1
+  corpus are canonical, and libdd-rc is not consulted.
 - CI checks the chain layer: `.github/workflows/chain-conformance.yml` runs
   libdd-rc main (`TrustStore::verify`, the verifier that Remote Config uses) and
-  the three verifiers on every chain case, and fails on any verdict that differs
-  from the corpus. The libdd-rc pin is in `ci/conformance/libdd-rc-main/Cargo.toml`,
-  the SDK branches in `ci/conformance/pins.json`, and the libdd-rc verdicts in
-  `ci/conformance/libdd-rc-verdicts.json`, so a pin change shows its verdict diff.
+  the three verifiers on every chain case. The libdd-rc job fails on any
+  difference that is not in `ci/conformance/libdd-rc-known-differences.json`
+  with the listed libdd-rc result. That list has the SDK-only rules, the
+  message-layer cases, the libdd-rc bugs that have an open fix, and dated
+  exceptions. The libdd-rc pin is in `ci/conformance/libdd-rc-main/Cargo.toml`
+  and the SDK branches in `ci/conformance/pins.json`.
 
 ## What changes from the custom-transcript design
 
@@ -140,6 +147,9 @@ the response it received. It never uses a base that the server sends.
    - Request (`;req`): `@method`, `@authority`, `@path`, `@query`, `content-digest`,
      `dd-client-token`, `authorization`, `content-type`, `dd-application-id`,
      `dd-assignment-token`, `dd-service`, `x-rkyv`, `x-dd-feature-flags-capabilities`.
+
+The edges also list the staging headers `x-rkyv-origin` and `x-stream` while the
+decision on them is open (see "Unbound staging headers").
    - Response: `@status`, `content-type`, `x-datadog-feature-flags-content-digest`,
      `x-datadog-feature-flags-signing-certificate`, `x-datadog-feature-flags-signing-chain`,
      `x-datadog-feature-flags-minimum-leaf-not-before`, `dd-flag-selection-ignored`.
@@ -221,11 +231,9 @@ The corpus has no case for it.
 
 ## Chain and certificate rules
 
-These rules came from the custom-transcript design. The RC certificate profile
-changes them: nameConstraints, the leaf SAN and the site host, an optional leaf
-basicConstraints, and codeSigning as the leaf EKU. The EKU, key identifier and path
-length rules match libdd-rc and webpki, so a client that runs these rules and then
-the libdd-rc core gets the same verdict. The rule codes are in `README.md`, and
+These rules describe what libdd-rc (and the webpki crate that it calls) accepts,
+plus the SDK-only rules of "Sources of truth". The libdd-rc job checks them on
+every chain case. The rule codes are in `README.md`, and
 "Check order" below gives the order. The test chains have the RC shape: root R1,
 S1 (pathLen 1), A1 (pathLen 0, critical nameConstraints) and a leaf with no
 basicConstraints, EKU codeSigning and a SAN.
@@ -247,40 +255,40 @@ basicConstraints, EKU codeSigning and a SAN.
 - **Key identifiers** (`key-identifier`), as in libdd-rc: the leaf and each
   intermediate have a subject key identifier (SKI) and an authority key
   identifier (AKI) with a keyIdentifier. The pinned root has an SKI. Its AKI is
-  optional (RFC 5280 section 4.2.1.1). Each SKI and each AKI keyIdentifier has 16
+  optional (RFC 5280 section 4.2.1.1). libdd-rc requires it; the corpus lists
+  that one difference until staging and the browser stop pinning a root without
+  an AKI. Each SKI and each AKI keyIdentifier has 16
   to 64 bytes. As libdd-rc (x509-parser) reads it, the AKI value is a SEQUENCE
   whose first item is the [0] keyIdentifier. A verifier ignores what follows it
   (authorityCertIssuer, authorityCertSerialNumber, other bytes) and applies no
   DER rule to it. The AKI of the leaf and of each
   intermediate equals the SKI of its issuer. No other certificate in the chain
   has the leaf SKI, because libdd-rc selects the leaf by its SKI.
-- Each certificate lies inside the validity of its issuer.
 - DER is strict, for each certificate: the leaf, each intermediate and the pinned
   root. A nonminimal encoding, for example of an INTEGER or of a length, an
   indefinite length and a byte after the certificate cause a reject.
-- **Time:** every UTCTime is `YYMMDDHHMMSSZ` and every GeneralizedTime is
-  `YYYYMMDDHHMMSSZ`, in the Validity and in any other place of the certificate,
-  for example an extension value. A time before 1970 causes a reject, as in webpki
-  (so a GeneralizedTime before 1582 does too). Both forms are accepted for any
-  year from 1970, as in webpki (`certificate-encoding`).
+- **Time:** in the Validity of the leaf and of each intermediate, every UTCTime
+  is `YYMMDDHHMMSSZ` and every GeneralizedTime is `YYYYMMDDHHMMSSZ`, and a time
+  before 1970 causes a reject, as in webpki (`certificate-encoding`). notBefore
+  can equal notAfter. The time form inside an extension value and the Validity of
+  the pinned root are not checked.
 - A certificate has each extension at most once. Policy mappings, policy
-  constraints and inhibitAnyPolicy cause a reject, also when they are noncritical.
-  An unknown critical extension causes a reject.
-- **Name constraints** (`name-constraints`): only an intermediate can have
-  nameConstraints. On the leaf or the pinned root, it causes a reject. The
-  extension must be critical (RFC 5280 section 4.2.1.10), so a noncritical
-  nameConstraints causes a reject. It has permitted subtrees only, at least one.
-  Excluded subtrees cause a reject. Each subtree is a dNSName with no minimum and
-  no maximum, and the name is a valid DNS name (see "DNS names").
-- **DNS names:** a dNSName in a permitted subtree or in the leaf SAN has the
-  preferred name syntax (RFC 5280 section 4.2.1.6, RFC 1034 and RFC 1123): 1 to
-  253 ASCII bytes, labels of 1 to 63 letters, digits and hyphens, separated by
+  constraints and inhibitAnyPolicy cause a reject when they are critical, and
+  are ignored otherwise. An unknown critical extension causes a reject.
+- **Name constraints** (`name-constraints`): libdd-rc applies the
+  nameConstraints of each intermediate and of the pinned root, critical or not,
+  and ignores those of the leaf. Permitted and excluded subtrees can both be
+  present. A subtree with a minimum or a maximum causes a reject. A subtree of
+  another name type (iPAddress, URI) does not constrain a DNS name. A dNSName
+  subtree is a valid DNS name (see "DNS names"), an empty name (every name), or
+  a name that starts with a dot (the names below it).
+- **DNS names:** a dNSName in a subtree or in the leaf SAN has at most 253 ASCII
+  bytes and labels of 1 to 63 letters, digits, hyphens and `_`, separated by
   dots, with no hyphen first or last in a label. So an empty label
-  (`ff-cdn..datad0g.com`), a leading or trailing dot, a wildcard, `_`, a space and
-  a byte above 0x7F cause a reject. webpki allows `_`, so this rule is stricter.
-- **Leaf:** if it has basicConstraints, cA is FALSE and there is no path length.
-  The extension can be critical or not. Critical keyUsage with digitalSignature
-  only. If the leaf has an extended key usage (EKU), it contains codeSigning
+  (`ff-cdn..datad0g.com`), a trailing dot, a space and a byte above 0x7F cause a
+  reject. A leaf SAN entry can start with a `*` label; a subtree cannot.
+- **Leaf:** if it has basicConstraints, cA is FALSE. The extension can be
+  critical or not. The keyUsage of the leaf is not checked. If the leaf has an extended key usage (EKU), it contains codeSigning
   (`1.3.6.1.5.5.7.3.3`), as libdd-rc and webpki `required_if_present(codeSigning)`
   check it. A leaf without an EKU is accepted. Other OIDs are allowed next to
   codeSigning. An EKU without codeSigning causes a reject, also
@@ -288,42 +296,41 @@ basicConstraints, EKU codeSigning and a SAN.
   anyExtendedKeyUsage as a wildcard.
   `not_after - not_before <= 10368300` (120 days and 5 minutes). The limit was
   72 hours and 5 minutes. It is 120 days until the leaf rotator ships, so that one
-  leaf lasts through that work. The proof window, the nonce, the pinned root and
-  `minimum-leaf-not-before` still limit a stolen leaf key.
-- **Leaf SAN** (`leaf-san`): the leaf has a subjectAltName, critical or not. It
-  has one or more entries, and each entry is a dNSName with a valid DNS name.
-  Another name type causes a reject.
-- **CA SAN** (`intermediate-san`): an intermediate has no subjectAltName,
-  critical or not. The RC CAs have none, so the SDK does not decode a CA SAN. The
-  SAN of the pinned root is not checked.
-- **Permitted subtrees** (`name-constraints-permitted`): for each intermediate
-  with nameConstraints, each leaf SAN entry equals one of its permitted subtrees
-  or ends with `.` and that subtree. The match is ASCII case-insensitive. So all
-  the subtrees of one certificate are a union, and each certificate in the chain
-  applies.
+  leaf lasts through that work. A stolen leaf private key lets its holder sign
+  otherwise valid proofs that an SDK trusting the leaf's chain accepts while the
+  time is before that leaf's `notAfter`, at most 120 days and 5 minutes after
+  its `notBefore`: v1 has no revocation, and the edge does not emit
+  `minimum-leaf-not-before`. CRL revocation and the leaf floor are planned to
+  bound that window.
+- **Leaf SAN** (`leaf-san`): the leaf has a subjectAltName, critical or not,
+  with one or more entries. Each dNSName entry is a valid DNS name. Entries of
+  another name type are allowed and not read.
+- The SAN of an intermediate and of the pinned root is not checked.
+- **Name constraint match** (`name-constraints-permitted`): for each CA with
+  nameConstraints, each leaf dNSName is inside one of its permitted dNSName
+  subtrees, if it has any, and inside none of its excluded dNSName subtrees. A
+  name is inside a subtree when it equals it or ends with `.` and the subtree,
+  ASCII case-insensitive; a subtree that starts with a dot has only the names
+  below it.
 - **Site host** (`leaf-site-host`): one leaf SAN entry equals the expected host,
   ASCII case-insensitive. Other entries are allowed when they are inside the
   permitted subtrees. See "Expected host".
-- **Intermediate `i`:** critical basicConstraints with cA TRUE and a path length
-  from `i` to 255. Critical keyUsage with exactly keyCertSign and cRLSign (the
-  extension value is `03 02 01 06`). The production intermediates must have this
-  value. The EKU is
+- **Intermediate `i`:** basicConstraints with cA TRUE, critical or not. A path
+  length, if present, is from `i` to 255. The keyUsage is not checked. The EKU is
   absent, or it contains codeSigning, as for the leaf. Other OIDs can be in it too.
   anyExtendedKeyUsage alone causes a reject.
-- **Pinned root:** if it has an EKU, the EKU contains codeSigning or
-  anyExtendedKeyUsage. webpki does not check the EKU of a trust anchor, so this
-  rule does not change. If it has a path length, the path length is from the
-  number of intermediates to 255.
+- **Pinned root:** its EKU, basicConstraints and path length are not checked, as
+  in webpki for a trust anchor.
 - **Path length:** a pathLenConstraint above 255 causes a reject, because webpki
   reads it as one octet.
-- **Time:** for the leaf, each intermediate and the pinned root:
-  `not_before <= now < not_after`, `not_before <= created` and
-  `expires <= not_after`.
+- **Time:** for the leaf and each intermediate: `not_before <= now <= not_after`
+  (RFC 5280 section 4.1.2.5 includes notAfter). For the leaf and each
+  intermediate, `not_before <= created` and `expires <= not_after` (message
+  layer).
 - **Serial** (`certificate-serial`): the serial of the leaf, each intermediate
-  and the pinned root is a positive, non-zero DER INTEGER with 1 to 20 content
-  octets (RFC 5280 section 4.1.2.2). So a serial of 0, a negative serial, and a
-  positive 20-byte value whose DER has 21 octets (a leading 0x00) cause a
-  reject.
+  and the pinned root is a DER INTEGER with 1 to 20 content octets. A serial of 0
+  and a negative serial are accepted, as in libdd-rc. A positive 20-byte value
+  whose DER has 21 octets (a leading 0x00) causes a reject.
 - The signer credential has `intermediates_der_base64`, an array of 1 to 6
   strings. A credential with the removed
   `intermediate_der_base64` field fails to parse, and the signer does not sign.
@@ -343,27 +350,25 @@ code. `ci/response_signing_certificates.py` `validate_chain` is the reference.
    parse, else `key-identifier`. A path longer than 6 intermediates is
    `chain-count`. For each certificate:
    1. Extensions: each at most once, strict DER values (`certificate-encoding`),
-      no forbidden extension (`unsupported-constraint`), no unknown critical
-      extension (`critical-extension`).
+      no critical policy extension (`unsupported-constraint`), no unknown
+      critical extension (`critical-extension`).
    2. The encoding and size of a present SKI and AKI (`key-identifier`).
-   3. nameConstraints (`name-constraints`), then the leaf SAN (`leaf-san`), then
-      no intermediate SAN (`intermediate-san`).
-   4. The role rules. Leaf: basicConstraints, keyUsage, EKU
-      (`leaf-basic-constraints`, `leaf-key-usage`, `leaf-eku`). Intermediate:
-      basicConstraints, path length, keyUsage, EKU
+   3. The nameConstraints of a CA (`name-constraints`), then the leaf SAN
+      (`leaf-san`).
+   4. The role rules. Leaf: basicConstraints, EKU (`leaf-basic-constraints`,
+      `leaf-eku`). Intermediate: basicConstraints, path length, EKU
       (`intermediate-basic-constraints`, `intermediate-path-length`,
-      `intermediate-key-usage`, `intermediate-eku`). Root: path length, EKU
-      (`root-path-length`, `root-eku`).
+      `intermediate-eku`). The root has no role rule.
    5. The required SKI and AKI (`key-identifier`).
 3. No entry in the set has the leaf SKI (`key-identifier`). This check runs before
    the path is built.
 4. Each link, from the leaf up to the pinned root: the issuer signature
-   (`chain-link`, or `chain-root` for the root), the names (`chain-name`, or
-   `chain-root`), and the validity containment (`validity-containment`).
-5. The permitted subtrees (`name-constraints-permitted`), then the site host
-   (`leaf-site-host`).
-6. The leaf lifetime (`leaf-lifetime`), then the time of each certificate
-   (`certificate-time`).
+   (`chain-link`, or `chain-root` for the root), then the names (`chain-name`, or
+   `chain-root`).
+5. The name constraints of each CA (`name-constraints-permitted`), then the site
+   host (`leaf-site-host`).
+6. The leaf lifetime (`leaf-lifetime`), then the time of the leaf and of each
+   intermediate (`certificate-time`).
 7. The serial of the leaf, each intermediate on the path and the pinned root
    (`certificate-serial`). `check_serials` is the reference.
 
@@ -424,8 +429,10 @@ x-datadog-feature-flags-signing-skipped: <reason>
   does not change its decision because of it. A `required` SDK rejects an
   unsigned response with `missing-proof`, with or without this header.
 
-When a request breaks more than one rule, any refusal code is valid. Each corpus
-signer case breaks exactly one rule.
+A request that shows no v1 intent gets no skip header, whatever else it breaks.
+Otherwise, when a request breaks more than one rule, any refusal code is valid.
+Each corpus signer case breaks exactly one rule, except the case with no
+`Accept-Signature` and no `Content-Digest`.
 
 ## Signature base
 
@@ -472,6 +479,7 @@ lists them. The edge sends these lists in its CORS responses.
 
 - `Accept-Signature`
 - `Content-Digest`
+- `x-dd-feature-flags-signing` (unbound; see "Unbound staging headers")
 - The request headers of the rule 2 allowed set that are not CORS-safelisted:
   `dd-client-token`, `authorization`, `content-type`, `dd-application-id`,
   `dd-assignment-token`, `dd-service`, `x-rkyv`, `x-dd-feature-flags-capabilities`.
@@ -534,7 +542,8 @@ The rows refer to the black-box red-team report of 2026-11-21.
 | Signature from another product or version | rule 6 (`tag`, `alg`) |
 
 Not changed by v1: local device control (9), the leaf lifetime and revocation
-(D1), and the edge signing data that it got from a stale cache (D4).
+(D1), and the edge signing data that it got from a stale cache (D4). The
+temporary 120-day leaf cap makes the D1 window longer than the earlier 72 hours.
 
 ## Open questions
 

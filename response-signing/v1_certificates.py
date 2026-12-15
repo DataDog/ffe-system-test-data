@@ -405,10 +405,12 @@ def rc_issue(label, subject_key, subject_name, issuer_key, issuer_name, not_befo
 def make_rc_root(label="rc-root-r1", not_before="2026-09-11T00:00:00", not_after="2046-09-06T00:00:00",
                  extra=(), key=None, common_name="Synthetic Attestation Root R1", path_length=None, purposes=None,
                  validity=None):
-    """Root R1: critical KU and BC (cA TRUE, no pathLen by default), SKI, no AKI."""
+    """Root R1: critical KU and BC (cA TRUE, no pathLen by default), SKI, and an AKI
+    equal to its SKI, which libdd-rc requires on every certificate."""
     key = key or Key(label)
     name = rc_name(("2.5.4.3", common_name), ("2.5.4.10", "Synthetic Test"), ("2.5.4.11", "Remote Config"))
     extensions = [extension(SUBJECT_KEY_ID, octet(key.identifier)),
+                  extension(AUTHORITY_KEY_ID, sequence(tlv(0x80, key.identifier))),
                   extension(KEY_USAGE, CA_KEY_USAGE, True),
                   extension(BASIC_CONSTRAINTS, ca_basic_constraints(path_length), True)] + list(extra)
     if purposes is not None:
@@ -479,7 +481,7 @@ def rc_variants():
     Returns name -> (description, root, [intermediates], leaf). Index 0 of the
     intermediates issued the leaf. Each entry changes one thing on the base
     chain. The reference verifier gives the expected result. The base root has an
-    SKI and no AKI.
+    SKI and an AKI.
     """
     root, s1, a1, leaf = make_rc_chain()
     nc = name_constraints_value
@@ -824,13 +826,21 @@ def rc_variants():
 
 
 if __name__ == "__main__":
-    # `python3 v1_certificates.py rc-variants`: one JSON line for each RC-profile case (for v1-gen).
+    # `python3 v1_certificates.py rc-profile GROUP_FILE`: rewrite the cases of the
+    # v1-rc-profile group. `ci/feature-flags-v1-reference/run.py write` then fills
+    # in `expected`. ECDSA signatures are randomized, so each run changes the bytes.
     import base64
     import json
     import sys
-    assert sys.argv[1:] == ["rc-variants"], "usage: v1_certificates.py rc-variants"
+    assert len(sys.argv) == 3 and sys.argv[1] == "rc-profile", "usage: v1_certificates.py rc-profile GROUP_FILE"
     encode = lambda value: base64.b64encode(value).decode()
-    for case_name, (text, chain_root, intermediates, chain_leaf) in rc_variants().items():
-        print(json.dumps({"name": case_name, "description": text, "now": RC_NOW, "root_b64": encode(chain_root.der),
-                          "intermediates_b64": [encode(item.der) for item in intermediates],
-                          "leaf_b64": encode(chain_leaf.der)}))
+    path = sys.argv[2]
+    with open(path) as source:
+        group = json.load(source)
+    group["cases"] = [{"name": case_name, "description": text, "now": RC_NOW, "created": RC_NOW, "expires": RC_NOW,
+                       "site": "datad0g.com", "root_b64": encode(chain_root.der),
+                       "intermediates_b64": [encode(item.der) for item in intermediates],
+                       "leaf_b64": encode(chain_leaf.der), "expected": {"feature-flags-v1": None}}
+                      for case_name, (text, chain_root, intermediates, chain_leaf) in rc_variants().items()]
+    with open(path, "w") as out:
+        out.write(json.dumps(group, indent=2, sort_keys=True, ensure_ascii=False) + "\n")

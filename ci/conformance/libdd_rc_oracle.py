@@ -2,9 +2,9 @@
 """Runs libdd-rc on every feature-flags-v1 chain case and compares its verdict
 with the corpus verdict.
 
-libdd-rc is the canonical chain verifier (PROFILE.md "Sources of truth"). The
-harness in `libdd-rc-main/` runs `TrustStore::verify` of libdd-rc main, at the
-`rev` of its Cargo.toml. It takes a detached signature, so each case gets a
+libdd-rc is the source of the chain verdicts (PROFILE.md "Sources of truth").
+The harness in `libdd-rc-main/` runs `TrustStore::verify` of libdd-rc main, at
+the `rev` of its Cargo.toml. It takes a detached signature, so each case gets a
 placeholder payload signature: `verify` checks the chain first, so the chain is
 accepted when the only error is `Signature`.
 
@@ -13,15 +13,13 @@ message-layer rules, which PROFILE.md owns and libdd-rc does not check, so a
 case that fails only one of them is a chain accept for the comparison.
 
 Usage:
-    python3 ci/conformance/libdd_rc_oracle.py HARNESS [--write] [--candidate FILE] [--report FILE]
+    python3 ci/conformance/libdd_rc_oracle.py HARNESS [--candidate FILE] [--report FILE]
 
-The verdicts are in `libdd-rc-verdicts.json`. Without `--write`, the script
-fails when that file is stale, so a pin bump shows its verdict diff in the PR.
-`libdd-rc-known-differences.json` lists accepted differences with an expiry
-date: the script fails on an unlisted difference, on a listed case that no
-longer differs as listed, and on a listed entry after its expiry date.
-`--candidate` writes the verdicts of this run, for a CI artifact.
-It also fails on any case where libdd-rc and the corpus differ.
+`libdd-rc-known-differences.json` lists the only allowed differences, by case
+ID, each with its `kind` (see that file). The script fails on an unlisted
+difference in either direction, on a listed case that no longer differs as
+listed, and on a `temporary` entry after its `expires` date (UTC).
+`--candidate` writes the libdd-rc verdicts of this run, for a CI artifact.
 """
 import argparse
 import base64
@@ -35,7 +33,6 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 CASES = ROOT / "response-signing/rc-detached/feature-flags-v1"
-SNAPSHOT = HERE / "libdd-rc-verdicts.json"
 HARNESS_MANIFEST = HERE / "libdd-rc-main/Cargo.toml"
 KNOWN = HERE / "libdd-rc-known-differences.json"
 PROFILE = "feature-flags-v1"
@@ -140,40 +137,36 @@ def run(adapter):
     return verdicts, expected
 
 
+KINDS = {"sdk-only", "message-layer", "libdd-rc-fix", "temporary"}
+
+
 def known_differences(today):
-    """case ID -> (listed libdd-rc result, reason). Expired entries are failures."""
+    """case ID -> (listed libdd-rc result, reason). An expired temporary entry is a failure."""
     known, failures = {}, []
-    for entry in json.loads(KNOWN.read_text())["entries"] if KNOWN.exists() else []:
-        if today > datetime.date.fromisoformat(entry["expires"]):
+    for entry in json.loads(KNOWN.read_text())["entries"]:
+        assert entry["kind"] in KINDS, f"unknown kind {entry['kind']!r}"
+        if entry["kind"] == "temporary" and today > datetime.date.fromisoformat(entry["expires"]):
             failures.append(f"known differences expired on {entry['expires']} ({len(entry['cases'])} cases): "
                             f"{entry['reason']}")
             continue
         for case_id in entry["cases"]:
-            known[case_id] = (entry["libdd_rc"], entry["reason"])
+            assert case_id not in known, f"{case_id} is listed twice"
+            known[case_id] = (entry["libdd_rc"], f"{entry['kind']}: {entry['reason']}")
     return known, failures
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("adapter", help="the libdd-rc-main-adapter binary")
-    parser.add_argument("--write", action="store_true", help="rewrite libdd-rc-verdicts.json")
-    parser.add_argument("--candidate", type=Path, help="write the verdicts of this run to this file")
+    parser.add_argument("--candidate", type=Path, help="write the libdd-rc verdicts of this run to this file")
     parser.add_argument("--report", type=Path, help="write a JSON report for the summary step")
     options = parser.parse_args()
     commit = pinned_commit()
     verdicts, expected = run(options.adapter)
-    snapshot = {"libdd_rc_commit": commit, "verdicts": dict(sorted(verdicts.items()))}
-    text = json.dumps(snapshot, indent=1, sort_keys=True) + "\n"
-    failures = []
     if options.candidate:
-        options.candidate.write_text(text)
-    if options.write:
-        SNAPSHOT.write_text(text)
-    elif not SNAPSHOT.exists() or SNAPSHOT.read_text() != text:
-        old = json.loads(SNAPSHOT.read_text())["verdicts"] if SNAPSHOT.exists() else {}
-        changed = sorted(k for k in verdicts if old.get(k) != verdicts[k])
-        failures.append(f"libdd-rc-verdicts.json is stale for {len(changed)} cases (run with --write): "
-                        + ", ".join(changed[:20]))
+        options.candidate.write_text(json.dumps({"libdd_rc_commit": commit, "verdicts": dict(sorted(verdicts.items()))},
+                                                indent=1, sort_keys=True) + "\n")
+    failures = []
     all_differences = sorted(
         (case_id, expected[case_id]["verdict"], expected[case_id]["rule_code"], verdicts[case_id]["verdict"],
          verdicts[case_id]["error"])

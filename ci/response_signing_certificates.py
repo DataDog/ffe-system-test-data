@@ -33,7 +33,7 @@ MAX_PATH_LENGTH = 255
 SITE_HOSTS = {"datad0g.com": "ff-cdn.datad0g.com"}
 # A DNS label in the preferred name syntax (RFC 5280 section 4.2.1.6, RFC 1034 and
 # RFC 1123): 1 to 63 letters, digits and hyphens, no hyphen first or last.
-DNS_LABEL = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?")
+DNS_LABEL = re.compile(r"[A-Za-z0-9_](?:[A-Za-z0-9_-]{0,61}[A-Za-z0-9_])?")
 MAX_CERTIFICATE = 4096
 MAX_BASE64 = 4 * -(-MAX_CERTIFICATE // 3)
 MAX_SAFE_INTEGER = 2 ** 53 - 1
@@ -66,8 +66,11 @@ class Node:
         self.tag, self.content, self.items = tag, content, items
 
 
-def der(data, reason="certificate-encoding"):
-    """Parse one complete strict-DER value. Raise Reject(reason) on any BER form."""
+def der(data, reason="certificate-encoding", times=True):
+    """Parse one complete strict-DER value. Raise Reject(reason) on any BER form.
+
+    With `times` False, a UTCTime or GeneralizedTime is not checked: libdd-rc does not
+    read the time form inside an extension or in the pinned root."""
     budget = [512]
 
     def read(offset, limit, depth):
@@ -111,7 +114,7 @@ def der(data, reason="certificate-encoding"):
         elif tag == 0x06:
             require(content and content[-1] < 0x80, reason)
             require(all(byte != 0x80 or (i and content[i - 1] >= 0x80) for i, byte in enumerate(content)), reason)
-        elif tag in (0x17, 0x18):
+        elif tag in (0x17, 0x18) and times:
             decode_time(tag, content, reason)
         return Node(tag, content, None), end
 
@@ -164,9 +167,11 @@ P256_SPKI_ALGORITHM = bytes.fromhex("301306072a8648ce3d020106082a8648ce3d030107"
 ECDSA_SHA256 = bytes.fromhex("300a06082a8648ce3d040302")
 
 
-def parse_certificate(data):
+def parse_certificate(data, anchor=False):
+    """With `anchor`, the validity is not checked: webpki does not check the validity
+    of a trust anchor."""
     require(0 < len(data) <= MAX_CERTIFICATE, "certificate-size")
-    root = der(data)
+    root = der(data, times=not anchor)
     bad = "certificate-encoding"
     require(root.tag == 0x30 and len(root.items) == 3, bad)
     tbs, algorithm, signature = root.items
@@ -182,9 +187,12 @@ def parse_certificate(data):
             for attribute in rdn.items:
                 require(attribute.tag == 0x30 and len(attribute.items) == 2 and attribute.items[0].tag == 0x06, bad)
     require(validity.tag == 0x30 and len(validity.items) == 2, bad)
-    times = [decode_time(item.tag, item.content, bad) for item in validity.items
-             if item.tag in (0x17, 0x18)]
-    require(len(times) == 2 and times[0] < times[1] <= MAX_SAFE_INTEGER, bad)
+    if anchor:
+        times = [None, None]
+    else:
+        times = [decode_time(item.tag, item.content, bad) for item in validity.items
+                 if item.tag in (0x17, 0x18)]
+        require(len(times) == 2 and times[0] <= times[1] <= MAX_SAFE_INTEGER, bad)
     require(spki.tag == 0x30 and len(spki.items) == 2 and encoded(spki.items[0]) == P256_SPKI_ALGORITHM, bad)
     point = spki.items[1].content
     require(spki.items[1].tag == 0x03 and len(point) == 66 and point[:2] == b"\x00\x04", bad)
@@ -203,44 +211,71 @@ def parse_certificate(data):
             "not_before": times[0], "not_after": times[1], "extensions": parsed}
 
 
-def valid_dns_name(raw):
-    """A dNSName: 1 to 253 ASCII bytes, labels in the preferred name syntax.
+def valid_dns_name(raw, constraint=False):
+    """A dNSName as webpki reads it: at most 253 ASCII bytes, labels of 1 to 63
+    letters, digits, hyphens and `_`, no hyphen first or last. So an empty label,
+    a trailing dot, a space and a byte above 0x7F are rejects.
 
-    So an empty label, a leading or trailing dot, a wildcard, `_`, a space and a
-    byte above 0x7F are rejects.
+    A leaf SAN entry can start with a `*` label. A nameConstraints subtree
+    (`constraint`) cannot, but it can be empty (every name) or start with a dot
+    (the names below it).
     """
-    return 0 < len(raw) <= 253 and raw.isascii() and all(
-        DNS_LABEL.fullmatch(label) for label in raw.decode("ascii").split("."))
+    if not (len(raw) <= 253 and raw.isascii()):
+        return False
+    text = raw.decode("ascii")
+    if constraint:
+        if text == "":
+            return True
+        text = text[1:] if text.startswith(".") else text
+    elif text.startswith("*."):
+        text = text[2:]
+    return all(DNS_LABEL.fullmatch(label) for label in text.split("."))
 
 
-def name_constraints(critical, value):
-    """The permitted dNSName subtrees of a critical nameConstraints with permitted subtrees only."""
-    require(critical, "name-constraints")
+def name_constraints(value):
+    """(permitted, excluded) dNSName subtrees of a nameConstraints, as webpki reads it.
+
+    permitted is None when there is no permitted dNSName subtree. A subtree of
+    another name type does not constrain a DNS name. A minimum or maximum is a
+    reject.
+    """
     node = der(value)
-    require(node.tag == 0x30 and len(node.items) == 1 and node.items[0].tag == 0xA0 and node.items[0].items,
-            "name-constraints")
-    permitted = []
-    for subtree in node.items[0].items:
-        # GeneralSubtree: base only. DER omits minimum 0, and a maximum is not allowed.
-        require(subtree.tag == 0x30 and len(subtree.items) == 1 and subtree.items[0].tag == 0x82, "name-constraints")
-        text = subtree.items[0].content
-        require(valid_dns_name(text), "name-constraints")
-        permitted.append(text.decode().lower())
-    return permitted
+    require(node.tag == 0x30 and all(item.tag in (0xA0, 0xA1) for item in node.items), "name-constraints")
+    permitted, excluded = None, []
+    for part in node.items:
+        names = []
+        for subtree in part.items:
+            require(subtree.tag == 0x30 and len(subtree.items) == 1, "name-constraints")
+            base = subtree.items[0]
+            if base.tag == 0x82:
+                require(valid_dns_name(base.content, constraint=True), "name-constraints")
+                names.append(base.content.decode().lower())
+        if part.tag == 0xA0:
+            permitted = (permitted or []) + names if names else permitted
+        else:
+            excluded += names
+    return permitted, excluded
 
 
 def subject_alt_names(value):
-    """The leaf SAN: one or more dNSName entries, each a valid DNS name."""
+    """The dNSName entries of the leaf SAN, each a valid DNS name. Other name types
+    are allowed and not read."""
     node = der(value)
     require(node.tag == 0x30 and node.items, "leaf-san")
     names = []
     for item in node.items:
-        require(item.tag == 0x82 and valid_dns_name(item.content), "leaf-san")
-        names.append(item.content.decode().lower())
+        if item.tag == 0x82:
+            require(valid_dns_name(item.content), "leaf-san")
+            names.append(item.content.decode().lower())
     return names
 
 
 def in_subtree(name, subtree):
+    """webpki: an empty subtree has every name, and `.x` has the names below x."""
+    if subtree == "":
+        return True
+    if subtree.startswith("."):
+        return name.endswith(subtree)
     return name == subtree or name.endswith("." + subtree)
 
 
@@ -282,8 +317,9 @@ def check_profile(certificate, role, index=0, count=0):
         # libdd-rc reads only the start of the AKI (see authority_key_identifier),
         # so its other bytes have no DER rule.
         if identifier != "2.5.29.35":
-            der(value)
-        require(identifier not in FORBIDDEN_EXTENSIONS, "unsupported-constraint")
+            der(value, times=False)
+        # webpki ignores a policy extension that is not critical, as libdd-rc does.
+        require(identifier not in FORBIDDEN_EXTENSIONS or not critical, "unsupported-constraint")
         require(identifier in KNOWN_EXTENSIONS or not critical, "critical-extension")
         values[identifier] = (critical, value)
     if "2.5.29.14" in values:
@@ -294,15 +330,13 @@ def check_profile(certificate, role, index=0, count=0):
         aki = authority_key_identifier(values["2.5.29.35"][1])
         require(aki is not None and len(aki) in KEY_IDENTIFIER_SIZES, "key-identifier")
         certificate["aki"] = aki
-    if "2.5.29.30" in values:
-        require(role == "intermediate", "name-constraints")
-        certificate["permitted"] = name_constraints(*values["2.5.29.30"])
+    # libdd-rc applies the nameConstraints of each intermediate and of the pinned
+    # root, critical or not. It does not apply those of the leaf.
+    if "2.5.29.30" in values and role != "leaf":
+        certificate["constraints"] = name_constraints(values["2.5.29.30"][1])
     if role == "leaf":
         require("2.5.29.17" in values, "leaf-san")
         certificate["names"] = subject_alt_names(values["2.5.29.17"][1])
-    # The RC CAs have no SAN, so an intermediate SAN is a reject, critical or not.
-    # The pinned root is not checked.
-    require(role != "intermediate" or "2.5.29.17" not in values, "intermediate-san")
     purposes = None
     if "2.5.29.37" in values:
         node = der(values["2.5.29.37"][1])
@@ -330,20 +364,16 @@ def check_profile(certificate, role, index=0, count=0):
     if role == "leaf":
         if "2.5.29.19" in values:
             _, ca, path_length = basic("leaf-basic-constraints")
-            require(not ca and path_length is None, "leaf-basic-constraints")
-        require(values.get("2.5.29.15") == (True, b"\x03\x02\x07\x80"), "leaf-key-usage")
+            require(not ca, "leaf-basic-constraints")
+        # libdd-rc does not check the keyUsage of the leaf.
         require(purposes is None or CODE_SIGNING_EKU in purposes, "leaf-eku")
     elif role == "intermediate":
         critical, ca, path_length = basic("intermediate-basic-constraints")
-        require(critical and ca, "intermediate-basic-constraints")
-        require(path_length is not None and index <= path_length <= MAX_PATH_LENGTH, "intermediate-path-length")
-        require(values.get("2.5.29.15") == (True, b"\x03\x02\x01\x06"), "intermediate-key-usage")
+        # libdd-rc accepts a basicConstraints that is not critical, and no pathLen.
+        require(ca, "intermediate-basic-constraints")
+        require(path_length is None or index <= path_length <= MAX_PATH_LENGTH, "intermediate-path-length")
         require(purposes is None or CODE_SIGNING_EKU in purposes, "intermediate-eku")
-    else:
-        if "2.5.29.19" in values:
-            _, _, path_length = basic("root-path-length")
-            require(path_length is None or count <= path_length <= MAX_PATH_LENGTH, "root-path-length")
-        require(purposes is None or purposes & ROOT_EKUS, "root-eku")
+    # libdd-rc does not check the basicConstraints or the EKU of the pinned root.
     # The leaf and each intermediate need an SKI and an AKI keyIdentifier. The
     # pinned root needs an SKI. Its AKI is optional (RFC 5280 section 4.2.1.1).
     require("ski" in certificate and (role == "anchor" or "aki" in certificate), "key-identifier")
@@ -440,7 +470,7 @@ def validate_chain(anchor_der, intermediate_ders, leaf_der, now, issued_at, expi
     """
     leaf = parse_certificate(leaf_der)
     check_profile(leaf, "leaf")
-    anchor = parse_certificate(anchor_der)
+    anchor = parse_certificate(anchor_der, anchor=True)
     cache, undecoded = {}, None
     for data in intermediate_ders:
         try:
@@ -472,29 +502,33 @@ def validate_chain(anchor_der, intermediate_ders, leaf_der, now, issued_at, expi
         require(strict_signature(child["signature"])
                 and verify_signature(parent["spki"], child["tbs"], child["signature"]), link)
         require(child["issuer"] == parent["subject"], "chain-name" if parent is not anchor else link)
-        require(parent["not_before"] <= child["not_before"] and child["not_after"] <= parent["not_after"],
-                "validity-containment")
-    # RFC 5280 section 4.2.1.10: each name is inside one of the permitted subtrees of
-    # each intermediate that has nameConstraints.
-    for item in intermediates:
-        if "permitted" in item:
-            require(all(any(in_subtree(name, subtree) for subtree in item["permitted"]) for name in leaf["names"]),
-                    "name-constraints-permitted")
+    # RFC 5280 section 4.2.1.10: each leaf dNSName is inside one of the permitted
+    # subtrees, and in no excluded subtree, of each CA that has nameConstraints.
+    for item in intermediates + [anchor]:
+        if "constraints" in item:
+            permitted, excluded = item["constraints"]
+            for name in leaf["names"]:
+                require(permitted is None or any(in_subtree(name, subtree) for subtree in permitted),
+                        "name-constraints-permitted")
+                require(not any(in_subtree(name, subtree) for subtree in excluded), "name-constraints-permitted")
     require(SITE_HOSTS.get(site) in leaf["names"], "leaf-site-host")
     require(leaf["not_after"] - leaf["not_before"] <= MAX_LEAF_LIFETIME, "leaf-lifetime")
-    for item in path:
-        require(item["not_before"] <= now < item["not_after"], "certificate-time")
+    for item in path[:-1]:
+        # RFC 5280 section 4.1.2.5: the validity includes notAfter.
+        require(item["not_before"] <= now <= item["not_after"], "certificate-time")
         require(item["not_before"] <= issued_at and expires_at <= item["not_after"], "certificate-time")
     leaf["path"] = [item["der"] for item in path]
     return leaf
 
 
 def check_serials(certificate_ders):
-    """RFC 5280 section 4.1.2.2: each serial is a positive DER INTEGER with 1 to 20
-    content octets. Run it after `validate_chain`, which parsed each certificate."""
+    """Each serial has 1 to 20 content octets, as libdd-rc requires. A serial of 0
+    or a negative serial is accepted, as in libdd-rc (RFC 5280 section 4.1.2.2 asks
+    certificate users to tolerate them). Run it after `validate_chain`, which parsed
+    each certificate."""
     for item in certificate_ders:
-        content = der(item).items[0].items[1].content
-        require(1 <= len(content) <= 20 and content[0] < 0x80 and any(content), "certificate-serial")
+        content = der(item, times=False).items[0].items[1].content
+        require(1 <= len(content) <= 20, "certificate-serial")
 
 
 # ---------------------------------------------------------------- transcript

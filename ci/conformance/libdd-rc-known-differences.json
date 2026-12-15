@@ -1,43 +1,108 @@
 {
-  "_comment": "libdd-rc main differences that the libdd-rc job accepts until `expires` (UTC date). After that date the job fails until the entry is removed. Each entry must still differ, or the job fails.",
+  "_comment": "The only allowed differences between libdd-rc main and the corpus chain verdicts, by case ID. libdd-rc is the source of the chain verdicts: fix a libdd-rc bug in libdd-rc, then bump the pin. Kinds: sdk-only (a rule that the SDKs add on top of libdd-rc, listed in PROFILE.md \"Sources of truth\"), message-layer (a rule of the proof that libdd-rc never sees), libdd-rc-fix (a libdd-rc bug with an open fix; the entry fails once the pin includes the fix, so remove it then), temporary (expires on a UTC date). Each listed case must still differ as listed, or the job fails.",
   "entries": [
     {
-      "expires": "2026-12-07",
-      "reason": "Root AKI stays optional in PROFILE.md until staging and the browser stop pinning the original test root (SKI, no AKI); rc-crypto on main requires an AKI on every certificate.",
+      "kind": "sdk-only",
+      "rule": "ECDSA P-256 with SHA-256 only",
+      "reason": "The SDKs verify only ecdsa-with-SHA256 certificate signatures and P-256 keys. libdd-rc also accepts P-384, P-521, RSA-2048 and Ed25519.",
+      "libdd_rc": {
+        "verdict": "accept",
+        "error": "Signature"
+      },
+      "cases": [
+        "v1-alg-mixed/root_ed25519__intermediate_p256_sha256",
+        "v1-alg-mixed/root_p256_sha256__intermediate_ed25519",
+        "v1-alg-mixed/root_p256_sha256__intermediate_p256_sha384",
+        "v1-alg-mixed/root_p256_sha256__intermediate_p256_sha512",
+        "v1-alg-mixed/root_p256_sha256__intermediate_p384_sha384",
+        "v1-alg-mixed/root_p256_sha256__intermediate_p521_sha512",
+        "v1-alg-mixed/root_p256_sha256__intermediate_rsa2048_sha256",
+        "v1-alg-mixed/root_p256_sha256__intermediate_rsa2048_sha384",
+        "v1-alg-mixed/root_p256_sha256__intermediate_rsa2048_sha512",
+        "v1-alg-mixed/root_p256_sha384__intermediate_p256_sha256",
+        "v1-alg-mixed/root_p256_sha512__intermediate_p256_sha256",
+        "v1-alg-mixed/root_p384_sha384__intermediate_p256_sha256",
+        "v1-alg-mixed/root_p521_sha512__intermediate_p256_sha256",
+        "v1-alg-mixed/root_rsa2048_sha256__intermediate_p256_sha256",
+        "v1-alg-mixed/root_rsa2048_sha384__intermediate_p256_sha256",
+        "v1-alg-mixed/root_rsa2048_sha512__intermediate_p256_sha256"
+      ]
+    },
+    {
+      "kind": "sdk-only",
+      "rule": "leaf lifetime",
+      "reason": "The leaf validity span is at most 120 days and 5 minutes until CRL revocation and the leaf floor ship. libdd-rc has no lifetime cap.",
+      "libdd_rc": {
+        "verdict": "accept",
+        "error": "Signature"
+      },
+      "cases": [
+        "v1-rules/leaf_lifetime_10368301"
+      ]
+    },
+    {
+      "kind": "sdk-only",
+      "rule": "proof size limits",
+      "reason": "The SDKs read at most 6 chain entries and at most 4096 bytes for each certificate, to bound the work on an untrusted response. libdd-rc has no such limit.",
+      "libdd_rc": {
+        "verdict": "accept",
+        "error": "Signature"
+      },
+      "cases": [
+        "v1-rc-profile/rc_a1_larger_than_4096_bytes",
+        "v1-rc-profile/rc_root_larger_than_4096_bytes",
+        "v1-rules/chain_7_entries",
+        "v1-rules/leaf_larger_than_4096_bytes"
+      ]
+    },
+    {
+      "kind": "message-layer",
+      "rule": "proof times",
+      "reason": "The RFC 9421 created and expires parameters must lie inside the leaf validity. libdd-rc checks the chain at one time only.",
+      "libdd_rc": {
+        "verdict": "accept",
+        "error": "Signature"
+      },
+      "cases": [
+        "v1-rules/created_before_leaf_not_before",
+        "v1-rules/expires_after_leaf_not_after"
+      ]
+    },
+    {
+      "kind": "libdd-rc-fix",
+      "pull_request": "https://github.com/DataDog/libdd-rc/pull/450",
+      "reason": "libdd-rc accepts a certificate with two SKI extensions and uses the first one as its cert ID.",
+      "libdd_rc": {
+        "verdict": "accept",
+        "error": "Signature"
+      },
+      "cases": [
+        "v1-rules/leaf_duplicate_ski"
+      ]
+    },
+    {
+      "kind": "libdd-rc-fix",
+      "pull_request": "https://github.com/DataDog/libdd-rc/pull/451",
+      "reason": "libdd-rc accepts a serial number INTEGER that is not DER (a redundant leading octet).",
+      "libdd_rc": {
+        "verdict": "accept",
+        "error": "Signature"
+      },
+      "cases": [
+        "v1-integers/leaf_serial_non_minimal"
+      ]
+    },
+    {
+      "kind": "temporary",
+      "expires": "2027-01-31",
+      "owner": "leoromanovsky",
+      "ends_when": "staging and the browser stop pinning the original test root (Attestation Root R1, which has an SKI and no AKI)",
+      "reason": "The root AKI stays optional in PROFILE.md until then; libdd-rc requires an AKI on every certificate.",
       "libdd_rc": {
         "verdict": "reject",
         "error": "Setup:RootRejected"
       },
       "cases": [
-        "v1-rc-profile/rc_issuer_eku_code_signing",
-        "v1-rc-profile/rc_issuer_eku_code_signing_and_any",
-        "v1-rc-profile/rc_issuer_eku_code_signing_and_ffe",
-        "v1-rc-profile/rc_leaf_bc_critical",
-        "v1-rc-profile/rc_leaf_bc_not_critical",
-        "v1-rc-profile/rc_leaf_eku_any",
-        "v1-rc-profile/rc_leaf_eku_code_signing_and_ffe",
-        "v1-rc-profile/rc_leaf_eku_code_signing_and_server_auth",
-        "v1-rc-profile/rc_leaf_eku_missing",
-        "v1-rc-profile/rc_nc_absent",
-        "v1-rc-profile/rc_nc_label_63",
-        "v1-rc-profile/rc_nc_name_253",
-        "v1-rc-profile/rc_nc_parent_domain",
-        "v1-rc-profile/rc_nc_s1_parent",
-        "v1-rc-profile/rc_nc_two_permitted",
-        "v1-rc-profile/rc_nc_uppercase",
-        "v1-rc-profile/rc_one_intermediate",
-        "v1-rc-profile/rc_root_san_critical",
-        "v1-rc-profile/rc_san_critical",
-        "v1-rc-profile/rc_san_digits_and_hyphen",
-        "v1-rc-profile/rc_san_host_and_request_host",
-        "v1-rc-profile/rc_san_label_63",
-        "v1-rc-profile/rc_san_name_253",
-        "v1-rc-profile/rc_san_uppercase",
-        "v1-rc-profile/rc_three_intermediates",
-        "v1-rc-profile/rc_time_in_extension",
-        "v1-rc-profile/rc_time_root_generalized_2026",
-        "v1-rc-profile/rc_time_root_utc_1970",
-        "v1-rc-profile/rc_valid",
         "v1-rules/root_aki_missing"
       ]
     }

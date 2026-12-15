@@ -59,12 +59,12 @@ All root variants have the same root key and subject, so each one can anchor
 | Root | Expected result |
 | --- | --- |
 | `root-eku-none.pem` | accept (no EKU) |
-| `root-eku-ffe.pem` | reject (`root-eku`: the sample OID alone, without codeSigning or `anyExtendedKeyUsage`) |
+| `root-eku-ffe.pem` | accept (the sample OID alone; libdd-rc does not check the EKU of the pinned root) |
 | `root-eku-any.pem` | accept (`anyExtendedKeyUsage`) |
 | `root-eku-codesigning-ffe.pem` | accept |
 | `root-eku-codesigning.pem` | accept (an issuer EKU with codeSigning is accepted) |
-| `root-eku-server-auth.pem` | reject (`root-eku`: an EKU without codeSigning or `anyExtendedKeyUsage`) |
-| `root-pathlen-0.pem` | reject (`root-path-length`: the path length is less than the number of intermediates) |
+| `root-eku-server-auth.pem` | accept (serverAuth only; libdd-rc does not check the EKU of the pinned root) |
+| `root-pathlen-0.pem` | accept (the path length is less than the number of intermediates; libdd-rc does not check it) |
 
 ## Staging intermediate
 

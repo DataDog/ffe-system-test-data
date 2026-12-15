@@ -83,12 +83,10 @@ SDK_REASON = {
     "signature-mismatch": "invalid-signature",
     # v1 chain and certificate codes (rule 8), with the v1 sdk_reason mapping.
     **{code: "invalid-certificate" for code in [
-        "chain-link", "chain-name", "chain-root", "leaf-basic-constraints", "leaf-key-usage", "leaf-eku",
-        "intermediate-basic-constraints", "intermediate-path-length", "intermediate-key-usage",
-        "intermediate-eku", "root-eku", "root-path-length", "key-identifier", "validity-containment",
-        "critical-extension", "unsupported-constraint", "leaf-lifetime", "certificate-encoding",
-        "name-constraints", "name-constraints-permitted", "leaf-san", "leaf-site-host", "intermediate-san",
-        "certificate-serial"]},
+        "chain-link", "chain-name", "chain-root", "leaf-basic-constraints", "leaf-eku",
+        "intermediate-basic-constraints", "intermediate-path-length", "intermediate-eku", "root-eku",
+        "key-identifier", "critical-extension", "unsupported-constraint", "leaf-lifetime", "certificate-encoding",
+        "name-constraints", "name-constraints-permitted", "leaf-san", "leaf-site-host", "certificate-serial"]},
     "certificate-time": "expired-proof",
 }
 
@@ -666,10 +664,12 @@ def signer_decision(case, anchor_der):
     """Return None when the signer must sign, else the refusal rule code."""
     request, now = case["request"], case["now"]
     headers = request["headers"]
-    # SPEC: the README lists verifier step 1 as accept-signature first, but the signer
-    # table lists request-digest first. This signer follows the signer table order.
+    # PROFILE.md "Request": a request with no v1 intent is returned unsigned, with no
+    # skip header, whatever else it breaks, so that check comes first. Then the signer
+    # table order: the request digest before Accept-Signature.
     # A second Content-Digest line is read as malformed (`request-digest`), as for the verifier.
     try:
+        require(not no_v1_intent(headers), "accept-signature")
         check_request_digest(request)
         required, _ = parse_accept_signature(headers)
         for name in REQUEST_HEADERS:

@@ -9,7 +9,9 @@ on:
     paths:
       - .github/workflows/chain-conformance.yml
       - ci/conformance/**
-      - ci/rc-detached-vectors/vendor/rustls-pki-types/**
+      - ci/feature-flags-v1-reference/**
+      - ci/response_signing_certificates.py
+      - response-signing/v1_certificates.py
       - response-signing/rc-detached/feature-flags-v1/**
   push:
     branches:
@@ -17,7 +19,9 @@ on:
     paths:
       - .github/workflows/chain-conformance.yml
       - ci/conformance/**
-      - ci/rc-detached-vectors/vendor/rustls-pki-types/**
+      - ci/feature-flags-v1-reference/**
+      - ci/response_signing_certificates.py
+      - response-signing/v1_certificates.py
       - response-signing/rc-detached/feature-flags-v1/**
   workflow_dispatch:
 
@@ -70,12 +74,14 @@ jobs:
       - name: Install protoc
         # rc-x509-proto compiles the protobuf types at build time.
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends protobuf-compiler libprotobuf-dev
+      - name: Check every case with the reference verifier
+        run: python3 ci/feature-flags-v1-reference/run.py check
       - name: Build the libdd-rc harness
         run: cargo +1.97.1 build --locked --release --manifest-path ci/conformance/libdd-rc-main/Cargo.toml
       - name: Compare libdd-rc with the corpus
         run: >-
           python3 ci/conformance/libdd_rc_oracle.py ci/conformance/libdd-rc-main/target/release/libdd-rc-main-adapter
-          --candidate libdd-rc-verdicts.json --report report-libdd-rc.json
+          --candidate libdd-rc-run-verdicts.json --report report-libdd-rc.json
       - name: Upload the report
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -89,7 +95,7 @@ jobs:
         with:
           name: libdd-rc-verdicts
           path: |
-            libdd-rc-verdicts.json
+            libdd-rc-run-verdicts.json
             ci/conformance/libdd-rc-main/Cargo.lock
           if-no-files-found: ignore
 
@@ -126,7 +132,9 @@ jobs:
           yarn jest test/transport/responseSigning/chain/featureFlagsV1Chain.spec.ts
           --json --outputFile="$GITHUB_WORKSPACE/results-browser.json"
       - name: Report
-        run: python3 ci/conformance/sdk_report.py browser jest results-browser.json report-browser.json
+        run: >-
+          python3 ci/conformance/sdk_report.py browser jest results-browser.json report-browser.json
+          "$(git -C sdk rev-parse HEAD)"
       - name: Upload the report
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -134,6 +142,11 @@ jobs:
           name: report-browser
           path: report-browser.json
           if-no-files-found: ignore
+      - name: Fail when the test run failed
+        # The test step continues on error so that the report runs. A crash can leave
+        # a partial report that has no differences.
+        if: steps.test.outcome == 'failure'
+        run: exit 1
 
   android:
     name: android (dd-sdk-android)
@@ -165,10 +178,12 @@ jobs:
         run: >-
           ./gradlew --no-daemon :features:dd-sdk-android-flags:testDebugUnitTest
           --tests '*CertificateChainFeatureFlagsV1ConformanceTest'
+          -x :reliability:single-fit:flags:pullFeatureFlagsFixtures
       - name: Report
         run: >-
           python3 ci/conformance/sdk_report.py android junit
           sdk/features/dd-sdk-android-flags/build/test-results/testDebugUnitTest report-android.json
+          "$(git -C sdk rev-parse HEAD)"
       - name: Upload the report
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -176,6 +191,11 @@ jobs:
           name: report-android
           path: report-android.json
           if-no-files-found: ignore
+      - name: Fail when the test run failed
+        # The test step continues on error so that the report runs. A crash can leave
+        # a partial report that has no differences.
+        if: steps.test.outcome == 'failure'
+        run: exit 1
 
   ios:
     name: ios (dd-sdk-ios)
@@ -222,7 +242,9 @@ jobs:
             -destination "id=$device" -only-testing:DatadogFlagsTests/FFEV1ChainCasesTests \
             2>&1 | tee "$GITHUB_WORKSPACE/results-ios.log"
       - name: Report
-        run: python3 ci/conformance/sdk_report.py ios xcode results-ios.log report-ios.json
+        run: >-
+          python3 ci/conformance/sdk_report.py ios xcode results-ios.log report-ios.json
+          "$(git -C sdk rev-parse HEAD)"
       - name: Upload the report
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -230,6 +252,11 @@ jobs:
           name: report-ios
           path: report-ios.json
           if-no-files-found: ignore
+      - name: Fail when the test run failed
+        # The test step continues on error so that the report runs. A crash can leave
+        # a partial report that has no differences.
+        if: steps.test.outcome == 'failure'
+        run: exit 1
 
   summary:
     name: Summary

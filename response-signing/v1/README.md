@@ -125,7 +125,9 @@ The signer refuses, and the response has no `feature-flags` signature, when:
 | `key-mismatch` | The private key does not match the leaf. |
 
 When a request breaks more than one rule, any refusal code is valid. Each signer
-case breaks exactly one rule.
+case breaks exactly one rule, except a case with no v1 intent: it can break a
+second rule, and its `refusal_reason` is `accept-signature`, the code the
+reference gives it.
 
 `skip_reason` comes from `refusal_reason`:
 
@@ -133,7 +135,7 @@ case breaks exactly one rule.
 | --- | --- |
 | `request-digest`, no `Content-Digest` field line | `request_digest_missing` |
 | `request-digest`, any other digest failure | `request_digest_mismatch` |
-| `accept-signature` with `no_v1_intent: true` | `null` (no skip header) |
+| `accept-signature` with `no_v1_intent: true`, whatever else the request breaks | `null` (no skip header) |
 | `accept-signature` with `no_v1_intent: false`, `duplicate-request-header`, `request-header-value`, `component-absent` | `invalid_request` |
 | `credential`, `key-mismatch` | `signing_unavailable` |
 
@@ -170,7 +172,7 @@ The verifier applies the checks in this order. Each rejected case breaks one rul
 | 7 | `combined-response-header` | `invalid-proof` | Rule 5: a covered response header value, other than `x-datadog-feature-flags-signing-chain`, contains a comma. Two field lines that a stack joins with `, ` fail here. |
 | 7 | `minimum-leaf-not-before-syntax` | `invalid-proof` | Rule 10: the covered `x-datadog-feature-flags-minimum-leaf-not-before` is not Unix seconds: 1 to 16 decimal digits, no leading zero (except `0` itself), at most 2^53 - 1 (9007199254740991). The verifier does not read an uncovered value (rule 4). |
 | 8 | `response-time` | `expired-proof` | Rule 9 proof time rules. |
-| 9 | `chain-root`, `chain-link`, `chain-name`, `key-identifier`, `validity-containment`, `certificate-encoding`, `critical-extension`, `unsupported-constraint`, `leaf-basic-constraints`, `leaf-key-usage`, `leaf-eku`, `leaf-lifetime`, `intermediate-basic-constraints`, `intermediate-path-length`, `intermediate-key-usage`, `intermediate-eku`, `root-eku`, `root-path-length`, `name-constraints`, `name-constraints-permitted`, `leaf-san`, `leaf-site-host`, `intermediate-san`, `certificate-serial` | `invalid-certificate` | Rule 8: PROFILE.md "Chain and certificate rules". `certificate-serial` is the serial rule, step 7 of the PROFILE.md check order. |
+| 9 | `chain-root`, `chain-link`, `chain-name`, `key-identifier`, `certificate-encoding`, `critical-extension`, `unsupported-constraint`, `leaf-basic-constraints`, `leaf-eku`, `leaf-lifetime`, `intermediate-basic-constraints`, `intermediate-path-length`, `intermediate-eku`, `root-eku`, `name-constraints`, `name-constraints-permitted`, `leaf-san`, `leaf-site-host`, `certificate-serial` | `invalid-certificate` | Rule 8: PROFILE.md "Chain and certificate rules". `certificate-serial` is the serial rule, step 7 of the PROFILE.md check order. |
 | 9 | `certificate-time` | `expired-proof` | Rule 9: a certificate window does not contain `now`, `created` or `expires`. |
 | 10 | `response-digest-syntax` | `invalid-proof` | `x-datadog-feature-flags-content-digest` is not one `sha-256` member without parameters, with a 32-byte byte sequence in canonical base64 with padding. |
 | 10 | `response-digest` | `invalid-signature` | The digest does not match the SHA-256 of `body_base64`. |
@@ -233,12 +235,12 @@ repeated lines still accepts when the lines are joined.
 ## Counts
 
 `response-signing/v1/manifest.json` has the counts by group. At this revision:
-279 response cases (64 accepted, 215 rejected, 16 with
-`rule_code_informative`, 1 with `platform_dependent`) and 67 signer cases (18 sign, 49 refuse).
+278 response cases (74 accepted, 204 rejected, 16 with
+`rule_code_informative`, 1 with `platform_dependent`) and 68 signer cases (21 sign, 47 refuse).
 
 | Group | Accepted | Rejected |
 | --- | --- | --- |
-| `ported` | 28 | 56 |
+| `ported` | 31 | 53 |
 | `components` | 5 | 25 |
 | `parameters` | 1 | 17 |
 | `labels` | 3 | 9 |
@@ -247,7 +249,7 @@ repeated lines still accepts when the lines are joined.
 | `structured-fields` | 2 | 14 |
 | `values` | 4 | 20 |
 | `request` | 0 | 4 |
-| `certificates` | 21 | 41 |
+| `certificates` | 28 | 33 |
 
 The client state of rule 10 and the expiry rule have no cases. Only the format of the leaf floor has
 cases. `response-too-large` and the 1 MiB request body limit have no cases yet.

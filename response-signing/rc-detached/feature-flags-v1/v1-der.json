@@ -7,12 +7,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -32,12 +26,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -56,12 +44,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -82,12 +64,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -106,12 +82,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -132,12 +102,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -156,12 +120,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -182,12 +140,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -206,12 +158,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -232,12 +178,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -256,12 +196,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -282,12 +216,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -306,12 +234,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -332,12 +254,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -356,12 +272,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -382,12 +292,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -406,12 +310,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -432,12 +330,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -456,12 +348,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -482,12 +368,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -506,12 +386,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -532,12 +406,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -556,12 +424,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -582,12 +444,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -606,12 +462,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -632,12 +482,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -656,12 +500,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -682,12 +520,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -706,12 +538,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -732,12 +558,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -756,12 +576,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -782,12 +596,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -806,12 +614,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -832,12 +634,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -856,12 +652,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -882,12 +672,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -906,12 +690,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -932,12 +710,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -956,12 +728,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -982,12 +748,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1006,12 +766,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -1032,12 +786,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1056,12 +804,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -1082,12 +824,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1106,12 +842,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -1132,12 +862,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1156,12 +880,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -1182,12 +900,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1207,12 +919,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1231,12 +937,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -1257,12 +957,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1281,12 +975,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -1307,12 +995,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1331,12 +1013,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -1357,12 +1033,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1381,12 +1051,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -1407,12 +1071,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1431,12 +1089,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -1457,12 +1109,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1481,12 +1127,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -1507,12 +1147,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1531,12 +1165,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -1557,12 +1185,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1581,12 +1203,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -1607,12 +1223,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1631,12 +1241,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -1657,12 +1261,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1681,12 +1279,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -1707,12 +1299,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1731,12 +1317,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -1757,12 +1337,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1781,12 +1355,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -1807,12 +1375,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1831,12 +1393,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -1857,12 +1413,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1881,12 +1431,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -1907,12 +1451,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1931,12 +1469,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -1957,12 +1489,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1981,12 +1507,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -2007,12 +1527,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -2031,12 +1545,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -2057,12 +1565,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -2081,12 +1583,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -2107,12 +1603,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -2131,12 +1621,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -2157,12 +1641,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -2181,12 +1659,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainBuild",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -2207,12 +1679,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -2231,12 +1697,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainBuild",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -2257,12 +1717,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -2281,12 +1735,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainBuild",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -2307,12 +1755,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -2331,12 +1773,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -2357,12 +1793,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -2382,12 +1812,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -2406,12 +1830,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },

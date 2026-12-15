@@ -23,7 +23,12 @@ It runs after `validate_chain` and before the leaf signature, as in
 
 Usage:
     python3 ci/feature-flags-v1-reference/run.py check [response-signing/rc-detached/feature-flags-v1]
+    python3 ci/feature-flags-v1-reference/run.py write [response-signing/rc-detached/feature-flags-v1]
     python3 ci/feature-flags-v1-reference/run.py adapter < cases.jsonl > results.jsonl
+
+`write` sets each `expected.feature-flags-v1` to the reference result. The
+libdd-rc job (`ci/conformance/libdd_rc_oracle.py`) then checks those results
+against libdd-rc.
 
 In adapter mode, each input line is one feature-flags-v1 case (the fields of a case in
 a group file) and each output line is {"id", "verdict", "rule_code"}.
@@ -94,6 +99,16 @@ def check(folder):
     return 1 if failures else 0
 
 
+def write(folder):
+    for path in sorted(folder.glob("*.json")):
+        group = json.loads(path.read_bytes())
+        for case in group["cases"]:
+            got = verify(case)
+            case["expected"]["feature-flags-v1"] = {"verdict": "accept" if got is None else "reject", "rule_code": got}
+        path.write_text(json.dumps(group, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
+    return 0
+
+
 def adapter():
     for line in sys.stdin:
         if not line.strip():
@@ -110,4 +125,4 @@ if __name__ == "__main__":
     if mode == "adapter":
         sys.exit(adapter())
     folder = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "response-signing/rc-detached/feature-flags-v1"
-    sys.exit(check(folder))
+    sys.exit(write(folder) if mode == "write" else check(folder))

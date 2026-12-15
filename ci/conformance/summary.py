@@ -21,22 +21,27 @@ def main(folder):
     for path in Path(folder).rglob("*.json"):
         report = json.loads(path.read_text())
         reports[report["implementation"]] = report
-    lines = ["## Chain corpus conformance", "", "| Implementation | Ref | Cases | Differences | Known |",
-             "| --- | --- | --- | --- | --- |"]
+    lines = ["## Chain corpus conformance", "", "| Implementation | Ref | Commit | Cases | Differences | Known |",
+             "| --- | --- | --- | --- | --- | --- |"]
     failed = False
     for name in IMPLEMENTATIONS:
         report = reports.get(name)
         if report is None:
-            lines.append(f"| {name} | | no report | the job did not finish | |")
+            lines.append(f"| {name} | | | no report | the job did not finish | |")
             failed = True
             continue
         count = len(report["differences"])
-        failed = failed or count > 0 or report["cases"] == 0 or bool(report.get("failures"))
-        lines.append(f"| {name} | `{report['ref']}` | {report['cases']} | {count} | {len(report.get('known', []))} |")
+        failed = failed or count > 0 or report["cases"] == 0 or bool(report.get("failures")) \
+            or bool(report.get("coverage"))
+        commit = f"`{report['commit'][:9]}`" if report.get("commit") else ""
+        lines.append(f"| {name} | `{report['ref']}` | {commit} | {report['cases']} | {count} "
+                     f"| {len(report.get('known', []))} |")
     for name in IMPLEMENTATIONS:
         report = reports.get(name)
         for failure in (report or {}).get("failures", []):
             lines += ["", f"- **{name}:** {failure}"]
+        for kind, cases in (report or {}).get("coverage", {}).items():
+            lines += ["", f"- **{name}:** {kind} cases ({len(cases)}): " + ", ".join(f"`{c}`" for c in cases[:20])]
         if not report or not report["differences"]:
             continue
         lines += ["", f"### {name}: {len(report['differences'])} differences", ""]

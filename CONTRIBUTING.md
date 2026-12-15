@@ -97,6 +97,23 @@ When adding or modifying flags in `ufc-config.json`:
 2. Include all required fields: `key`, `enabled`, `variationType`, `variations`, `allocations`
 3. Add corresponding test cases to validate the flag behavior
 
+### Changing a response signing chain case
+
+libdd-rc decides every chain and certificate verdict in
+`response-signing/rc-detached/feature-flags-v1/` and in the chain cases of
+`response-signing/v1/`. The SDK verifiers follow the corpus, and the corpus
+follows libdd-rc.
+
+- Do not add a chain rule that libdd-rc does not have, and do not keep a case
+  whose verdict differs from libdd-rc. The only exceptions are the SDK-only rules
+  and the entries listed in `ci/conformance/libdd-rc-known-differences.json`.
+- If a case shows a libdd-rc bug, fix it in libdd-rc first. Until the fix is in
+  the libdd-rc pin, list the case as `libdd-rc-fix` with the libdd-rc pull
+  request. Then bump the pin, remove the entry, and update the SDK verifiers.
+- A new case needs the libdd-rc verdict: run `ci/conformance/libdd_rc_oracle.py`
+  (see `ci/conformance/README.md`) and make the reference
+  (`ci/feature-flags-v1-reference/run.py`) agree with it.
+
 ## Code Review
 
 All changes require review from the @DataDog/feature-flagging-and-experimentation-sdk team.

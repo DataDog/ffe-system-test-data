@@ -7,12 +7,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -41,12 +35,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-length",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -77,12 +65,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-length",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -111,12 +93,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -147,12 +123,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-length",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -181,12 +151,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-length",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -217,12 +181,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-length",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -251,12 +209,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-length",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -287,12 +239,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-length",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -321,12 +267,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-length",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -357,12 +297,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -391,12 +325,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -427,12 +355,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -461,12 +383,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -497,12 +413,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -531,12 +441,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -567,12 +471,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -601,12 +499,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -637,12 +529,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-mismatch",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -671,12 +557,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -707,12 +587,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -741,12 +615,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -777,12 +645,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -811,12 +673,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -847,12 +703,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -881,12 +731,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -917,12 +761,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -951,12 +789,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -987,12 +819,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1021,12 +847,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -1057,12 +877,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1091,12 +905,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -1127,12 +935,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-mismatch",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1161,12 +963,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -1197,12 +993,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1231,12 +1021,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -1267,12 +1051,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1301,12 +1079,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -1337,12 +1109,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1371,12 +1137,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -1407,12 +1167,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1441,12 +1195,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -1477,12 +1225,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1511,12 +1253,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -1547,12 +1283,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1581,12 +1311,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -1617,12 +1341,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1651,12 +1369,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -1687,12 +1399,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1721,12 +1427,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -1757,12 +1457,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1791,12 +1485,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -1827,12 +1515,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1861,12 +1543,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -1897,12 +1573,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1931,12 +1601,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -1967,12 +1631,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -2001,12 +1659,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -2037,12 +1689,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -2071,12 +1717,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -2107,12 +1747,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -2141,12 +1775,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -2177,12 +1805,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -2212,12 +1834,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -2246,12 +1862,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -2282,12 +1892,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -2317,12 +1921,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -2352,12 +1950,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -2386,12 +1978,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -2422,12 +2008,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -2457,12 +2037,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -2491,12 +2065,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -2527,12 +2095,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -2561,12 +2123,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -2597,12 +2153,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -2631,12 +2181,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -2667,12 +2211,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -2702,12 +2240,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -2736,12 +2268,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -2772,12 +2298,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -2807,12 +2327,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -2841,12 +2355,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -2877,12 +2385,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -2911,12 +2413,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -2947,12 +2443,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -2982,12 +2472,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -3017,12 +2501,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -3051,12 +2529,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -3087,12 +2559,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -3121,12 +2587,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -3157,12 +2617,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -3191,12 +2645,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -3227,12 +2675,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -3262,12 +2704,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -3297,12 +2733,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -3332,12 +2762,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -3366,12 +2790,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -3402,12 +2820,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -3436,12 +2848,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -3472,12 +2878,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -3506,12 +2906,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -3542,12 +2936,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -3576,12 +2964,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -3612,12 +2994,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -3647,12 +3023,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -3681,12 +3051,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -3717,12 +3081,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -3751,12 +3109,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -3787,12 +3139,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -3822,12 +3168,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -3857,12 +3197,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -3891,12 +3225,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -3927,12 +3255,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -3962,12 +3284,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -3997,12 +3313,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -4031,12 +3341,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -4067,12 +3371,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -4102,12 +3400,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -4136,12 +3428,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -4172,12 +3458,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -4207,12 +3487,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-length",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -4245,12 +3519,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -4280,12 +3548,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-length",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -4318,12 +3580,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -4353,12 +3609,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-length",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -4391,12 +3641,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -4426,12 +3670,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-length",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -4464,12 +3702,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -4499,12 +3731,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-length",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -4537,12 +3763,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -4572,12 +3792,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-length",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -4610,12 +3824,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -4645,12 +3853,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-length",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -4683,12 +3885,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -4718,12 +3914,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-length",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -4756,12 +3946,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -4790,12 +3974,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -4826,12 +4004,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -4861,12 +4033,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -4896,12 +4062,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -4931,12 +4091,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -4966,12 +4120,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -5000,12 +4148,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -5036,12 +4178,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -5070,12 +4206,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-length",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -5107,12 +4237,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -5141,12 +4265,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-length",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -5178,12 +4296,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -5212,12 +4324,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-length",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -5249,12 +4355,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -5283,12 +4383,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-length",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -5320,12 +4414,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -5355,12 +4443,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -5389,12 +4471,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -5426,12 +4502,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -5461,12 +4531,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -5498,12 +4562,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -5533,12 +4591,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -5570,12 +4622,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -5605,12 +4651,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -5642,12 +4682,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -5677,12 +4711,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -5714,12 +4742,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -5749,12 +4771,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -5786,12 +4802,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -5821,12 +4831,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -5858,12 +4862,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -5893,12 +4891,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -5930,12 +4922,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-mismatch",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -5966,12 +4952,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -6001,12 +4981,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -6036,12 +5010,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -6070,12 +5038,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -6106,12 +5068,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -6141,12 +5097,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -6176,12 +5126,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -6211,12 +5155,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -6245,12 +5183,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -6281,12 +5213,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -6316,12 +5242,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -6350,12 +5270,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -6386,12 +5300,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -6421,12 +5329,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -6455,12 +5357,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -6491,12 +5387,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -6525,12 +5415,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -6561,12 +5445,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -6595,12 +5473,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -6631,12 +5503,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -6666,12 +5532,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -6701,12 +5561,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -6736,12 +5590,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -6770,12 +5618,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -6806,12 +5648,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -6841,12 +5677,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -6876,12 +5706,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -6911,12 +5735,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -6945,12 +5763,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -6981,12 +5793,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -7016,12 +5822,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -7050,12 +5850,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -7086,12 +5880,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -7120,12 +5908,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -7156,12 +5938,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -7190,12 +5966,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -7226,12 +5996,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-mismatch",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -7260,12 +6024,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-length",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -7296,12 +6054,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-mismatch",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -7330,12 +6082,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -7366,12 +6112,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -7401,12 +6141,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -7435,12 +6169,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -7471,12 +6199,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -7505,12 +6227,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -7541,12 +6257,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -7576,12 +6286,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -7611,12 +6315,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -7645,12 +6343,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -7681,12 +6373,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -7715,12 +6401,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -7751,12 +6431,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-mismatch",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -7785,12 +6459,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-mismatch",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -7821,12 +6489,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-mismatch",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -7855,12 +6517,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-mismatch",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -7891,12 +6547,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -7926,12 +6576,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -7961,12 +6605,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -7995,12 +6633,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -8031,12 +6663,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -8065,12 +6691,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -8101,12 +6721,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -8135,12 +6749,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -8171,12 +6779,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -8206,12 +6808,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -8240,12 +6836,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -8276,12 +6866,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -8311,12 +6895,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -8345,12 +6923,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -8381,12 +6953,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -8416,12 +6982,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -8450,12 +7010,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -8486,12 +7040,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -8521,12 +7069,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -8556,12 +7098,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -8590,12 +7126,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -8626,12 +7156,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -8660,12 +7184,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -8696,12 +7214,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -8731,12 +7243,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -8766,12 +7272,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -8800,12 +7300,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": null,
-          "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
           "verdict": "accept"
         }
       },
@@ -8836,12 +7330,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -8871,12 +7359,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -8905,12 +7387,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -8941,12 +7417,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -8975,12 +7445,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -9011,12 +7475,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -9045,12 +7503,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -9081,12 +7533,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -9115,12 +7561,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "verify",
           "verdict": "reject"
         }
       },
@@ -9151,12 +7591,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -9186,12 +7620,6 @@
         "feature-flags-v1": {
           "rule_code": "signature-high-s",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": null,
-          "informative": true,
-          "mode": "verify",
-          "verdict": "accept"
         }
       },
       "expires": 1796083200,

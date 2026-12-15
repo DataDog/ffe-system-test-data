@@ -117,7 +117,7 @@ fn verify<const N: usize>(
     }
 }
 
-/// The error kind format of `vectors.json`.
+/// The error kind of the report: the libdd-rc error type and variant.
 fn error_kind(e: &VerificationError) -> String {
     match e {
         VerificationError::MissingLeafCert(_) => "MissingLeafCert".into(),

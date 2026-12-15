@@ -72,8 +72,8 @@
     "root-eku-ffe.pem": {
       "sha256": "384fd39c0b27b651c71e6b9bf8cc576492710aa95995509b1ec345df86aac265",
       "credential": "root-eku-chain.json",
-      "expected": "reject: root EKU",
-      "rejection_reason": "root-eku"
+      "expected": "accept",
+      "note": "libdd-rc does not check the EKU of the pinned root"
     },
     "root-eku-none.pem": {
       "sha256": "49571cdf48a4ffe64f040dbab21eafae17cfe7db69295e3486dfb05b4e0bec71",
@@ -83,14 +83,14 @@
     "root-eku-server-auth.pem": {
       "sha256": "0e9832e8c7f2408fd82e3895dea06952c2dc69c70d911a07d834adc5223454ae",
       "credential": "root-eku-chain.json",
-      "expected": "reject: root EKU",
-      "rejection_reason": "root-eku"
+      "expected": "accept",
+      "note": "libdd-rc does not check the EKU of the pinned root"
     },
     "root-pathlen-0.pem": {
       "sha256": "cc14f5c1c6012ef4eaea701f7820b7431a7892982c0d18a32192473ddfe9833a",
       "credential": "root-eku-chain.json",
-      "expected": "reject: root path length",
-      "rejection_reason": "root-path-length"
+      "expected": "accept",
+      "note": "libdd-rc does not check the path length of the pinned root"
     },
     "rotated-lower-intermediate.json": {
       "sha256": "eb802d27770f2463847fdb195dcb060665a0daa29e8b492dcf34471fb38f0167",

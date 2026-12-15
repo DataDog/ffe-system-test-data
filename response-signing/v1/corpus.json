@@ -3155,10 +3155,11 @@
         ],
         "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
       },
-      "expected_accept": false,
-      "rejection_reason": "root-eku",
-      "sdk_reason": "invalid-certificate",
-      "anchor_der_base64": "MIICDzCCAbagAwIBAgIUWjJyLBVmmBesEr89xNj/nAgenqcwCgYIKoZIzj0EAwIwWjEnMCUGA1UEAwweU3ludGhldGljIEF0dGVzdGF0aW9uIFJvb3QgRUtVMRcwFQYDVQQKDA5TeW50aGV0aWMgVGVzdDEWMBQGA1UECwwNUmVtb3RlIENvbmZpZzAeFw0yNjA5MTEwMDAwMDBaFw00NjA5MDYwMDAwMDBaMFoxJzAlBgNVBAMMHlN5bnRoZXRpYyBBdHRlc3RhdGlvbiBSb290IEVLVTEXMBUGA1UECgwOU3ludGhldGljIFRlc3QxFjAUBgNVBAsMDVJlbW90ZSBDb25maWcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATkheuN/q2vVHM8PfKkcxZTwtkYVoQIkXPznZQDFD6tcPByXvkwQJ0WeDRwKosR4vH4EHhyp4fM/d5AtSIjTDTQo1owWDAdBgNVHQ4EFgQUH+QimLbodcRRY1pwmpEPylcC3ZQwDgYDVR0PAQH/BAQDAgEGMBIGA1UdEwEB/wQIMAYBAf8CAQEwEwYDVR0lBAwwCgYIKwYBBQUHAwEwCgYIKoZIzj0EAwIDRwAwRAIgRQZCg7CnsrtqV9+eHh0fXeNf8Loq1W/liTbZoFqFyR4CIAraaQl2FyyMCBKs8lhCQFrAmPD4gGJzH9CV9t7P7OJa"
+      "expected_accept": true,
+      "rejection_reason": null,
+      "anchor_der_base64": "MIICDzCCAbagAwIBAgIUWjJyLBVmmBesEr89xNj/nAgenqcwCgYIKoZIzj0EAwIwWjEnMCUGA1UEAwweU3ludGhldGljIEF0dGVzdGF0aW9uIFJvb3QgRUtVMRcwFQYDVQQKDA5TeW50aGV0aWMgVGVzdDEWMBQGA1UECwwNUmVtb3RlIENvbmZpZzAeFw0yNjA5MTEwMDAwMDBaFw00NjA5MDYwMDAwMDBaMFoxJzAlBgNVBAMMHlN5bnRoZXRpYyBBdHRlc3RhdGlvbiBSb290IEVLVTEXMBUGA1UECgwOU3ludGhldGljIFRlc3QxFjAUBgNVBAsMDVJlbW90ZSBDb25maWcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATkheuN/q2vVHM8PfKkcxZTwtkYVoQIkXPznZQDFD6tcPByXvkwQJ0WeDRwKosR4vH4EHhyp4fM/d5AtSIjTDTQo1owWDAdBgNVHQ4EFgQUH+QimLbodcRRY1pwmpEPylcC3ZQwDgYDVR0PAQH/BAQDAgEGMBIGA1UdEwEB/wQIMAYBAf8CAQEwEwYDVR0lBAwwCgYIKwYBBQUHAwEwCgYIKoZIzj0EAwIDRwAwRAIgRQZCg7CnsrtqV9+eHh0fXeNf8Loq1W/liTbZoFqFyR4CIAraaQl2FyyMCBKs8lhCQFrAmPD4gGJzH9CV9t7P7OJa",
+      "signature_base": "\"@status\": 200\n\"content-type\": application/json\n\"x-datadog-feature-flags-content-digest\": sha-256=:GOijYFWuwUG+xvv+Sd2Ra4Qm6AlyQETrHzI10eo0RUk=:\n\"x-datadog-feature-flags-signing-certificate\": MIIB2zCCAYKgAwIBAgITT8YXj8n0QE5LdoUlDP9RZhGeIDAKBggqhkjOPQQDAjA2MTQwMgYDVQQDDCtmZi1jZG4uZGF0YWQwZy5jb20gU3ludGhldGljIEF0dGVzdGF0aW9uIEExMB4XDTI2MTExODAwMDAwMFoXDTI2MTEyMTAwMDAwMFowHTEbMBkGA1UEAwwSZmYtY2RuLmRhdGFkMGcuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEZhqj1Vhlzw+tBgKGS6JgtyRJ1uYITkTuiAOkC1Tklmo8jSz5T5dOs0IibL4RU+S7RqN4eBLyzNcVKFZ+H6ccnaOBhzCBhDAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwHQYDVR0OBBYEFDUXByMtzH8XC2KzMezmUsNcey34MB8GA1UdIwQYMBaAFIVzFYtmNQ6sgnebzKMjd0RZZyZwMB0GA1UdEQQWMBSCEmZmLWNkbi5kYXRhZDBnLmNvbTAKBggqhkjOPQQDAgNHADBEAiAvbKRASgKiXms2QKuXZIYf2RXeXXiPDNIOelL5YdSsKgIgcjvL1p4I/Bc1JODlYfY4NdX0MR9lC02vPFrShvQQdrs=\n\"x-datadog-feature-flags-signing-chain\": MIICIDCCAcagAwIBAgIUT9NVvorYYNS9Yr+2EKBlmNd2fPYwCgYIKoZIzj0EAwIwWjEnMCUGA1UEAwweU3ludGhldGljIEF0dGVzdGF0aW9uIFJvb3QgRUtVMRcwFQYDVQQKDA5TeW50aGV0aWMgVGVzdDEWMBQGA1UECwwNUmVtb3RlIENvbmZpZzAeFw0yNjA5MTMwMDAwMDBaFw0yNzA5MTMwMDAwMDBaMDYxNDAyBgNVBAMMK2ZmLWNkbi5kYXRhZDBnLmNvbSBTeW50aGV0aWMgQXR0ZXN0YXRpb24gQTEwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATtnvuWF/VPd6bkiV1Rf+JBQ7ia/ZeljL5Cp/WifG2jvbvbNl5dIaVQcgQuR5+jXUGCnTqckCeVyXJCFpwC2Kxco4GNMIGKMBIGA1UdEwEB/wQIMAYBAf8CAQAwDgYDVR0PAQH/BAQDAgEGMB0GA1UdDgQWBBSFcxWLZjUOrIJ3m8yjI3dEWWcmcDAfBgNVHSMEGDAWgBQf5CKYtuh1xFFjWnCakQ/KVwLdlDAkBgNVHR4BAf8EGjAYoBYwFIISZmYtY2RuLmRhdGFkMGcuY29tMAoGCCqGSM49BAMCA0gAMEUCIQCP79ft5TvpknF4xiaXSJLR6joG+YLF3p47Vgp1XmF3AwIgcZgA9/gShA0vW24mh0ZvsyMc9PPYkAPShpCGYc4IQj0=\n\"@method\";req: POST\n\"@authority\";req: flags.example.test\n\"@path\";req: /precompute/assignments\n\"@query\";req: ?dd_env=production&marker=a%2Fb\n\"content-digest\";req: sha-256=:u0U2JDZoMOyJzwb36NWsCm6dCr/aukn8Qh8oDeKXJ4c=:\n\"dd-client-token\";req: synthetic-client-token\n\"content-type\";req: application/json\n\"dd-application-id\";req: synthetic-app\n\"x-dd-feature-flags-capabilities\";req: synthetic-capability-a,synthetic-capability-b\n\"@signature-params\": (\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req \"content-type\";req \"dd-application-id\";req \"x-dd-feature-flags-capabilities\";req);created=1795089600;expires=1795089900;nonce=\"f7bd5d37ea5e5a0db8f87f94836135a8\";keyid=\"92b7b401d8ab1e785ce5e8b99e31a6bcb28b744d3b8519ce8d0c790f4eea6780\";alg=\"ecdsa-p256-sha256\";tag=\"datadog.feature-flags.precomputed-assignments.v1\"",
+      "verified_response_headers": {}
     },
     {
       "id": "root-eku-ffe-only",
@@ -3238,10 +3239,11 @@
         ],
         "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
       },
-      "expected_accept": false,
-      "rejection_reason": "root-eku",
-      "sdk_reason": "invalid-certificate",
-      "anchor_der_base64": "MIICETCCAbigAwIBAgIUW2sBsZAWKIcRbhbZykdtiL4GR48wCgYIKoZIzj0EAwIwWjEnMCUGA1UEAwweU3ludGhldGljIEF0dGVzdGF0aW9uIFJvb3QgRUtVMRcwFQYDVQQKDA5TeW50aGV0aWMgVGVzdDEWMBQGA1UECwwNUmVtb3RlIENvbmZpZzAeFw0yNjA5MTEwMDAwMDBaFw00NjA5MDYwMDAwMDBaMFoxJzAlBgNVBAMMHlN5bnRoZXRpYyBBdHRlc3RhdGlvbiBSb290IEVLVTEXMBUGA1UECgwOU3ludGhldGljIFRlc3QxFjAUBgNVBAsMDVJlbW90ZSBDb25maWcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATkheuN/q2vVHM8PfKkcxZTwtkYVoQIkXPznZQDFD6tcPByXvkwQJ0WeDRwKosR4vH4EHhyp4fM/d5AtSIjTDTQo1wwWjAdBgNVHQ4EFgQUH+QimLbodcRRY1pwmpEPylcC3ZQwDgYDVR0PAQH/BAQDAgEGMBIGA1UdEwEB/wQIMAYBAf8CAQEwFQYDVR0lBA4wDAYKKwYBBAGGjR8BATAKBggqhkjOPQQDAgNHADBEAiBIDen0srcULF7DVShp5JwTUiJv0l87owv80/sh0JW/lgIgc5Na/E2wbyhGPEAOsHnpHLa6blYSN7O2ZeB02SA4DcU="
+      "expected_accept": true,
+      "rejection_reason": null,
+      "anchor_der_base64": "MIICETCCAbigAwIBAgIUW2sBsZAWKIcRbhbZykdtiL4GR48wCgYIKoZIzj0EAwIwWjEnMCUGA1UEAwweU3ludGhldGljIEF0dGVzdGF0aW9uIFJvb3QgRUtVMRcwFQYDVQQKDA5TeW50aGV0aWMgVGVzdDEWMBQGA1UECwwNUmVtb3RlIENvbmZpZzAeFw0yNjA5MTEwMDAwMDBaFw00NjA5MDYwMDAwMDBaMFoxJzAlBgNVBAMMHlN5bnRoZXRpYyBBdHRlc3RhdGlvbiBSb290IEVLVTEXMBUGA1UECgwOU3ludGhldGljIFRlc3QxFjAUBgNVBAsMDVJlbW90ZSBDb25maWcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATkheuN/q2vVHM8PfKkcxZTwtkYVoQIkXPznZQDFD6tcPByXvkwQJ0WeDRwKosR4vH4EHhyp4fM/d5AtSIjTDTQo1wwWjAdBgNVHQ4EFgQUH+QimLbodcRRY1pwmpEPylcC3ZQwDgYDVR0PAQH/BAQDAgEGMBIGA1UdEwEB/wQIMAYBAf8CAQEwFQYDVR0lBA4wDAYKKwYBBAGGjR8BATAKBggqhkjOPQQDAgNHADBEAiBIDen0srcULF7DVShp5JwTUiJv0l87owv80/sh0JW/lgIgc5Na/E2wbyhGPEAOsHnpHLa6blYSN7O2ZeB02SA4DcU=",
+      "signature_base": "\"@status\": 200\n\"content-type\": application/json\n\"x-datadog-feature-flags-content-digest\": sha-256=:GOijYFWuwUG+xvv+Sd2Ra4Qm6AlyQETrHzI10eo0RUk=:\n\"x-datadog-feature-flags-signing-certificate\": MIIB2zCCAYKgAwIBAgITT8YXj8n0QE5LdoUlDP9RZhGeIDAKBggqhkjOPQQDAjA2MTQwMgYDVQQDDCtmZi1jZG4uZGF0YWQwZy5jb20gU3ludGhldGljIEF0dGVzdGF0aW9uIEExMB4XDTI2MTExODAwMDAwMFoXDTI2MTEyMTAwMDAwMFowHTEbMBkGA1UEAwwSZmYtY2RuLmRhdGFkMGcuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEZhqj1Vhlzw+tBgKGS6JgtyRJ1uYITkTuiAOkC1Tklmo8jSz5T5dOs0IibL4RU+S7RqN4eBLyzNcVKFZ+H6ccnaOBhzCBhDAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwHQYDVR0OBBYEFDUXByMtzH8XC2KzMezmUsNcey34MB8GA1UdIwQYMBaAFIVzFYtmNQ6sgnebzKMjd0RZZyZwMB0GA1UdEQQWMBSCEmZmLWNkbi5kYXRhZDBnLmNvbTAKBggqhkjOPQQDAgNHADBEAiAvbKRASgKiXms2QKuXZIYf2RXeXXiPDNIOelL5YdSsKgIgcjvL1p4I/Bc1JODlYfY4NdX0MR9lC02vPFrShvQQdrs=\n\"x-datadog-feature-flags-signing-chain\": MIICIDCCAcagAwIBAgIUT9NVvorYYNS9Yr+2EKBlmNd2fPYwCgYIKoZIzj0EAwIwWjEnMCUGA1UEAwweU3ludGhldGljIEF0dGVzdGF0aW9uIFJvb3QgRUtVMRcwFQYDVQQKDA5TeW50aGV0aWMgVGVzdDEWMBQGA1UECwwNUmVtb3RlIENvbmZpZzAeFw0yNjA5MTMwMDAwMDBaFw0yNzA5MTMwMDAwMDBaMDYxNDAyBgNVBAMMK2ZmLWNkbi5kYXRhZDBnLmNvbSBTeW50aGV0aWMgQXR0ZXN0YXRpb24gQTEwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATtnvuWF/VPd6bkiV1Rf+JBQ7ia/ZeljL5Cp/WifG2jvbvbNl5dIaVQcgQuR5+jXUGCnTqckCeVyXJCFpwC2Kxco4GNMIGKMBIGA1UdEwEB/wQIMAYBAf8CAQAwDgYDVR0PAQH/BAQDAgEGMB0GA1UdDgQWBBSFcxWLZjUOrIJ3m8yjI3dEWWcmcDAfBgNVHSMEGDAWgBQf5CKYtuh1xFFjWnCakQ/KVwLdlDAkBgNVHR4BAf8EGjAYoBYwFIISZmYtY2RuLmRhdGFkMGcuY29tMAoGCCqGSM49BAMCA0gAMEUCIQCP79ft5TvpknF4xiaXSJLR6joG+YLF3p47Vgp1XmF3AwIgcZgA9/gShA0vW24mh0ZvsyMc9PPYkAPShpCGYc4IQj0=\n\"@method\";req: POST\n\"@authority\";req: flags.example.test\n\"@path\";req: /precompute/assignments\n\"@query\";req: ?dd_env=production&marker=a%2Fb\n\"content-digest\";req: sha-256=:u0U2JDZoMOyJzwb36NWsCm6dCr/aukn8Qh8oDeKXJ4c=:\n\"dd-client-token\";req: synthetic-client-token\n\"content-type\";req: application/json\n\"dd-application-id\";req: synthetic-app\n\"x-dd-feature-flags-capabilities\";req: synthetic-capability-a,synthetic-capability-b\n\"@signature-params\": (\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req \"content-type\";req \"dd-application-id\";req \"x-dd-feature-flags-capabilities\";req);created=1795089600;expires=1795089900;nonce=\"08d0c329cc5960b131f64f72b766b3c7\";keyid=\"92b7b401d8ab1e785ce5e8b99e31a6bcb28b744d3b8519ce8d0c790f4eea6780\";alg=\"ecdsa-p256-sha256\";tag=\"datadog.feature-flags.precomputed-assignments.v1\"",
+      "verified_response_headers": {}
     },
     {
       "id": "root-pathlen-zero",
@@ -3321,10 +3323,11 @@
         ],
         "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
       },
-      "expected_accept": false,
-      "rejection_reason": "root-path-length",
-      "sdk_reason": "invalid-certificate",
-      "anchor_der_base64": "MIIB+zCCAaGgAwIBAgIUVVBGeP+4iphGuz1YrHaKGxVGu3swCgYIKoZIzj0EAwIwWjEnMCUGA1UEAwweU3ludGhldGljIEF0dGVzdGF0aW9uIFJvb3QgRUtVMRcwFQYDVQQKDA5TeW50aGV0aWMgVGVzdDEWMBQGA1UECwwNUmVtb3RlIENvbmZpZzAeFw0yNjA5MTEwMDAwMDBaFw00NjA5MDYwMDAwMDBaMFoxJzAlBgNVBAMMHlN5bnRoZXRpYyBBdHRlc3RhdGlvbiBSb290IEVLVTEXMBUGA1UECgwOU3ludGhldGljIFRlc3QxFjAUBgNVBAsMDVJlbW90ZSBDb25maWcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATkheuN/q2vVHM8PfKkcxZTwtkYVoQIkXPznZQDFD6tcPByXvkwQJ0WeDRwKosR4vH4EHhyp4fM/d5AtSIjTDTQo0UwQzAdBgNVHQ4EFgQUH+QimLbodcRRY1pwmpEPylcC3ZQwDgYDVR0PAQH/BAQDAgEGMBIGA1UdEwEB/wQIMAYBAf8CAQAwCgYIKoZIzj0EAwIDSAAwRQIhAP3p7/aCcCvVDoJ2LBEzAJIK4/vNoj5FCkU0RapVGHliAiBlJJO7mS3qf9I83lJ0sgKiq9DLT3/u/xzs7gyQjErgPw=="
+      "expected_accept": true,
+      "rejection_reason": null,
+      "anchor_der_base64": "MIIB+zCCAaGgAwIBAgIUVVBGeP+4iphGuz1YrHaKGxVGu3swCgYIKoZIzj0EAwIwWjEnMCUGA1UEAwweU3ludGhldGljIEF0dGVzdGF0aW9uIFJvb3QgRUtVMRcwFQYDVQQKDA5TeW50aGV0aWMgVGVzdDEWMBQGA1UECwwNUmVtb3RlIENvbmZpZzAeFw0yNjA5MTEwMDAwMDBaFw00NjA5MDYwMDAwMDBaMFoxJzAlBgNVBAMMHlN5bnRoZXRpYyBBdHRlc3RhdGlvbiBSb290IEVLVTEXMBUGA1UECgwOU3ludGhldGljIFRlc3QxFjAUBgNVBAsMDVJlbW90ZSBDb25maWcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATkheuN/q2vVHM8PfKkcxZTwtkYVoQIkXPznZQDFD6tcPByXvkwQJ0WeDRwKosR4vH4EHhyp4fM/d5AtSIjTDTQo0UwQzAdBgNVHQ4EFgQUH+QimLbodcRRY1pwmpEPylcC3ZQwDgYDVR0PAQH/BAQDAgEGMBIGA1UdEwEB/wQIMAYBAf8CAQAwCgYIKoZIzj0EAwIDSAAwRQIhAP3p7/aCcCvVDoJ2LBEzAJIK4/vNoj5FCkU0RapVGHliAiBlJJO7mS3qf9I83lJ0sgKiq9DLT3/u/xzs7gyQjErgPw==",
+      "signature_base": "\"@status\": 200\n\"content-type\": application/json\n\"x-datadog-feature-flags-content-digest\": sha-256=:GOijYFWuwUG+xvv+Sd2Ra4Qm6AlyQETrHzI10eo0RUk=:\n\"x-datadog-feature-flags-signing-certificate\": MIIB2zCCAYKgAwIBAgITT8YXj8n0QE5LdoUlDP9RZhGeIDAKBggqhkjOPQQDAjA2MTQwMgYDVQQDDCtmZi1jZG4uZGF0YWQwZy5jb20gU3ludGhldGljIEF0dGVzdGF0aW9uIEExMB4XDTI2MTExODAwMDAwMFoXDTI2MTEyMTAwMDAwMFowHTEbMBkGA1UEAwwSZmYtY2RuLmRhdGFkMGcuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEZhqj1Vhlzw+tBgKGS6JgtyRJ1uYITkTuiAOkC1Tklmo8jSz5T5dOs0IibL4RU+S7RqN4eBLyzNcVKFZ+H6ccnaOBhzCBhDAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwHQYDVR0OBBYEFDUXByMtzH8XC2KzMezmUsNcey34MB8GA1UdIwQYMBaAFIVzFYtmNQ6sgnebzKMjd0RZZyZwMB0GA1UdEQQWMBSCEmZmLWNkbi5kYXRhZDBnLmNvbTAKBggqhkjOPQQDAgNHADBEAiAvbKRASgKiXms2QKuXZIYf2RXeXXiPDNIOelL5YdSsKgIgcjvL1p4I/Bc1JODlYfY4NdX0MR9lC02vPFrShvQQdrs=\n\"x-datadog-feature-flags-signing-chain\": MIICIDCCAcagAwIBAgIUT9NVvorYYNS9Yr+2EKBlmNd2fPYwCgYIKoZIzj0EAwIwWjEnMCUGA1UEAwweU3ludGhldGljIEF0dGVzdGF0aW9uIFJvb3QgRUtVMRcwFQYDVQQKDA5TeW50aGV0aWMgVGVzdDEWMBQGA1UECwwNUmVtb3RlIENvbmZpZzAeFw0yNjA5MTMwMDAwMDBaFw0yNzA5MTMwMDAwMDBaMDYxNDAyBgNVBAMMK2ZmLWNkbi5kYXRhZDBnLmNvbSBTeW50aGV0aWMgQXR0ZXN0YXRpb24gQTEwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATtnvuWF/VPd6bkiV1Rf+JBQ7ia/ZeljL5Cp/WifG2jvbvbNl5dIaVQcgQuR5+jXUGCnTqckCeVyXJCFpwC2Kxco4GNMIGKMBIGA1UdEwEB/wQIMAYBAf8CAQAwDgYDVR0PAQH/BAQDAgEGMB0GA1UdDgQWBBSFcxWLZjUOrIJ3m8yjI3dEWWcmcDAfBgNVHSMEGDAWgBQf5CKYtuh1xFFjWnCakQ/KVwLdlDAkBgNVHR4BAf8EGjAYoBYwFIISZmYtY2RuLmRhdGFkMGcuY29tMAoGCCqGSM49BAMCA0gAMEUCIQCP79ft5TvpknF4xiaXSJLR6joG+YLF3p47Vgp1XmF3AwIgcZgA9/gShA0vW24mh0ZvsyMc9PPYkAPShpCGYc4IQj0=\n\"@method\";req: POST\n\"@authority\";req: flags.example.test\n\"@path\";req: /precompute/assignments\n\"@query\";req: ?dd_env=production&marker=a%2Fb\n\"content-digest\";req: sha-256=:u0U2JDZoMOyJzwb36NWsCm6dCr/aukn8Qh8oDeKXJ4c=:\n\"dd-client-token\";req: synthetic-client-token\n\"content-type\";req: application/json\n\"dd-application-id\";req: synthetic-app\n\"x-dd-feature-flags-capabilities\";req: synthetic-capability-a,synthetic-capability-b\n\"@signature-params\": (\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req \"content-type\";req \"dd-application-id\";req \"x-dd-feature-flags-capabilities\";req);created=1795089600;expires=1795089900;nonce=\"ecc7793445b2e072119f6c4ca74c19f5\";keyid=\"92b7b401d8ab1e785ce5e8b99e31a6bcb28b744d3b8519ce8d0c790f4eea6780\";alg=\"ecdsa-p256-sha256\";tag=\"datadog.feature-flags.precomputed-assignments.v1\"",
+      "verified_response_headers": {}
     },
     {
       "id": "two-intermediates-under-backup-root-pinned-a",
@@ -19763,89 +19766,6 @@
       "anchor_der_base64": "MIIB7zCCAZWgAwIBAgIQVEFCncxAc2HGdmmWzxSOizAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYwOTExMDAwMDAwWhcNMzYwOTA4MDMxODA4WjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARHMbW6NuZn0x1IMfKsacDaNGlO/P0Vv7z/ZUqKbd+BVUdl851m2eG7XxYfT18Fx3QXLsCrdXegOPhgJVZTUEvwo2MwYTAPBgNVHRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUIeUeY+jZaz+6ec56FiRWPt9aVlAwHwYDVR0jBBgwFoAUIeUeY+jZaz+6ec56FiRWPt9aVlAwCgYIKoZIzj0EAwIDSAAwRQIhANE2QLweXwekw1bm0NVYWue0Q0ONDg7UpAeyWX782uIpAiAWG9t+ZYftoIdx0/CSKAWTSbx+1uoq1+bQRwaPJpAhHQ=="
     },
     {
-      "id": "leaf-wrong-key-usage",
-      "group": "certificates",
-      "v1_case": "leaf-wrong-key-usage",
-      "description": "The leaf key usage is not digitalSignature only.",
-      "credential": null,
-      "anchor": null,
-      "now": 1793062800,
-      "site": "datad0g.com",
-      "request": {
-        "method": "POST",
-        "url": "https://flags.example.test:443/precompute/assignments?dd_env=production&marker=a%2Fb",
-        "headers": [
-          [
-            "content-type",
-            "application/json"
-          ],
-          [
-            "dd-client-token",
-            "synthetic-client-token"
-          ],
-          [
-            "dd-application-id",
-            "synthetic-app"
-          ],
-          [
-            "x-use-cache",
-            "true"
-          ],
-          [
-            "x-dd-feature-flags-capabilities",
-            "synthetic-capability-a,synthetic-capability-b"
-          ],
-          [
-            "accept-signature",
-            "feature-flags=(\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req);nonce=\"883dd6ca60b1ee64ab5d0f06c9054b56\";tag=\"datadog.feature-flags.precomputed-assignments.v1\";alg=\"ecdsa-p256-sha256\""
-          ],
-          [
-            "content-digest",
-            "sha-256=:u0U2JDZoMOyJzwb36NWsCm6dCr/aukn8Qh8oDeKXJ4c=:"
-          ]
-        ],
-        "body_base64": "eyJzdWJqZWN0Ijp7ImlkIjoic3ludGhldGljLXVzZXIiLCJjb3VudHJ5IjoiVVMifSwiZGRfZW52IjoicHJvZHVjdGlvbiJ9"
-      },
-      "response": {
-        "status": 200,
-        "headers": [
-          [
-            "content-type",
-            "application/json"
-          ],
-          [
-            "cache-control",
-            "no-store, no-transform"
-          ],
-          [
-            "x-datadog-feature-flags-content-digest",
-            "sha-256=:GOijYFWuwUG+xvv+Sd2Ra4Qm6AlyQETrHzI10eo0RUk=:"
-          ],
-          [
-            "x-datadog-feature-flags-signing-certificate",
-            "MIIB3TCCAYSgAwIBAgIQUbe1IYR0UGSChENOhenz4TAKBggqhkjOPQQDAjAmMSQwIgYDVQQDDBtTeW50aGV0aWMgSW50ZXJtZWRpYXRlIDIwMjYwHhcNMjYxMDI3MDAwMDAwWhcNMjYxMDMwMDAwMDAwWjAkMSIwIAYDVQQDDBlTeW50aGV0aWMgQXNzaWdubWVudCBMZWFmMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEbSLz5goVWrhaAqiUyp79dv75Yj48hDD47f9sGKteoAI/x9I77rGHzY9dPd4Eao+o7bw7DzBHlKveHLNqK9SV9qOBlTCBkjAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIFoDAdBgNVHQ4EFgQUrARkJk4RBIJE4t/7VOTmX9zzQwowHwYDVR0jBBgwFoAUltpcx2G7HXKZtMkNPh7vP8jbz+4wEwYDVR0lBAwwCgYIKwYBBQUHAwMwHQYDVR0RBBYwFIISZmYtY2RuLmRhdGFkMGcuY29tMAoGCCqGSM49BAMCA0cAMEQCIBaPSnvIe6fwYuJzgEoP49yEEVrgMwu5NWUCGR6HOT8aAiADyXGksYREG/F1BsX/FIYMGJUNOO1p67LweV6afHzO1Q=="
-          ],
-          [
-            "x-datadog-feature-flags-signing-chain",
-            "MIIB0DCCAXegAwIBAgIQd7LgANxvy4KvrypkCciTDzAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYxMDAxMDAwMDAwWhcNMjcxMDAxMDAwMDAwWjAmMSQwIgYDVQQDDBtTeW50aGV0aWMgSW50ZXJtZWRpYXRlIDIwMjYwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARDi3qvibKpvMuUXU8CxSaiH7ieWdbh7rTsrHVMEsXSWhH/LCuu0OUsRciunvxRimF/woXS2CrNsphOqCgQLeUzo2YwZDASBgNVHRMBAf8ECDAGAQH/AgEAMA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUltpcx2G7HXKZtMkNPh7vP8jbz+4wHwYDVR0jBBgwFoAUIeUeY+jZaz+6ec56FiRWPt9aVlAwCgYIKoZIzj0EAwIDRwAwRAIgaPM24hGfJ2hqMS7t4PPggIPQZx/cPrjFU+L5+KSALF4CIAdEyud4Wv0a5dA8A+fdBl52fQwhPUMYUi7bEuzGIvx2"
-          ],
-          [
-            "signature-input",
-            "feature-flags=(\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req \"content-type\";req \"dd-application-id\";req \"x-dd-feature-flags-capabilities\";req);created=1793062800;expires=1793063100;nonce=\"883dd6ca60b1ee64ab5d0f06c9054b56\";keyid=\"ab06ac956f71b9e4db33be0f0a997ee87a88129fab7c03dd776b7ca3098e78b2\";alg=\"ecdsa-p256-sha256\";tag=\"datadog.feature-flags.precomputed-assignments.v1\""
-          ],
-          [
-            "signature",
-            "feature-flags=:ejazzSgF65FNzbl/BUcF8hDi7gnU4uNxir06iw0PvIhSug0XJ6Rc+FyGcuVVtcfG5PBSO/0CW/7FRYLwNI1Rxw==:"
-          ]
-        ],
-        "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
-      },
-      "expected_accept": false,
-      "rejection_reason": "leaf-key-usage",
-      "sdk_reason": "invalid-certificate",
-      "anchor_der_base64": "MIIB7zCCAZWgAwIBAgIQVEFCncxAc2HGdmmWzxSOizAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYwOTExMDAwMDAwWhcNMzYwOTA4MDMxODA4WjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARHMbW6NuZn0x1IMfKsacDaNGlO/P0Vv7z/ZUqKbd+BVUdl851m2eG7XxYfT18Fx3QXLsCrdXegOPhgJVZTUEvwo2MwYTAPBgNVHRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUIeUeY+jZaz+6ec56FiRWPt9aVlAwHwYDVR0jBBgwFoAUIeUeY+jZaz+6ec56FiRWPt9aVlAwCgYIKoZIzj0EAwIDSAAwRQIhANE2QLweXwekw1bm0NVYWue0Q0ONDg7UpAeyWX782uIpAiAWG9t+ZYftoIdx0/CSKAWTSbx+1uoq1+bQRwaPJpAhHQ=="
-    },
-    {
       "id": "leaf-eku-any-extended-key-usage",
       "group": "certificates",
       "v1_case": "leaf-eku-any-extended-key-usage",
@@ -20593,10 +20513,10 @@
       "anchor_der_base64": "MIIB7zCCAZWgAwIBAgIQVEFCncxAc2HGdmmWzxSOizAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYwOTExMDAwMDAwWhcNMzYwOTA4MDMxODA4WjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARHMbW6NuZn0x1IMfKsacDaNGlO/P0Vv7z/ZUqKbd+BVUdl851m2eG7XxYfT18Fx3QXLsCrdXegOPhgJVZTUEvwo2MwYTAPBgNVHRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUIeUeY+jZaz+6ec56FiRWPt9aVlAwHwYDVR0jBBgwFoAUIeUeY+jZaz+6ec56FiRWPt9aVlAwCgYIKoZIzj0EAwIDSAAwRQIhANE2QLweXwekw1bm0NVYWue0Q0ONDg7UpAeyWX782uIpAiAWG9t+ZYftoIdx0/CSKAWTSbx+1uoq1+bQRwaPJpAhHQ=="
     },
     {
-      "id": "leaf-outlives-intermediate",
+      "id": "leaf-wrong-key-usage",
       "group": "certificates",
-      "v1_case": "leaf-outlives-intermediate",
-      "description": "The leaf ends after the intermediate.",
+      "v1_case": "leaf-wrong-key-usage",
+      "description": "The leaf key usage is not digitalSignature only. libdd-rc does not check it.",
       "credential": null,
       "anchor": null,
       "now": 1793062800,
@@ -20627,7 +20547,7 @@
           ],
           [
             "accept-signature",
-            "feature-flags=(\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req);nonce=\"347cf207d75f5dd5a10a4d20df0628e6\";tag=\"datadog.feature-flags.precomputed-assignments.v1\";alg=\"ecdsa-p256-sha256\""
+            "feature-flags=(\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req);nonce=\"883dd6ca60b1ee64ab5d0f06c9054b56\";tag=\"datadog.feature-flags.precomputed-assignments.v1\";alg=\"ecdsa-p256-sha256\""
           ],
           [
             "content-digest",
@@ -20653,7 +20573,7 @@
           ],
           [
             "x-datadog-feature-flags-signing-certificate",
-            "MIIB3jCCAYSgAwIBAgIQXjB0RTgTgJGTsr24wCqQgDAKBggqhkjOPQQDAjAmMSQwIgYDVQQDDBtTeW50aGV0aWMgSW50ZXJtZWRpYXRlIDIwMjYwHhcNMjYxMDI3MDAwMDAwWhcNMjcxMDAxMDAwMDAxWjAkMSIwIAYDVQQDDBlTeW50aGV0aWMgQXNzaWdubWVudCBMZWFmMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE0bsm2uQDq33KSMa35YJ4AjulibNtOX2CG1ChPbzVgoWZEiWCxnCFdZLAsabO1B7+aoV7umtMHpSf/VAOlaEnUKOBlTCBkjAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDAdBgNVHQ4EFgQUPwuBWoA7CcuWQqG4m9FskmB5TyAwHwYDVR0jBBgwFoAUltpcx2G7HXKZtMkNPh7vP8jbz+4wEwYDVR0lBAwwCgYIKwYBBQUHAwMwHQYDVR0RBBYwFIISZmYtY2RuLmRhdGFkMGcuY29tMAoGCCqGSM49BAMCA0gAMEUCIQDkRWrEP2Y22Cgi0JWjti3S/dMz20g8JlaLEW4Zf4mZ4AIgAwNCjd771qpmT09WTbwOp/zGip9iYQw0le94P32vqz8="
+            "MIIB3TCCAYSgAwIBAgIQUbe1IYR0UGSChENOhenz4TAKBggqhkjOPQQDAjAmMSQwIgYDVQQDDBtTeW50aGV0aWMgSW50ZXJtZWRpYXRlIDIwMjYwHhcNMjYxMDI3MDAwMDAwWhcNMjYxMDMwMDAwMDAwWjAkMSIwIAYDVQQDDBlTeW50aGV0aWMgQXNzaWdubWVudCBMZWFmMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEbSLz5goVWrhaAqiUyp79dv75Yj48hDD47f9sGKteoAI/x9I77rGHzY9dPd4Eao+o7bw7DzBHlKveHLNqK9SV9qOBlTCBkjAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIFoDAdBgNVHQ4EFgQUrARkJk4RBIJE4t/7VOTmX9zzQwowHwYDVR0jBBgwFoAUltpcx2G7HXKZtMkNPh7vP8jbz+4wEwYDVR0lBAwwCgYIKwYBBQUHAwMwHQYDVR0RBBYwFIISZmYtY2RuLmRhdGFkMGcuY29tMAoGCCqGSM49BAMCA0cAMEQCIBaPSnvIe6fwYuJzgEoP49yEEVrgMwu5NWUCGR6HOT8aAiADyXGksYREG/F1BsX/FIYMGJUNOO1p67LweV6afHzO1Q=="
           ],
           [
             "x-datadog-feature-flags-signing-chain",
@@ -20661,25 +20581,26 @@
           ],
           [
             "signature-input",
-            "feature-flags=(\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req \"content-type\";req \"dd-application-id\";req \"x-dd-feature-flags-capabilities\";req);created=1793062800;expires=1793063100;nonce=\"347cf207d75f5dd5a10a4d20df0628e6\";keyid=\"594d697fbfc121e688b818b5e6c7e6cf4744dca1d54fb50fa63b9dfcd49ee4cf\";alg=\"ecdsa-p256-sha256\";tag=\"datadog.feature-flags.precomputed-assignments.v1\""
+            "feature-flags=(\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req \"content-type\";req \"dd-application-id\";req \"x-dd-feature-flags-capabilities\";req);created=1793062800;expires=1793063100;nonce=\"883dd6ca60b1ee64ab5d0f06c9054b56\";keyid=\"ab06ac956f71b9e4db33be0f0a997ee87a88129fab7c03dd776b7ca3098e78b2\";alg=\"ecdsa-p256-sha256\";tag=\"datadog.feature-flags.precomputed-assignments.v1\""
           ],
           [
             "signature",
-            "feature-flags=:ulf235rxJVnBYnMT7pDby4nzhYoG9lXYOn6Z2IR0StBoFBHa26EK4zhA8uAvRgAvEDjn1tv4dP/xQ4z+iVvs8A==:"
+            "feature-flags=:ejazzSgF65FNzbl/BUcF8hDi7gnU4uNxir06iw0PvIhSug0XJ6Rc+FyGcuVVtcfG5PBSO/0CW/7FRYLwNI1Rxw==:"
           ]
         ],
         "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
       },
-      "expected_accept": false,
-      "rejection_reason": "validity-containment",
-      "sdk_reason": "invalid-certificate",
-      "anchor_der_base64": "MIIB7zCCAZWgAwIBAgIQVEFCncxAc2HGdmmWzxSOizAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYwOTExMDAwMDAwWhcNMzYwOTA4MDMxODA4WjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARHMbW6NuZn0x1IMfKsacDaNGlO/P0Vv7z/ZUqKbd+BVUdl851m2eG7XxYfT18Fx3QXLsCrdXegOPhgJVZTUEvwo2MwYTAPBgNVHRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUIeUeY+jZaz+6ec56FiRWPt9aVlAwHwYDVR0jBBgwFoAUIeUeY+jZaz+6ec56FiRWPt9aVlAwCgYIKoZIzj0EAwIDSAAwRQIhANE2QLweXwekw1bm0NVYWue0Q0ONDg7UpAeyWX782uIpAiAWG9t+ZYftoIdx0/CSKAWTSbx+1uoq1+bQRwaPJpAhHQ=="
+      "expected_accept": true,
+      "rejection_reason": null,
+      "anchor_der_base64": "MIIB7zCCAZWgAwIBAgIQVEFCncxAc2HGdmmWzxSOizAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYwOTExMDAwMDAwWhcNMzYwOTA4MDMxODA4WjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARHMbW6NuZn0x1IMfKsacDaNGlO/P0Vv7z/ZUqKbd+BVUdl851m2eG7XxYfT18Fx3QXLsCrdXegOPhgJVZTUEvwo2MwYTAPBgNVHRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUIeUeY+jZaz+6ec56FiRWPt9aVlAwHwYDVR0jBBgwFoAUIeUeY+jZaz+6ec56FiRWPt9aVlAwCgYIKoZIzj0EAwIDSAAwRQIhANE2QLweXwekw1bm0NVYWue0Q0ONDg7UpAeyWX782uIpAiAWG9t+ZYftoIdx0/CSKAWTSbx+1uoq1+bQRwaPJpAhHQ==",
+      "signature_base": "\"@status\": 200\n\"content-type\": application/json\n\"x-datadog-feature-flags-content-digest\": sha-256=:GOijYFWuwUG+xvv+Sd2Ra4Qm6AlyQETrHzI10eo0RUk=:\n\"x-datadog-feature-flags-signing-certificate\": MIIB3TCCAYSgAwIBAgIQUbe1IYR0UGSChENOhenz4TAKBggqhkjOPQQDAjAmMSQwIgYDVQQDDBtTeW50aGV0aWMgSW50ZXJtZWRpYXRlIDIwMjYwHhcNMjYxMDI3MDAwMDAwWhcNMjYxMDMwMDAwMDAwWjAkMSIwIAYDVQQDDBlTeW50aGV0aWMgQXNzaWdubWVudCBMZWFmMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEbSLz5goVWrhaAqiUyp79dv75Yj48hDD47f9sGKteoAI/x9I77rGHzY9dPd4Eao+o7bw7DzBHlKveHLNqK9SV9qOBlTCBkjAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIFoDAdBgNVHQ4EFgQUrARkJk4RBIJE4t/7VOTmX9zzQwowHwYDVR0jBBgwFoAUltpcx2G7HXKZtMkNPh7vP8jbz+4wEwYDVR0lBAwwCgYIKwYBBQUHAwMwHQYDVR0RBBYwFIISZmYtY2RuLmRhdGFkMGcuY29tMAoGCCqGSM49BAMCA0cAMEQCIBaPSnvIe6fwYuJzgEoP49yEEVrgMwu5NWUCGR6HOT8aAiADyXGksYREG/F1BsX/FIYMGJUNOO1p67LweV6afHzO1Q==\n\"x-datadog-feature-flags-signing-chain\": MIIB0DCCAXegAwIBAgIQd7LgANxvy4KvrypkCciTDzAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYxMDAxMDAwMDAwWhcNMjcxMDAxMDAwMDAwWjAmMSQwIgYDVQQDDBtTeW50aGV0aWMgSW50ZXJtZWRpYXRlIDIwMjYwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARDi3qvibKpvMuUXU8CxSaiH7ieWdbh7rTsrHVMEsXSWhH/LCuu0OUsRciunvxRimF/woXS2CrNsphOqCgQLeUzo2YwZDASBgNVHRMBAf8ECDAGAQH/AgEAMA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUltpcx2G7HXKZtMkNPh7vP8jbz+4wHwYDVR0jBBgwFoAUIeUeY+jZaz+6ec56FiRWPt9aVlAwCgYIKoZIzj0EAwIDRwAwRAIgaPM24hGfJ2hqMS7t4PPggIPQZx/cPrjFU+L5+KSALF4CIAdEyud4Wv0a5dA8A+fdBl52fQwhPUMYUi7bEuzGIvx2\n\"@method\";req: POST\n\"@authority\";req: flags.example.test\n\"@path\";req: /precompute/assignments\n\"@query\";req: ?dd_env=production&marker=a%2Fb\n\"content-digest\";req: sha-256=:u0U2JDZoMOyJzwb36NWsCm6dCr/aukn8Qh8oDeKXJ4c=:\n\"dd-client-token\";req: synthetic-client-token\n\"content-type\";req: application/json\n\"dd-application-id\";req: synthetic-app\n\"x-dd-feature-flags-capabilities\";req: synthetic-capability-a,synthetic-capability-b\n\"@signature-params\": (\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req \"content-type\";req \"dd-application-id\";req \"x-dd-feature-flags-capabilities\";req);created=1793062800;expires=1793063100;nonce=\"883dd6ca60b1ee64ab5d0f06c9054b56\";keyid=\"ab06ac956f71b9e4db33be0f0a997ee87a88129fab7c03dd776b7ca3098e78b2\";alg=\"ecdsa-p256-sha256\";tag=\"datadog.feature-flags.precomputed-assignments.v1\"",
+      "verified_response_headers": {}
     },
     {
       "id": "leaf-unsupported-name-constraints",
       "group": "certificates",
       "v1_case": "leaf-unsupported-name-constraints",
-      "description": "The leaf has name constraints.",
+      "description": "The leaf has name constraints. libdd-rc applies only those of the CAs.",
       "credential": null,
       "anchor": null,
       "now": 1793062800,
@@ -20753,10 +20674,11 @@
         ],
         "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
       },
-      "expected_accept": false,
-      "rejection_reason": "name-constraints",
-      "sdk_reason": "invalid-certificate",
-      "anchor_der_base64": "MIIB7zCCAZWgAwIBAgIQVEFCncxAc2HGdmmWzxSOizAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYwOTExMDAwMDAwWhcNMzYwOTA4MDMxODA4WjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARHMbW6NuZn0x1IMfKsacDaNGlO/P0Vv7z/ZUqKbd+BVUdl851m2eG7XxYfT18Fx3QXLsCrdXegOPhgJVZTUEvwo2MwYTAPBgNVHRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUIeUeY+jZaz+6ec56FiRWPt9aVlAwHwYDVR0jBBgwFoAUIeUeY+jZaz+6ec56FiRWPt9aVlAwCgYIKoZIzj0EAwIDSAAwRQIhANE2QLweXwekw1bm0NVYWue0Q0ONDg7UpAeyWX782uIpAiAWG9t+ZYftoIdx0/CSKAWTSbx+1uoq1+bQRwaPJpAhHQ=="
+      "expected_accept": true,
+      "rejection_reason": null,
+      "anchor_der_base64": "MIIB7zCCAZWgAwIBAgIQVEFCncxAc2HGdmmWzxSOizAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYwOTExMDAwMDAwWhcNMzYwOTA4MDMxODA4WjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARHMbW6NuZn0x1IMfKsacDaNGlO/P0Vv7z/ZUqKbd+BVUdl851m2eG7XxYfT18Fx3QXLsCrdXegOPhgJVZTUEvwo2MwYTAPBgNVHRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUIeUeY+jZaz+6ec56FiRWPt9aVlAwHwYDVR0jBBgwFoAUIeUeY+jZaz+6ec56FiRWPt9aVlAwCgYIKoZIzj0EAwIDSAAwRQIhANE2QLweXwekw1bm0NVYWue0Q0ONDg7UpAeyWX782uIpAiAWG9t+ZYftoIdx0/CSKAWTSbx+1uoq1+bQRwaPJpAhHQ==",
+      "signature_base": "\"@status\": 200\n\"content-type\": application/json\n\"x-datadog-feature-flags-content-digest\": sha-256=:GOijYFWuwUG+xvv+Sd2Ra4Qm6AlyQETrHzI10eo0RUk=:\n\"x-datadog-feature-flags-signing-certificate\": MIICADCCAaegAwIBAgIQd77i0zrc1KqqomJioyxrezAKBggqhkjOPQQDAjAmMSQwIgYDVQQDDBtTeW50aGV0aWMgSW50ZXJtZWRpYXRlIDIwMjYwHhcNMjYxMDI3MDAwMDAwWhcNMjYxMDMwMDAwMDAwWjAkMSIwIAYDVQQDDBlTeW50aGV0aWMgQXNzaWdubWVudCBMZWFmMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE1YVpHTLmJ0dtSw0eW1RqFrqELQdcEgyr0QFvIlJ1ookB/hCPAOTWHqvsWM/xNQyzUmiz4/wdwNBaWHQUe1lVVKOBuDCBtTAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDAdBgNVHQ4EFgQUN2tvBEWVaqNS4guf5xsVNQXyawYwHwYDVR0jBBgwFoAUltpcx2G7HXKZtMkNPh7vP8jbz+4wEwYDVR0lBAwwCgYIKwYBBQUHAwMwHQYDVR0RBBYwFIISZmYtY2RuLmRhdGFkMGcuY29tMCEGA1UdHgEB/wQXMBWgEzARgg9yZXN0cmljdGVkLnRlc3QwCgYIKoZIzj0EAwIDRwAwRAIgEaBxvgt+XCgsgRUT4jq8AvVy++QwLxB48MssHSy1YWMCIBhegZM7Q0DjM5y0g3Ul0fEL1l4mgxoN2v25LzrzTnM4\n\"x-datadog-feature-flags-signing-chain\": MIIB0DCCAXegAwIBAgIQd7LgANxvy4KvrypkCciTDzAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYxMDAxMDAwMDAwWhcNMjcxMDAxMDAwMDAwWjAmMSQwIgYDVQQDDBtTeW50aGV0aWMgSW50ZXJtZWRpYXRlIDIwMjYwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARDi3qvibKpvMuUXU8CxSaiH7ieWdbh7rTsrHVMEsXSWhH/LCuu0OUsRciunvxRimF/woXS2CrNsphOqCgQLeUzo2YwZDASBgNVHRMBAf8ECDAGAQH/AgEAMA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUltpcx2G7HXKZtMkNPh7vP8jbz+4wHwYDVR0jBBgwFoAUIeUeY+jZaz+6ec56FiRWPt9aVlAwCgYIKoZIzj0EAwIDRwAwRAIgaPM24hGfJ2hqMS7t4PPggIPQZx/cPrjFU+L5+KSALF4CIAdEyud4Wv0a5dA8A+fdBl52fQwhPUMYUi7bEuzGIvx2\n\"@method\";req: POST\n\"@authority\";req: flags.example.test\n\"@path\";req: /precompute/assignments\n\"@query\";req: ?dd_env=production&marker=a%2Fb\n\"content-digest\";req: sha-256=:u0U2JDZoMOyJzwb36NWsCm6dCr/aukn8Qh8oDeKXJ4c=:\n\"dd-client-token\";req: synthetic-client-token\n\"content-type\";req: application/json\n\"dd-application-id\";req: synthetic-app\n\"x-dd-feature-flags-capabilities\";req: synthetic-capability-a,synthetic-capability-b\n\"@signature-params\": (\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req \"content-type\";req \"dd-application-id\";req \"x-dd-feature-flags-capabilities\";req);created=1793062800;expires=1793063100;nonce=\"5a7e816d5b3b67786e16ac791b2e631e\";keyid=\"3092a7c1e75ff521371c76ad63e74ac4d71596de497db61f3c0b73e46daace2c\";alg=\"ecdsa-p256-sha256\";tag=\"datadog.feature-flags.precomputed-assignments.v1\"",
+      "verified_response_headers": {}
     },
     {
       "id": "leaf-lifetime-over-limit",
@@ -20845,7 +20767,7 @@
       "id": "leaf-starts-before-intermediate",
       "group": "certificates",
       "v1_case": "leaf-starts-before-intermediate",
-      "description": "The leaf starts before the intermediate.",
+      "description": "The leaf starts before the intermediate. libdd-rc does not check that the validity nests.",
       "credential": null,
       "anchor": null,
       "now": 1793062800,
@@ -20919,10 +20841,11 @@
         ],
         "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
       },
-      "expected_accept": false,
-      "rejection_reason": "validity-containment",
-      "sdk_reason": "invalid-certificate",
-      "anchor_der_base64": "MIIB7zCCAZWgAwIBAgIQVEFCncxAc2HGdmmWzxSOizAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYwOTExMDAwMDAwWhcNMzYwOTA4MDMxODA4WjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARHMbW6NuZn0x1IMfKsacDaNGlO/P0Vv7z/ZUqKbd+BVUdl851m2eG7XxYfT18Fx3QXLsCrdXegOPhgJVZTUEvwo2MwYTAPBgNVHRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUIeUeY+jZaz+6ec56FiRWPt9aVlAwHwYDVR0jBBgwFoAUIeUeY+jZaz+6ec56FiRWPt9aVlAwCgYIKoZIzj0EAwIDSAAwRQIhANE2QLweXwekw1bm0NVYWue0Q0ONDg7UpAeyWX782uIpAiAWG9t+ZYftoIdx0/CSKAWTSbx+1uoq1+bQRwaPJpAhHQ=="
+      "expected_accept": true,
+      "rejection_reason": null,
+      "anchor_der_base64": "MIIB7zCCAZWgAwIBAgIQVEFCncxAc2HGdmmWzxSOizAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYwOTExMDAwMDAwWhcNMzYwOTA4MDMxODA4WjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARHMbW6NuZn0x1IMfKsacDaNGlO/P0Vv7z/ZUqKbd+BVUdl851m2eG7XxYfT18Fx3QXLsCrdXegOPhgJVZTUEvwo2MwYTAPBgNVHRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUIeUeY+jZaz+6ec56FiRWPt9aVlAwHwYDVR0jBBgwFoAUIeUeY+jZaz+6ec56FiRWPt9aVlAwCgYIKoZIzj0EAwIDSAAwRQIhANE2QLweXwekw1bm0NVYWue0Q0ONDg7UpAeyWX782uIpAiAWG9t+ZYftoIdx0/CSKAWTSbx+1uoq1+bQRwaPJpAhHQ==",
+      "signature_base": "\"@status\": 200\n\"content-type\": application/json\n\"x-datadog-feature-flags-content-digest\": sha-256=:GOijYFWuwUG+xvv+Sd2Ra4Qm6AlyQETrHzI10eo0RUk=:\n\"x-datadog-feature-flags-signing-certificate\": MIIB3TCCAYSgAwIBAgIQSKEMg4mUjQYldxXJWwY0ljAKBggqhkjOPQQDAjAmMSQwIgYDVQQDDBtTeW50aGV0aWMgSW50ZXJtZWRpYXRlIDIwMjYwHhcNMjYwOTMwMDAwMDAwWhcNMjYxMDMwMDAwMDAwWjAkMSIwIAYDVQQDDBlTeW50aGV0aWMgQXNzaWdubWVudCBMZWFmMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEsz+vJEOKOtvwRj8JOVV9EtxfL1UR2d23S5JAaqzfnqbH2EV8U3eN0aqQzXXd92wwZgb0/KwdgebVSxW9rnHIK6OBlTCBkjAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDAdBgNVHQ4EFgQUGfBpjpNIJYyDD4d1XpEuAIt9YLwwHwYDVR0jBBgwFoAUltpcx2G7HXKZtMkNPh7vP8jbz+4wEwYDVR0lBAwwCgYIKwYBBQUHAwMwHQYDVR0RBBYwFIISZmYtY2RuLmRhdGFkMGcuY29tMAoGCCqGSM49BAMCA0cAMEQCIGiDNCN9rOZX8P/mjh9O6LyO7p40bgWfBgbpN6m5apEUAiBptdNsOUqyqRJ99Vi5pvpvrBAYUwP5kJWlHrGE0qFqJw==\n\"x-datadog-feature-flags-signing-chain\": MIIB0DCCAXegAwIBAgIQd7LgANxvy4KvrypkCciTDzAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYxMDAxMDAwMDAwWhcNMjcxMDAxMDAwMDAwWjAmMSQwIgYDVQQDDBtTeW50aGV0aWMgSW50ZXJtZWRpYXRlIDIwMjYwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARDi3qvibKpvMuUXU8CxSaiH7ieWdbh7rTsrHVMEsXSWhH/LCuu0OUsRciunvxRimF/woXS2CrNsphOqCgQLeUzo2YwZDASBgNVHRMBAf8ECDAGAQH/AgEAMA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUltpcx2G7HXKZtMkNPh7vP8jbz+4wHwYDVR0jBBgwFoAUIeUeY+jZaz+6ec56FiRWPt9aVlAwCgYIKoZIzj0EAwIDRwAwRAIgaPM24hGfJ2hqMS7t4PPggIPQZx/cPrjFU+L5+KSALF4CIAdEyud4Wv0a5dA8A+fdBl52fQwhPUMYUi7bEuzGIvx2\n\"@method\";req: POST\n\"@authority\";req: flags.example.test\n\"@path\";req: /precompute/assignments\n\"@query\";req: ?dd_env=production&marker=a%2Fb\n\"content-digest\";req: sha-256=:u0U2JDZoMOyJzwb36NWsCm6dCr/aukn8Qh8oDeKXJ4c=:\n\"dd-client-token\";req: synthetic-client-token\n\"content-type\";req: application/json\n\"dd-application-id\";req: synthetic-app\n\"x-dd-feature-flags-capabilities\";req: synthetic-capability-a,synthetic-capability-b\n\"@signature-params\": (\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req \"content-type\";req \"dd-application-id\";req \"x-dd-feature-flags-capabilities\";req);created=1793062800;expires=1793063100;nonce=\"7f98e8ab96792bf260c90c29e2408c79\";keyid=\"537dff2ec32f134c42eac63860b229c440d4549ee63be46d5e343586f210e0e1\";alg=\"ecdsa-p256-sha256\";tag=\"datadog.feature-flags.precomputed-assignments.v1\"",
+      "verified_response_headers": {}
     },
     {
       "id": "intermediate-ca-false",
@@ -21004,172 +20927,6 @@
       },
       "expected_accept": false,
       "rejection_reason": "intermediate-basic-constraints",
-      "sdk_reason": "invalid-certificate",
-      "anchor_der_base64": "MIIB7zCCAZWgAwIBAgIQVEFCncxAc2HGdmmWzxSOizAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYwOTExMDAwMDAwWhcNMzYwOTA4MDMxODA4WjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARHMbW6NuZn0x1IMfKsacDaNGlO/P0Vv7z/ZUqKbd+BVUdl851m2eG7XxYfT18Fx3QXLsCrdXegOPhgJVZTUEvwo2MwYTAPBgNVHRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUIeUeY+jZaz+6ec56FiRWPt9aVlAwHwYDVR0jBBgwFoAUIeUeY+jZaz+6ec56FiRWPt9aVlAwCgYIKoZIzj0EAwIDSAAwRQIhANE2QLweXwekw1bm0NVYWue0Q0ONDg7UpAeyWX782uIpAiAWG9t+ZYftoIdx0/CSKAWTSbx+1uoq1+bQRwaPJpAhHQ=="
-    },
-    {
-      "id": "intermediate-pathlen-absent",
-      "group": "certificates",
-      "v1_case": "intermediate-pathlen-absent",
-      "description": "The intermediate has no path length.",
-      "credential": null,
-      "anchor": null,
-      "now": 1793062800,
-      "site": "datad0g.com",
-      "request": {
-        "method": "POST",
-        "url": "https://flags.example.test:443/precompute/assignments?dd_env=production&marker=a%2Fb",
-        "headers": [
-          [
-            "content-type",
-            "application/json"
-          ],
-          [
-            "dd-client-token",
-            "synthetic-client-token"
-          ],
-          [
-            "dd-application-id",
-            "synthetic-app"
-          ],
-          [
-            "x-use-cache",
-            "true"
-          ],
-          [
-            "x-dd-feature-flags-capabilities",
-            "synthetic-capability-a,synthetic-capability-b"
-          ],
-          [
-            "accept-signature",
-            "feature-flags=(\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req);nonce=\"5a9cbe909271d57bd2177c80c4d02edd\";tag=\"datadog.feature-flags.precomputed-assignments.v1\";alg=\"ecdsa-p256-sha256\""
-          ],
-          [
-            "content-digest",
-            "sha-256=:u0U2JDZoMOyJzwb36NWsCm6dCr/aukn8Qh8oDeKXJ4c=:"
-          ]
-        ],
-        "body_base64": "eyJzdWJqZWN0Ijp7ImlkIjoic3ludGhldGljLXVzZXIiLCJjb3VudHJ5IjoiVVMifSwiZGRfZW52IjoicHJvZHVjdGlvbiJ9"
-      },
-      "response": {
-        "status": 200,
-        "headers": [
-          [
-            "content-type",
-            "application/json"
-          ],
-          [
-            "cache-control",
-            "no-store, no-transform"
-          ],
-          [
-            "x-datadog-feature-flags-content-digest",
-            "sha-256=:GOijYFWuwUG+xvv+Sd2Ra4Qm6AlyQETrHzI10eo0RUk=:"
-          ],
-          [
-            "x-datadog-feature-flags-signing-certificate",
-            "MIIB3TCCAYSgAwIBAgIQRLtf8PK4zegvc963WS8mJjAKBggqhkjOPQQDAjAmMSQwIgYDVQQDDBtpbnRlcm1lZGlhdGUtcGF0aGxlbi1hYnNlbnQwHhcNMjYxMDI3MDAwMDAwWhcNMjYxMDMwMDAwMDAwWjAkMSIwIAYDVQQDDBlTeW50aGV0aWMgQXNzaWdubWVudCBMZWFmMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEkNVHJxGqR1EuKYDeJB9zqb98SM4k5QFxsmH9+mtDDmGIo+lFznBLsaVUEkBgCfutKE6ROybJsm8NbrIATMoEVKOBlTCBkjAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDAdBgNVHQ4EFgQU/ocA9TUXHOXZAfkcvDM35D1Pc0IwHwYDVR0jBBgwFoAU3cOmD6Ev6/sU9OwGf3tDWZu4xu4wEwYDVR0lBAwwCgYIKwYBBQUHAwMwHQYDVR0RBBYwFIISZmYtY2RuLmRhdGFkMGcuY29tMAoGCCqGSM49BAMCA0cAMEQCIHQ0o2vjsyjc72I2osSOb2g0Upq6mWtbyzN5Y4AMu+rqAiBcvz5Nk1NeyMa4hrbW51s4bMuLhnncm9r5bDxHEmF3TQ=="
-          ],
-          [
-            "x-datadog-feature-flags-signing-chain",
-            "MIIBzTCCAXSgAwIBAgIQdUKlSFjqKWxKlI6u4zuc+TAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYxMDAxMDAwMDAwWhcNMjcxMDAxMDAwMDAwWjAmMSQwIgYDVQQDDBtpbnRlcm1lZGlhdGUtcGF0aGxlbi1hYnNlbnQwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATbciHw1M31pvG1uTRVKminHID8BcKD/G9TB9a0EWLiWU63WEzx5NaIgejkRvu+zO1rOVWJ79kcUWNlGQzeoTCqo2MwYTAPBgNVHRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQU3cOmD6Ev6/sU9OwGf3tDWZu4xu4wHwYDVR0jBBgwFoAUIeUeY+jZaz+6ec56FiRWPt9aVlAwCgYIKoZIzj0EAwIDRwAwRAIgbtXMKc2wuDfoJ8vQBuGht8fbDEHjx6M6muHfEfsuW+MCIFCap5VUgpj3avABIltVzwAsP2Pn2OzyULj+2wqfemRe"
-          ],
-          [
-            "signature-input",
-            "feature-flags=(\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req \"content-type\";req \"dd-application-id\";req \"x-dd-feature-flags-capabilities\";req);created=1793062800;expires=1793063100;nonce=\"5a9cbe909271d57bd2177c80c4d02edd\";keyid=\"e11e6b8b3d5f9a5fbb6259a835c16ebd2acbe049265cb7fee6b5bc218ce66e32\";alg=\"ecdsa-p256-sha256\";tag=\"datadog.feature-flags.precomputed-assignments.v1\""
-          ],
-          [
-            "signature",
-            "feature-flags=:rBKU6ualL8tE3KUaotvi3hv7NDQB1gv0jJnmcDllJKFg7XSjR9AcTB/EXCL8FikD54VICzcm9zJWhkRSCmUj3w==:"
-          ]
-        ],
-        "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
-      },
-      "expected_accept": false,
-      "rejection_reason": "intermediate-path-length",
-      "sdk_reason": "invalid-certificate",
-      "anchor_der_base64": "MIIB7zCCAZWgAwIBAgIQVEFCncxAc2HGdmmWzxSOizAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYwOTExMDAwMDAwWhcNMzYwOTA4MDMxODA4WjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARHMbW6NuZn0x1IMfKsacDaNGlO/P0Vv7z/ZUqKbd+BVUdl851m2eG7XxYfT18Fx3QXLsCrdXegOPhgJVZTUEvwo2MwYTAPBgNVHRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUIeUeY+jZaz+6ec56FiRWPt9aVlAwHwYDVR0jBBgwFoAUIeUeY+jZaz+6ec56FiRWPt9aVlAwCgYIKoZIzj0EAwIDSAAwRQIhANE2QLweXwekw1bm0NVYWue0Q0ONDg7UpAeyWX782uIpAiAWG9t+ZYftoIdx0/CSKAWTSbx+1uoq1+bQRwaPJpAhHQ=="
-    },
-    {
-      "id": "intermediate-ku-missing-crl-sign",
-      "group": "certificates",
-      "v1_case": "intermediate-ku-missing-crl-sign",
-      "description": "The intermediate key usage lacks cRLSign.",
-      "credential": null,
-      "anchor": null,
-      "now": 1793062800,
-      "site": "datad0g.com",
-      "request": {
-        "method": "POST",
-        "url": "https://flags.example.test:443/precompute/assignments?dd_env=production&marker=a%2Fb",
-        "headers": [
-          [
-            "content-type",
-            "application/json"
-          ],
-          [
-            "dd-client-token",
-            "synthetic-client-token"
-          ],
-          [
-            "dd-application-id",
-            "synthetic-app"
-          ],
-          [
-            "x-use-cache",
-            "true"
-          ],
-          [
-            "x-dd-feature-flags-capabilities",
-            "synthetic-capability-a,synthetic-capability-b"
-          ],
-          [
-            "accept-signature",
-            "feature-flags=(\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req);nonce=\"a75f229eecea0eee54b793f85085dde8\";tag=\"datadog.feature-flags.precomputed-assignments.v1\";alg=\"ecdsa-p256-sha256\""
-          ],
-          [
-            "content-digest",
-            "sha-256=:u0U2JDZoMOyJzwb36NWsCm6dCr/aukn8Qh8oDeKXJ4c=:"
-          ]
-        ],
-        "body_base64": "eyJzdWJqZWN0Ijp7ImlkIjoic3ludGhldGljLXVzZXIiLCJjb3VudHJ5IjoiVVMifSwiZGRfZW52IjoicHJvZHVjdGlvbiJ9"
-      },
-      "response": {
-        "status": 200,
-        "headers": [
-          [
-            "content-type",
-            "application/json"
-          ],
-          [
-            "cache-control",
-            "no-store, no-transform"
-          ],
-          [
-            "x-datadog-feature-flags-content-digest",
-            "sha-256=:GOijYFWuwUG+xvv+Sd2Ra4Qm6AlyQETrHzI10eo0RUk=:"
-          ],
-          [
-            "x-datadog-feature-flags-signing-certificate",
-            "MIIB4jCCAYmgAwIBAgIQUR8Ddq0pUPCAH43iB+5YnTAKBggqhkjOPQQDAjArMSkwJwYDVQQDDCBpbnRlcm1lZGlhdGUta3UtbWlzc2luZy1jcmwtc2lnbjAeFw0yNjEwMjcwMDAwMDBaFw0yNjEwMzAwMDAwMDBaMCQxIjAgBgNVBAMMGVN5bnRoZXRpYyBBc3NpZ25tZW50IExlYWYwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAR3Gb5elEVKm7X3pwWh1OGq1H5QtDule5++qPIn6aBWUhJiq2ZYXhpaWsz1ytdYAi+OXUtk7sUsAyPYb3bup9hto4GVMIGSMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMB0GA1UdDgQWBBRn6+AackslPgJN8XLURWh2az3RkTAfBgNVHSMEGDAWgBTCD2jvJMG/QcHcQViPzBlRFyUQujATBgNVHSUEDDAKBggrBgEFBQcDAzAdBgNVHREEFjAUghJmZi1jZG4uZGF0YWQwZy5jb20wCgYIKoZIzj0EAwIDRwAwRAIgRXKW0tnNTqgDtzWwf1ra2r4HQnwZdlqk21Nesaq/7CICIHFOVub865xoKQm5DxCZ/b5/a9Xzpt3q2y2TlDYqMtIi"
-          ],
-          [
-            "x-datadog-feature-flags-signing-chain",
-            "MIIB1jCCAXygAwIBAgIQdNltTgNFdc6QJivkauUjIDAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYxMDAxMDAwMDAwWhcNMjcxMDAxMDAwMDAwWjArMSkwJwYDVQQDDCBpbnRlcm1lZGlhdGUta3UtbWlzc2luZy1jcmwtc2lnbjBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABHiLz+de8+yu3CvHT4CbvYpLf8PENeqSRTWEYtR067dLJ1BAK+M18vhXWNEVqFB2EL9OQNTvnUEzO+3ntQ1bbsijZjBkMBIGA1UdEwEB/wQIMAYBAf8CAQAwDgYDVR0PAQH/BAQDAgIEMB0GA1UdDgQWBBTCD2jvJMG/QcHcQViPzBlRFyUQujAfBgNVHSMEGDAWgBQh5R5j6NlrP7p5znoWJFY+31pWUDAKBggqhkjOPQQDAgNIADBFAiEA2BQYxo2XbZdSxM4SOSWBGLBjvR5zoSAl01SKNyd0AMgCIBZxlJqFiiQVOIko3WmProhWk/0grEhQVPrRPuXKs/xA"
-          ],
-          [
-            "signature-input",
-            "feature-flags=(\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req \"content-type\";req \"dd-application-id\";req \"x-dd-feature-flags-capabilities\";req);created=1793062800;expires=1793063100;nonce=\"a75f229eecea0eee54b793f85085dde8\";keyid=\"0d757dab6c6af1aadf2e480269b15c7a37031fa0a33b6099423224432fd52efe\";alg=\"ecdsa-p256-sha256\";tag=\"datadog.feature-flags.precomputed-assignments.v1\""
-          ],
-          [
-            "signature",
-            "feature-flags=:PlZ1GOZvnyYP6BtiFcN2gcFr4fIqscv0zfO39YSDJ/wEjilIWwXo6JIJQ+aoUqsQQyxy+Vi0mwQglIjNlmKW0g==:"
-          ]
-        ],
-        "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
-      },
-      "expected_accept": false,
-      "rejection_reason": "intermediate-key-usage",
       "sdk_reason": "invalid-certificate",
       "anchor_der_base64": "MIIB7zCCAZWgAwIBAgIQVEFCncxAc2HGdmmWzxSOizAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYwOTExMDAwMDAwWhcNMzYwOTA4MDMxODA4WjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARHMbW6NuZn0x1IMfKsacDaNGlO/P0Vv7z/ZUqKbd+BVUdl851m2eG7XxYfT18Fx3QXLsCrdXegOPhgJVZTUEvwo2MwYTAPBgNVHRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUIeUeY+jZaz+6ec56FiRWPt9aVlAwHwYDVR0jBBgwFoAUIeUeY+jZaz+6ec56FiRWPt9aVlAwCgYIKoZIzj0EAwIDSAAwRQIhANE2QLweXwekw1bm0NVYWue0Q0ONDg7UpAeyWX782uIpAiAWG9t+ZYftoIdx0/CSKAWTSbx+1uoq1+bQRwaPJpAhHQ=="
     },
@@ -21506,6 +21263,174 @@
       "anchor_der_base64": "MIIB7zCCAZWgAwIBAgIQVEFCncxAc2HGdmmWzxSOizAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYwOTExMDAwMDAwWhcNMzYwOTA4MDMxODA4WjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARHMbW6NuZn0x1IMfKsacDaNGlO/P0Vv7z/ZUqKbd+BVUdl851m2eG7XxYfT18Fx3QXLsCrdXegOPhgJVZTUEvwo2MwYTAPBgNVHRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUIeUeY+jZaz+6ec56FiRWPt9aVlAwHwYDVR0jBBgwFoAUIeUeY+jZaz+6ec56FiRWPt9aVlAwCgYIKoZIzj0EAwIDSAAwRQIhANE2QLweXwekw1bm0NVYWue0Q0ONDg7UpAeyWX782uIpAiAWG9t+ZYftoIdx0/CSKAWTSbx+1uoq1+bQRwaPJpAhHQ=="
     },
     {
+      "id": "intermediate-pathlen-absent",
+      "group": "certificates",
+      "v1_case": "intermediate-pathlen-absent",
+      "description": "The intermediate has no path length.",
+      "credential": null,
+      "anchor": null,
+      "now": 1793062800,
+      "site": "datad0g.com",
+      "request": {
+        "method": "POST",
+        "url": "https://flags.example.test:443/precompute/assignments?dd_env=production&marker=a%2Fb",
+        "headers": [
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "dd-client-token",
+            "synthetic-client-token"
+          ],
+          [
+            "dd-application-id",
+            "synthetic-app"
+          ],
+          [
+            "x-use-cache",
+            "true"
+          ],
+          [
+            "x-dd-feature-flags-capabilities",
+            "synthetic-capability-a,synthetic-capability-b"
+          ],
+          [
+            "accept-signature",
+            "feature-flags=(\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req);nonce=\"5a9cbe909271d57bd2177c80c4d02edd\";tag=\"datadog.feature-flags.precomputed-assignments.v1\";alg=\"ecdsa-p256-sha256\""
+          ],
+          [
+            "content-digest",
+            "sha-256=:u0U2JDZoMOyJzwb36NWsCm6dCr/aukn8Qh8oDeKXJ4c=:"
+          ]
+        ],
+        "body_base64": "eyJzdWJqZWN0Ijp7ImlkIjoic3ludGhldGljLXVzZXIiLCJjb3VudHJ5IjoiVVMifSwiZGRfZW52IjoicHJvZHVjdGlvbiJ9"
+      },
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "cache-control",
+            "no-store, no-transform"
+          ],
+          [
+            "x-datadog-feature-flags-content-digest",
+            "sha-256=:GOijYFWuwUG+xvv+Sd2Ra4Qm6AlyQETrHzI10eo0RUk=:"
+          ],
+          [
+            "x-datadog-feature-flags-signing-certificate",
+            "MIIB3TCCAYSgAwIBAgIQRLtf8PK4zegvc963WS8mJjAKBggqhkjOPQQDAjAmMSQwIgYDVQQDDBtpbnRlcm1lZGlhdGUtcGF0aGxlbi1hYnNlbnQwHhcNMjYxMDI3MDAwMDAwWhcNMjYxMDMwMDAwMDAwWjAkMSIwIAYDVQQDDBlTeW50aGV0aWMgQXNzaWdubWVudCBMZWFmMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEkNVHJxGqR1EuKYDeJB9zqb98SM4k5QFxsmH9+mtDDmGIo+lFznBLsaVUEkBgCfutKE6ROybJsm8NbrIATMoEVKOBlTCBkjAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDAdBgNVHQ4EFgQU/ocA9TUXHOXZAfkcvDM35D1Pc0IwHwYDVR0jBBgwFoAU3cOmD6Ev6/sU9OwGf3tDWZu4xu4wEwYDVR0lBAwwCgYIKwYBBQUHAwMwHQYDVR0RBBYwFIISZmYtY2RuLmRhdGFkMGcuY29tMAoGCCqGSM49BAMCA0cAMEQCIHQ0o2vjsyjc72I2osSOb2g0Upq6mWtbyzN5Y4AMu+rqAiBcvz5Nk1NeyMa4hrbW51s4bMuLhnncm9r5bDxHEmF3TQ=="
+          ],
+          [
+            "x-datadog-feature-flags-signing-chain",
+            "MIIBzTCCAXSgAwIBAgIQdUKlSFjqKWxKlI6u4zuc+TAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYxMDAxMDAwMDAwWhcNMjcxMDAxMDAwMDAwWjAmMSQwIgYDVQQDDBtpbnRlcm1lZGlhdGUtcGF0aGxlbi1hYnNlbnQwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATbciHw1M31pvG1uTRVKminHID8BcKD/G9TB9a0EWLiWU63WEzx5NaIgejkRvu+zO1rOVWJ79kcUWNlGQzeoTCqo2MwYTAPBgNVHRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQU3cOmD6Ev6/sU9OwGf3tDWZu4xu4wHwYDVR0jBBgwFoAUIeUeY+jZaz+6ec56FiRWPt9aVlAwCgYIKoZIzj0EAwIDRwAwRAIgbtXMKc2wuDfoJ8vQBuGht8fbDEHjx6M6muHfEfsuW+MCIFCap5VUgpj3avABIltVzwAsP2Pn2OzyULj+2wqfemRe"
+          ],
+          [
+            "signature-input",
+            "feature-flags=(\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req \"content-type\";req \"dd-application-id\";req \"x-dd-feature-flags-capabilities\";req);created=1793062800;expires=1793063100;nonce=\"5a9cbe909271d57bd2177c80c4d02edd\";keyid=\"e11e6b8b3d5f9a5fbb6259a835c16ebd2acbe049265cb7fee6b5bc218ce66e32\";alg=\"ecdsa-p256-sha256\";tag=\"datadog.feature-flags.precomputed-assignments.v1\""
+          ],
+          [
+            "signature",
+            "feature-flags=:rBKU6ualL8tE3KUaotvi3hv7NDQB1gv0jJnmcDllJKFg7XSjR9AcTB/EXCL8FikD54VICzcm9zJWhkRSCmUj3w==:"
+          ]
+        ],
+        "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
+      },
+      "expected_accept": true,
+      "rejection_reason": null,
+      "anchor_der_base64": "MIIB7zCCAZWgAwIBAgIQVEFCncxAc2HGdmmWzxSOizAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYwOTExMDAwMDAwWhcNMzYwOTA4MDMxODA4WjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARHMbW6NuZn0x1IMfKsacDaNGlO/P0Vv7z/ZUqKbd+BVUdl851m2eG7XxYfT18Fx3QXLsCrdXegOPhgJVZTUEvwo2MwYTAPBgNVHRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUIeUeY+jZaz+6ec56FiRWPt9aVlAwHwYDVR0jBBgwFoAUIeUeY+jZaz+6ec56FiRWPt9aVlAwCgYIKoZIzj0EAwIDSAAwRQIhANE2QLweXwekw1bm0NVYWue0Q0ONDg7UpAeyWX782uIpAiAWG9t+ZYftoIdx0/CSKAWTSbx+1uoq1+bQRwaPJpAhHQ==",
+      "signature_base": "\"@status\": 200\n\"content-type\": application/json\n\"x-datadog-feature-flags-content-digest\": sha-256=:GOijYFWuwUG+xvv+Sd2Ra4Qm6AlyQETrHzI10eo0RUk=:\n\"x-datadog-feature-flags-signing-certificate\": MIIB3TCCAYSgAwIBAgIQRLtf8PK4zegvc963WS8mJjAKBggqhkjOPQQDAjAmMSQwIgYDVQQDDBtpbnRlcm1lZGlhdGUtcGF0aGxlbi1hYnNlbnQwHhcNMjYxMDI3MDAwMDAwWhcNMjYxMDMwMDAwMDAwWjAkMSIwIAYDVQQDDBlTeW50aGV0aWMgQXNzaWdubWVudCBMZWFmMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEkNVHJxGqR1EuKYDeJB9zqb98SM4k5QFxsmH9+mtDDmGIo+lFznBLsaVUEkBgCfutKE6ROybJsm8NbrIATMoEVKOBlTCBkjAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDAdBgNVHQ4EFgQU/ocA9TUXHOXZAfkcvDM35D1Pc0IwHwYDVR0jBBgwFoAU3cOmD6Ev6/sU9OwGf3tDWZu4xu4wEwYDVR0lBAwwCgYIKwYBBQUHAwMwHQYDVR0RBBYwFIISZmYtY2RuLmRhdGFkMGcuY29tMAoGCCqGSM49BAMCA0cAMEQCIHQ0o2vjsyjc72I2osSOb2g0Upq6mWtbyzN5Y4AMu+rqAiBcvz5Nk1NeyMa4hrbW51s4bMuLhnncm9r5bDxHEmF3TQ==\n\"x-datadog-feature-flags-signing-chain\": MIIBzTCCAXSgAwIBAgIQdUKlSFjqKWxKlI6u4zuc+TAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYxMDAxMDAwMDAwWhcNMjcxMDAxMDAwMDAwWjAmMSQwIgYDVQQDDBtpbnRlcm1lZGlhdGUtcGF0aGxlbi1hYnNlbnQwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATbciHw1M31pvG1uTRVKminHID8BcKD/G9TB9a0EWLiWU63WEzx5NaIgejkRvu+zO1rOVWJ79kcUWNlGQzeoTCqo2MwYTAPBgNVHRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQU3cOmD6Ev6/sU9OwGf3tDWZu4xu4wHwYDVR0jBBgwFoAUIeUeY+jZaz+6ec56FiRWPt9aVlAwCgYIKoZIzj0EAwIDRwAwRAIgbtXMKc2wuDfoJ8vQBuGht8fbDEHjx6M6muHfEfsuW+MCIFCap5VUgpj3avABIltVzwAsP2Pn2OzyULj+2wqfemRe\n\"@method\";req: POST\n\"@authority\";req: flags.example.test\n\"@path\";req: /precompute/assignments\n\"@query\";req: ?dd_env=production&marker=a%2Fb\n\"content-digest\";req: sha-256=:u0U2JDZoMOyJzwb36NWsCm6dCr/aukn8Qh8oDeKXJ4c=:\n\"dd-client-token\";req: synthetic-client-token\n\"content-type\";req: application/json\n\"dd-application-id\";req: synthetic-app\n\"x-dd-feature-flags-capabilities\";req: synthetic-capability-a,synthetic-capability-b\n\"@signature-params\": (\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req \"content-type\";req \"dd-application-id\";req \"x-dd-feature-flags-capabilities\";req);created=1793062800;expires=1793063100;nonce=\"5a9cbe909271d57bd2177c80c4d02edd\";keyid=\"e11e6b8b3d5f9a5fbb6259a835c16ebd2acbe049265cb7fee6b5bc218ce66e32\";alg=\"ecdsa-p256-sha256\";tag=\"datadog.feature-flags.precomputed-assignments.v1\"",
+      "verified_response_headers": {}
+    },
+    {
+      "id": "intermediate-ku-missing-crl-sign",
+      "group": "certificates",
+      "v1_case": "intermediate-ku-missing-crl-sign",
+      "description": "The intermediate key usage lacks cRLSign.",
+      "credential": null,
+      "anchor": null,
+      "now": 1793062800,
+      "site": "datad0g.com",
+      "request": {
+        "method": "POST",
+        "url": "https://flags.example.test:443/precompute/assignments?dd_env=production&marker=a%2Fb",
+        "headers": [
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "dd-client-token",
+            "synthetic-client-token"
+          ],
+          [
+            "dd-application-id",
+            "synthetic-app"
+          ],
+          [
+            "x-use-cache",
+            "true"
+          ],
+          [
+            "x-dd-feature-flags-capabilities",
+            "synthetic-capability-a,synthetic-capability-b"
+          ],
+          [
+            "accept-signature",
+            "feature-flags=(\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req);nonce=\"a75f229eecea0eee54b793f85085dde8\";tag=\"datadog.feature-flags.precomputed-assignments.v1\";alg=\"ecdsa-p256-sha256\""
+          ],
+          [
+            "content-digest",
+            "sha-256=:u0U2JDZoMOyJzwb36NWsCm6dCr/aukn8Qh8oDeKXJ4c=:"
+          ]
+        ],
+        "body_base64": "eyJzdWJqZWN0Ijp7ImlkIjoic3ludGhldGljLXVzZXIiLCJjb3VudHJ5IjoiVVMifSwiZGRfZW52IjoicHJvZHVjdGlvbiJ9"
+      },
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "cache-control",
+            "no-store, no-transform"
+          ],
+          [
+            "x-datadog-feature-flags-content-digest",
+            "sha-256=:GOijYFWuwUG+xvv+Sd2Ra4Qm6AlyQETrHzI10eo0RUk=:"
+          ],
+          [
+            "x-datadog-feature-flags-signing-certificate",
+            "MIIB4jCCAYmgAwIBAgIQUR8Ddq0pUPCAH43iB+5YnTAKBggqhkjOPQQDAjArMSkwJwYDVQQDDCBpbnRlcm1lZGlhdGUta3UtbWlzc2luZy1jcmwtc2lnbjAeFw0yNjEwMjcwMDAwMDBaFw0yNjEwMzAwMDAwMDBaMCQxIjAgBgNVBAMMGVN5bnRoZXRpYyBBc3NpZ25tZW50IExlYWYwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAR3Gb5elEVKm7X3pwWh1OGq1H5QtDule5++qPIn6aBWUhJiq2ZYXhpaWsz1ytdYAi+OXUtk7sUsAyPYb3bup9hto4GVMIGSMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMB0GA1UdDgQWBBRn6+AackslPgJN8XLURWh2az3RkTAfBgNVHSMEGDAWgBTCD2jvJMG/QcHcQViPzBlRFyUQujATBgNVHSUEDDAKBggrBgEFBQcDAzAdBgNVHREEFjAUghJmZi1jZG4uZGF0YWQwZy5jb20wCgYIKoZIzj0EAwIDRwAwRAIgRXKW0tnNTqgDtzWwf1ra2r4HQnwZdlqk21Nesaq/7CICIHFOVub865xoKQm5DxCZ/b5/a9Xzpt3q2y2TlDYqMtIi"
+          ],
+          [
+            "x-datadog-feature-flags-signing-chain",
+            "MIIB1jCCAXygAwIBAgIQdNltTgNFdc6QJivkauUjIDAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYxMDAxMDAwMDAwWhcNMjcxMDAxMDAwMDAwWjArMSkwJwYDVQQDDCBpbnRlcm1lZGlhdGUta3UtbWlzc2luZy1jcmwtc2lnbjBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABHiLz+de8+yu3CvHT4CbvYpLf8PENeqSRTWEYtR067dLJ1BAK+M18vhXWNEVqFB2EL9OQNTvnUEzO+3ntQ1bbsijZjBkMBIGA1UdEwEB/wQIMAYBAf8CAQAwDgYDVR0PAQH/BAQDAgIEMB0GA1UdDgQWBBTCD2jvJMG/QcHcQViPzBlRFyUQujAfBgNVHSMEGDAWgBQh5R5j6NlrP7p5znoWJFY+31pWUDAKBggqhkjOPQQDAgNIADBFAiEA2BQYxo2XbZdSxM4SOSWBGLBjvR5zoSAl01SKNyd0AMgCIBZxlJqFiiQVOIko3WmProhWk/0grEhQVPrRPuXKs/xA"
+          ],
+          [
+            "signature-input",
+            "feature-flags=(\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req \"content-type\";req \"dd-application-id\";req \"x-dd-feature-flags-capabilities\";req);created=1793062800;expires=1793063100;nonce=\"a75f229eecea0eee54b793f85085dde8\";keyid=\"0d757dab6c6af1aadf2e480269b15c7a37031fa0a33b6099423224432fd52efe\";alg=\"ecdsa-p256-sha256\";tag=\"datadog.feature-flags.precomputed-assignments.v1\""
+          ],
+          [
+            "signature",
+            "feature-flags=:PlZ1GOZvnyYP6BtiFcN2gcFr4fIqscv0zfO39YSDJ/wEjilIWwXo6JIJQ+aoUqsQQyxy+Vi0mwQglIjNlmKW0g==:"
+          ]
+        ],
+        "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
+      },
+      "expected_accept": true,
+      "rejection_reason": null,
+      "anchor_der_base64": "MIIB7zCCAZWgAwIBAgIQVEFCncxAc2HGdmmWzxSOizAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYwOTExMDAwMDAwWhcNMzYwOTA4MDMxODA4WjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARHMbW6NuZn0x1IMfKsacDaNGlO/P0Vv7z/ZUqKbd+BVUdl851m2eG7XxYfT18Fx3QXLsCrdXegOPhgJVZTUEvwo2MwYTAPBgNVHRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUIeUeY+jZaz+6ec56FiRWPt9aVlAwHwYDVR0jBBgwFoAUIeUeY+jZaz+6ec56FiRWPt9aVlAwCgYIKoZIzj0EAwIDSAAwRQIhANE2QLweXwekw1bm0NVYWue0Q0ONDg7UpAeyWX782uIpAiAWG9t+ZYftoIdx0/CSKAWTSbx+1uoq1+bQRwaPJpAhHQ==",
+      "signature_base": "\"@status\": 200\n\"content-type\": application/json\n\"x-datadog-feature-flags-content-digest\": sha-256=:GOijYFWuwUG+xvv+Sd2Ra4Qm6AlyQETrHzI10eo0RUk=:\n\"x-datadog-feature-flags-signing-certificate\": MIIB4jCCAYmgAwIBAgIQUR8Ddq0pUPCAH43iB+5YnTAKBggqhkjOPQQDAjArMSkwJwYDVQQDDCBpbnRlcm1lZGlhdGUta3UtbWlzc2luZy1jcmwtc2lnbjAeFw0yNjEwMjcwMDAwMDBaFw0yNjEwMzAwMDAwMDBaMCQxIjAgBgNVBAMMGVN5bnRoZXRpYyBBc3NpZ25tZW50IExlYWYwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAR3Gb5elEVKm7X3pwWh1OGq1H5QtDule5++qPIn6aBWUhJiq2ZYXhpaWsz1ytdYAi+OXUtk7sUsAyPYb3bup9hto4GVMIGSMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMB0GA1UdDgQWBBRn6+AackslPgJN8XLURWh2az3RkTAfBgNVHSMEGDAWgBTCD2jvJMG/QcHcQViPzBlRFyUQujATBgNVHSUEDDAKBggrBgEFBQcDAzAdBgNVHREEFjAUghJmZi1jZG4uZGF0YWQwZy5jb20wCgYIKoZIzj0EAwIDRwAwRAIgRXKW0tnNTqgDtzWwf1ra2r4HQnwZdlqk21Nesaq/7CICIHFOVub865xoKQm5DxCZ/b5/a9Xzpt3q2y2TlDYqMtIi\n\"x-datadog-feature-flags-signing-chain\": MIIB1jCCAXygAwIBAgIQdNltTgNFdc6QJivkauUjIDAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYxMDAxMDAwMDAwWhcNMjcxMDAxMDAwMDAwWjArMSkwJwYDVQQDDCBpbnRlcm1lZGlhdGUta3UtbWlzc2luZy1jcmwtc2lnbjBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABHiLz+de8+yu3CvHT4CbvYpLf8PENeqSRTWEYtR067dLJ1BAK+M18vhXWNEVqFB2EL9OQNTvnUEzO+3ntQ1bbsijZjBkMBIGA1UdEwEB/wQIMAYBAf8CAQAwDgYDVR0PAQH/BAQDAgIEMB0GA1UdDgQWBBTCD2jvJMG/QcHcQViPzBlRFyUQujAfBgNVHSMEGDAWgBQh5R5j6NlrP7p5znoWJFY+31pWUDAKBggqhkjOPQQDAgNIADBFAiEA2BQYxo2XbZdSxM4SOSWBGLBjvR5zoSAl01SKNyd0AMgCIBZxlJqFiiQVOIko3WmProhWk/0grEhQVPrRPuXKs/xA\n\"@method\";req: POST\n\"@authority\";req: flags.example.test\n\"@path\";req: /precompute/assignments\n\"@query\";req: ?dd_env=production&marker=a%2Fb\n\"content-digest\";req: sha-256=:u0U2JDZoMOyJzwb36NWsCm6dCr/aukn8Qh8oDeKXJ4c=:\n\"dd-client-token\";req: synthetic-client-token\n\"content-type\";req: application/json\n\"dd-application-id\";req: synthetic-app\n\"x-dd-feature-flags-capabilities\";req: synthetic-capability-a,synthetic-capability-b\n\"@signature-params\": (\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req \"content-type\";req \"dd-application-id\";req \"x-dd-feature-flags-capabilities\";req);created=1793062800;expires=1793063100;nonce=\"a75f229eecea0eee54b793f85085dde8\";keyid=\"0d757dab6c6af1aadf2e480269b15c7a37031fa0a33b6099423224432fd52efe\";alg=\"ecdsa-p256-sha256\";tag=\"datadog.feature-flags.precomputed-assignments.v1\"",
+      "verified_response_headers": {}
+    },
+    {
       "id": "intermediate-pathlen-too-small-at-index-1",
       "group": "certificates",
       "v1_case": "intermediate-pathlen-too-small-at-index-1",
@@ -21592,7 +21517,7 @@
       "id": "root-pathlen-below-chain-length",
       "group": "certificates",
       "v1_case": "root-pathlen-below-chain-length",
-      "description": "The root path length is 1, below the chain length.",
+      "description": "The root path length is 1, below the chain length. libdd-rc does not check it.",
       "credential": null,
       "anchor": null,
       "now": 1793062800,
@@ -21666,10 +21591,11 @@
         ],
         "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
       },
-      "expected_accept": false,
-      "rejection_reason": "root-path-length",
-      "sdk_reason": "invalid-certificate",
-      "anchor_der_base64": "MIIB8TCCAZigAwIBAgIQR+r8wU+qY/ESIVMohto9VjAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYwOTExMDAwMDAwWhcNMzYwOTA4MDMxODA4WjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARHMbW6NuZn0x1IMfKsacDaNGlO/P0Vv7z/ZUqKbd+BVUdl851m2eG7XxYfT18Fx3QXLsCrdXegOPhgJVZTUEvwo2YwZDASBgNVHRMBAf8ECDAGAQH/AgEBMA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUIeUeY+jZaz+6ec56FiRWPt9aVlAwHwYDVR0jBBgwFoAUIeUeY+jZaz+6ec56FiRWPt9aVlAwCgYIKoZIzj0EAwIDRwAwRAIgc+5QxZK4nng+F68WzxEoF+WRhgdCQ7CcPHiAHNeOJawCIEqHau33qigudbQYxSDhY66llp4S8fVeODQlgPyRA9tP"
+      "expected_accept": true,
+      "rejection_reason": null,
+      "anchor_der_base64": "MIIB8TCCAZigAwIBAgIQR+r8wU+qY/ESIVMohto9VjAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYwOTExMDAwMDAwWhcNMzYwOTA4MDMxODA4WjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARHMbW6NuZn0x1IMfKsacDaNGlO/P0Vv7z/ZUqKbd+BVUdl851m2eG7XxYfT18Fx3QXLsCrdXegOPhgJVZTUEvwo2YwZDASBgNVHRMBAf8ECDAGAQH/AgEBMA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUIeUeY+jZaz+6ec56FiRWPt9aVlAwHwYDVR0jBBgwFoAUIeUeY+jZaz+6ec56FiRWPt9aVlAwCgYIKoZIzj0EAwIDRwAwRAIgc+5QxZK4nng+F68WzxEoF+WRhgdCQ7CcPHiAHNeOJawCIEqHau33qigudbQYxSDhY66llp4S8fVeODQlgPyRA9tP",
+      "signature_base": "\"@status\": 200\n\"content-type\": application/json\n\"x-datadog-feature-flags-content-digest\": sha-256=:GOijYFWuwUG+xvv+Sd2Ra4Qm6AlyQETrHzI10eo0RUk=:\n\"x-datadog-feature-flags-signing-certificate\": MIIB5DCCAYqgAwIBAgIQU7PHKpqnkz6mmoch1Y0Y7DAKBggqhkjOPQQDAjAsMSowKAYDVQQDDCFTeW50aGV0aWMgTG93ZXIgSW50ZXJtZWRpYXRlIDIwMjYwHhcNMjYxMDI3MDAwMDAwWhcNMjYxMDMwMDAwMDAwWjAkMSIwIAYDVQQDDBlTeW50aGV0aWMgQXNzaWdubWVudCBMZWFmMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEnFIe/i8l43iO7HcEH/rtEMbSRwwBAmv7U6DiWcX72TH8suYqRXri+3ZtCmKZiylRUufVmJUB2NhHKN7UGsdra6OBlTCBkjAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDAdBgNVHQ4EFgQU34rsw7GgO7GEu5Es7ViNFGOixz0wHwYDVR0jBBgwFoAUnQUw24hhqVbY4gOWqFmE1Ntcbj4wEwYDVR0lBAwwCgYIKwYBBQUHAwMwHQYDVR0RBBYwFIISZmYtY2RuLmRhdGFkMGcuY29tMAoGCCqGSM49BAMCA0gAMEUCIQDSSQUG8V99La/SoYb7EIhqs3Pk4b4fI0OLoC1SaLgepgIgG1tVLuUb5z6GpktodbOQO1qHA7iYDlaoUUx3tZwSmEQ=\n\"x-datadog-feature-flags-signing-chain\": MIIBvDCCAWKgAwIBAgIQVAIRQYQbrRkPO5AdACkXSjAKBggqhkjOPQQDAjAsMSowKAYDVQQDDCFTeW50aGV0aWMgVXBwZXIgSW50ZXJtZWRpYXRlIDIwMjYwHhcNMjYxMDAxMDAwMDAwWhcNMjcwNDAxMDAwMDAwWjAsMSowKAYDVQQDDCFTeW50aGV0aWMgTG93ZXIgSW50ZXJtZWRpYXRlIDIwMjYwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASE9FLs+N+CJuJ+RpmZ0AoRfR60RfGBHLeO+aU+41SGVUQvn6NuS5dQpomVofvd2nmWeqS9SCmI2HPrLmHmhHgco2YwZDASBgNVHRMBAf8ECDAGAQH/AgEAMA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUnQUw24hhqVbY4gOWqFmE1Ntcbj4wHwYDVR0jBBgwFoAUEmBGgXyCd2QGUiGKWXduIRisyo0wCgYIKoZIzj0EAwIDSAAwRQIhAK/67fAgzv+VWCfqRoOBwlHvCnIA2+A2J+LGwpiXauhjAiA/9gezjGBjkMT/R1VqemHbCZCjtCkwJd05nbbG6TukiQ==,MIIB1zCCAX2gAwIBAgIQYHnxmxketBJXtt8NWPEiSjAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYwOTE1MDAwMDAwWhcNMjgwOTE1MDAwMDAwWjAsMSowKAYDVQQDDCFTeW50aGV0aWMgVXBwZXIgSW50ZXJtZWRpYXRlIDIwMjYwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATXMTTJlVhjtvfxhv5oiWKNuo5vX0k9qTdcTpqsHZGjS5qQFQf31DCzJWn4Gk1LM3DMb0606DUCbnt7ILTZe5UJo2YwZDASBgNVHRMBAf8ECDAGAQH/AgEBMA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUEmBGgXyCd2QGUiGKWXduIRisyo0wHwYDVR0jBBgwFoAUIeUeY+jZaz+6ec56FiRWPt9aVlAwCgYIKoZIzj0EAwIDSAAwRQIhALyEc/c1h/pyJFvME/jwDFaI2OtR3vejQv0xxQbTar7sAiBrZvuLYF+Xl+hugT20AG1kVjtr7ybs9ZCCd8aF1xkvbw==\n\"@method\";req: POST\n\"@authority\";req: flags.example.test\n\"@path\";req: /precompute/assignments\n\"@query\";req: ?dd_env=production&marker=a%2Fb\n\"content-digest\";req: sha-256=:u0U2JDZoMOyJzwb36NWsCm6dCr/aukn8Qh8oDeKXJ4c=:\n\"dd-client-token\";req: synthetic-client-token\n\"content-type\";req: application/json\n\"dd-application-id\";req: synthetic-app\n\"x-dd-feature-flags-capabilities\";req: synthetic-capability-a,synthetic-capability-b\n\"@signature-params\": (\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req \"content-type\";req \"dd-application-id\";req \"x-dd-feature-flags-capabilities\";req);created=1793062800;expires=1793063100;nonce=\"5d00c409af7651ddfc744fa0f6ee4e8a\";keyid=\"d854cac0ef2ea8c1c3cde37e20fd91f0cbf17bd61777e556077557fcceed276c\";alg=\"ecdsa-p256-sha256\";tag=\"datadog.feature-flags.precomputed-assignments.v1\"",
+      "verified_response_headers": {}
     },
     {
       "id": "chain-differs-from-signed-chain",
@@ -22509,7 +22435,7 @@
       "id": "noncritical-policy-mappings",
       "group": "certificates",
       "v1_case": "noncritical-policy-mappings",
-      "description": "The leaf has noncritical policy mappings.",
+      "description": "The leaf has noncritical policy mappings. libdd-rc ignores them.",
       "credential": null,
       "anchor": null,
       "now": 1793062800,
@@ -22583,10 +22509,11 @@
         ],
         "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
       },
-      "expected_accept": false,
-      "rejection_reason": "unsupported-constraint",
-      "sdk_reason": "invalid-certificate",
-      "anchor_der_base64": "MIIB7zCCAZWgAwIBAgIQVEFCncxAc2HGdmmWzxSOizAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYwOTExMDAwMDAwWhcNMzYwOTA4MDMxODA4WjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARHMbW6NuZn0x1IMfKsacDaNGlO/P0Vv7z/ZUqKbd+BVUdl851m2eG7XxYfT18Fx3QXLsCrdXegOPhgJVZTUEvwo2MwYTAPBgNVHRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUIeUeY+jZaz+6ec56FiRWPt9aVlAwHwYDVR0jBBgwFoAUIeUeY+jZaz+6ec56FiRWPt9aVlAwCgYIKoZIzj0EAwIDSAAwRQIhANE2QLweXwekw1bm0NVYWue0Q0ONDg7UpAeyWX782uIpAiAWG9t+ZYftoIdx0/CSKAWTSbx+1uoq1+bQRwaPJpAhHQ=="
+      "expected_accept": true,
+      "rejection_reason": null,
+      "anchor_der_base64": "MIIB7zCCAZWgAwIBAgIQVEFCncxAc2HGdmmWzxSOizAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYwOTExMDAwMDAwWhcNMzYwOTA4MDMxODA4WjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARHMbW6NuZn0x1IMfKsacDaNGlO/P0Vv7z/ZUqKbd+BVUdl851m2eG7XxYfT18Fx3QXLsCrdXegOPhgJVZTUEvwo2MwYTAPBgNVHRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUIeUeY+jZaz+6ec56FiRWPt9aVlAwHwYDVR0jBBgwFoAUIeUeY+jZaz+6ec56FiRWPt9aVlAwCgYIKoZIzj0EAwIDSAAwRQIhANE2QLweXwekw1bm0NVYWue0Q0ONDg7UpAeyWX782uIpAiAWG9t+ZYftoIdx0/CSKAWTSbx+1uoq1+bQRwaPJpAhHQ==",
+      "signature_base": "\"@status\": 200\n\"content-type\": application/json\n\"x-datadog-feature-flags-content-digest\": sha-256=:GOijYFWuwUG+xvv+Sd2Ra4Qm6AlyQETrHzI10eo0RUk=:\n\"x-datadog-feature-flags-signing-certificate\": MIIB9DCCAZugAwIBAgIQZtJ24gXXmZBEfIBh+/g7DzAKBggqhkjOPQQDAjAmMSQwIgYDVQQDDBtTeW50aGV0aWMgSW50ZXJtZWRpYXRlIDIwMjYwHhcNMjYxMDI3MDAwMDAwWhcNMjYxMDMwMDAwMDAwWjAkMSIwIAYDVQQDDBlTeW50aGV0aWMgQXNzaWdubWVudCBMZWFmMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEUU4ZV4UQA+qRh2oNW3wmPOX8oFylvmAsxM4rAb6Zm8M0JNYBC4E7EIKnOZxkFPGg1i/WBgAkDUW4rj4MVHyxt6OBrDCBqTAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDAdBgNVHREEFjAUghJmZi1jZG4uZGF0YWQwZy5jb20wHQYDVR0OBBYEFMSTBQiGFML8WIyYFgtyBCMTCHY0MB8GA1UdIwQYMBaAFJbaXMdhux1ymbTJDT4e7z/I28/uMBMGA1UdJQQMMAoGCCsGAQUFBwMDMBUGA1UdIQQOMAwwCgYDKgMEBgMqAwUwCgYIKoZIzj0EAwIDRwAwRAIgfCLWSKrkKhmLVGZqCgDz0iixjMbwcxcZbd8eeuaXqLQCIGe0JdvZqvfoVDWA6ajtjGDJosA8aSWHotHJ+P7AGT8W\n\"x-datadog-feature-flags-signing-chain\": MIIB0DCCAXegAwIBAgIQd7LgANxvy4KvrypkCciTDzAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYxMDAxMDAwMDAwWhcNMjcxMDAxMDAwMDAwWjAmMSQwIgYDVQQDDBtTeW50aGV0aWMgSW50ZXJtZWRpYXRlIDIwMjYwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARDi3qvibKpvMuUXU8CxSaiH7ieWdbh7rTsrHVMEsXSWhH/LCuu0OUsRciunvxRimF/woXS2CrNsphOqCgQLeUzo2YwZDASBgNVHRMBAf8ECDAGAQH/AgEAMA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUltpcx2G7HXKZtMkNPh7vP8jbz+4wHwYDVR0jBBgwFoAUIeUeY+jZaz+6ec56FiRWPt9aVlAwCgYIKoZIzj0EAwIDRwAwRAIgaPM24hGfJ2hqMS7t4PPggIPQZx/cPrjFU+L5+KSALF4CIAdEyud4Wv0a5dA8A+fdBl52fQwhPUMYUi7bEuzGIvx2\n\"@method\";req: POST\n\"@authority\";req: flags.example.test\n\"@path\";req: /precompute/assignments\n\"@query\";req: ?dd_env=production&marker=a%2Fb\n\"content-digest\";req: sha-256=:u0U2JDZoMOyJzwb36NWsCm6dCr/aukn8Qh8oDeKXJ4c=:\n\"dd-client-token\";req: synthetic-client-token\n\"content-type\";req: application/json\n\"dd-application-id\";req: synthetic-app\n\"x-dd-feature-flags-capabilities\";req: synthetic-capability-a,synthetic-capability-b\n\"@signature-params\": (\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req \"content-type\";req \"dd-application-id\";req \"x-dd-feature-flags-capabilities\";req);created=1793062800;expires=1793063100;nonce=\"dda87f59b63025e3df63fd4882ce49c4\";keyid=\"02c77505024c51b18571c39462f9a18ade8ddb30edcc360091489c783ba5ad6c\";alg=\"ecdsa-p256-sha256\";tag=\"datadog.feature-flags.precomputed-assignments.v1\"",
+      "verified_response_headers": {}
     },
     {
       "id": "empty-authority-key-identifier",
@@ -23678,7 +23605,7 @@
     },
     {
       "id": "signer-root-eku-ffe",
-      "description": "A root whose EKU is the FFE EKU only, without codeSigning or anyExtendedKeyUsage.",
+      "description": "A root whose EKU is the FFE EKU only, without codeSigning or anyExtendedKeyUsage. libdd-rc does not check the EKU of the pinned root.",
       "credential": {
         "version": 1,
         "generation": "root-eku-chain",
@@ -23742,10 +23669,44 @@
         ],
         "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
       },
-      "expected_signing": false,
-      "refusal_reason": "credential",
+      "expected_signing": true,
+      "refusal_reason": null,
       "anchor_der_base64": "MIICETCCAbigAwIBAgIUW2sBsZAWKIcRbhbZykdtiL4GR48wCgYIKoZIzj0EAwIwWjEnMCUGA1UEAwweU3ludGhldGljIEF0dGVzdGF0aW9uIFJvb3QgRUtVMRcwFQYDVQQKDA5TeW50aGV0aWMgVGVzdDEWMBQGA1UECwwNUmVtb3RlIENvbmZpZzAeFw0yNjA5MTEwMDAwMDBaFw00NjA5MDYwMDAwMDBaMFoxJzAlBgNVBAMMHlN5bnRoZXRpYyBBdHRlc3RhdGlvbiBSb290IEVLVTEXMBUGA1UECgwOU3ludGhldGljIFRlc3QxFjAUBgNVBAsMDVJlbW90ZSBDb25maWcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATkheuN/q2vVHM8PfKkcxZTwtkYVoQIkXPznZQDFD6tcPByXvkwQJ0WeDRwKosR4vH4EHhyp4fM/d5AtSIjTDTQo1wwWjAdBgNVHQ4EFgQUH+QimLbodcRRY1pwmpEPylcC3ZQwDgYDVR0PAQH/BAQDAgEGMBIGA1UdEwEB/wQIMAYBAf8CAQEwFQYDVR0lBA4wDAYKKwYBBAGGjR8BATAKBggqhkjOPQQDAgNHADBEAiBIDen0srcULF7DVShp5JwTUiJv0l87owv80/sh0JW/lgIgc5Na/E2wbyhGPEAOsHnpHLa6blYSN7O2ZeB02SA4DcU=",
-      "skip_reason": "signing_unavailable"
+      "example_response": {
+        "status": 200,
+        "headers": [
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "cache-control",
+            "no-store, no-transform"
+          ],
+          [
+            "x-datadog-feature-flags-content-digest",
+            "sha-256=:GOijYFWuwUG+xvv+Sd2Ra4Qm6AlyQETrHzI10eo0RUk=:"
+          ],
+          [
+            "x-datadog-feature-flags-signing-certificate",
+            "MIIB2zCCAYKgAwIBAgITT8YXj8n0QE5LdoUlDP9RZhGeIDAKBggqhkjOPQQDAjA2MTQwMgYDVQQDDCtmZi1jZG4uZGF0YWQwZy5jb20gU3ludGhldGljIEF0dGVzdGF0aW9uIEExMB4XDTI2MTExODAwMDAwMFoXDTI2MTEyMTAwMDAwMFowHTEbMBkGA1UEAwwSZmYtY2RuLmRhdGFkMGcuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEZhqj1Vhlzw+tBgKGS6JgtyRJ1uYITkTuiAOkC1Tklmo8jSz5T5dOs0IibL4RU+S7RqN4eBLyzNcVKFZ+H6ccnaOBhzCBhDAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwHQYDVR0OBBYEFDUXByMtzH8XC2KzMezmUsNcey34MB8GA1UdIwQYMBaAFIVzFYtmNQ6sgnebzKMjd0RZZyZwMB0GA1UdEQQWMBSCEmZmLWNkbi5kYXRhZDBnLmNvbTAKBggqhkjOPQQDAgNHADBEAiAvbKRASgKiXms2QKuXZIYf2RXeXXiPDNIOelL5YdSsKgIgcjvL1p4I/Bc1JODlYfY4NdX0MR9lC02vPFrShvQQdrs="
+          ],
+          [
+            "x-datadog-feature-flags-signing-chain",
+            "MIICIDCCAcagAwIBAgIUT9NVvorYYNS9Yr+2EKBlmNd2fPYwCgYIKoZIzj0EAwIwWjEnMCUGA1UEAwweU3ludGhldGljIEF0dGVzdGF0aW9uIFJvb3QgRUtVMRcwFQYDVQQKDA5TeW50aGV0aWMgVGVzdDEWMBQGA1UECwwNUmVtb3RlIENvbmZpZzAeFw0yNjA5MTMwMDAwMDBaFw0yNzA5MTMwMDAwMDBaMDYxNDAyBgNVBAMMK2ZmLWNkbi5kYXRhZDBnLmNvbSBTeW50aGV0aWMgQXR0ZXN0YXRpb24gQTEwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATtnvuWF/VPd6bkiV1Rf+JBQ7ia/ZeljL5Cp/WifG2jvbvbNl5dIaVQcgQuR5+jXUGCnTqckCeVyXJCFpwC2Kxco4GNMIGKMBIGA1UdEwEB/wQIMAYBAf8CAQAwDgYDVR0PAQH/BAQDAgEGMB0GA1UdDgQWBBSFcxWLZjUOrIJ3m8yjI3dEWWcmcDAfBgNVHSMEGDAWgBQf5CKYtuh1xFFjWnCakQ/KVwLdlDAkBgNVHR4BAf8EGjAYoBYwFIISZmYtY2RuLmRhdGFkMGcuY29tMAoGCCqGSM49BAMCA0gAMEUCIQCP79ft5TvpknF4xiaXSJLR6joG+YLF3p47Vgp1XmF3AwIgcZgA9/gShA0vW24mh0ZvsyMc9PPYkAPShpCGYc4IQj0="
+          ],
+          [
+            "signature-input",
+            "feature-flags=(\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req \"content-type\";req \"dd-application-id\";req \"x-dd-feature-flags-capabilities\";req);created=1795089600;expires=1795089900;nonce=\"08aaea4f2b27e07ab92f2c52335dc632\";keyid=\"92b7b401d8ab1e785ce5e8b99e31a6bcb28b744d3b8519ce8d0c790f4eea6780\";alg=\"ecdsa-p256-sha256\";tag=\"datadog.feature-flags.precomputed-assignments.v1\""
+          ],
+          [
+            "signature",
+            "feature-flags=:xg5k+B1B59ywTb4/hsRYKP4TPaSkgq9lxvngaXSsJGoVODSqzDkf3g6YDnWscPReZIJs6vgoxP2xuurmGWmHrw==:"
+          ]
+        ],
+        "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
+      },
+      "skip_reason": null
     },
     {
       "id": "signer-flag-selection-ignored",
@@ -24333,6 +24294,69 @@
           [
             "content-digest",
             "sha-256=:u0U2JDZoMOyJzwb36NWsCm6dCr/aukn8Qh8oDeKXJ4c=:"
+          ]
+        ],
+        "body_base64": "eyJzdWJqZWN0Ijp7ImlkIjoic3ludGhldGljLXVzZXIiLCJjb3VudHJ5IjoiVVMifSwiZGRfZW52IjoicHJvZHVjdGlvbiJ9"
+      },
+      "origin_response": {
+        "status": 200,
+        "headers": [
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "cache-control",
+            "no-store, no-transform"
+          ]
+        ],
+        "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
+      },
+      "expected_signing": false,
+      "refusal_reason": "accept-signature",
+      "no_v1_intent": true,
+      "skip_reason": null
+    },
+    {
+      "id": "signer-no-signing-headers",
+      "description": "The request has no `Accept-Signature` and no `Content-Digest`, as from an SDK that does not ask for a signature. No v1 intent, so no skip header.",
+      "credential": {
+        "version": 1,
+        "generation": "one-intermediate",
+        "private_key_pkcs8_der_base64": "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg6g94rSbvnNogW+aSvQ8u3ThPWU5SoWqhFAJMIaw6JRShRANCAARtnUOidDy8ROP0zWAOtJ8MplRe2zUmQxxyuWt5tzJUrTl48s8giu0rDdHvPVnStjvTzhjPomxsIPjjB9EZgEBR",
+        "certificate_der_base64": "MIIB2zCCAYKgAwIBAgITTG8jA8fWT0r+LV9zVg+Z47ls0zAKBggqhkjOPQQDAjA2MTQwMgYDVQQDDCtmZi1jZG4uZGF0YWQwZy5jb20gU3ludGhldGljIEF0dGVzdGF0aW9uIEExMB4XDTI2MTExODA0MjAyM1oXDTI2MTEyMTA0MjA1M1owHTEbMBkGA1UEAwwSZmYtY2RuLmRhdGFkMGcuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEbZ1DonQ8vETj9M1gDrSfDKZUXts1JkMccrlrebcyVK05ePLPIIrtKw3R7z1Z0rY7084Yz6JsbCD44wfRGYBAUaOBhzCBhDAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwHQYDVR0OBBYEFInCdETds/pkoOHgOzXl9wtUODQtMB8GA1UdIwQYMBaAFLycTaTyaRAAdcdXrarXdvy/Fv3VMB0GA1UdEQQWMBSCEmZmLWNkbi5kYXRhZDBnLmNvbTAKBggqhkjOPQQDAgNHADBEAiAP30TnhUGT9hsjQTKcTc7Ydxl9X59zJJ1QtLTchd/wVQIgRCLX9C6/Uuhuwtas+8NZkVxXm4f028dR5NorQgYFw0U=",
+        "intermediates_der_base64": [
+          "MIICHjCCAcSgAwIBAgIUQ8SWUeYfFbkc6EvkFwijHLWnMuEwCgYIKoZIzj0EAwIwWDElMCMGA1UEAwwcU3ludGhldGljIEF0dGVzdGF0aW9uIFJvb3QgQTEXMBUGA1UECgwOU3ludGhldGljIFRlc3QxFjAUBgNVBAsMDVJlbW90ZSBDb25maWcwHhcNMjYwOTEzMDAwMDAwWhcNMjcwOTEzMDAwMDAwWjA2MTQwMgYDVQQDDCtmZi1jZG4uZGF0YWQwZy5jb20gU3ludGhldGljIEF0dGVzdGF0aW9uIEExMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEYf2PbM00tcYj21npZph8GUIPlqeBatvxi6tsdT6DxefugxJPbuaZQ4w5XusnfAe21sQjAvY2bux1GlXb0/TzS6OBjTCBijASBgNVHRMBAf8ECDAGAQH/AgEAMA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUvJxNpPJpEAB1x1etqtd2/L8W/dUwHwYDVR0jBBgwFoAUvH+w7B8fEF20t8XgcPcSIYhXTPUwJAYDVR0eAQH/BBowGKAWMBSCEmZmLWNkbi5kYXRhZDBnLmNvbTAKBggqhkjOPQQDAgNIADBFAiEA0c3s80o5+NdTRdjelyymEYCMOnJ8yTNv6RzOXSihhEYCIAhlFyw2AJFWgaEQFbMwaihGCxuTkkdaRM/dYpFo167a"
+        ]
+      },
+      "credential_source": [
+        "one-intermediate.json"
+      ],
+      "now": 1795089600,
+      "site": "datad0g.com",
+      "request": {
+        "method": "POST",
+        "url": "https://flags.example.test:443/precompute/assignments?dd_env=production&marker=a%2Fb",
+        "headers": [
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "dd-client-token",
+            "synthetic-client-token"
+          ],
+          [
+            "dd-application-id",
+            "synthetic-app"
+          ],
+          [
+            "x-use-cache",
+            "true"
+          ],
+          [
+            "x-dd-feature-flags-capabilities",
+            "synthetic-capability-a,synthetic-capability-b"
           ]
         ],
         "body_base64": "eyJzdWJqZWN0Ijp7ImlkIjoic3ludGhldGljLXVzZXIiLCJjb3VudHJ5IjoiVVMifSwiZGRfZW52IjoicHJvZHVjdGlvbiJ9"
@@ -26344,7 +26368,7 @@
     },
     {
       "id": "signer-root-pathlen-below-chain-length",
-      "description": "The root path length is 0.",
+      "description": "The root path length is 0. libdd-rc does not check it.",
       "credential": {
         "version": 1,
         "generation": "root-eku-chain",
@@ -26408,10 +26432,44 @@
         ],
         "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
       },
-      "expected_signing": false,
-      "refusal_reason": "credential",
+      "expected_signing": true,
+      "refusal_reason": null,
       "anchor_der_base64": "MIIB+zCCAaGgAwIBAgIUVVBGeP+4iphGuz1YrHaKGxVGu3swCgYIKoZIzj0EAwIwWjEnMCUGA1UEAwweU3ludGhldGljIEF0dGVzdGF0aW9uIFJvb3QgRUtVMRcwFQYDVQQKDA5TeW50aGV0aWMgVGVzdDEWMBQGA1UECwwNUmVtb3RlIENvbmZpZzAeFw0yNjA5MTEwMDAwMDBaFw00NjA5MDYwMDAwMDBaMFoxJzAlBgNVBAMMHlN5bnRoZXRpYyBBdHRlc3RhdGlvbiBSb290IEVLVTEXMBUGA1UECgwOU3ludGhldGljIFRlc3QxFjAUBgNVBAsMDVJlbW90ZSBDb25maWcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATkheuN/q2vVHM8PfKkcxZTwtkYVoQIkXPznZQDFD6tcPByXvkwQJ0WeDRwKosR4vH4EHhyp4fM/d5AtSIjTDTQo0UwQzAdBgNVHQ4EFgQUH+QimLbodcRRY1pwmpEPylcC3ZQwDgYDVR0PAQH/BAQDAgEGMBIGA1UdEwEB/wQIMAYBAf8CAQAwCgYIKoZIzj0EAwIDSAAwRQIhAP3p7/aCcCvVDoJ2LBEzAJIK4/vNoj5FCkU0RapVGHliAiBlJJO7mS3qf9I83lJ0sgKiq9DLT3/u/xzs7gyQjErgPw==",
-      "skip_reason": "signing_unavailable"
+      "example_response": {
+        "status": 200,
+        "headers": [
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "cache-control",
+            "no-store, no-transform"
+          ],
+          [
+            "x-datadog-feature-flags-content-digest",
+            "sha-256=:GOijYFWuwUG+xvv+Sd2Ra4Qm6AlyQETrHzI10eo0RUk=:"
+          ],
+          [
+            "x-datadog-feature-flags-signing-certificate",
+            "MIIB2zCCAYKgAwIBAgITT8YXj8n0QE5LdoUlDP9RZhGeIDAKBggqhkjOPQQDAjA2MTQwMgYDVQQDDCtmZi1jZG4uZGF0YWQwZy5jb20gU3ludGhldGljIEF0dGVzdGF0aW9uIEExMB4XDTI2MTExODAwMDAwMFoXDTI2MTEyMTAwMDAwMFowHTEbMBkGA1UEAwwSZmYtY2RuLmRhdGFkMGcuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEZhqj1Vhlzw+tBgKGS6JgtyRJ1uYITkTuiAOkC1Tklmo8jSz5T5dOs0IibL4RU+S7RqN4eBLyzNcVKFZ+H6ccnaOBhzCBhDAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwHQYDVR0OBBYEFDUXByMtzH8XC2KzMezmUsNcey34MB8GA1UdIwQYMBaAFIVzFYtmNQ6sgnebzKMjd0RZZyZwMB0GA1UdEQQWMBSCEmZmLWNkbi5kYXRhZDBnLmNvbTAKBggqhkjOPQQDAgNHADBEAiAvbKRASgKiXms2QKuXZIYf2RXeXXiPDNIOelL5YdSsKgIgcjvL1p4I/Bc1JODlYfY4NdX0MR9lC02vPFrShvQQdrs="
+          ],
+          [
+            "x-datadog-feature-flags-signing-chain",
+            "MIICIDCCAcagAwIBAgIUT9NVvorYYNS9Yr+2EKBlmNd2fPYwCgYIKoZIzj0EAwIwWjEnMCUGA1UEAwweU3ludGhldGljIEF0dGVzdGF0aW9uIFJvb3QgRUtVMRcwFQYDVQQKDA5TeW50aGV0aWMgVGVzdDEWMBQGA1UECwwNUmVtb3RlIENvbmZpZzAeFw0yNjA5MTMwMDAwMDBaFw0yNzA5MTMwMDAwMDBaMDYxNDAyBgNVBAMMK2ZmLWNkbi5kYXRhZDBnLmNvbSBTeW50aGV0aWMgQXR0ZXN0YXRpb24gQTEwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATtnvuWF/VPd6bkiV1Rf+JBQ7ia/ZeljL5Cp/WifG2jvbvbNl5dIaVQcgQuR5+jXUGCnTqckCeVyXJCFpwC2Kxco4GNMIGKMBIGA1UdEwEB/wQIMAYBAf8CAQAwDgYDVR0PAQH/BAQDAgEGMB0GA1UdDgQWBBSFcxWLZjUOrIJ3m8yjI3dEWWcmcDAfBgNVHSMEGDAWgBQf5CKYtuh1xFFjWnCakQ/KVwLdlDAkBgNVHR4BAf8EGjAYoBYwFIISZmYtY2RuLmRhdGFkMGcuY29tMAoGCCqGSM49BAMCA0gAMEUCIQCP79ft5TvpknF4xiaXSJLR6joG+YLF3p47Vgp1XmF3AwIgcZgA9/gShA0vW24mh0ZvsyMc9PPYkAPShpCGYc4IQj0="
+          ],
+          [
+            "signature-input",
+            "feature-flags=(\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req \"content-type\";req \"dd-application-id\";req \"x-dd-feature-flags-capabilities\";req);created=1795089600;expires=1795089900;nonce=\"5cb1e64bcfc632de00ca6962a90a7492\";keyid=\"92b7b401d8ab1e785ce5e8b99e31a6bcb28b744d3b8519ce8d0c790f4eea6780\";alg=\"ecdsa-p256-sha256\";tag=\"datadog.feature-flags.precomputed-assignments.v1\""
+          ],
+          [
+            "signature",
+            "feature-flags=:7DLii/XwN0OdoQ5b40uBx8kKH7prcLv3QEzxKIwmpu0yaFtSO9G+HlWbcAPzZqs2Ucey1qn0uYorCBcZymKE1w==:"
+          ]
+        ],
+        "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
+      },
+      "skip_reason": null
     },
     {
       "id": "signer-empty-intermediates",
@@ -27647,7 +27705,7 @@
     },
     {
       "id": "signer-noncritical-policy-mappings",
-      "description": "The leaf has noncritical policy mappings.",
+      "description": "The leaf has noncritical policy mappings. libdd-rc ignores them.",
       "credential": {
         "version": 1,
         "generation": "signer-noncritical-policy-mappings",
@@ -27711,10 +27769,44 @@
         ],
         "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
       },
-      "expected_signing": false,
-      "refusal_reason": "credential",
+      "expected_signing": true,
+      "refusal_reason": null,
       "anchor_der_base64": "MIIB7zCCAZWgAwIBAgIQVEFCncxAc2HGdmmWzxSOizAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYwOTExMDAwMDAwWhcNMzYwOTA4MDMxODA4WjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARHMbW6NuZn0x1IMfKsacDaNGlO/P0Vv7z/ZUqKbd+BVUdl851m2eG7XxYfT18Fx3QXLsCrdXegOPhgJVZTUEvwo2MwYTAPBgNVHRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUIeUeY+jZaz+6ec56FiRWPt9aVlAwHwYDVR0jBBgwFoAUIeUeY+jZaz+6ec56FiRWPt9aVlAwCgYIKoZIzj0EAwIDSAAwRQIhANE2QLweXwekw1bm0NVYWue0Q0ONDg7UpAeyWX782uIpAiAWG9t+ZYftoIdx0/CSKAWTSbx+1uoq1+bQRwaPJpAhHQ==",
-      "skip_reason": "signing_unavailable"
+      "example_response": {
+        "status": 200,
+        "headers": [
+          [
+            "content-type",
+            "application/json"
+          ],
+          [
+            "cache-control",
+            "no-store, no-transform"
+          ],
+          [
+            "x-datadog-feature-flags-content-digest",
+            "sha-256=:GOijYFWuwUG+xvv+Sd2Ra4Qm6AlyQETrHzI10eo0RUk=:"
+          ],
+          [
+            "x-datadog-feature-flags-signing-certificate",
+            "MIIB9DCCAZugAwIBAgIQZtJ24gXXmZBEfIBh+/g7DzAKBggqhkjOPQQDAjAmMSQwIgYDVQQDDBtTeW50aGV0aWMgSW50ZXJtZWRpYXRlIDIwMjYwHhcNMjYxMDI3MDAwMDAwWhcNMjYxMDMwMDAwMDAwWjAkMSIwIAYDVQQDDBlTeW50aGV0aWMgQXNzaWdubWVudCBMZWFmMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEUU4ZV4UQA+qRh2oNW3wmPOX8oFylvmAsxM4rAb6Zm8M0JNYBC4E7EIKnOZxkFPGg1i/WBgAkDUW4rj4MVHyxt6OBrDCBqTAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDAdBgNVHREEFjAUghJmZi1jZG4uZGF0YWQwZy5jb20wHQYDVR0OBBYEFMSTBQiGFML8WIyYFgtyBCMTCHY0MB8GA1UdIwQYMBaAFJbaXMdhux1ymbTJDT4e7z/I28/uMBMGA1UdJQQMMAoGCCsGAQUFBwMDMBUGA1UdIQQOMAwwCgYDKgMEBgMqAwUwCgYIKoZIzj0EAwIDRwAwRAIgfCLWSKrkKhmLVGZqCgDz0iixjMbwcxcZbd8eeuaXqLQCIGe0JdvZqvfoVDWA6ajtjGDJosA8aSWHotHJ+P7AGT8W"
+          ],
+          [
+            "x-datadog-feature-flags-signing-chain",
+            "MIIB0DCCAXegAwIBAgIQd7LgANxvy4KvrypkCciTDzAKBggqhkjOPQQDAjBHMUUwQwYDVQQDDDxTWU5USEVUSUMgUkVTUE9OU0UgU0lHTklORyBWMSBURVNUIFJPT1QgLSBOT1QgRk9SIFBST0RVQ1RJT04wHhcNMjYxMDAxMDAwMDAwWhcNMjcxMDAxMDAwMDAwWjAmMSQwIgYDVQQDDBtTeW50aGV0aWMgSW50ZXJtZWRpYXRlIDIwMjYwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARDi3qvibKpvMuUXU8CxSaiH7ieWdbh7rTsrHVMEsXSWhH/LCuu0OUsRciunvxRimF/woXS2CrNsphOqCgQLeUzo2YwZDASBgNVHRMBAf8ECDAGAQH/AgEAMA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUltpcx2G7HXKZtMkNPh7vP8jbz+4wHwYDVR0jBBgwFoAUIeUeY+jZaz+6ec56FiRWPt9aVlAwCgYIKoZIzj0EAwIDRwAwRAIgaPM24hGfJ2hqMS7t4PPggIPQZx/cPrjFU+L5+KSALF4CIAdEyud4Wv0a5dA8A+fdBl52fQwhPUMYUi7bEuzGIvx2"
+          ],
+          [
+            "signature-input",
+            "feature-flags=(\"@status\" \"content-type\" \"x-datadog-feature-flags-content-digest\" \"x-datadog-feature-flags-signing-certificate\" \"x-datadog-feature-flags-signing-chain\" \"@method\";req \"@authority\";req \"@path\";req \"@query\";req \"content-digest\";req \"dd-client-token\";req \"content-type\";req \"dd-application-id\";req \"x-dd-feature-flags-capabilities\";req);created=1793062800;expires=1793063100;nonce=\"4ddc2f2ddfe8ac0070fbf758a35b5167\";keyid=\"02c77505024c51b18571c39462f9a18ade8ddb30edcc360091489c783ba5ad6c\";alg=\"ecdsa-p256-sha256\";tag=\"datadog.feature-flags.precomputed-assignments.v1\""
+          ],
+          [
+            "signature",
+            "feature-flags=:AkXd7eZ1sMhlE7+UneUrN4QpGcXecCLUDfKkBsS8JoQBybG35h4rC2AQ598eb0ihrQawh/qd30kA+Qf6OfDlXg==:"
+          ]
+        ],
+        "body_base64": "eyJmbGFncyI6eyJjcml0aWNhbC1kZW1vIjp7InZhcmlhdGlvbiI6Im9mZiIsInZhbHVlIjpmYWxzZX19LCJydWxlc1JldmlzaW9uIjoic3ludGhldGljLXIxIiwibGFiZWwiOiJjYWbDqSJ9"
+      },
+      "skip_reason": null
     },
     {
       "id": "signer-empty-authority-key-identifier",

@@ -7,12 +7,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -32,12 +26,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -57,12 +45,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -80,14 +62,8 @@
       "description": "The leaf basicConstraints has cA FALSE (default) and a pathLen 0.",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "leaf-basic-constraints",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
+          "rule_code": null,
+          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -107,12 +83,6 @@
         "feature-flags-v1": {
           "rule_code": "leaf-basic-constraints",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:SignerIsCa",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -130,14 +100,8 @@
       "description": "The leaf keyUsage is digitalSignature, not critical.",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "leaf-key-usage",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
+          "rule_code": null,
+          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -155,14 +119,8 @@
       "description": "The leaf keyUsage is digitalSignature and keyEncipherment.",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "leaf-key-usage",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
+          "rule_code": null,
+          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -180,14 +138,8 @@
       "description": "The leaf keyUsage is keyCertSign.",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "leaf-key-usage",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
+          "rule_code": null,
+          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -205,14 +157,8 @@
       "description": "The leaf has no keyUsage.",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "leaf-key-usage",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
+          "rule_code": null,
+          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -231,12 +177,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "leaf-eku",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:RequiredEKU",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -257,12 +197,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -282,12 +216,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -307,12 +235,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -331,12 +253,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "leaf-eku",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:RequiredEKU",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -357,12 +273,6 @@
         "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:RequiredEKU",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -381,12 +291,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "leaf-eku",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:RequiredEKU",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -407,12 +311,6 @@
         "feature-flags-v1": {
           "rule_code": "leaf-eku",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -432,12 +330,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -457,12 +349,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -481,12 +367,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "leaf-lifetime",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -507,12 +387,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -530,14 +404,8 @@
       "description": "The leaf has a non-critical name constraints extension.",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "name-constraints",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
+          "rule_code": null,
+          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -557,12 +425,6 @@
         "feature-flags-v1": {
           "rule_code": "name-constraints-permitted",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:ChainNameConstraint",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -580,14 +442,8 @@
       "description": "The leaf has a non-critical policy mappings extension.",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "unsupported-constraint",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
+          "rule_code": null,
+          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -605,14 +461,8 @@
       "description": "The intermediate has a policy mappings extension.",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "unsupported-constraint",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
+          "rule_code": null,
+          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -630,14 +480,8 @@
       "description": "The leaf has a non-critical policy constraints extension.",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "unsupported-constraint",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
+          "rule_code": null,
+          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -655,14 +499,8 @@
       "description": "The intermediate has a policy constraints extension.",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "unsupported-constraint",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
+          "rule_code": null,
+          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -680,14 +518,8 @@
       "description": "The leaf has a non-critical inhibit any policy extension.",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "unsupported-constraint",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
+          "rule_code": null,
+          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -705,14 +537,8 @@
       "description": "The intermediate has a inhibit any policy extension.",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "unsupported-constraint",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
+          "rule_code": null,
+          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -731,12 +557,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "critical-extension",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:Unsupported",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -757,12 +577,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -781,12 +595,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertMalformed",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -807,12 +615,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-encoding",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -832,12 +634,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-size",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -855,14 +651,8 @@
       "description": "The intermediate has no pathLen (v1 requires a pathLen of at least its index).",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "intermediate-path-length",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
+          "rule_code": null,
+          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -880,14 +670,8 @@
       "description": "The intermediate basicConstraints is not critical.",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "intermediate-basic-constraints",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
+          "rule_code": null,
+          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -907,12 +691,6 @@
         "feature-flags-v1": {
           "rule_code": "intermediate-basic-constraints",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:IntermediateNotCa",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -930,14 +708,8 @@
       "description": "The intermediate keyUsage is keyCertSign only.",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "intermediate-key-usage",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
+          "rule_code": null,
+          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -955,14 +727,8 @@
       "description": "The intermediate keyUsage is digitalSignature, keyCertSign and cRLSign.",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "intermediate-key-usage",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
+          "rule_code": null,
+          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -981,12 +747,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "intermediate-eku",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:RequiredEKU",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -1007,12 +767,6 @@
         "feature-flags-v1": {
           "rule_code": "intermediate-eku",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:RequiredEKU",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1031,12 +785,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "intermediate-eku",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:RequiredEKU",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -1057,12 +805,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1082,12 +824,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1107,12 +843,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1130,14 +860,8 @@
       "description": "The intermediate notBefore (now - 1800 s) is after the leaf notBefore (now - 3600 s).",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "validity-containment",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
+          "rule_code": null,
+          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -1155,14 +879,8 @@
       "description": "The intermediate notAfter is before the leaf notAfter.",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "validity-containment",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
+          "rule_code": null,
+          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -1180,14 +898,8 @@
       "description": "The intermediate notBefore is one second before the root notBefore.",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "validity-containment",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
+          "rule_code": null,
+          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -1206,12 +918,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "chain-name",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:ChainBuildingMismatch",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -1232,12 +938,6 @@
         "feature-flags-v1": {
           "rule_code": "key-identifier",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainBuild",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1256,12 +956,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "key-identifier",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "MissingLeafCert",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -1282,12 +976,6 @@
         "feature-flags-v1": {
           "rule_code": "key-identifier",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Envelope:CertIdInvalidLength",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1306,12 +994,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "key-identifier",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:SignerIsCa",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -1332,12 +1014,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1356,12 +1032,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "key-identifier",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainBuild",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -1382,12 +1052,6 @@
         "feature-flags-v1": {
           "rule_code": "key-identifier",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainBuild",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1406,12 +1070,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "key-identifier",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainBuild",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -1432,12 +1090,6 @@
         "feature-flags-v1": {
           "rule_code": "chain-count",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainBuild",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1455,12 +1107,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1481,12 +1127,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1507,12 +1147,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1533,12 +1167,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1558,12 +1186,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "chain-link",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:CertSignatureInvalid",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -1585,12 +1207,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1611,12 +1227,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1636,12 +1246,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1662,12 +1266,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1687,12 +1285,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "intermediate-path-length",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:PathLen",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -1714,12 +1306,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1741,12 +1327,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1767,12 +1347,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "intermediate-path-length",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:PathLen",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -1795,12 +1369,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1823,12 +1391,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1850,12 +1412,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "intermediate-path-length",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:PathLen",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -1879,12 +1435,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1908,12 +1458,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1936,12 +1480,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "intermediate-path-length",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:PathLen",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -1966,12 +1504,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -1995,12 +1527,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "chain-count",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -2027,12 +1553,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -2057,12 +1577,6 @@
         "feature-flags-v1": {
           "rule_code": "intermediate-path-length",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "ChainVerify:PathLen",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -2085,14 +1599,8 @@
       "description": "The pinned root has an EKU with serverAuth only.",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "root-eku",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
+          "rule_code": null,
+          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -2112,12 +1620,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -2135,14 +1637,8 @@
       "description": "The pinned root has pathLen 0 above one intermediate.",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "root-path-length",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
+          "rule_code": null,
+          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -2162,12 +1658,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -2187,12 +1677,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -2210,14 +1694,8 @@
       "description": "The pinned root has pathLen 256 (above 255).",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "root-path-length",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
+          "rule_code": null,
+          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -2237,12 +1715,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Setup:RootRejected",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -2262,12 +1734,6 @@
         "feature-flags-v1": {
           "rule_code": "key-identifier",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Setup:RootRejected",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -2285,14 +1751,8 @@
       "description": "The pinned root EKU is the FFE EKU only (webpki does not check the EKU of a trust anchor).",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "root-eku",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
+          "rule_code": null,
+          "verdict": "accept"
         }
       },
       "expires": 1796083200,
@@ -2312,12 +1772,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796083200,
@@ -2336,12 +1790,6 @@
       "expected": {
         "feature-flags-v1": {
           "rule_code": "certificate-time",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
           "verdict": "reject"
         }
       },
@@ -2362,12 +1810,6 @@
         "feature-flags-v1": {
           "rule_code": "certificate-time",
           "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796338801,
@@ -2385,14 +1827,8 @@
       "description": "now is the leaf notAfter (v1: now < notAfter).",
       "expected": {
         "feature-flags-v1": {
-          "rule_code": "certificate-time",
-          "verdict": "reject"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
+          "rule_code": null,
+          "verdict": "accept"
         }
       },
       "expires": 1796338800,
@@ -2412,12 +1848,6 @@
         "feature-flags-v1": {
           "rule_code": null,
           "verdict": "accept"
-        },
-        "libdd-rc": {
-          "error": "Signature",
-          "informative": true,
-          "mode": "chain",
-          "verdict": "reject"
         }
       },
       "expires": 1796079600,
@@ -2431,7 +1861,7 @@
       "site": "datad0g.com"
     }
   ],
-  "description": "The v1 chain and certificate rules on the v1 base chain: leaf, intermediate and root rules, forbidden and duplicate extensions, size, validity containment, names, key identifiers, chain count and order, and the time rules.",
+  "description": "The chain and certificate rules on the v1 base chain: leaf, intermediate and root rules, policy and duplicate extensions, size, validity nesting, names, key identifiers, chain count and order, and the time rules.",
   "format": "chain-only: leaf_b64, intermediates_b64 (index 0 issued the leaf), root_b64 (pinned), now, created, expires, site, optional leaf_signature",
   "group": "v1-rules",
   "profile": "feature-flags-v1"

@@ -93,12 +93,11 @@ SDK_REASONS = {
     "certificate-time": "expired-proof", "certificate-encoding": "invalid-certificate",
     "chain-root": "invalid-certificate", "chain-link": "invalid-certificate",
     "intermediate-path-length": "invalid-certificate", "leaf-eku": "invalid-certificate",
-    "root-eku": "invalid-certificate", "root-path-length": "invalid-certificate",
+    "root-eku": "invalid-certificate",
     **{code: "invalid-certificate" for code in [
-        "chain-name", "leaf-basic-constraints", "leaf-key-usage", "intermediate-basic-constraints",
-        "intermediate-key-usage", "intermediate-eku", "key-identifier", "validity-containment",
-        "critical-extension", "unsupported-constraint", "leaf-lifetime", "name-constraints",
-        "name-constraints-permitted", "leaf-san", "leaf-site-host", "intermediate-san", "certificate-serial"]},
+        "chain-name", "leaf-basic-constraints", "intermediate-basic-constraints", "intermediate-eku",
+        "key-identifier", "critical-extension", "unsupported-constraint", "leaf-lifetime", "name-constraints",
+        "name-constraints-permitted", "leaf-san", "leaf-site-host", "certificate-serial"]},
 }
 
 # ---------------------------------------------------------------------------
@@ -649,6 +648,7 @@ def ported(cases):
                       now=one.not_after, created=one.not_after - 1, expires=one.not_after))
 
     # Chain rules (rule 8).
+    # libdd-rc does not check the EKU or the path length of the pinned root.
     for case_id, credential, anchor, reason, v1_name in [
         ("leaf-eku-other-product-only", "other-product.json", "root-a.pem", "leaf-eku", "leaf-eku-other-product-only"),
         ("leaf-wrong-eku", "server-auth-leaf.json", "root-a.pem", "leaf-eku", "leaf-wrong-eku"),
@@ -656,12 +656,12 @@ def ported(cases):
         ("missing-middle-intermediate", "missing-upper-intermediate.json", "root-a.pem", "key-identifier",
          "missing-middle-intermediate"),
         ("unrelated-root", "unrelated-root.json", "root-a.pem", "key-identifier", "unrelated-root"),
-        ("root-eku-server-auth", "root-eku-chain.json", "root-eku-server-auth.pem", "root-eku", None),
-        ("root-eku-ffe-only", "root-eku-chain.json", "root-eku-ffe.pem", "root-eku", "valid-root-eku-ffe"),
-        ("root-pathlen-zero", "root-eku-chain.json", "root-pathlen-0.pem", "root-path-length", "root-pathlen-zero"),
+        ("root-eku-server-auth", "root-eku-chain.json", "root-eku-server-auth.pem", None, None),
+        ("root-eku-ffe-only", "root-eku-chain.json", "root-eku-ffe.pem", None, "valid-root-eku-ffe"),
+        ("root-pathlen-zero", "root-eku-chain.json", "root-pathlen-0.pem", None, "root-pathlen-zero"),
         ("two-intermediates-under-backup-root-pinned-a", "backup-root.json", "root-a.pem", "key-identifier", None),
     ]:
-        add(response_case(case_id, "ported", False, reason, f"The {credential} credential under {anchor}.",
+        add(response_case(case_id, "ported", reason is None, reason, f"The {credential} credential under {anchor}.",
                           v1_case=v1_name, credential=credential, anchor=anchor))
     lower, upper = (encode(item) for item in two.chain)
 
@@ -1296,7 +1296,7 @@ def proof_value_cases(cases):
                       components=drop((MINIMUM_LEAF, False))))
 
 
-NO_V1_INTENT = {"signer-accept-signature-missing", "signer-accept-signature-wrong-tag",
+NO_V1_INTENT = {"signer-accept-signature-missing", "signer-no-signing-headers", "signer-accept-signature-wrong-tag",
                 "signer-accept-signature-other-label", "signer-accept-signature-without-tag",
                 "signer-accept-signature-not-rfc8941"}
 
@@ -1346,8 +1346,8 @@ def signing_cases(cases):
     add("signer-two-intermediates", "Two intermediates.", "two-intermediates.json", True)
     add("signer-rotated-lower-intermediate", "A rotated lower intermediate.", "rotated-lower-intermediate.json", True)
     add("signer-backup-root", "Two intermediates under root B.", "backup-root.json", True, anchor="root-b.pem")
-    add("signer-root-eku-ffe", "A root whose EKU is the FFE EKU only, without codeSigning or anyExtendedKeyUsage.",
-        "root-eku-chain.json", False, "credential", anchor="root-eku-ffe.pem")
+    add("signer-root-eku-ffe", "A root whose EKU is the FFE EKU only, without codeSigning or anyExtendedKeyUsage. "
+        "libdd-rc does not check the EKU of the pinned root.", "root-eku-chain.json", True, anchor="root-eku-ffe.pem")
     add("signer-flag-selection-ignored", "The origin sends `dd-flag-selection-ignored`. The signer covers it.",
         "one-intermediate.json", True,
         request=make_request("signer-flag-selection-ignored", body=SELECTION_REQUEST_BODY),
@@ -1371,6 +1371,10 @@ def signing_cases(cases):
     add("signer-accept-signature-missing", "The request has no `Accept-Signature`.", "one-intermediate.json", False,
         "accept-signature",
         request=set_request("accept-signature", None)(make_request("signer-accept-signature-missing")))
+    add("signer-no-signing-headers", "The request has no `Accept-Signature` and no `Content-Digest`, as from an SDK "
+        "that does not ask for a signature. No v1 intent, so no skip header.", "one-intermediate.json", False,
+        "accept-signature", request=set_request("content-digest", None)(set_request("accept-signature", None)(
+            make_request("signer-no-signing-headers"))))
     nonce = nonce_for("signer-accept-signature")
     for case_id, value, text in [
         ("signer-accept-signature-wrong-tag", accept_signature(nonce, tag=TAG[:-2] + "v2"), "the prototype `.v2` tag"),
@@ -1438,8 +1442,8 @@ def signing_cases(cases):
         "missing-upper-intermediate.json", False, "credential")
     add("signer-unrelated-root", "The chain is under a root that is not pinned.", "unrelated-root.json", False,
         "credential")
-    add("signer-root-pathlen-below-chain-length", "The root path length is 0.", "root-eku-chain.json", False,
-        "credential", anchor="root-pathlen-0.pem")
+    add("signer-root-pathlen-below-chain-length", "The root path length is 0. libdd-rc does not check it.",
+        "root-eku-chain.json", True, anchor="root-pathlen-0.pem")
     add("signer-empty-intermediates", "The credential has no intermediates.", "one-intermediate.json", False,
         "credential", credential=dict(one.json, intermediates_der_base64=[]))
     legacy = {key: value for key, value in one.json.items() if key != "intermediates_der_base64"}
@@ -1566,8 +1570,6 @@ def certificate_specs():
     for case_id, options, reason, text in [
         ("leaf-ca-true", dict(basic=pki.ca_basic_constraints(0), usage=pki.CA_KEY_USAGE), "leaf-basic-constraints",
          "The leaf is a CA."),
-        ("leaf-wrong-key-usage", dict(usage=b"\x03\x02\x05\xa0"), "leaf-key-usage",
-         "The leaf key usage is not digitalSignature only."),
         ("leaf-eku-any-extended-key-usage", dict(purposes=(pki.FFE_EKU, pki.ANY_EKU)), "leaf-eku",
          "The leaf EKU has the FFE EKU and anyExtendedKeyUsage, and no codeSigning."),
         ("leaf-eku-ffe-only", dict(purposes=(pki.FFE_EKU,)), "leaf-eku", "The leaf EKU is the FFE EKU only."),
@@ -1584,27 +1586,29 @@ def certificate_specs():
          "The leaf issuer name is not the intermediate subject."),
         ("leaf-aki-mismatch", dict(authority=b"\x42" * 20), "key-identifier",
          "The leaf authority key identifier does not match the intermediate."),
-        ("leaf-outlives-intermediate", dict(not_after="2027-10-01T00:00:01"), "validity-containment",
-         "The leaf ends after the intermediate."),
+    ]:
+        spec(case_id, make_leaf(case_id, intermediate, **options), [intermediate], False, reason, text)
+    # libdd-rc does not check the leaf keyUsage, does not apply the nameConstraints
+    # of the leaf, and does not require a certificate to lie inside the validity of
+    # its issuer.
+    for case_id, options, text in [
+        ("leaf-wrong-key-usage", dict(usage=b"\x03\x02\x05\xa0"),
+         "The leaf key usage is not digitalSignature only. libdd-rc does not check it."),
         ("leaf-unsupported-name-constraints",
          dict(extra=[pki.extension(pki.oid("2.5.29.30"),
                                    bytes.fromhex("3015a0133011820f726573747269637465642e74657374"), True)]),
-         "name-constraints", "The leaf has name constraints."),
+         "The leaf has name constraints. libdd-rc applies only those of the CAs."),
     ]:
-        spec(case_id, make_leaf(case_id, intermediate, **options), [intermediate], False, reason, text)
+        spec(case_id, make_leaf(case_id, intermediate, **options), [intermediate], True, None, text)
     spec("leaf-lifetime-over-limit",
          make_leaf("leaf-lifetime-over-limit", intermediate, not_after="2027-02-24T00:05:01"),
          [intermediate], False, "leaf-lifetime", "The leaf spans 10368301 seconds.")
     early = make_leaf("leaf-starts-before-intermediate", intermediate, "2026-09-30T00:00:00", "2026-10-30T00:00:00")
-    spec("leaf-starts-before-intermediate", early, [intermediate], False, "validity-containment",
-         "The leaf starts before the intermediate.")
+    spec("leaf-starts-before-intermediate", early, [intermediate], True, None,
+         "The leaf starts before the intermediate. libdd-rc does not check that the validity nests.")
     for case_id, options, reason, text in [
         ("intermediate-ca-false", dict(basic=b"\x30\x00"), "intermediate-basic-constraints",
          "The intermediate is not a CA."),
-        ("intermediate-pathlen-absent", dict(path_length=None), "intermediate-path-length",
-         "The intermediate has no path length."),
-        ("intermediate-ku-missing-crl-sign", dict(usage=b"\x03\x02\x02\x04"), "intermediate-key-usage",
-         "The intermediate key usage lacks cRLSign."),
         ("intermediate-wrong-eku", dict(purposes=("1.3.6.1.5.5.7.3.1",)), "intermediate-eku",
          "The intermediate EKU is serverAuth only."),
         ("intermediate-ski-absent", dict(subject_id=b""), "key-identifier", "The intermediate has no SKI."),
@@ -1614,12 +1618,20 @@ def certificate_specs():
     ]:
         parent = make_ca(case_id, case_id, root, "2026-10-01T00:00:00", "2027-10-01T00:00:00", **options)
         spec(case_id, make_leaf(case_id + "-leaf", parent), [parent], False, reason, text)
+    # libdd-rc accepts an intermediate without a path length or without cRLSign.
+    for case_id, options, text in [
+        ("intermediate-pathlen-absent", dict(path_length=None), "The intermediate has no path length."),
+        ("intermediate-ku-missing-crl-sign", dict(usage=b"\x03\x02\x02\x04"),
+         "The intermediate key usage lacks cRLSign."),
+    ]:
+        parent = make_ca(case_id, case_id, root, "2026-10-01T00:00:00", "2027-10-01T00:00:00", **options)
+        spec(case_id, make_leaf(case_id + "-leaf", parent), [parent], True, None, text)
     short_upper = make_ca("upper-pathlen-zero", "Synthetic Upper Intermediate 2026", root,
                           "2026-09-15T00:00:00", "2028-09-15T00:00:00", path_length=0, key=upper.key)
     spec("intermediate-pathlen-too-small-at-index-1", PKI_LOWER_LEAF, [lower_two, short_upper], False,
          "intermediate-path-length", "The upper intermediate has path length 0 at index 1.")
-    spec("root-pathlen-below-chain-length", PKI_LOWER_LEAF, [lower_two, upper], False, "root-path-length",
-         "The root path length is 1, below the chain length.",
+    spec("root-pathlen-below-chain-length", PKI_LOWER_LEAF, [lower_two, upper], True, None,
+         "The root path length is 1, below the chain length. libdd-rc does not check it.",
          anchor=make_root("root-pathlen-1", ROOT_NAME, root.key, path_length=1))
     # The signature covers the chain [lower, upper]. The response carries the other
     # valid path, so the chain is valid but the signature base differs.
@@ -1702,8 +1714,8 @@ def certificate_specs():
     for case_id, ski_value, aki_value, extra, accept, text in [
         ("extension-profile-valid", ski, aki, [], True, "The control of the extension profile."),
         ("noncritical-policy-mappings", ski, aki,
-         [pki.extension(pki.oid("2.5.29.33"), bytes.fromhex("300c300a06032a030406032a0305"))], False,
-         "The leaf has noncritical policy mappings."),
+         [pki.extension(pki.oid("2.5.29.33"), bytes.fromhex("300c300a06032a030406032a0305"))], True,
+         "The leaf has noncritical policy mappings. libdd-rc ignores them."),
         ("empty-authority-key-identifier", ski, pki.extension(pki.AUTHORITY_KEY_ID, b"\x30\x00"), [], False,
          "The authority key identifier is empty."),
         ("empty-authority-key-value", ski, pki.extension(pki.AUTHORITY_KEY_ID, b"\x30\x02\x80\x00"), [], False,
