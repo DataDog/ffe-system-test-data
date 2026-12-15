@@ -1543,8 +1543,8 @@ def certificate_specs():
         spec(case_id, make_leaf(case_id + "-leaf", parent), [parent], accept,
              None if accept else "intermediate-path-length",
              f"The only intermediate has path length {path_length}. The largest allowed value is 255.")
-    spec("valid-root-aki-absent", PKI_LEAF, [intermediate], True, None,
-         "The pinned root has an SKI and no AKI. The AKI of a root is optional.",
+    spec("root-aki-absent", PKI_LEAF, [intermediate], False, "key-identifier",
+         "The pinned root has an SKI and no AKI. libdd-rc requires an AKI on the root too.",
          anchor=make_root("root-aki-absent", ROOT_NAME, root.key, authority=False))
     spec("root-ski-absent", PKI_LEAF, [intermediate], False, "key-identifier",
          "The pinned root has no SKI. The root needs an SKI.",

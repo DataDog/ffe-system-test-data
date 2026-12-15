@@ -15,7 +15,7 @@
       "note": "codeSigning is the RC leaf EKU, so a leaf with only codeSigning is accepted"
     },
     "generate-chain.py": {
-      "sha256": "e75f67af281571dbb44a6cdd17bec76526110d94e19c6bf55c79cc41f5bdc027",
+      "sha256": "b76bd5b738f4921081d27f5294a36594826cd47712c5b5f86bbd695334ec7a58",
       "role": "generator for the credentials, the roots and this manifest"
     },
     "missing-upper-intermediate.json": {
@@ -42,15 +42,15 @@
       "rejection_reason": "leaf-site-host"
     },
     "root-a.pem": {
-      "sha256": "5174322d0e56698625668594df9295a33c27e0bd5dbf0919c8f8a20ce86e72f3",
+      "sha256": "7327358b3a5944807a20c030c4bd16eaf4e9ddb1a2d3f72fc9188700e316e94c",
       "role": "pinned test root A"
     },
     "root-b.pem": {
-      "sha256": "a41677367d5c2387745c32591f79e803663b8ac0f1e8c129cc391d72d4c2c97c",
+      "sha256": "39b1993625c28ffd8f4f0afb9f905897c95ac26103f24b83176cf3c544f456b1",
       "role": "pinned test root B"
     },
     "root-eku-any.pem": {
-      "sha256": "52a8ecc5415bbe6c138a45f2df618567f7cce4a923bdb1bd9f428594b5f7da0f",
+      "sha256": "f5ff377b01cfac62f679e306918e53a25e5f1e5f9b579305efacb983f5ffdfe3",
       "credential": "root-eku-chain.json",
       "expected": "accept"
     },
@@ -59,35 +59,35 @@
       "role": "credential that each root-eku-* and root-pathlen-0 variant can anchor"
     },
     "root-eku-codesigning-ffe.pem": {
-      "sha256": "f0085854e18ec1aa99267da03fb468dc1ccdb286b9670b243a871fbf582c9505",
+      "sha256": "6b625792d0eedcdc6b2d5cdfe717f55e1a7aa2028efe46307dfd9918f9ab7f7e",
       "credential": "root-eku-chain.json",
       "expected": "accept"
     },
     "root-eku-codesigning.pem": {
-      "sha256": "a50c8bf03b8c6b7a828f8b6fc69bcdb1c7118edbca8e7a4d4d49d692079b9963",
+      "sha256": "7070c2261c9dca5b75db061d57465737abca3255478e4ad63ff240c75322fd06",
       "credential": "root-eku-chain.json",
       "expected": "accept",
       "note": "an issuer EKU with codeSigning is accepted"
     },
     "root-eku-ffe.pem": {
-      "sha256": "384fd39c0b27b651c71e6b9bf8cc576492710aa95995509b1ec345df86aac265",
+      "sha256": "6910b97a0908b2e4dc41879b8dd914ecc2b9b2d95800a013f61b7ba73e258e86",
       "credential": "root-eku-chain.json",
       "expected": "accept",
       "note": "libdd-rc does not check the EKU of the pinned root"
     },
     "root-eku-none.pem": {
-      "sha256": "49571cdf48a4ffe64f040dbab21eafae17cfe7db69295e3486dfb05b4e0bec71",
+      "sha256": "b9b81a1cf208b71038ce28b12c301bba28cfcc9e094f51d753572874f43136c5",
       "credential": "root-eku-chain.json",
       "expected": "accept"
     },
     "root-eku-server-auth.pem": {
-      "sha256": "0e9832e8c7f2408fd82e3895dea06952c2dc69c70d911a07d834adc5223454ae",
+      "sha256": "f4841982809f1f3306a0a5e118eb596a7e4063e30d20ac8bf7aa3103613d95a3",
       "credential": "root-eku-chain.json",
       "expected": "accept",
       "note": "libdd-rc does not check the EKU of the pinned root"
     },
     "root-pathlen-0.pem": {
-      "sha256": "cc14f5c1c6012ef4eaea701f7820b7431a7892982c0d18a32192473ddfe9833a",
+      "sha256": "86b2fbc60ac6a51938e197251345fca27df61550c6016d3ffa3a5b0e5efb680a",
       "credential": "root-eku-chain.json",
       "expected": "accept",
       "note": "libdd-rc does not check the path length of the pinned root"

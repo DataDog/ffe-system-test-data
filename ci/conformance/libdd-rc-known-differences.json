@@ -91,20 +91,6 @@
       "cases": [
         "v1-integers/leaf_serial_non_minimal"
       ]
-    },
-    {
-      "kind": "temporary",
-      "expires": "2027-01-31",
-      "owner": "leoromanovsky",
-      "ends_when": "staging and the browser stop pinning the original test root (Attestation Root R1, which has an SKI and no AKI)",
-      "reason": "The root AKI stays optional in PROFILE.md until then; libdd-rc requires an AKI on every certificate.",
-      "libdd_rc": {
-        "verdict": "reject",
-        "error": "Setup:RootRejected"
-      },
-      "cases": [
-        "v1-rules/root_aki_missing"
-      ]
     }
   ]
 }

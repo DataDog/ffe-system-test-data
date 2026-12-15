@@ -374,9 +374,9 @@ def check_profile(certificate, role, index=0, count=0):
         require(path_length is None or index <= path_length <= MAX_PATH_LENGTH, "intermediate-path-length")
         require(purposes is None or CODE_SIGNING_EKU in purposes, "intermediate-eku")
     # libdd-rc does not check the basicConstraints or the EKU of the pinned root.
-    # The leaf and each intermediate need an SKI and an AKI keyIdentifier. The
-    # pinned root needs an SKI. Its AKI is optional (RFC 5280 section 4.2.1.1).
-    require("ski" in certificate and (role == "anchor" or "aki" in certificate), "key-identifier")
+    # Every certificate, the pinned root included, needs an SKI and an AKI
+    # keyIdentifier, as libdd-rc requires.
+    require("ski" in certificate and "aki" in certificate, "key-identifier")
 
 
 # ---------------------------------------------------------------- signatures

@@ -322,12 +322,13 @@ def key_ids(key, issuer_key):
 
 
 def small_root(prefix, name):
-    """A root with an SKI, but without an AKI or a path length, for the isolated supplements."""
+    """A root with an SKI and an AKI, but without a path length, for the isolated supplements."""
     key = Key(prefix + "-root")
     subject = utf8_name(name)
     return issue(prefix + "-root", key, subject, key, subject, "2026-10-27T04:00:00", "2027-10-30T04:00:00",
                  [extension(BASIC_CONSTRAINTS, ca_basic_constraints(), True),
-                  extension(KEY_USAGE, CA_KEY_USAGE, True), extension(SUBJECT_KEY_ID, octet(key.identifier))])
+                  extension(KEY_USAGE, CA_KEY_USAGE, True), extension(SUBJECT_KEY_ID, octet(key.identifier)),
+                  extension(AUTHORITY_KEY_ID, sequence(tlv(0x80, key.identifier)))])
 
 
 def small_ca(label, root, name, basic=None):

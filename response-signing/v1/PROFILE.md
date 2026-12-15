@@ -254,10 +254,8 @@ basicConstraints, EKU codeSigning and a SAN.
   certificate. Each issuer name equals the subject of the next certificate.
 - **Key identifiers** (`key-identifier`), as in libdd-rc: the leaf and each
   intermediate have a subject key identifier (SKI) and an authority key
-  identifier (AKI) with a keyIdentifier. The pinned root has an SKI. Its AKI is
-  optional (RFC 5280 section 4.2.1.1). libdd-rc requires it; the corpus lists
-  that one difference until staging and the browser stop pinning a root without
-  an AKI. Each SKI and each AKI keyIdentifier has 16
+  identifier (AKI) with a keyIdentifier. The pinned root has an SKI and an AKI
+  too, as libdd-rc requires (the RC roots R1 and R2 have both). Each SKI and each AKI keyIdentifier has 16
   to 64 bytes. As libdd-rc (x509-parser) reads it, the AKI value is a SEQUENCE
   whose first item is the [0] keyIdentifier. A verifier ignores what follows it
   (authorityCertIssuer, authorityCertSerialNumber, other bytes) and applies no

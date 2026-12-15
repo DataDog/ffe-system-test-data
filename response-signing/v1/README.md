@@ -235,7 +235,7 @@ repeated lines still accepts when the lines are joined.
 ## Counts
 
 `response-signing/v1/manifest.json` has the counts by group. At this revision:
-278 response cases (74 accepted, 204 rejected, 16 with
+278 response cases (73 accepted, 205 rejected, 16 with
 `rule_code_informative`, 1 with `platform_dependent`) and 68 signer cases (21 sign, 47 refuse).
 
 | Group | Accepted | Rejected |
@@ -249,7 +249,7 @@ repeated lines still accepts when the lines are joined.
 | `structured-fields` | 2 | 14 |
 | `values` | 4 | 20 |
 | `request` | 0 | 4 |
-| `certificates` | 28 | 33 |
+| `certificates` | 27 | 34 |
 
 The client state of rule 10 and the expiry rule have no cases. Only the format of the leaf floor has
 cases. `response-too-large` and the 1 MiB request body limit have no cases yet.
