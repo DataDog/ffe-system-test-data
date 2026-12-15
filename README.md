@@ -54,6 +54,7 @@ behavior and does not need an update whenever a consumer ships support.
 | An SDK or backend that evaluates UFC rules | [`ufc-config.json`](ufc-config.json), [`evaluation-cases/`](evaluation-cases/), and [optional capabilities](#optional-capabilities) | Load the configuration through the real ingestion path and evaluate each case with the native evaluator. |
 | An SDK that consumes precomputed assignments | [Precomputed fixture guide](precomputed-assignments/README.md) and [schema](schemas/precomputed-assignment.schema.json) | Supply the mocked response, run the ordered evaluations, and check results and emitted events. |
 | An assignment signer or response verifier | [Response signing fixtures](response-signing/README.md), the [profile](response-signing/v1/PROFILE.md) and [schema](schemas/response-signing-v1.schema.json) | Check signature bases, certificate chains, acceptance results and signer output with the native implementation. |
+| An SDK that decodes the rules protobuf (`ufc.pb`) with its own decoder | [UFC protobuf decoding vectors](ufc-protobuf-decoding/README.md) | Decode each input with the production decoder and check that it is accepted or rejected. |
 
 These families have different formats and runners. Passing one does not
 establish coverage of the other. When changing the contract, also read
@@ -112,6 +113,9 @@ ffe-system-test-data/
 ├── flag-selection/
 │   ├── README.md            # Flag selection semantics and vector format
 │   └── selection-vectors.json # Server and SDK flag selection test vectors
+├── ufc-protobuf-decoding/
+│   ├── README.md            # Decoding rules of the rules protobuf and vector format
+│   └── decoding-vectors.json # Bytes that a rules protobuf decoder accepts or rejects
 ├── schemas/                # Precomputed assignment fixture schema
 └── ci/                     # Static validators and downstream comparison runner
 ```
@@ -235,6 +239,34 @@ logging decision; omission and `null` are not valid substitutes. This input
 requirement is separate from the optional `result.doLog` test expectation below.
 Some fixtures deliberately contain malformed configuration to test error
 handling; their presence does not make that input valid producer output.
+
+#### Required allocation `doLog`
+
+Every UFC allocation must include `doLog` as a JSON boolean.
+
+| Input | Expected behavior |
+| --- | --- |
+| `true` | Accept the allocation with exposure logging enabled. |
+| `false` | Accept the allocation with exposure logging disabled. |
+| Omitted or `null` | Reject the affected flag with `ERROR` / `PARSE_ERROR`. |
+| String, number, array, or object | Reject the affected flag with `ERROR` / `PARSE_ERROR`; do not coerce the value. |
+
+Validate every allocation during configuration ingestion, even if another
+allocation would match first. Return the caller default for a rejected flag.
+Do not skip the invalid allocation or select a later fallback.
+Valid neighboring flags must remain usable.
+
+`test-case-dolog-required.json` covers missing and null values, strings
+`"true"` and `"false"`, numbers `0` and `1`, an array, and an object.
+It also checks invalid allocations before a fallback and after an unconditional
+match. Positive controls reuse existing flags with explicit booleans.
+These cases use the existing fixture format; no new capability is required.
+
+The evaluation cases assert values and errors. SDK tests must also verify
+that rejected flags emit no exposures and retain their normal evaluation-error
+telemetry. This contract concerns JSON UFC allocation parsing. It does not
+apply to precomputed assignment responses or to the protobuf and wire
+artifacts under `rules-resources/`.
 
 ### Evaluation Test Cases (`evaluation-cases/test-*.json`)
 
@@ -489,6 +521,19 @@ how to run the cases against each request form. The
 [flag selection suite](#flag-selection-suite) runs selections through an SDK
 end to end.
 
+### UFC Protobuf Decoding Vectors (`ufc-protobuf-decoding/decoding-vectors.json`)
+
+Decoding vectors cover SDKs that decode the rules-based configuration protobuf
+(`FlagsConfiguration` of `ufc.proto`) with their own decoder instead of a
+protobuf library. Each case gives the encoded bytes and whether a decoder must
+accept or reject them: unknown fields and groups, wire type and field header
+rules, invalid UTF-8, truncated data and the nesting limit. The expected
+outcomes are those of SwiftProtobuf 1.41.0. Validate the format locally with
+`python3 ci/validate-ufc-protobuf-decoding.py`.
+
+See [ufc-protobuf-decoding/README.md](ufc-protobuf-decoding/README.md) for the
+rules and how to confirm a new case with the reference decoder.
+
 ## Automated Validation
 
 Pull requests run a blocking static validation check over `ufc-config.json`
@@ -588,6 +633,7 @@ targeting cases use `frank` and `dave`.
 | `test-case-boolean-one-of-matches.json` | Boolean flag with ONE_OF operator matching |
 | `test-case-comparator-operator-flag.json` | Flag using comparator operators (GT, LT, etc.) |
 | `test-case-disabled-flag.json` | Disabled flag returning DISABLED reason |
+| `test-case-dolog-required.json` | Required boolean `doLog`, malformed flag isolation, and validation before allocation selection |
 | `test-case-empty-flag.json` | Flag with empty configuration |
 | `test-case-empty-string-variation.json` | Flag returning empty string as value |
 | `test-case-experimentation-opt-out.json` | Baseline, immediate, and future opt-out behavior, including invalid subject input and ordinary fallbacks |
