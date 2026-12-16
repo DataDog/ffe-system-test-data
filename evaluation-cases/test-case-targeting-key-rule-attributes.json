@@ -268,20 +268,6 @@
     "variationType": "STRING"
   },
   {
-    "description": "An explicitly null id attribute takes precedence over the context targeting key.",
-    "attributes": {
-      "id": null
-    },
-    "defaultValue": "default",
-    "flag": "targeting-key-id-fallback-flag",
-    "result": {
-      "reason": "DEFAULT",
-      "value": "default"
-    },
-    "targetingKey": "subject-key",
-    "variationType": "STRING"
-  },
-  {
     "description": "An explicit id attribute remains available when the context targeting key is missing.",
     "attributes": {
       "id": "subject-key"

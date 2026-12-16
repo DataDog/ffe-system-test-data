@@ -606,12 +606,14 @@ fixture defining the intended behavior.
 
 The following core cases cover rules evaluation and typed value reads:
 
-- A rule on `targetingKey` sees the context's targeting key. The `id` alias
-  falls back to that key only when no explicit `id` attribute exists. A missing
-  key does not itself produce an error in an ordinary attribute condition.
-  An empty string is a present key. The fixtures do not supply a separate,
-  conflicting `attributes.targetingKey`, which a single OpenFeature context
-  cannot represent.
+- A rule on `targetingKey` sees the context's targeting key. An absent `id`
+  attribute falls back to that key; an explicit non-null `id`, including an
+  empty string, takes precedence. These cases leave explicit `id: null`
+  behavior unresolved. A missing key does not itself produce an error in an
+  ordinary attribute condition. An empty string is a present key, including
+  for a bounded shard; its hash may select the normal default. The fixtures
+  do not supply a separate, conflicting `attributes.targetingKey`, which a
+  single OpenFeature context cannot represent.
 - Literal numeric attribute strings such as `inf`, `Infinity` and `NaN`,
   including the tested sign and case variants, do not satisfy `GT` or `LT`.
   The flag remains valid and evaluation returns the normal default. These
@@ -627,15 +629,20 @@ The following core cases cover rules evaluation and typed value reads:
 - An unsharded selected split does not require a targeting key, even if a later
   split declares a shard dimension. A reached bounded shard still requires one.
   This does not define key requirements for a bounded full-range shard.
-- Numeric getter cases apply the existing
+- Numeric getter cases exercise the existing lossless
   [numeric conversion policy](precomputed-assignments/README.md#mobile-conformance-and-numeric-types)
-  to finite rules results. Integer reads accept whole values within the
-  accessor range and reject fractions. Double/Number reads accept fractional
-  values and exactly representable integers, including `9007199254740992`,
-  but reject inexact whole values with `TYPE_MISMATCH`. Preserve original
-  integer tokens before conversion. There is no global safe-integer limit for
-  native Integer getters. Only the separate Integer-getter cases exclude
-  consumers that expose one Number getter.
+  for rules results. Integer reads accept whole values within the accessor
+  range and reject fractions and out-of-range values with `TYPE_MISMATCH`.
+  Double/Number reads preserve finite `NUMERIC` values, including `1e300` and
+  `-1e300`, and accept exactly representable `INTEGER` values, including
+  `9007199254740992`. An inexact integer conversion returns `TYPE_MISMATCH`
+  without rounding the stored integer. Retain exact integer values through
+  configuration ingestion and portable serialization. These cases do not ask
+  an already-decoded protobuf `NUMERIC` double to recover its original JSON
+  token, and do not transfer raw-token fractional rounding or decimal
+  underflow/overflow expectations into that field. There is no global
+  safe-integer limit for native Integer getters. Only the separate
+  Integer-getter cases exclude consumers that expose one Number getter.
 
 ### Time-bounded holdout evaluation
 
@@ -702,7 +709,7 @@ targeting cases use `frank` and `dave`.
 | `test-case-numeric-one-of-default.json` | Numeric ONE_OF flag returning the default value when no rule matches |
 | `test-case-reason-shard-shape.json` | Reasons follow the selected split, not how its shards are written: a full-range shard and adjacent covering ranges both give `SPLIT` in a date window; a 0% split beside an unsharded split leaves `STATIC`, or `DEFAULT` in a date window |
 | `test-case-regex-flag.json` | Flag using regex matching operator |
-| `test-case-rules-numeric-accessors.json` | Whole/fractional numeric cross-getter reads and exact/inexact Integer-to-Double conversion |
+| `test-case-rules-numeric-accessors.json` | Whole/fractional numeric cross-getter reads, large finite Numeric values, out-of-range Integer reads and exact/inexact Integer-to-Double conversion |
 | `test-case-semver-comparison-flag.json` | Flag using semver comparison operators (SEMVER_EQ, SEMVER_NEQ, SEMVER_LT, SEMVER_LTE, SEMVER_GT, SEMVER_GTE), including prerelease ordering and invalid/missing attribute handling |
 | `test-case-semver-precedence-flag.json` | SemVer precedence edge cases that are easy to get wrong: multi-digit numeric prerelease ordering (beta.2 < beta.11), build-metadata-ignored across every operator (EQ/NEQ/LT/LTE/GT/GTE), and alphanumeric prerelease ordering (alpha < alpha.1 < alpha.beta < beta < release) |
 | `test-case-semver-version-parts.json` | Extended version-part support: one- and two-part versions normalize to three parts, and four- and five-part versions are accepted, covering both attributes and configured comparands |
@@ -715,7 +722,7 @@ targeting cases use `frank` and `dave`.
 | `test-case-start-and-end-date-flag.json` | Flag with start/end date time bounds |
 | `test-case-split-features.json` | Selected-split feature routing, scalar/malformed inputs, first-valid-key handling, and logging decisions |
 | `test-case-time-bounded-holdout-flag.json` | Both time-bounded holdout groups, unbounded rollout fallback, and targeting precedence with reason, serial ID, and logging assertions |
-| `test-case-targeting-key-rule-attributes.json` | Context targetingKey in targeting operators, missing/empty keys, and id fallback with explicit attribute precedence |
+| `test-case-targeting-key-rule-attributes.json` | Context targetingKey in targeting operators, missing/empty keys, and id fallback with explicit non-null attribute precedence |
 | `test-case-unconstrained-shard-targeting-key.json` | An unsharded first split needs no key even when a later split declares a shard dimension; a reached bounded shard still requires a key |
 | `test-case-unknown-fields-tolerance.json` | Unknown UFC object fields are ignored |
 | `test-case-unknown-operator-isolation.json` | A flag with an unknown operator is removed without poisoning valid flags |

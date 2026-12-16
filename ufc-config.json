@@ -7737,6 +7737,56 @@
         }
       ]
     },
+    "rules-numeric-large-positive-accessors": {
+      "key": "rules-numeric-large-positive-accessors",
+      "enabled": true,
+      "variationType": "NUMERIC",
+      "variations": {
+        "value": {
+          "key": "value",
+          "value": 1e300
+        }
+      },
+      "allocations": [
+        {
+          "key": "static-value",
+          "rules": [],
+          "doLog": false,
+          "splits": [
+            {
+              "variationKey": "value",
+              "shards": [],
+              "reason": "STATIC"
+            }
+          ]
+        }
+      ]
+    },
+    "rules-numeric-large-negative-accessors": {
+      "key": "rules-numeric-large-negative-accessors",
+      "enabled": true,
+      "variationType": "NUMERIC",
+      "variations": {
+        "value": {
+          "key": "value",
+          "value": -1e300
+        }
+      },
+      "allocations": [
+        {
+          "key": "static-value",
+          "rules": [],
+          "doLog": false,
+          "splits": [
+            {
+              "variationKey": "value",
+              "shards": [],
+              "reason": "STATIC"
+            }
+          ]
+        }
+      ]
+    },
     "rules-integer-inexact-double-accessor": {
       "key": "rules-integer-inexact-double-accessor",
       "enabled": true,

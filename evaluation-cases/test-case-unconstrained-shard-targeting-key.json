@@ -47,5 +47,17 @@
       "reason": "ERROR",
       "errorCode": "TARGETING_KEY_MISSING"
     }
+  },
+  {
+    "description": "An empty targeting key is present. Its MD5 shard is 61, outside the configured [0, 50) range, so evaluation returns the normal default without an error.",
+    "flag": "constrained-shard-without-targeting-key",
+    "variationType": "STRING",
+    "defaultValue": "fallback",
+    "targetingKey": "",
+    "attributes": {},
+    "result": {
+      "value": "fallback",
+      "reason": "DEFAULT"
+    }
   }
 ]
