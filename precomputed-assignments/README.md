@@ -275,6 +275,14 @@ the following rules, independently of exposure/evaluation subset matchers:
 value's own emptiness, not the contents of a nonempty container. Wire validation
 is responsible for nested field types and the diagnostic contract's timing rules.
 
+Diagnostic scenario `wait` steps observe natural delivery as it happens, without
+an SDK flush or drain hook. Runners must not force delivery by simulating page
+exit or close, or by triggering fetches. `timeoutMs` must cover the SDK's normal
+batching, which can take about 30 seconds per batch in the browser. Every wait
+in this suite uses 45000 ms; count and `quiescenceMs` semantics are unchanged.
+Every case keeps `initializationTimeoutMs` explicit; the unset-default path is
+not covered.
+
 Validate the suite explicitly:
 
 ```bash

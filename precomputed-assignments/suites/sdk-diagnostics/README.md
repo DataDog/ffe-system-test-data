@@ -116,22 +116,27 @@ Steps:
 | `pageExit` | Make document visibility hidden and dispatch `visibilitychange`, using the SDK's transport flush-on-exit path. Do not substitute `beforeunload`. Keep the test page alive to collect delivery and then close. |
 | `wait` with `diagnostics`, `quiescenceMs`, `timeoutMs` | Observe a cumulative diagnostic count of at least N and/or an unchanged capture stream for the stated quiet interval. Both conditions must hold when both are present. The quiet interval starts only after the count threshold is met and resets on every new diagnostic. `timeoutMs` is a mandatory hard deadline; failure to satisfy the barrier fails the test. |
 
-Wait steps flush/drain queued telemetry using the runner's non-lifecycle transport
-hook; they must not simulate page exit, close, or trigger configuration fetches.
-The existing integration framework's page-exit-style `FlushEmissions` is not a
-suitable drain for these waits. Count all diagnostics from initialization onward,
+Wait steps observe natural delivery as it happens, without an SDK flush or drain
+hook. Runners must not force delivery by simulating page exit or close, or by
+triggering configuration fetches. `timeoutMs` must cover the SDK's normal
+batching, which can take about 30 seconds per batch in the browser. Every wait
+in this suite uses 45000 ms. Count all diagnostics from initialization onward,
 including unexpected ones; never reset the stream between steps. Counts are
 barriers, not the final assertion: always perform exhaustive matching afterward.
-The final 100 ms quiescence window follows the expected count and a transport
-drain; it is not an arbitrary sleep used to trigger provider behavior. Virtual
-clock advancement may drive scheduled delays/budgets, but must preserve the
+The final 100 ms quiescence window follows the expected count; it is not an
+arbitrary sleep used to trigger provider behavior. Virtual clock advancement may
+drive scheduled delays/budgets, but must preserve the
 barrier semantics and allow asynchronous IndexedDB work to settle.
+
+Every case keeps `initializationTimeoutMs` explicit; the unset-default path is
+not covered.
 
 Expected provider initialization/context failures do not stop the scenario before
 its diagnostics can be checked. Record those rejections and verify the expected
 failed diagnostic sequence; do not swallow unrelated runner or setup exceptions.
-Keep capture active through cleanup/draining to detect shutdown duplicates, and
-restore global fetch, visibility, timers, and isolated IndexedDB afterward.
+Keep capture active through cleanup and natural delivery to detect shutdown
+duplicates, and restore global fetch, visibility, timers, and isolated IndexedDB
+afterward.
 
 ## Cases and captured expectations
 
