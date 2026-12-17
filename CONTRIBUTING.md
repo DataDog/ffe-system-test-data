@@ -113,6 +113,8 @@ the corpus, and the corpus follows libdd-rc.
 - A new case needs the libdd-rc verdict: run `ci/conformance/libdd_rc_oracle.py`
   (see `ci/conformance/README.md`) and make the reference
   (`ci/feature-flags-v1-reference/run.py`) agree with it.
+- To bump libdd-rc and move the SDK pins, follow the
+  [runbook](ci/conformance/README.md#runbook).
 
 ## Code Review
 

@@ -821,7 +821,8 @@ it and are subject to the same conformance requirements.
 Add shared evaluator behaviour here, then update each consumer's
 [pinned fixture revision](#pin-the-fixture-revision) and native test runner.
 See [Updating Downstream Repositories](CONTRIBUTING.md#updating-downstream-repositories)
-for the integration checklist.
+for the integration checklist. For the response signing chain corpus and its
+libdd-rc pin, follow the [chain conformance runbook](ci/conformance/README.md#runbook).
 
 ### Informational Compatibility Preview
 
