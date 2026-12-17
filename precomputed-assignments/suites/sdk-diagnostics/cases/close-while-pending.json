@@ -1,0 +1,86 @@
+{
+  "name": "close-while-pending",
+  "description": "Snapshot pending initialization during the load phase without waiting for its hung fetch.",
+  "_include": [
+    {
+      "platform": "web",
+      "reason": "Requires the browser diagnostic scenario runner."
+    }
+  ],
+  "context": {
+    "targetingKey": "user-a",
+    "attributes": {}
+  },
+  "response": {
+    "data": {
+      "type": "precompute-assignments-response",
+      "attributes": {
+        "createdAt": "2026-01-01T00:00:00Z",
+        "flags": {}
+      }
+    }
+  },
+  "evaluations": [],
+  "scenario": {
+    "version": 1,
+    "provider": {
+      "applicationId": "ffe-fixtures",
+      "environment": "fixtures",
+      "initializationTimeoutMs": 10000,
+      "refetchAfterMs": 0
+    },
+    "cache": {
+      "state": "absent"
+    },
+    "requests": [
+      {
+        "outcome": "hang"
+      }
+    ],
+    "steps": [
+      {
+        "action": "initialize",
+        "await": false
+      },
+      {
+        "action": "closeProvider"
+      },
+      {
+        "action": "wait",
+        "diagnostics": 1,
+        "timeoutMs": 45000,
+        "quiescenceMs": 100
+      }
+    ]
+  },
+  "expectations": {
+    "diagnostics": [
+      {
+        "type": "sdk_diagnostic",
+        "schema_version": 1,
+        "payload": {
+          "timestamp": "$any",
+          "sdk_name": "$any",
+          "sdk_version": "$any",
+          "environment": "fixtures",
+          "application_id": "ffe-fixtures",
+          "event_type": "sdk_initialization",
+          "initialization": {
+            "outcome": "incomplete",
+            "started_at_ms": "$any",
+            "duration_ms": "$any",
+            "final": false,
+            "milestones": {},
+            "timeout_budget": {
+              "limit_ms": 10000,
+              "exhausted": false
+            },
+            "reason": "provider_closed",
+            "phase_reached": "load"
+          }
+        }
+      }
+    ],
+    "orderedDiagnostics": false
+  }
+}
