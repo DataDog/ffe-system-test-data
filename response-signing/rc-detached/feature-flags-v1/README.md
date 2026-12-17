@@ -2,9 +2,9 @@
 
 These cases test the X.509 chain verifier that each FFE client ships with the
 RFC 9421 v1 protocol:
-- Android `CertificateChainVerifier` (dd-sdk-android#4296).
-- iOS `FlagsSigningCertificate.swift` (dd-sdk-ios#3545).
-- Browser `verifyChain.ts` (openfeature-js-client#518).
+- Android `CertificateChainVerifier` (dd-sdk-android#4049).
+- iOS `FlagsSigningCertificate.swift` (dd-sdk-ios#3357).
+- Browser `verifyChain.ts` (openfeature-js-client#545).
 
 **TEST ONLY.** Never trust these keys or certificates outside tests.
 

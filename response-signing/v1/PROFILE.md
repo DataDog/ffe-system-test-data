@@ -147,9 +147,6 @@ the response it received. It never uses a base that the server sends.
    - Request (`;req`): `@method`, `@authority`, `@path`, `@query`, `content-digest`,
      `dd-client-token`, `authorization`, `content-type`, `dd-application-id`,
      `dd-assignment-token`, `dd-service`, `x-rkyv`, `x-dd-feature-flags-capabilities`.
-
-The edges also list the staging headers `x-rkyv-origin` and `x-stream` while the
-decision on them is open (see "Unbound staging headers").
    - Response: `@status`, `content-type`, `x-datadog-feature-flags-content-digest`,
      `x-datadog-feature-flags-signing-certificate`, `x-datadog-feature-flags-signing-chain`,
      `x-datadog-feature-flags-minimum-leaf-not-before`, `dd-flag-selection-ignored`.
@@ -473,7 +470,9 @@ The base follows RFC 9421 section 2.5. Example for a POST with no query:
 ## CORS
 
 A browser on another origin can send and read these headers only when the edge
-lists them. The edge sends these lists in its CORS responses.
+lists them. The CORS responses of the edge include at least these names. The
+edges also list other headers, for example the staging headers `x-rkyv-origin`
+and `x-stream` (see "Unbound staging headers").
 
 `Access-Control-Allow-Headers`:
 
