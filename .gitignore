@@ -8,3 +8,6 @@ tools/ufc/node_modules/
 /rules-resources/generated/**/ufc.generated.json
 /rules-resources/generated/**/report.json
 /rules-resources/generated/**/parity.json
+
+# Python bytecode
+__pycache__/

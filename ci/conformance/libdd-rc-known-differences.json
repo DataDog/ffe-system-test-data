@@ -1,0 +1,75 @@
+{
+  "_comment": "The only allowed differences between libdd-rc main and the corpus chain verdicts, by case ID. libdd-rc is the source of the chain verdicts: fix a libdd-rc bug in libdd-rc, then bump the pin. Kinds: sdk-only (a rule that the SDKs add on top of libdd-rc, listed in PROFILE.md \"Sources of truth\"), message-layer (a rule of the proof that libdd-rc never sees), libdd-rc-fix (a libdd-rc bug with an open fix; the entry fails once the pin includes the fix, so remove it then), temporary (expires on a UTC date). Each listed case must still differ as listed, or the job fails.",
+  "entries": [
+    {
+      "kind": "sdk-only",
+      "rule": "ECDSA P-256 with SHA-256 only",
+      "reason": "The SDKs verify only ecdsa-with-SHA256 certificate signatures and P-256 keys. libdd-rc also accepts P-384, P-521, RSA-2048 and Ed25519.",
+      "libdd_rc": {
+        "verdict": "accept",
+        "error": "Signature"
+      },
+      "cases": [
+        "v1-alg-mixed/root_ed25519__intermediate_p256_sha256",
+        "v1-alg-mixed/root_p256_sha256__intermediate_ed25519",
+        "v1-alg-mixed/root_p256_sha256__intermediate_p256_sha384",
+        "v1-alg-mixed/root_p256_sha256__intermediate_p256_sha512",
+        "v1-alg-mixed/root_p256_sha256__intermediate_p384_sha384",
+        "v1-alg-mixed/root_p256_sha256__intermediate_p521_sha512",
+        "v1-alg-mixed/root_p256_sha256__intermediate_rsa2048_sha256",
+        "v1-alg-mixed/root_p256_sha256__intermediate_rsa2048_sha384",
+        "v1-alg-mixed/root_p256_sha256__intermediate_rsa2048_sha512",
+        "v1-alg-mixed/root_p256_sha384__intermediate_p256_sha256",
+        "v1-alg-mixed/root_p256_sha512__intermediate_p256_sha256",
+        "v1-alg-mixed/root_p384_sha384__intermediate_p256_sha256",
+        "v1-alg-mixed/root_p521_sha512__intermediate_p256_sha256",
+        "v1-alg-mixed/root_rsa2048_sha256__intermediate_p256_sha256",
+        "v1-alg-mixed/root_rsa2048_sha384__intermediate_p256_sha256",
+        "v1-alg-mixed/root_rsa2048_sha512__intermediate_p256_sha256"
+      ]
+    },
+    {
+      "kind": "sdk-only",
+      "rule": "leaf lifetime",
+      "reason": "The leaf validity span is at most 120 days and 5 minutes until CRL revocation and the leaf floor ship. libdd-rc has no lifetime cap.",
+      "libdd_rc": {
+        "verdict": "accept",
+        "error": "Signature"
+      },
+      "cases": [
+        "v1-rules/leaf_lifetime_10368301",
+        "v1/leaf-lifetime-over-limit"
+      ]
+    },
+    {
+      "kind": "sdk-only",
+      "rule": "proof size limits",
+      "reason": "The SDKs read at most 6 chain entries and at most 4096 bytes for each certificate, to bound the work on an untrusted response. libdd-rc has no such limit.",
+      "libdd_rc": {
+        "verdict": "accept",
+        "error": "Signature"
+      },
+      "cases": [
+        "v1-rc-profile/rc_a1_larger_than_4096_bytes",
+        "v1-rc-profile/rc_root_larger_than_4096_bytes",
+        "v1-rules/chain_7_entries",
+        "v1-rules/leaf_larger_than_4096_bytes"
+      ]
+    },
+    {
+      "kind": "message-layer",
+      "rule": "proof times",
+      "reason": "The RFC 9421 created and expires parameters must lie inside the leaf validity. libdd-rc checks the chain at one time only.",
+      "libdd_rc": {
+        "verdict": "accept",
+        "error": "Signature"
+      },
+      "cases": [
+        "v1-rules/created_before_leaf_not_before",
+        "v1-rules/expires_after_leaf_not_after",
+        "v1/leaf-not-before-after-issued-at",
+        "v1/proof-outlives-leaf-by-one-second"
+      ]
+    }
+  ]
+}

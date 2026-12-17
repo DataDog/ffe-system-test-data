@@ -1,0 +1,29 @@
+[package]
+name = "libdd-rc-main-adapter"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# Its own workspace, so that it does not join a parent Cargo workspace.
+[workspace]
+
+[[bin]]
+name = "libdd-rc-main-adapter"
+path = "src/main.rs"
+
+[dependencies]
+# The libdd-rc pin of ci/conformance: the chain verifier that Remote Config runs on
+# main. Change `rev` in every line, then regenerate the corpus verdicts.
+rc-x509-trust = { git = "https://github.com/DataDog/libdd-rc", rev = "3af6ffa7c61a202bffcfc966bea9f1366ace929d", default-features = false, features = ["non-fips"] }
+rc-x509-roots = { git = "https://github.com/DataDog/libdd-rc", rev = "3af6ffa7c61a202bffcfc966bea9f1366ace929d", default-features = false, features = ["non-fips"] }
+rc-crypto = { git = "https://github.com/DataDog/libdd-rc", rev = "3af6ffa7c61a202bffcfc966bea9f1366ace929d", default-features = false, features = ["non-fips"] }
+rc-x509-proto = { git = "https://github.com/DataDog/libdd-rc", rev = "3af6ffa7c61a202bffcfc966bea9f1366ace929d" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+# The patched copy in vendor/ lets the harness fix the clock:
+# TrustStore::verify reads the current time.
+rustls-pki-types = { version = "1.16", features = ["std"] }
+
+[patch.crates-io]
+rustls-pki-types = { path = "vendor/rustls-pki-types" }

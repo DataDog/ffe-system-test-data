@@ -53,7 +53,7 @@ behavior and does not need an update whenever a consumer ships support.
 | --- | --- | --- |
 | An SDK or backend that evaluates UFC rules | [`ufc-config.json`](ufc-config.json), [`evaluation-cases/`](evaluation-cases/), and [optional capabilities](#optional-capabilities) | Load the configuration through the real ingestion path and evaluate each case with the native evaluator. |
 | An SDK that consumes precomputed assignments | [Precomputed fixture guide](precomputed-assignments/README.md) and [schema](schemas/precomputed-assignment.schema.json) | Supply the mocked response, run the ordered evaluations, and check results and emitted events. |
-| An assignment signer or response verifier | [Response signing fixtures](response-signing/README.md) and [schema](schemas/response-signing-v1.schema.json) | Check exact request/response transcripts, certificate chains and acceptance results with the native implementation. |
+| An assignment signer or response verifier | [Response signing fixtures](response-signing/README.md), the [profile](response-signing/v1/PROFILE.md) and [schema](schemas/response-signing-v1.schema.json) | Check signature bases, certificate chains, acceptance results and signer output with the native implementation. |
 | An SDK that decodes the rules protobuf (`ufc.pb`) with its own decoder | [UFC protobuf decoding vectors](ufc-protobuf-decoding/README.md) | Decode each input with the production decoder and check that it is accepted or rejected. |
 
 These families have different formats and runners. Passing one does not
@@ -821,7 +821,8 @@ it and are subject to the same conformance requirements.
 Add shared evaluator behaviour here, then update each consumer's
 [pinned fixture revision](#pin-the-fixture-revision) and native test runner.
 See [Updating Downstream Repositories](CONTRIBUTING.md#updating-downstream-repositories)
-for the integration checklist.
+for the integration checklist. For the response signing chain corpus and its
+libdd-rc pin, follow the [chain conformance runbook](ci/conformance/README.md#runbook).
 
 ### Informational Compatibility Preview
 
