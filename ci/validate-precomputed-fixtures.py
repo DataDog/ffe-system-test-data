@@ -3,6 +3,7 @@
 
 Usage:
     python3 ci/validate-precomputed-fixtures.py [--schema PATH] [FIXTURE_DIR]
+    python3 ci/validate-precomputed-fixtures.py --suite sdk-diagnostics
 
 Defaults:
     FIXTURE_DIR = precomputed-assignments/cases
@@ -13,6 +14,7 @@ Checks:
     2. _skip and _include are never both present on the same object.
     3. Every EventMatcher has _count >= 1.
     4. Fixture name matches filename stem.
+    5. Diagnostic envelopes use only the defined token and contain no nulls.
 
 Exit codes:
     0 = all valid
@@ -25,6 +27,8 @@ import json
 import os
 import sys
 from pathlib import Path
+
+from diagnostic_matcher import template_errors
 
 try:
     import jsonschema
@@ -182,7 +186,21 @@ def check_restored_reason(data):
     return errors
 
 
-def validate_fixture(filepath, schema):
+def check_diagnostics(data, suite):
+    """Validate the new template language without interpreting legacy data."""
+    errors = []
+    if suite == "sdk-diagnostics" and "scenario" not in data:
+        errors.append("$.scenario: required in the sdk-diagnostics suite")
+    if suite is None and "scenario" in data:
+        errors.append("$.scenario: requires explicit --suite sdk-diagnostics validation")
+    expectations = data.get("expectations")
+    if isinstance(expectations, dict) and isinstance(expectations.get("diagnostics"), list):
+        for index, template in enumerate(expectations["diagnostics"]):
+            errors.extend(template_errors(template, f"$.expectations.diagnostics[{index}]"))
+    return errors
+
+
+def validate_fixture(filepath, schema, suite=None):
     """Validate a single fixture file. Returns list of error strings."""
     errors = []
     rel = filepath.relative_to(Path.cwd()) if filepath.is_relative_to(Path.cwd()) else filepath
@@ -202,12 +220,20 @@ def validate_fixture(filepath, schema):
     # Custom checks
     if not isinstance(data, dict):
         return errors
-    errors.extend(f"{rel}: {e}" for e in check_skip_include_mutual_exclusivity(data))
+    # Diagnostic template keys are wire data, not legacy matcher controls. Only
+    # remove the new contract locations; legacy match fields keep their meaning.
+    control_data = {key: value for key, value in data.items() if key != "scenario"}
+    if isinstance(data.get("expectations"), dict):
+        control_data["expectations"] = {
+            key: value for key, value in data["expectations"].items() if key != "diagnostics"
+        }
+    errors.extend(f"{rel}: {e}" for e in check_skip_include_mutual_exclusivity(control_data))
     errors.extend(f"{rel}: {e}" for e in check_matcher_counts(data))
     errors.extend(f"{rel}: {e}" for e in check_name_matches_filename(data, filepath))
     errors.extend(f"{rel}: {e}" for e in check_assignment_error_partition(data))
-    errors.extend(f"{rel}: {e}" for e in check_skip_entry_format(data))
+    errors.extend(f"{rel}: {e}" for e in check_skip_entry_format(control_data))
     errors.extend(f"{rel}: {e}" for e in check_restored_reason(data))
+    errors.extend(f"{rel}: {e}" for e in check_diagnostics(data, suite))
 
     return errors
 
@@ -217,9 +243,10 @@ def main():
     parser.add_argument(
         "fixture_dir",
         nargs="?",
-        default="precomputed-assignments/cases",
-        help="Directory containing fixture JSON files (default: precomputed-assignments/cases)",
+        help="Fixture directory (default: legacy cases, or the explicitly selected suite)",
     )
+    parser.add_argument("--suite", choices=["sdk-diagnostics"],
+                        help="Explicitly opt into a suite; legacy discovery is unchanged")
     parser.add_argument(
         "--schema",
         default="schemas/precomputed-assignment.schema.json",
@@ -227,7 +254,9 @@ def main():
     )
     args = parser.parse_args()
 
-    fixture_dir = Path(args.fixture_dir)
+    default_dir = (f"precomputed-assignments/suites/{args.suite}/cases" if args.suite
+                   else "precomputed-assignments/cases")
+    fixture_dir = Path(args.fixture_dir or default_dir)
     schema_path = Path(args.schema)
 
     if not fixture_dir.is_dir():
@@ -250,7 +279,7 @@ def main():
     valid_count = 0
 
     for filepath in fixtures:
-        errors = validate_fixture(filepath, schema)
+        errors = validate_fixture(filepath, schema, args.suite)
         if errors:
             for e in errors:
                 print(f"  FAIL: {e}")

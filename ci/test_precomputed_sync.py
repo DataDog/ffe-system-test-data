@@ -28,6 +28,9 @@ class SnapshotTests(unittest.TestCase):
         case = self.source / 'precomputed-assignments/cases/new/nested/case.json'
         case.parent.mkdir(parents=True)
         case.write_text(json.dumps({'name': 'case', 'evaluations': [], 'response': {}}))
+        suite = self.source / 'precomputed-assignments/suites/sdk-diagnostics/cases/diagnostic.json'
+        suite.parent.mkdir(parents=True)
+        suite.write_text(json.dumps({'name': 'diagnostic', 'evaluations': [], 'response': {}}))
         subprocess.run(['git', '-C', self.source, 'add', '.'], check=True)
         # Test repository identity only; no task commits or hooks are changed.
         subprocess.run(['git', '-C', self.source, '-c', 'commit.gpgsign=false', '-c', 'core.hooksPath=/dev/null',
@@ -46,6 +49,11 @@ class SnapshotTests(unittest.TestCase):
     def test_nested_discovery_and_verification(self):
         sync.verify(self.destination)
         self.assertEqual(json.loads((self.destination / 'index.json').read_text()), ['cases/new/nested/case.json'])
+
+    def test_snapshot_does_not_import_opt_in_diagnostics(self):
+        content = sync.snapshot(self.source, 'HEAD')
+        self.assertFalse(any('sdk-diagnostics' in path or 'diagnostic.json' in path for path in content))
+        self.assertEqual(['cases/new/nested/case.json'], json.loads(content['index.json']))
 
     def test_modified_json_fails(self):
         (self.destination / 'cases/new/nested/case.json').write_text('{}')

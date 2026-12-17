@@ -57,6 +57,9 @@
         }
       }
     },
+    "scenario": {
+      "$ref": "#/$defs/DiagnosticScenario"
+    },
     "evaluations": {
       "type": "array",
       "items": {
@@ -482,10 +485,418 @@
         ]
       }
     },
+    "DiagnosticTemplateValue": {
+      "oneOf": [
+        {
+          "type": "string",
+          "anyOf": [
+            {
+              "const": "$any"
+            },
+            {
+              "not": {
+                "pattern": "^\\$"
+              }
+            }
+          ]
+        },
+        {
+          "type": [
+            "number",
+            "boolean"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/DiagnosticTemplateValue"
+          }
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DiagnosticTemplateValue"
+          }
+        }
+      ]
+    },
+    "DiagnosticTemplate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "schema_version",
+        "payload"
+      ],
+      "properties": {
+        "type": {
+          "const": "sdk_diagnostic"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "payload": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/DiagnosticTemplateValue"
+            },
+            {
+              "type": "object",
+              "required": [
+                "timestamp",
+                "sdk_name",
+                "sdk_version",
+                "environment",
+                "event_type"
+              ],
+              "properties": {
+                "event_type": {
+                  "enum": [
+                    "sdk_initialization",
+                    "configuration_load",
+                    "provider_error"
+                  ]
+                }
+              },
+              "oneOf": [
+                {
+                  "required": [
+                    "application_id"
+                  ],
+                  "not": {
+                    "required": [
+                      "service_id"
+                    ]
+                  }
+                },
+                {
+                  "required": [
+                    "service_id"
+                  ],
+                  "not": {
+                    "required": [
+                      "application_id"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "DiagnosticScenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "provider",
+        "cache",
+        "requests",
+        "steps"
+      ],
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "provider": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "applicationId",
+            "environment",
+            "initializationTimeoutMs",
+            "refetchAfterMs"
+          ],
+          "properties": {
+            "applicationId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "environment": {
+              "type": "string",
+              "minLength": 1
+            },
+            "initializationTimeoutMs": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "refetchAfterMs": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "fetch": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "requestTimeoutMs",
+                "retries"
+              ],
+              "properties": {
+                "requestTimeoutMs": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "retries": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        },
+        "cache": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state"
+          ],
+          "properties": {
+            "state": {
+              "enum": [
+                "absent",
+                "present",
+                "readError"
+              ]
+            },
+            "response": {
+              "$ref": "#/properties/response"
+            },
+            "ageMs": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "state": {
+                    "const": "present"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "ageMs"
+                ]
+              },
+              "else": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "ageMs"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "response"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "requests": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DiagnosticRequest"
+          }
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/DiagnosticStep"
+                },
+                {
+                  "properties": {
+                    "action": {
+                      "const": "initialize"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/DiagnosticStep"
+              },
+              {
+                "not": {
+                  "properties": {
+                    "action": {
+                      "const": "initialize"
+                    }
+                  },
+                  "required": [
+                    "action"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "DiagnosticRequest": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "outcome"
+          ],
+          "properties": {
+            "outcome": {
+              "const": "response"
+            },
+            "status": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 599,
+              "default": 200
+            },
+            "delayHeadersMs": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "delayBodyMs": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "response": {
+              "$ref": "#/properties/response"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "outcome"
+          ],
+          "properties": {
+            "outcome": {
+              "enum": [
+                "networkError",
+                "hang"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "DiagnosticStep": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "action"
+          ],
+          "properties": {
+            "action": {
+              "const": "initialize"
+            },
+            "await": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "context"
+          ],
+          "properties": {
+            "action": {
+              "const": "setContext"
+            },
+            "context": {
+              "$ref": "#/$defs/EvaluationContext"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "action"
+          ],
+          "properties": {
+            "action": {
+              "enum": [
+                "closeProvider",
+                "pageExit"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "timeoutMs"
+          ],
+          "properties": {
+            "action": {
+              "const": "wait"
+            },
+            "diagnostics": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "quiescenceMs": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "timeoutMs": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "anyOf": [
+            {
+              "required": [
+                "diagnostics"
+              ]
+            },
+            {
+              "required": [
+                "quiescenceMs"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "Expectations": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "diagnostics": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/DiagnosticTemplate"},
+          "description": "Exhaustive full-envelope diagnostic templates, independent of legacy event matchers."
+        },
+        "orderedDiagnostics": {
+          "type": "boolean",
+          "default": false,
+          "description": "Require diagnostic envelopes in template order; otherwise match one-to-one in any order."
+        },
         "noUnmatchedEvents": {
           "type": "boolean",
           "default": false,
@@ -517,36 +928,73 @@
     {
       "if": {
         "required": [
-          "expectedResponseError"
+          "scenario"
         ]
       },
       "then": {
+        "required": [
+          "scenario",
+          "_include",
+          "expectations"
+        ],
+        "not": {
+          "required": [
+            "expectedResponseError"
+          ]
+        },
         "properties": {
-          "evaluations": {
-            "maxItems": 0
+          "_include": {
+            "minItems": 1,
+            "maxItems": 1,
+            "items": {
+              "properties": {
+                "platform": {
+                  "const": "web"
+                }
+              }
+            }
           },
           "expectations": {
             "required": [
-              "noUnmatchedEvents"
-            ],
-            "properties": {
-              "noUnmatchedEvents": {
-                "const": true
-              },
-              "exposures": {
-                "maxItems": 0
-              },
-              "evaluationEvents": {
-                "maxItems": 0
-              }
-            }
+              "diagnostics"
+            ]
           }
         }
       },
       "else": {
-        "properties": {
-          "evaluations": {
-            "minItems": 1
+        "if": {
+          "required": [
+            "expectedResponseError"
+          ]
+        },
+        "then": {
+          "properties": {
+            "evaluations": {
+              "maxItems": 0
+            },
+            "expectations": {
+              "required": [
+                "noUnmatchedEvents"
+              ],
+              "properties": {
+                "noUnmatchedEvents": {
+                  "const": true
+                },
+                "exposures": {
+                  "maxItems": 0
+                },
+                "evaluationEvents": {
+                  "maxItems": 0
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "evaluations": {
+              "minItems": 1
+            }
           }
         }
       }
