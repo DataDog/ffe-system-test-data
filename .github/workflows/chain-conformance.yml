@@ -172,6 +172,7 @@ jobs:
       - name: Use this corpus
         run: python3 ci/conformance/export_chain_cases.py android sdk
       - name: Run the chain conformance test
+        # Both pull tasks fetch the pinned fixtures over the exported corpus, so the run skips them.
         id: test
         continue-on-error: true
         working-directory: sdk
@@ -179,6 +180,7 @@ jobs:
           ./gradlew --no-daemon :features:dd-sdk-android-flags:testDebugUnitTest
           --tests '*CertificateChainFeatureFlagsV1ConformanceTest'
           -x :reliability:single-fit:flags:pullFeatureFlagsFixtures
+          -x :features:dd-sdk-android-flags:pullResponseSigningFixtures
       - name: Report
         run: >-
           python3 ci/conformance/sdk_report.py android junit
