@@ -39,8 +39,8 @@ certificate and `intermediates_der_base64`. Index 0 issued the leaf. Pin
 | `other-product.json` | the leaf EKU is only the product B OID | `root-a.pem` | reject (`leaf-eku`) |
 | `server-auth-leaf.json` | the leaf EKU is serverAuth only | `root-a.pem` | reject (`leaf-eku`) |
 | `request-host-leaf.json` | the leaf SAN is the request host `preview.ff-cdn.datad0g.com` | `root-a.pem` | reject (`leaf-site-host`) |
-| `missing-upper-intermediate.json` | A1 only, without S1 | `root-a.pem` | reject (`chain-root`) |
-| `unrelated-root.json` | a chain under a root that is not pinned | `root-a.pem` | reject (`chain-root`) |
+| `missing-upper-intermediate.json` | A1 only, without S1 | `root-a.pem` | reject (`key-identifier`) |
+| `unrelated-root.json` | a chain under a root that is not pinned | `root-a.pem` | reject (`key-identifier`) |
 
 Each leaf spans 72 hours and 30 seconds, inside the rule F16 limit of 10368300
 seconds (120 days and 5 minutes). The leaves start one second apart, from

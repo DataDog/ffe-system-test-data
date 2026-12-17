@@ -79,7 +79,7 @@ python3 ci/feature-flags-v1-reference/run.py check
 
 To regenerate the `v1-rc-profile` chains and then every expected value, run the
 commands below, then the libdd-rc oracle (see `ci/conformance/README.md`). ECDSA
-signatures are randomized, so each run changes the bytes but not the results.
+nonces are deterministic (RFC 6979), so a rerun writes the same bytes.
 
 ```bash
 python3 response-signing/v1_certificates.py rc-profile response-signing/rc-detached/feature-flags-v1/v1-rc-profile.json

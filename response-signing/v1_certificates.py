@@ -829,7 +829,7 @@ def rc_variants():
 if __name__ == "__main__":
     # `python3 v1_certificates.py rc-profile GROUP_FILE`: rewrite the cases of the
     # v1-rc-profile group. `ci/feature-flags-v1-reference/run.py write` then fills
-    # in `expected`. ECDSA signatures are randomized, so each run changes the bytes.
+    # in `expected`. ECDSA nonces are deterministic (RFC 6979), so a rerun writes the same bytes.
     import base64
     import json
     import sys
