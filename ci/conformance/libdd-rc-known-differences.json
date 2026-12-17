@@ -70,18 +70,6 @@
         "v1/leaf-not-before-after-issued-at",
         "v1/proof-outlives-leaf-by-one-second"
       ]
-    },
-    {
-      "kind": "libdd-rc-fix",
-      "pull_request": "https://github.com/DataDog/libdd-rc/pull/450",
-      "reason": "libdd-rc accepts a certificate with two SKI extensions and uses the first one as its cert ID.",
-      "libdd_rc": {
-        "verdict": "accept",
-        "error": "Signature"
-      },
-      "cases": [
-        "v1-rules/leaf_duplicate_ski"
-      ]
     }
   ]
 }

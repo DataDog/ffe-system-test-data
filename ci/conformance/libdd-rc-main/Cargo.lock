@@ -872,8 +872,8 @@ checksum = "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
 
 [[package]]
 name = "rc-crypto"
-version = "0.2.0"
-source = "git+https://github.com/DataDog/libdd-rc?rev=dafaa233f78bcabb3d1329f81c818ac15ab92890#dafaa233f78bcabb3d1329f81c818ac15ab92890"
+version = "0.3.0"
+source = "git+https://github.com/DataDog/libdd-rc?rev=3af6ffa7c61a202bffcfc966bea9f1366ace929d#3af6ffa7c61a202bffcfc966bea9f1366ace929d"
 dependencies = [
  "aws-lc-rs",
  "bytes",
@@ -891,8 +891,8 @@ dependencies = [
 
 [[package]]
 name = "rc-x509-proto"
-version = "0.6.0"
-source = "git+https://github.com/DataDog/libdd-rc?rev=dafaa233f78bcabb3d1329f81c818ac15ab92890#dafaa233f78bcabb3d1329f81c818ac15ab92890"
+version = "0.8.0"
+source = "git+https://github.com/DataDog/libdd-rc?rev=3af6ffa7c61a202bffcfc966bea9f1366ace929d#3af6ffa7c61a202bffcfc966bea9f1366ace929d"
 dependencies = [
  "bytes",
  "glob",
@@ -907,8 +907,8 @@ dependencies = [
 
 [[package]]
 name = "rc-x509-proto-helpers"
-version = "0.1.0"
-source = "git+https://github.com/DataDog/libdd-rc?rev=dafaa233f78bcabb3d1329f81c818ac15ab92890#dafaa233f78bcabb3d1329f81c818ac15ab92890"
+version = "0.3.0"
+source = "git+https://github.com/DataDog/libdd-rc?rev=3af6ffa7c61a202bffcfc966bea9f1366ace929d#3af6ffa7c61a202bffcfc966bea9f1366ace929d"
 dependencies = [
  "rc-crypto",
  "rc-x509-proto",
@@ -919,16 +919,16 @@ dependencies = [
 
 [[package]]
 name = "rc-x509-roots"
-version = "2.0.0"
-source = "git+https://github.com/DataDog/libdd-rc?rev=dafaa233f78bcabb3d1329f81c818ac15ab92890#dafaa233f78bcabb3d1329f81c818ac15ab92890"
+version = "2.0.1"
+source = "git+https://github.com/DataDog/libdd-rc?rev=3af6ffa7c61a202bffcfc966bea9f1366ace929d#3af6ffa7c61a202bffcfc966bea9f1366ace929d"
 dependencies = [
  "rc-crypto",
 ]
 
 [[package]]
 name = "rc-x509-trust"
-version = "0.4.0"
-source = "git+https://github.com/DataDog/libdd-rc?rev=dafaa233f78bcabb3d1329f81c818ac15ab92890#dafaa233f78bcabb3d1329f81c818ac15ab92890"
+version = "0.6.0"
+source = "git+https://github.com/DataDog/libdd-rc?rev=3af6ffa7c61a202bffcfc966bea9f1366ace929d#3af6ffa7c61a202bffcfc966bea9f1366ace929d"
 dependencies = [
  "bytes",
  "mini-moka",
@@ -940,6 +940,7 @@ dependencies = [
  "thiserror",
  "tracing",
  "valuable",
+ "x509-parser",
 ]
 
 [[package]]

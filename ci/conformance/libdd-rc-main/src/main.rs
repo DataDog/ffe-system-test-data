@@ -105,7 +105,7 @@ fn verify<const N: usize>(
             Err(msg) => return reject("Panic:UntrustedCert::from_der", format!("cert {i}: {msg}")),
         }
     }
-    store.add(parsed.into_iter());
+    store.add_certs(parsed.into_iter());
     let payload = decode(&input.payload);
     rustls_pki_types::set_fixed_now_for_vectors(Some(input.verification_time_unix));
     let r = catch(|| store.verify(cert_id, signature, &payload, endpoint));

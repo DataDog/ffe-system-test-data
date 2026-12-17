@@ -14,10 +14,10 @@ path = "src/main.rs"
 [dependencies]
 # The libdd-rc pin of ci/conformance: the chain verifier that Remote Config runs on
 # main. Change `rev` in every line, then regenerate the corpus verdicts.
-rc-x509-trust = { git = "https://github.com/DataDog/libdd-rc", rev = "dafaa233f78bcabb3d1329f81c818ac15ab92890", default-features = false, features = ["non-fips"] }
-rc-x509-roots = { git = "https://github.com/DataDog/libdd-rc", rev = "dafaa233f78bcabb3d1329f81c818ac15ab92890", default-features = false, features = ["non-fips"] }
-rc-crypto = { git = "https://github.com/DataDog/libdd-rc", rev = "dafaa233f78bcabb3d1329f81c818ac15ab92890", default-features = false, features = ["non-fips"] }
-rc-x509-proto = { git = "https://github.com/DataDog/libdd-rc", rev = "dafaa233f78bcabb3d1329f81c818ac15ab92890" }
+rc-x509-trust = { git = "https://github.com/DataDog/libdd-rc", rev = "3af6ffa7c61a202bffcfc966bea9f1366ace929d", default-features = false, features = ["non-fips"] }
+rc-x509-roots = { git = "https://github.com/DataDog/libdd-rc", rev = "3af6ffa7c61a202bffcfc966bea9f1366ace929d", default-features = false, features = ["non-fips"] }
+rc-crypto = { git = "https://github.com/DataDog/libdd-rc", rev = "3af6ffa7c61a202bffcfc966bea9f1366ace929d", default-features = false, features = ["non-fips"] }
+rc-x509-proto = { git = "https://github.com/DataDog/libdd-rc", rev = "3af6ffa7c61a202bffcfc966bea9f1366ace929d" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 base64 = "0.22"
