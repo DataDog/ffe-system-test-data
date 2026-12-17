@@ -13,6 +13,8 @@ on:
       - ci/response_signing_certificates.py
       - response-signing/v1_certificates.py
       - response-signing/rc-detached/feature-flags-v1/**
+      - ci/verify-response-signing-v1-vectors.py
+      - response-signing/v1/corpus.json
   push:
     branches:
       - main
@@ -23,6 +25,8 @@ on:
       - ci/response_signing_certificates.py
       - response-signing/v1_certificates.py
       - response-signing/rc-detached/feature-flags-v1/**
+      - ci/verify-response-signing-v1-vectors.py
+      - response-signing/v1/corpus.json
   workflow_dispatch:
 
 permissions:

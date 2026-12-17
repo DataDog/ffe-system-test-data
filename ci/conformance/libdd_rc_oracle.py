@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
-"""Runs libdd-rc on every feature-flags-v1 chain case and compares its verdict
-with the corpus verdict.
+"""Runs libdd-rc on every chain case and compares its verdict with the corpus
+verdict.
+
+The chain cases are the feature-flags-v1 cases, and each v1 response case
+(`response-signing/v1/corpus.json`) that reaches the chain step (PROFILE.md rule
+8). A v1 case that the reference rejects before that step has no chain verdict.
 
 libdd-rc is the source of the chain verdicts (PROFILE.md "Sources of truth").
 The harness in `libdd-rc-main/` runs `TrustStore::verify` of libdd-rc main, at
@@ -24,6 +28,7 @@ listed, and on a `temporary` entry after its `expires` date (UTC).
 import argparse
 import base64
 import datetime
+import importlib.util
 import json
 from pathlib import Path
 import re
@@ -33,6 +38,8 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 CASES = ROOT / "response-signing/rc-detached/feature-flags-v1"
+V1_CORPUS = ROOT / "response-signing/v1/corpus.json"
+V1_VERIFIER = ROOT / "ci/verify-response-signing-v1-vectors.py"
 HARNESS_MANIFEST = HERE / "libdd-rc-main/Cargo.toml"
 KNOWN = HERE / "libdd-rc-known-differences.json"
 PROFILE = "feature-flags-v1"
@@ -112,6 +119,50 @@ def cases():
         group = json.loads(path.read_bytes())
         for case in group["cases"]:
             yield f"{group['group']}/{case['name']}", case
+    yield from v1_cases()
+
+
+def v1_cases():
+    """The v1 response cases that reach rule 8, as chain cases with the corpus verdict.
+
+    The v1 reference runs each case and records the chain that it passes to the
+    chain step. The chain verdict is a reject when the corpus reject reason comes
+    from that step, and an accept when the case passes it."""
+    spec = importlib.util.spec_from_file_location("v1_verifier", V1_VERIFIER)
+    verifier = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(verifier)
+    certs = verifier.certs
+    validate_chain, check_serials = certs.validate_chain, certs.check_serials
+    corpus = json.loads(V1_CORPUS.read_bytes())
+    for case in corpus["cases"]:
+        anchor = base64.b64decode(case.get("anchor_der_base64", corpus["anchor_der_base64"]))
+        now = case.get("now", corpus["now"])
+        chain, state = {}, {"step": None}
+
+        def capture(anchor_der, intermediate_ders, leaf_der, *rest):
+            chain.update(root_b64=base64.b64encode(anchor_der).decode(), leaf_b64=base64.b64encode(leaf_der).decode(),
+                         intermediates_b64=[base64.b64encode(item).decode() for item in intermediate_ders])
+            state["step"] = "chain"
+            return validate_chain(anchor_der, intermediate_ders, leaf_der, *rest)
+
+        def serials(certificate_ders):
+            check_serials(certificate_ders)
+            state["step"] = "after"
+
+        certs.validate_chain, certs.check_serials = capture, serials
+        try:
+            verifier.verify(case["request"], case["response"], now, anchor, case["site"])
+            reason = None
+        except certs.Reject as rejection:
+            reason = rejection.reason
+        finally:
+            certs.validate_chain, certs.check_serials = validate_chain, check_serials
+        assert reason == case["rejection_reason"], f"v1 {case['id']}: the reference gives {reason}"
+        if state["step"] is None:
+            continue
+        rejected = state["step"] == "chain" and reason is not None
+        yield f"v1/{case['id']}", dict(chain, site=case["site"], now=now, expected={PROFILE: {
+            "verdict": "reject" if rejected else "accept", "rule_code": reason if rejected else None}})
 
 
 def pinned_commit():

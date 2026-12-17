@@ -1683,8 +1683,8 @@ def certificate_specs():
     key = pki.Key("nested-der-leaf")
     for case_id, value, accept, text in [
         ("valid-nested-integer", b"\x30\x03\x02\x01\x01", True, "A canonical INTEGER in an extension."),
-        ("nonminimal-nested-integer", b"\x30\x04\x02\x02\x00\x01", False,
-         "A nonminimal INTEGER in an extension.")]:
+        ("nonminimal-nested-integer", b"\x30\x04\x02\x02\x00\x01", True,
+         "A nonminimal INTEGER in an extension that libdd-rc does not read. libdd-rc accepts it.")]:
         leaf = pki.small_leaf(case_id, key, nested_intermediate, "SYNTHETIC NESTED DER LEAF",
                               extra=[pki.extension(pki.oid("1.2.3.4"), value)])
         spec(case_id, leaf, [nested_intermediate], accept, None if accept else "certificate-encoding", text,
@@ -1704,7 +1704,8 @@ def certificate_specs():
     leaf_base.append(pki.site_san())
     for case_id, value, accept, text in [
         ("canonical-subject-integer", b"\x01", True, "The leaf subject has a canonical INTEGER attribute."),
-        ("nonminimal-subject-integer", b"\x00\x01", False, "The leaf subject has a nonminimal INTEGER attribute.")]:
+        ("nonminimal-subject-integer", b"\x00\x01", True,
+         "The leaf subject has a nonminimal INTEGER attribute. libdd-rc accepts it.")]:
         name = pki.sequence(pki.tlv(0x31, pki.sequence(pki.oid("1.2.3.4"), pki.tlv(0x02, value))))
         leaf = pki.issue("leaf-2026", shared, name, shared_intermediate.key, shared_intermediate.name,
                          "2026-10-27T00:00:00", "2026-10-30T00:00:00", leaf_base + [ski, aki, eku])

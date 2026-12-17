@@ -66,20 +66,18 @@ class Node:
         self.tag, self.content, self.items = tag, content, items
 
 
-# The position of the serial number in a certificate: item 1 of the TBSCertificate.
-SERIAL = (0, 1)
-
-
-def der(data, reason="certificate-encoding", times=True, lenient=()):
+def der(data, reason="certificate-encoding", times=True, minimal_integers=True):
     """Parse one complete strict-DER value. Raise Reject(reason) on any BER form.
 
     With `times` False, a UTCTime or GeneralizedTime is not checked: libdd-rc does not
-    read the time form inside an extension or in the pinned root. An INTEGER at a
-    position in `lenient` (a tuple of item indexes from the outer value) may have a
-    redundant leading octet: webpki and x509-parser accept that in a serial number."""
+    read the time form inside an extension or in the pinned root. With
+    `minimal_integers` False, an INTEGER may have a redundant leading octet:
+    libdd-rc (webpki and x509-parser) accepts that in the serial, in a name
+    attribute and in an extension that it does not read. basicConstraints is read
+    with the default, because webpki rejects a nonminimal pathLen."""
     budget = [512]
 
-    def read(offset, limit, depth, path=()):
+    def read(offset, limit, depth):
         require(depth <= 24 and budget[0] > 0 and offset + 2 <= limit, reason)
         budget[0] -= 1
         tag = data[offset]
@@ -99,7 +97,7 @@ def der(data, reason="certificate-encoding", times=True, lenient=()):
             require(tag & 0xC0 or tag in (0x30, 0x31), reason)
             items, position, previous = [], cursor, None
             while position < end:
-                child, following = read(position, end, depth + 1, path + (len(items),))
+                child, following = read(position, end, depth + 1)
                 raw = data[position:following]
                 if tag == 0x31:
                     require(previous is None or previous <= raw, reason)
@@ -110,7 +108,7 @@ def der(data, reason="certificate-encoding", times=True, lenient=()):
         if tag == 0x01:
             require(content in (b"\x00", b"\xff"), reason)
         elif tag == 0x02:
-            require(content and (path in lenient or not (len(content) > 1 and (
+            require(content and (not minimal_integers or not (len(content) > 1 and (
                 (content[0] == 0 and content[1] < 0x80) or (content[0] == 0xFF and content[1] >= 0x80)))), reason)
         elif tag == 0x03:
             require(content and content[0] <= 7 and (len(content) > 1 or content[0] == 0), reason)
@@ -177,7 +175,7 @@ def parse_certificate(data, anchor=False):
     """With `anchor`, the validity is not checked: webpki does not check the validity
     of a trust anchor."""
     require(0 < len(data) <= MAX_CERTIFICATE, "certificate-size")
-    root = der(data, times=not anchor, lenient=(SERIAL,))
+    root = der(data, times=not anchor, minimal_integers=False)
     bad = "certificate-encoding"
     require(root.tag == 0x30 and len(root.items) == 3, bad)
     tbs, algorithm, signature = root.items
@@ -323,7 +321,7 @@ def check_profile(certificate, role, index=0, count=0):
         # libdd-rc reads only the start of the AKI (see authority_key_identifier),
         # so its other bytes have no DER rule.
         if identifier != "2.5.29.35":
-            der(value, times=False)
+            der(value, times=False, minimal_integers=False)
         # webpki ignores a policy extension that is not critical, as libdd-rc does.
         require(identifier not in FORBIDDEN_EXTENSIONS or not critical, "unsupported-constraint")
         require(identifier in KNOWN_EXTENSIONS or not critical, "critical-extension")
@@ -533,7 +531,7 @@ def check_serials(certificate_ders):
     certificate users to tolerate them), and so is a serial with a redundant leading
     octet. Run it after `validate_chain`, which parsed each certificate."""
     for item in certificate_ders:
-        content = der(item, times=False, lenient=(SERIAL,)).items[0].items[1].content
+        content = der(item, times=False, minimal_integers=False).items[0].items[1].content
         require(1 <= len(content) <= 20, "certificate-serial")
 
 

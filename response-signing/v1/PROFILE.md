@@ -22,8 +22,9 @@ the RC certificate profile (see "Chain and certificate rules").
 - **Chain layer: libdd-rc.** Remote Config issues the intermediates and
   validates chains with libdd-rc, so libdd-rc decides every chain and
   certificate verdict. The feature-flags-v1 chain corpus
-  (`../rc-detached/feature-flags-v1/`) takes its verdicts from libdd-rc, and the
-  Kotlin, Swift and TypeScript verifiers follow the corpus. The SDKs do not embed
+  (`../rc-detached/feature-flags-v1/`) and the v1 response cases that reach rule
+  8 take their chain verdicts from libdd-rc, and the Kotlin, Swift and
+  TypeScript verifiers follow the corpus. The SDKs do not embed
   libdd-rc. A chain rule that libdd-rc gets wrong is fixed in libdd-rc; the
   corpus and then the SDKs follow when the libdd-rc pin moves.
 - **SDK-only chain rules.** The SDKs add three rules on top of libdd-rc: every
@@ -36,7 +37,8 @@ the RC certificate profile (see "Chain and certificate rules").
   corpus are canonical, and libdd-rc is not consulted.
 - CI checks the chain layer: `.github/workflows/chain-conformance.yml` runs
   libdd-rc main (`TrustStore::verify`, the verifier that Remote Config uses) and
-  the three verifiers on every chain case. The libdd-rc job fails on any
+  the three verifiers on every feature-flags-v1 chain case. The libdd-rc job
+  also runs the chain of each v1 response case that reaches rule 8. It fails on any
   difference that is not in `ci/conformance/libdd-rc-known-differences.json`
   with the listed libdd-rc result. That list has the SDK-only rules, the
   message-layer cases, the libdd-rc bugs that have an open fix, and dated
@@ -195,12 +197,23 @@ the response it received. It never uses a base that the server sends.
 9. **Time.** `created <= now + 30`, `now < expires`, `created < expires`,
    `expires - created <= 300`, and the certificate windows in "Chain and
    certificate rules".
-10. **Client state.** The SDK keeps a high-water mark of `created` and the leaf
-    floor (`x-datadog-feature-flags-minimum-leaf-not-before`), as the
-    custom-transcript design did with `issued-at`. The expiry rule below also applies.
+10. **Client state.** The SDK keeps two values, each starting at 0 and raised
+    only by a response that passes every check:
+    - The high-water mark: the largest `created` of an accepted response. A
+      response with `created` lower than the mark causes a reject. A response
+      with `created` equal to the mark is accepted, because the edge can sign
+      several responses in the same second.
+    - The leaf floor: the largest covered
+      `x-datadog-feature-flags-minimum-leaf-not-before` of an accepted response.
+      A response is checked against the larger of the stored floor and its own
+      covered value. A leaf with `notBefore` lower than that causes a reject. A
+      leaf whose `notBefore` equals it is accepted.
+
     A covered leaf floor is Unix seconds: 1 to 16 decimal digits, no leading zero
     (except `0` itself), at most 2^53 - 1. Any other covered value causes a reject
-    (`minimum-leaf-not-before-syntax`).
+    (`minimum-leaf-not-before-syntax`). The expiry rule below also applies. Each
+    v1 corpus case is one response on its own, so the corpus tests the floor
+    syntax but not the stored values.
 11. **Signature.** Verify `ecdsa-p256-sha256` over the signature base with the leaf
     key. A signature that is not 64 bytes causes a reject. The signature must be
     low-s: `s <= n / 2`, where `n` is the P-256 group order. A high-s signature
@@ -260,8 +273,11 @@ basicConstraints, EKU codeSigning and a SAN.
   intermediate equals the SKI of its issuer. No other certificate in the chain
   has the leaf SKI, because libdd-rc selects the leaf by its SKI.
 - DER is strict, for each certificate: the leaf, each intermediate and the pinned
-  root. A nonminimal encoding, for example of an INTEGER or of a length, an
-  indefinite length and a byte after the certificate cause a reject.
+  root. A nonminimal length, an indefinite length and a byte after the
+  certificate cause a reject. An INTEGER must be in the shortest form only in
+  basicConstraints (a nonminimal pathLen causes a reject, as in webpki). As in
+  libdd-rc, an INTEGER with a redundant leading octet is accepted in the serial,
+  in a name attribute and in an extension that libdd-rc does not read.
 - **Time:** in the Validity of the leaf and of each intermediate, every UTCTime
   is `YYMMDDHHMMSSZ` and every GeneralizedTime is `YYYYMMDDHHMMSSZ`, and a time
   before 1970 causes a reject, as in webpki (`certificate-encoding`). notBefore
@@ -325,8 +341,7 @@ basicConstraints, EKU codeSigning and a SAN.
 - **Serial** (`certificate-serial`): the serial of the leaf, each intermediate
   and the pinned root is an INTEGER with 1 to 20 content octets. A serial of 0, a
   negative serial and a serial with a redundant leading octet (`0001`) are
-  accepted, as in libdd-rc; this is the only INTEGER that need not be in the
-  shortest DER form. A positive 20-byte value whose DER has 21 octets (a leading
+  accepted, as in libdd-rc. A positive 20-byte value whose DER has 21 octets (a leading
   0x00) causes a reject.
 - The signer credential has `intermediates_der_base64`, an array of 1 to 6
   strings. A credential with the removed

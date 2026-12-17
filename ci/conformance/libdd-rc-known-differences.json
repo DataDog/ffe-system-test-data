@@ -37,7 +37,8 @@
         "error": "Signature"
       },
       "cases": [
-        "v1-rules/leaf_lifetime_10368301"
+        "v1-rules/leaf_lifetime_10368301",
+        "v1/leaf-lifetime-over-limit"
       ]
     },
     {
@@ -65,7 +66,9 @@
       },
       "cases": [
         "v1-rules/created_before_leaf_not_before",
-        "v1-rules/expires_after_leaf_not_after"
+        "v1-rules/expires_after_leaf_not_after",
+        "v1/leaf-not-before-after-issued-at",
+        "v1/proof-outlives-leaf-by-one-second"
       ]
     },
     {

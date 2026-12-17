@@ -2,7 +2,9 @@
 
 `.github/workflows/chain-conformance.yml` runs every feature-flags-v1 chain case
 (`response-signing/rc-detached/feature-flags-v1/`) through libdd-rc and the
-three SDK verifiers. libdd-rc is the source of the chain verdicts (PROFILE.md
+three SDK verifiers. The libdd-rc job also runs the chain of each v1 response
+case (`response-signing/v1/corpus.json`) that reaches the chain step, with the
+case ID `v1/<id>`. libdd-rc is the source of the chain verdicts (PROFILE.md
 "Sources of truth").
 
 | File | Role |

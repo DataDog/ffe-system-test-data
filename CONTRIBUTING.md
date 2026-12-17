@@ -100,9 +100,9 @@ When adding or modifying flags in `ufc-config.json`:
 ### Changing a response signing chain case
 
 libdd-rc decides every chain and certificate verdict in
-`response-signing/rc-detached/feature-flags-v1/` and in the chain cases of
-`response-signing/v1/`. The SDK verifiers follow the corpus, and the corpus
-follows libdd-rc.
+`response-signing/rc-detached/feature-flags-v1/` and in the v1 response cases
+of `response-signing/v1/` that reach the chain step. The SDK verifiers follow
+the corpus, and the corpus follows libdd-rc.
 
 - Do not add a chain rule that libdd-rc does not have, and do not keep a case
   whose verdict differs from libdd-rc. The only exceptions are the SDK-only rules
