@@ -5,7 +5,9 @@
 //! Input: the `Input` fields below, every byte field in base64. Output:
 //! `{"id", "verdict", "error", "detail"}`. The steps follow `rc-x509-client`
 //! `Active::handle_dispatch`: decode the `DetachedSignature` envelope, read the
-//! signature and the cert ID, then `TrustStore::verify`. `verify` checks the
+//! signature and the cert ID, parse every sent certificate (a parse error
+//! rejects the cert push, as in `VerifierState::add_certs`), then
+//! `TrustStore::verify`. `verify` checks the
 //! chain before the payload signature, so a placeholder signature gives
 //! `Signature` exactly when libdd-rc accepts the chain.
 //!
@@ -96,12 +98,14 @@ fn verify<const N: usize>(
     endpoint: &EndpointHostname,
 ) -> Outcome {
     let store = TrustStore::new(roots, MemoryCertCache::new(1 << 20));
-    // A certificate that libdd-rc cannot parse never enters the cache.
+    // As in `rc-x509-client` `VerifierState::add_certs`, a sent certificate that
+    // libdd-rc cannot parse rejects the whole cert push (`CertPushViolation::InvalidDer`),
+    // so `verify` does not run.
     let mut parsed = vec![];
     for (i, der) in input.certs.iter().enumerate() {
         match catch(|| UntrustedCert::from_der(decode(der))) {
             Ok(Ok(c)) => parsed.push(c),
-            Ok(Err(_)) => {}
+            Ok(Err(e)) => return reject(&format!("InvalidDer:{}", variant(&e)), format!("cert {i}: {e}")),
             Err(msg) => return reject("Panic:UntrustedCert::from_der", format!("cert {i}: {msg}")),
         }
     }
@@ -123,12 +127,14 @@ fn error_kind(e: &VerificationError) -> String {
         VerificationError::MissingLeafCert(_) => "MissingLeafCert".into(),
         VerificationError::ChainBuild(_) => "ChainBuild".into(),
         VerificationError::Signature(_) => "Signature".into(),
-        VerificationError::ChainVerify { error, .. } => {
-            let dbg = format!("{error:?}");
-            let variant = dbg.split(|c: char| !c.is_alphanumeric()).next().unwrap_or("");
-            format!("ChainVerify:{variant}")
-        }
+        VerificationError::ChainVerify { error, .. } => format!("ChainVerify:{}", variant(error)),
     }
+}
+
+/// The enum variant name of `e`, from its `Debug` form.
+fn variant(e: &impl std::fmt::Debug) -> String {
+    let dbg = format!("{e:?}");
+    dbg.split(|c: char| !c.is_alphanumeric()).next().unwrap_or("").into()
 }
 
 /// Runs `f` and turns a panic into its message, with the panic hook silenced.
