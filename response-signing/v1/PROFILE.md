@@ -258,8 +258,8 @@ basicConstraints, EKU codeSigning and a SAN.
 
 - `x-datadog-feature-flags-signing-chain` holds 1 to 6 intermediate certificates
   (SDK-only rule, see "Sources of truth"). An empty header is `chain-count`, also
-  when the pinned root issued the leaf. Each entry is canonical standard base64 DER of at most 4096 bytes. A `,` without
-  spaces separates the entries.
+  when the pinned root issued the leaf. Each entry is canonical standard base64
+  DER of at most 4096 bytes. A `,` without spaces separates the entries.
 - The path is built as libdd-rc builds it. Each entry that has an SKI and an AKI
   keyIdentifier of 16 to 64 bytes goes into a set keyed by its SKI; a later entry
   replaces an earlier one with the same SKI. From the leaf, the path follows each
@@ -334,8 +334,8 @@ basicConstraints, EKU codeSigning and a SAN.
   below it.
 - **Site host** (`leaf-site-host`): one leaf SAN entry equals the expected host,
   ASCII case-insensitive. A wildcard entry does not match the host (SDK-only
-  rule, see "Sources of truth"). Other entries are allowed when they are inside the
-  permitted subtrees. See "Expected host".
+  rule, see "Sources of truth"). Other entries are allowed when they are inside
+  the permitted subtrees. See "Expected host".
 - **Intermediate `i`:** basicConstraints with cA TRUE, critical or not. A path
   length, if present, is from `i` to 255. The keyUsage is not checked. The EKU is
   absent, or it contains codeSigning, as for the leaf. Other OIDs can be in it too.
