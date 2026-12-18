@@ -310,7 +310,9 @@ basicConstraints, EKU codeSigning and a SAN.
   entry, see "Leaf SAN". A leaf SAN entry can start with a `*` label; a subtree
   cannot.
 - **Leaf:** if it has basicConstraints, cA is FALSE. The extension can be
-  critical or not. A pathLen above 255 causes a reject (see "Path length"). The keyUsage of the leaf is not checked. If the leaf has an extended key usage (EKU), it contains codeSigning
+  critical or not. A pathLen above 255 causes a reject (see "Path length"). The
+  keyUsage of the leaf is not checked. If the leaf has an extended key usage
+  (EKU), it contains codeSigning
   (`1.3.6.1.5.5.7.3.3`), as libdd-rc and webpki `required_if_present(codeSigning)`
   check it. A leaf without an EKU is accepted. Other OIDs are allowed next to
   codeSigning. An EKU without codeSigning causes a reject, also
@@ -383,7 +385,8 @@ code. `ci/response_signing_certificates.py` `validate_chain` is the reference.
    3. The nameConstraints of a CA (`name-constraints`), then the leaf SAN
       structure (`leaf-san`).
    4. The role rules. Leaf: basicConstraints and its pathLen, EKU
-      (`leaf-basic-constraints`, `leaf-eku`). Intermediate: basicConstraints, path length, EKU
+      (`leaf-basic-constraints`, `leaf-eku`). Intermediate: basicConstraints,
+      path length, EKU
       (`intermediate-basic-constraints`, `intermediate-path-length`,
       `intermediate-eku`). The root has no role rule.
    5. The required SKI and AKI (`key-identifier`).
