@@ -45,7 +45,14 @@ MAX_LEAF_LIFETIME = 120 * 86400 + 300
 # header also has at most 6 entries (`chain-count`).
 MAX_CHAIN = 6
 FORBIDDEN_EXTENSIONS = {"2.5.29.33", "2.5.29.36", "2.5.29.54"}
-KNOWN_EXTENSIONS = {"2.5.29.19", "2.5.29.15", "2.5.29.37", "2.5.29.14", "2.5.29.35", "2.5.29.17", "2.5.29.30"}
+# The signed certificate timestamp list (RFC 6962). webpki reads it and accepts it critical.
+SCT_LIST = "1.3.6.1.4.1.11129.2.4.2"
+# The extensions whose value libdd-rc reads (webpki and rc-crypto). It reads only
+# the start of the AKI (see authority_key_identifier), so the AKI is not in it.
+READ_EXTENSIONS = {"2.5.29.14", "2.5.29.15", "2.5.29.17", "2.5.29.19", "2.5.29.30", "2.5.29.31", "2.5.29.37",
+                   SCT_LIST}
+# The extensions that webpki accepts critical. A critical SKI or AKI is a reject.
+UNDERSTOOD_EXTENSIONS = {"2.5.29.15", "2.5.29.17", "2.5.29.19", "2.5.29.30", "2.5.29.31", "2.5.29.37", SCT_LIST}
 
 
 class Reject(Exception):
@@ -220,74 +227,185 @@ def parse_certificate(data, anchor=False):
 
 def valid_dns_name(raw, constraint=False):
     """A dNSName as webpki reads it: at most 253 ASCII bytes, labels of 1 to 63
-    letters, digits, hyphens and `_`, no hyphen first or last. So an empty label,
-    a trailing dot, a space and a byte above 0x7F are rejects.
+    letters, digits, hyphens and `_`, no hyphen first or last, and a last label
+    that is not only digits. So an empty label, a trailing dot, a space and a
+    byte above 0x7F are rejects.
 
-    A leaf SAN entry can start with a `*` label. A nameConstraints subtree
-    (`constraint`) cannot, but it can be empty (every name) or start with a dot
-    (the names below it).
+    A leaf SAN entry can start with a `*` label, followed by at least two labels.
+    A nameConstraints subtree (`constraint`) cannot, but it can be empty (every
+    name) or start with a dot (the names below it).
     """
     if not (len(raw) <= 253 and raw.isascii()):
         return False
     text = raw.decode("ascii")
+    minimum = 1
     if constraint:
         if text == "":
             return True
         text = text[1:] if text.startswith(".") else text
     elif text.startswith("*."):
-        text = text[2:]
-    return all(DNS_LABEL.fullmatch(label) for label in text.split("."))
+        text, minimum = text[2:], 2
+    labels = text.split(".")
+    if len(labels) < minimum or all(character in "0123456789" for character in labels[-1]):
+        return False
+    return all(DNS_LABEL.fullmatch(label) for label in labels)
+
+
+def general_name(node, reason):
+    """A GeneralName as webpki reads it: (type, value). webpki reads the content of
+    a dNSName (in ASCII lowercase, not checked) and of an iPAddress only. An
+    unknown tag is a reject (`reason`), as in webpki (`BadDer`)."""
+    if node.tag == 0x82:
+        return "dns", bytes(byte + 32 if 65 <= byte <= 90 else byte for byte in node.content).decode("utf-8", "replace")
+    if node.tag == 0x87:
+        return "ip", node.content
+    if node.tag == 0xA4:
+        return "directory", None
+    if node.tag == 0x86:
+        return "uri", None
+    # otherName, rfc822Name, x400Address, ediPartyName and registeredID.
+    require(node.tag in (0xA0, 0x81, 0xA3, 0xA5, 0x88), reason)
+    return "unsupported", node.tag & 0x1F
 
 
 def name_constraints(value):
-    """(permitted, excluded) dNSName subtrees of a nameConstraints, as webpki reads it.
+    """(permitted, excluded) GeneralName subtrees of a nameConstraints, as webpki reads it.
 
-    permitted is None when there is no permitted dNSName subtree. A subtree of
-    another name type does not constrain a DNS name. A minimum or maximum is a
-    reject.
+    `[0]` at most once and first, `[1]` at most once, and nothing else. Each
+    part is None when it is absent. Each GeneralSubtree has a base and no
+    minimum or maximum. A dNSName base has the subtree syntax of valid_dns_name.
     """
     node = der(value)
-    require(node.tag == 0x30 and all(item.tag in (0xA0, 0xA1) for item in node.items), "name-constraints")
-    permitted, excluded = None, []
-    for part in node.items:
+    parts = list(node.items or [])
+
+    def subtrees(tag):
+        if not parts or parts[0].tag != tag:
+            return None
         names = []
-        for subtree in part.items:
-            require(subtree.tag == 0x30 and len(subtree.items) == 1, "name-constraints")
+        for subtree in parts.pop(0).items or []:
+            require(subtree.tag == 0x30 and subtree.items is not None and len(subtree.items) == 1,
+                    "name-constraints")
             base = subtree.items[0]
-            if base.tag == 0x82:
+            name = general_name(base, "name-constraints")
+            if name[0] == "dns":
                 require(valid_dns_name(base.content, constraint=True), "name-constraints")
-                names.append(base.content.decode().lower())
-        if part.tag == 0xA0:
-            permitted = (permitted or []) + names if names else permitted
-        else:
-            excluded += names
+            names.append(name)
+        return names
+
+    permitted = subtrees(0xA0)
+    excluded = subtrees(0xA1)
+    require(node.tag == 0x30 and not parts, "name-constraints")
     return permitted, excluded
 
 
 def subject_alt_names(value):
-    """(names, malformed): the valid dNSName entries of the leaf SAN, and whether
-    an entry is not a valid DNS name. webpki skips a malformed entry, except under
-    a dNSName subtree (see validate_chain). Other name types are allowed and not
-    read."""
+    """The valid dNSName entries of the leaf SAN, in lowercase. webpki skips a
+    malformed entry, except under a dNSName subtree (see validate_chain). Other
+    name types are allowed and not read here."""
     node = der(value)
     require(node.tag == 0x30 and node.items, "leaf-san")
-    names, malformed = [], False
-    for item in node.items:
-        if item.tag == 0x82:
-            if valid_dns_name(item.content):
-                names.append(item.content.decode().lower())
+    return [item.content.decode().lower() for item in node.items
+            if item.tag == 0x82 and valid_dns_name(item.content)]
+
+
+def dns_inside(name, subtree, excluded=False):
+    """The webpki dNSName constraint, for names in ASCII lowercase: an empty subtree
+    has every name, `.x` has the names below x, and `x` has x and the names below
+    it. A wildcard name `*.x` is in a permitted subtree only when every name that
+    it covers is in it. It is in an excluded subtree when one name that it covers
+    is in it (CVE-2025-61727), for example `*.x` and `a.x`. None when the name or
+    the subtree is malformed: webpki rejects the chain."""
+    presented, reference = name.encode(), subtree.encode()
+    if not (valid_dns_name(presented) and valid_dns_name(reference, constraint=True)):
+        return None
+    if len(presented) > len(reference):
+        if not reference:
+            return True
+        if reference[:1] == b".":
+            presented = presented[len(presented) - len(reference):]
+        else:
+            presented = presented[len(presented) - len(reference) - 1:]
+            if presented[:1] != b".":
+                return False
+            presented = presented[1:]
+    if excluded and presented[:1] == b"*":
+        # The wildcard label covers one label of the subtree: skip it.
+        presented = presented[1:]
+        while True:
+            if not reference:
+                return False
+            reference = reference[1:]
+            if reference[:1] == b".":
+                break
+    while presented:
+        byte, presented = presented[0], presented[1:]
+        if reference[:1] != bytes([byte]):
+            return False
+        reference = reference[1:]
+        if not presented and byte == 0x2E:
+            return None
+    return not reference
+
+
+def ip_inside(address, subtree):
+    """The webpki iPAddress constraint: a 4-byte address and an 8-byte range (or 16
+    and 32 bytes) match when the address is in the range. An address of the other
+    family is not in the range. None for another length or a mask that is not
+    contiguous: webpki rejects the chain."""
+    sizes = (len(address), len(subtree))
+    if sizes in ((4, 32), (16, 8)):
+        return False
+    if sizes not in ((4, 8), (16, 32)):
+        return None
+    seen_zero_bit = False
+    for index, byte in enumerate(address):
+        mask = subtree[len(address) + index]
+        leading_ones = 8 - (~mask & 0xFF).bit_length()
+        trailing_zeros = 8 if mask == 0 else (mask & -mask).bit_length() - 1
+        if leading_ones + trailing_zeros != 8 or (seen_zero_bit and mask != 0):
+            return None
+        seen_zero_bit = seen_zero_bit or mask != 0xFF
+        if (byte ^ subtree[index]) & mask:
+            return False
+    return True
+
+
+def permits(constraints, name):
+    """webpki `check_presented_id_conforms_to_constraints`: when the permitted
+    subtrees have a name of the type of `name`, one of them has `name`. No
+    excluded subtree has `name`. A directoryName or URI subtree has every name of
+    its type, and a permitted one has none. A subtree of an unsupported type
+    rejects every name of that type. A malformed name or subtree is a reject."""
+    kind, value = name
+    for subtrees, excluded in ((constraints[0], False), (constraints[1], True)):
+        if subtrees is None:
+            continue
+        matched = mismatched = False
+        for subtree_kind, subtree in subtrees:
+            if kind != subtree_kind:
+                continue
+            if kind == "dns":
+                inside = dns_inside(value, subtree, excluded)
+            elif kind == "ip":
+                inside = ip_inside(value, subtree)
+            elif kind in ("directory", "uri"):
+                inside = excluded
+            elif value == subtree:
+                return False
             else:
-                malformed = True
-    return names, malformed
+                continue
+            if inside is None or (excluded and inside):
+                return False
+            if not excluded:
+                matched = matched or inside
+                mismatched = mismatched or not inside
+        if mismatched and not matched:
+            return False
+    return True
 
 
-def in_subtree(name, subtree):
-    """webpki: an empty subtree has every name, and `.x` has the names below x."""
-    if subtree == "":
-        return True
-    if subtree.startswith("."):
-        return name.endswith(subtree)
-    return name == subtree or name.endswith("." + subtree)
+def has_dns_subtree(constraints):
+    return any(kind == "dns" for kind, _ in (constraints[0] or []) + (constraints[1] or []))
 
 
 def header(data, offset, limit):
@@ -320,6 +438,18 @@ def authority_key_identifier(value):
     return value[identifier[0]:identifier[1]] if identifier else None
 
 
+def has_value_type(identifier, tag, role):
+    if identifier == "2.5.29.15":
+        return tag == 0x03
+    if identifier == "2.5.29.31":
+        return tag == 0x30
+    if identifier == "2.5.29.17":
+        return role == "leaf" or tag == 0x30
+    if identifier == "2.5.29.30":
+        return role != "leaf" or tag == 0x30
+    return identifier != SCT_LIST or tag == 0x04
+
+
 def check_profile(certificate, role, index=0, count=0):
     """role is 'leaf', 'intermediate' (index 0 issued the leaf) or 'anchor' (above `count` intermediates)."""
     values = {}
@@ -328,13 +458,18 @@ def check_profile(certificate, role, index=0, count=0):
         # libdd-rc reads only the start of the AKI (see authority_key_identifier),
         # so its other bytes have no DER rule.
         # The value of an extension that libdd-rc does not know is not read.
-        if identifier != "2.5.29.35" and identifier in KNOWN_EXTENSIONS:
-            der(value, times=False, minimal_integers=False)
+        # The value type is the one that webpki and x509-parser require: a BIT STRING
+        # for a keyUsage, a SEQUENCE for a cRLDistributionPoints, an issuer SAN and a
+        # leaf nameConstraints, and an OCTET STRING for a timestamp list. The readers
+        # below check the other values.
+        if identifier in READ_EXTENSIONS:
+            node = der(value, times=False, minimal_integers=False)
+            require(has_value_type(identifier, node.tag, role), "certificate-encoding")
         # webpki ignores a policy extension that is not critical, as libdd-rc does.
         # It does not check the extensions of the pinned root (a trust anchor).
         if role != "anchor":
             require(identifier not in FORBIDDEN_EXTENSIONS or not critical, "unsupported-constraint")
-            require(identifier in KNOWN_EXTENSIONS or not critical, "critical-extension")
+            require(identifier in UNDERSTOOD_EXTENSIONS or not critical, "critical-extension")
         values[identifier] = (critical, value)
     if "2.5.29.14" in values:
         node = der(values["2.5.29.14"][1])
@@ -348,9 +483,13 @@ def check_profile(certificate, role, index=0, count=0):
     # root, critical or not. It does not apply those of the leaf.
     if "2.5.29.30" in values and role != "leaf":
         certificate["constraints"] = name_constraints(values["2.5.29.30"][1])
+    # The SAN entries, not decoded. webpki decodes them only when it needs them: for
+    # the name constraints of an issuer above, and for the leaf site host.
+    if "2.5.29.17" in values:
+        certificate["san"] = der(values["2.5.29.17"][1]).items or []
     if role == "leaf":
         require("2.5.29.17" in values, "leaf-san")
-        certificate["names"], certificate["malformed_names"] = subject_alt_names(values["2.5.29.17"][1])
+        certificate["names"] = subject_alt_names(values["2.5.29.17"][1])
     purposes = None
     if "2.5.29.37" in values:
         node = der(values["2.5.29.37"][1])
@@ -460,11 +599,37 @@ def cache_identifier(data):
     """The SKI under which libdd-rc caches a sent certificate, or None.
 
     libdd-rc caches a certificate only when it has an SKI and an AKI
-    keyIdentifier of 16 to 64 bytes. Other certificates are ignored. A
-    certificate that fails parse_certificate raises its Reject: libdd-rc parses
-    less strictly, caches it, and webpki rejects it on the path.
+    keyIdentifier of 16 to 64 bytes. Other certificates are ignored. The cache
+    takes the certificates that the libdd-rc parser (x509-parser and rc-crypto
+    `Certificate::from_der`) accepts, so a later one replaces an earlier one with
+    the same SKI. webpki applies the other rules only on the path. So this reads
+    only what that parser checks: the DER, the serial length, each extension at
+    most once and a keyUsage BIT STRING. It raises Reject when the parser rejects
+    the certificate: libdd-rc then does not cache it.
     """
-    values = {identifier: value for identifier, _, value in parse_certificate(data)["extensions"]}
+    require(0 < len(data) <= MAX_CERTIFICATE, "certificate-size")
+    bad = "certificate-encoding"
+    root = der(data, minimal_integers=False, set_order=False)
+    fields = (root.items[0].items or []) if root.items else []
+    offset = 1 if fields and fields[0].tag == 0xA0 else 0
+    require(root.tag == 0x30 and len(root.items) == 3 and len(fields) > offset, bad)
+    require(fields[offset].tag == 0x02 and 1 <= len(fields[offset].content) <= 20, "certificate-serial")
+    last = fields[-1]
+    if last.tag != 0xA3 or len(last.items) != 1:
+        return None
+    values = {}
+    for item in last.items[0].items or []:
+        parts = item.items or []
+        require(item.tag == 0x30 and len(parts) >= 2 and parts[0].tag == 0x06 and parts[-1].tag == 0x04, bad)
+        identifier = oid_text(parts[0].content)
+        require(identifier not in values, bad)
+        values[identifier] = parts[-1].content
+    if "2.5.29.15" in values:
+        try:
+            usage = der(values["2.5.29.15"]).tag
+        except Reject:
+            usage = None
+        require(usage == 0x03, bad)
     try:
         node = der(values["2.5.29.14"])
         aki = authority_key_identifier(values["2.5.29.35"])
@@ -521,18 +686,35 @@ def validate_chain(anchor_der, intermediate_ders, leaf_der, now, issued_at, expi
         require(strict_signature(child["signature"])
                 and verify_signature(parent["spki"], child["tbs"], child["signature"]), link)
         require(child["issuer"] == parent["subject"], "chain-name" if parent is not anchor else link)
-    # RFC 5280 section 4.2.1.10: each leaf dNSName is inside one of the permitted
-    # subtrees, and in no excluded subtree, of each CA that has nameConstraints.
-    for item in intermediates + [anchor]:
-        if "constraints" in item:
-            permitted, excluded = item["constraints"]
-            # webpki rejects a malformed leaf dNSName when a CA has a dNSName subtree.
-            require(not (leaf["malformed_names"] and (permitted is not None or excluded)), "leaf-san")
-            for name in leaf["names"]:
-                require(permitted is None or any(in_subtree(name, subtree) for subtree in permitted),
-                        "name-constraints-permitted")
-                require(not any(in_subtree(name, subtree) for subtree in excluded), "name-constraints-permitted")
-    require(SITE_HOSTS.get(site) in leaf["names"], "leaf-site-host")
+    # RFC 5280 section 4.2.1.10, as webpki applies it: the nameConstraints of each
+    # intermediate and of the pinned root apply to every certificate below it, to
+    # each SAN entry and to the subject, a directoryName.
+    for index, item in enumerate(intermediates + [anchor]):
+        if "constraints" not in item:
+            continue
+        for position, certificate in enumerate([leaf] + intermediates[:index]):
+            try:
+                names = [general_name(entry, "name-constraints-permitted") for entry in certificate.get("san", [])]
+            except Reject:
+                raise Reject("name-constraints-permitted")
+            names.append(("directory", None))
+            # webpki skips a malformed leaf dNSName, except under a dNSName subtree.
+            if position == 0 and has_dns_subtree(item["constraints"]):
+                require(all(kind != "dns" or valid_dns_name(value.encode()) for kind, value in names), "leaf-san")
+            require(all(permits(item["constraints"], name) for name in names), "name-constraints-permitted")
+    # The leaf SAN entries are read in order until the site host, and an entry of
+    # an unknown type before it is a reject, as in webpki. A wildcard entry does
+    # not match (an SDK rule).
+    host = SITE_HOSTS.get(site)
+    for entry in leaf["san"]:
+        try:
+            name = general_name(entry, "leaf-site-host")
+        except Reject:
+            raise Reject("leaf-site-host")
+        if host is not None and name == ("dns", host.lower()):
+            break
+    else:
+        raise Reject("leaf-site-host")
     require(leaf["not_after"] - leaf["not_before"] <= MAX_LEAF_LIFETIME, "leaf-lifetime")
     for item in path[:-1]:
         # RFC 5280 section 4.1.2.5: the validity includes notAfter.

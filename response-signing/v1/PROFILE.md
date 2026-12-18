@@ -285,6 +285,11 @@ basicConstraints, EKU codeSigning and a SAN.
   default value.
 - The value of an extension that libdd-rc does not know is not read. Any bytes
   are accepted there, also bytes that are not DER.
+- **Value types:** as in webpki and x509-parser, a keyUsage value is a BIT
+  STRING, a cRLDistributionPoints value is a SEQUENCE, the SAN of an
+  intermediate or the pinned root is a SEQUENCE, the nameConstraints of the
+  leaf is a SEQUENCE, and a signed certificate timestamp list
+  (`1.3.6.1.4.1.11129.2.4.2`) is an OCTET STRING (`certificate-encoding`).
 - **Time:** in the Validity of the leaf and of each intermediate, every UTCTime
   is `YYMMDDHHMMSSZ` and every GeneralizedTime is `YYYYMMDDHHMMSSZ`, and a time
   before 1970 causes a reject, as in webpki (`certificate-encoding`). notBefore
@@ -292,23 +297,30 @@ basicConstraints, EKU codeSigning and a SAN.
   the pinned root are not checked.
 - A certificate has each extension at most once. In the leaf and each
   intermediate, policy mappings, policy constraints and inhibitAnyPolicy cause a
-  reject when they are critical, and are ignored otherwise. An unknown critical
-  extension causes a reject. webpki does not check the extensions of the pinned
-  root (a trust anchor), so these rules do not apply to it.
+  reject when they are critical, and are ignored otherwise. webpki accepts these
+  extensions when they are critical: keyUsage, subjectAltName,
+  basicConstraints, nameConstraints, cRLDistributionPoints, the EKU and the
+  signed certificate timestamp list. Another critical extension causes a
+  reject, also a critical SKI or AKI (`critical-extension`). webpki does not
+  check the extensions of the pinned root (a trust anchor), so these rules do
+  not apply to it.
 - **Name constraints** (`name-constraints`): libdd-rc applies the
   nameConstraints of each intermediate and of the pinned root, critical or not,
-  and ignores those of the leaf. Permitted and excluded subtrees can both be
-  present. A subtree with a minimum or a maximum causes a reject. A subtree of
-  another name type (iPAddress, URI) does not constrain a DNS name. A dNSName
-  subtree is a valid DNS name (see "DNS names"), an empty name (every name), or
-  a name that starts with a dot (the names below it).
+  and ignores those of the leaf. The value has `[0]` permittedSubtrees at most
+  once and first, `[1]` excludedSubtrees at most once, and nothing else. A
+  subtree with a minimum or a maximum causes a reject. A subtree base is a
+  dNSName, an iPAddress, a directoryName, a URI, or an otherName, rfc822Name,
+  x400Address, ediPartyName or registeredID. A base with another tag causes a
+  reject. A dNSName subtree is a valid DNS name (see "DNS names"), an empty name
+  (every name), or a name that starts with a dot (the names below it).
 - **DNS names:** a dNSName in a subtree or in the leaf SAN has at most 253 ASCII
   bytes and labels of 1 to 63 letters, digits, hyphens and `_`, separated by
   dots, with no hyphen first or last in a label. So an empty label
   (`ff-cdn..datad0g.com`), a trailing dot, a space and a byte above 0x7F make a
-  name malformed. A malformed subtree causes a reject. For a malformed leaf SAN
-  entry, see "Leaf SAN". A leaf SAN entry can start with a `*` label; a subtree
-  cannot.
+  name malformed. A last label of digits only (`a.123`) also makes a name
+  malformed. A malformed subtree causes a reject. For a malformed leaf SAN
+  entry, see "Leaf SAN". A leaf SAN entry can start with a `*` label followed by
+  two or more labels; a subtree cannot.
 - **Leaf:** if it has basicConstraints, cA is FALSE. The extension can be
   critical or not. A pathLen above 255 causes a reject (see "Path length"). The
   keyUsage of the leaf is not checked. If the leaf has an extended key usage
@@ -332,16 +344,33 @@ basicConstraints, EKU codeSigning and a SAN.
   CA on the path or the pinned root has a dNSName subtree, permitted or
   excluded. Then a malformed entry causes a reject (`leaf-san`). A skipped entry
   is not the site host and is not matched against the subtrees.
-- The SAN of an intermediate and of the pinned root is not checked.
-- **Name constraint match** (`name-constraints-permitted`): for each CA with
-  nameConstraints, each leaf dNSName is inside one of its permitted dNSName
-  subtrees, if it has any, and inside none of its excluded dNSName subtrees. A
-  name is inside a subtree when it equals it or ends with `.` and the subtree,
-  ASCII case-insensitive; a subtree that starts with a dot has only the names
-  below it.
-- **Site host** (`leaf-site-host`): one leaf SAN entry equals the expected host,
-  ASCII case-insensitive. Other entries are allowed when they are inside the
-  permitted subtrees. See "Expected host".
+- The SAN of an intermediate and of the pinned root has no other rule, but the
+  nameConstraints of a CA above an intermediate apply to its SAN.
+- **Name constraint match** (`name-constraints-permitted`): as in webpki, the
+  nameConstraints of each intermediate and of the pinned root apply to each
+  certificate below it on the path: the leaf and each lower intermediate. They
+  apply to each SAN entry and to the subject, a directoryName. A SAN entry with
+  an unknown tag causes a reject. A subtree constrains only the names of its own
+  type:
+  - A name of a type is inside one of the permitted subtrees of that type, if
+    there are any, and inside none of the excluded subtrees of that type.
+  - dNSName: a name is inside a subtree when it equals it or ends with `.` and
+    the subtree, ASCII case-insensitive. A subtree that starts with a dot has
+    only the names below it. A wildcard name `*.x` is inside a permitted subtree
+    only when every name that it covers is inside it. It is inside an excluded
+    subtree when one name that it covers is inside it (CVE-2025-61727).
+  - iPAddress: a 4-byte address and an 8-byte subtree (or 16 and 32 bytes)
+    match when the address is in the range. An address of the other family is
+    not in the range. A mask that is not contiguous, or another length, causes a
+    reject when an iPAddress is compared with it.
+  - directoryName and URI: a permitted subtree has no name, and an excluded
+    subtree has every name.
+  - otherName, rfc822Name, x400Address, ediPartyName and registeredID: a
+    subtree of the same type causes a reject.
+- **Site host** (`leaf-site-host`): one leaf SAN dNSName entry equals the
+  expected host, ASCII case-insensitive. The entries are read in order until
+  that one, and an entry with an unknown tag before it causes a reject. A
+  wildcard entry does not match. See "Expected host".
 - **Intermediate `i`:** basicConstraints with cA TRUE, critical or not. A path
   length, if present, is from `i` to 255. The keyUsage is not checked. The EKU is
   absent, or it contains codeSigning, as for the leaf. Other OIDs can be in it too.
@@ -375,10 +404,13 @@ code. `ci/response_signing_certificates.py` `validate_chain` is the reference.
    between the leaf and the root profile: an entry joins the path when it is the
    issuer of the last certificate, and is parsed and checked then. If no entry has
    the next AKI, the rule code is the parse failure of the first entry that did not
-   parse, else `key-identifier`. A path longer than 6 intermediates is
+   parse, else `key-identifier`. An entry is in the set when the libdd-rc parser
+   accepts it: strict DER, a serial of 1 to 20 octets, each extension at most once
+   and a keyUsage BIT STRING. A later entry with the same SKI replaces an earlier
+   one. A path longer than 6 intermediates is
    `chain-count`. For each certificate:
-   1. Extensions: each at most once, strict DER values of known extensions
-      (`certificate-encoding`). Except for the root: no critical policy
+   1. Extensions: each at most once, strict DER values and value types of the
+      extensions that libdd-rc reads (`certificate-encoding`). Except for the root: no critical policy
       extension (`unsupported-constraint`), no unknown critical extension
       (`critical-extension`).
    2. The encoding and size of a present SKI and AKI (`key-identifier`).
@@ -395,9 +427,11 @@ code. `ci/response_signing_certificates.py` `validate_chain` is the reference.
 4. Each link, from the leaf up to the pinned root: the issuer signature
    (`chain-link`, or `chain-root` for the root), then the names (`chain-name`, or
    `chain-root`).
-5. For each CA with nameConstraints, from the path up to the pinned root: a
-   malformed leaf dNSName under a dNSName subtree (`leaf-san`), then the subtree
-   match (`name-constraints-permitted`). Then the site host (`leaf-site-host`).
+5. For each CA with nameConstraints, from the path up to the pinned root, and
+   for each certificate below it from the leaf up: the SAN entry tags
+   (`name-constraints-permitted`), a malformed leaf dNSName under a dNSName
+   subtree (`leaf-san`), then the subtree match (`name-constraints-permitted`).
+   Then the site host (`leaf-site-host`).
 6. The leaf lifetime (`leaf-lifetime`), then the time of the leaf and of each
    intermediate (`certificate-time`).
 7. The serial of the leaf, each intermediate on the path and the pinned root
