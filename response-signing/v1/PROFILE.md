@@ -27,10 +27,12 @@ the RC certificate profile (see "Chain and certificate rules").
   TypeScript verifiers follow the corpus. The SDKs do not embed
   libdd-rc. A chain rule that libdd-rc gets wrong is fixed in libdd-rc; the
   corpus and then the SDKs follow when the libdd-rc pin moves.
-- **SDK-only chain rules.** The SDKs add three rules on top of libdd-rc: every
+- **SDK-only chain rules.** The SDKs add four rules on top of libdd-rc: every
   certificate signature is ECDSA P-256 with SHA-256, the leaf lasts at most 120
-  days and 5 minutes, and the proof carries at most 6 chain entries of at most
-  4096 bytes each. No other chain rule differs from libdd-rc.
+  days and 5 minutes, the proof carries at most 6 chain entries of at most
+  4096 bytes each, and every chain entry is strict DER, also an entry that is
+  not on the path. libdd-rc reads strict DER only on the path (webpki). No other
+  chain rule differs from libdd-rc.
 - **Message layer: this profile.** The RFC 9421 rules (the nonce, the body
   digests, low-s, the proof window, the proof times against the leaf validity
   and the covered components) are owned here. For them, this profile and the v1
@@ -251,13 +253,19 @@ basicConstraints, EKU codeSigning and a SAN.
 - `x-datadog-feature-flags-signing-chain` holds 1 to 6 intermediate certificates.
   Each entry is canonical standard base64 DER of at most 4096 bytes. A `,` without
   spaces separates the entries.
-- The path is built as libdd-rc builds it. Each entry that has an SKI and an AKI
-  keyIdentifier of 16 to 64 bytes goes into a set keyed by its SKI; a later entry
-  replaces an earlier one with the same SKI. From the leaf, the path follows each
-  AKI to the entry with that SKI, until an AKI is the SKI of the pinned root. So
-  the order of the entries does not matter, a copy of the pinned root is not
-  used, and an entry that is not on the path is not checked. The path has at most
-  6 intermediates (libdd-rc `MAX_INTERMEDIATES`).
+- Every chain entry must parse, also an entry that is not on the path. libdd-rc
+  parses every sent certificate before it builds the path, and one parse error
+  rejects the whole cert push (rc-x509-client `VerifierState::add_certs`). An
+  entry parses when it is strict DER (`certificate-encoding`), has an SKI and an
+  AKI keyIdentifier of 16 to 64 bytes (`key-identifier`), and has a serial of 1
+  to 20 content octets (`certificate-serial`). Strict DER for an entry that is
+  not on the path is an SDK-only rule (see "Sources of truth").
+- The path is built as libdd-rc builds it. Each entry goes into a set keyed by
+  its SKI; a later entry replaces an earlier one with the same SKI. From the
+  leaf, the path follows each AKI to the entry with that SKI, until an AKI is the
+  SKI of the pinned root. So the order of the entries does not matter, and a
+  copy of the pinned root is not used. The other rules below apply only to the
+  path. The path has at most 6 intermediates (libdd-rc `MAX_INTERMEDIATES`).
 - `x-datadog-feature-flags-signing-certificate` is the leaf, canonical standard
   base64 DER of at most 4096 bytes.
 - Each issuer signature in the chain verifies with the key of the next
@@ -383,6 +391,9 @@ code. `ci/response_signing_certificates.py` `validate_chain` is the reference.
    intermediate (`certificate-time`).
 7. The serial of the leaf, each intermediate on the path and the pinned root
    (`certificate-serial`). `check_serials` is the reference.
+8. Each chain entry that is not on the path, in header order: strict DER
+   (`certificate-encoding`), the SKI and the AKI (`key-identifier`), then the
+   serial (`certificate-serial`).
 
 ### Expected host
 

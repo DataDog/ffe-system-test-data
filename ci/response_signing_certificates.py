@@ -448,7 +448,8 @@ def cache_identifier(data):
     """The SKI under which libdd-rc caches a sent certificate, or None.
 
     libdd-rc caches a certificate only when it has an SKI and an AKI
-    keyIdentifier of 16 to 64 bytes. Other certificates are ignored. A
+    keyIdentifier of 16 to 64 bytes. Other certificates reject the cert push;
+    `validate_chain` checks that after the path, for an entry not on it. A
     certificate that fails parse_certificate raises its Reject: libdd-rc parses
     less strictly, caches it, and webpki rejects it on the path.
     """
@@ -521,6 +522,18 @@ def validate_chain(anchor_der, intermediate_ders, leaf_der, now, issued_at, expi
         # RFC 5280 section 4.1.2.5: the validity includes notAfter.
         require(item["not_before"] <= now <= item["not_after"], "certificate-time")
         require(item["not_before"] <= issued_at and expires_at <= item["not_after"], "certificate-time")
+    # libdd-rc parses every sent entry before it builds the path, and a parse
+    # error rejects the whole cert push (rc-x509-client `VerifierState::add_certs`).
+    # So an entry that is not on the path, or that a later entry replaced, needs
+    # an SKI and an AKI keyIdentifier of 16 to 64 bytes and a serial of 1 to 20
+    # octets, as libdd-rc requires. The strict DER rules apply to it too: this is
+    # SDK-only, because libdd-rc reads strict DER only on the path (webpki).
+    on_path = {item["der"] for item in intermediates}
+    for data in intermediate_ders:
+        if data not in on_path:
+            parse_certificate(data)
+            require(cache_identifier(data) is not None, "key-identifier")
+            check_serials([data])
     leaf["path"] = [item["der"] for item in path]
     return leaf
 
