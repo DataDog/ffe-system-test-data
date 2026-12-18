@@ -66,7 +66,7 @@ class Node:
         self.tag, self.content, self.items = tag, content, items
 
 
-def der(data, reason="certificate-encoding", times=True, minimal_integers=True):
+def der(data, reason="certificate-encoding", times=True, minimal_integers=True, set_order=True):
     """Parse one complete strict-DER value. Raise Reject(reason) on any BER form.
 
     With `times` False, a UTCTime or GeneralizedTime is not checked: libdd-rc does not
@@ -74,7 +74,9 @@ def der(data, reason="certificate-encoding", times=True, minimal_integers=True):
     `minimal_integers` False, an INTEGER may have a redundant leading octet:
     libdd-rc (webpki and x509-parser) accepts that in the serial, in a name
     attribute and in an extension that it does not read. basicConstraints is read
-    with the default, because webpki rejects a nonminimal pathLen."""
+    with the default, because webpki rejects a nonminimal pathLen. With
+    `set_order` False, the items of a SET OF can be in any order: webpki does
+    not check the order of the attributes in a name RDN."""
     budget = [512]
 
     def read(offset, limit, depth):
@@ -99,7 +101,7 @@ def der(data, reason="certificate-encoding", times=True, minimal_integers=True):
             while position < end:
                 child, following = read(position, end, depth + 1)
                 raw = data[position:following]
-                if tag == 0x31:
+                if tag == 0x31 and set_order:
                     require(previous is None or previous <= raw, reason)
                     previous = raw
                 items.append(child)
@@ -175,7 +177,7 @@ def parse_certificate(data, anchor=False):
     """With `anchor`, the validity is not checked: webpki does not check the validity
     of a trust anchor."""
     require(0 < len(data) <= MAX_CERTIFICATE, "certificate-size")
-    root = der(data, times=not anchor, minimal_integers=False)
+    root = der(data, times=not anchor, minimal_integers=False, set_order=False)
     bad = "certificate-encoding"
     require(root.tag == 0x30 and len(root.items) == 3, bad)
     tbs, algorithm, signature = root.items
@@ -206,8 +208,9 @@ def parse_certificate(data, anchor=False):
         require(item.tag == 0x30 and len(item.items) in (2, 3) and item.items[0].tag == 0x06, bad)
         critical = False
         if len(item.items) == 3:
-            require(item.items[1].tag == 0x01 and item.items[1].content == b"\xff", bad)
-            critical = True
+            # webpki accepts an encoded critical FALSE, which DER leaves out.
+            require(item.items[1].tag == 0x01, bad)
+            critical = item.items[1].content == b"\xff"
         require(item.items[-1].tag == 0x04, bad)
         parsed.append((oid_text(item.items[0].content), critical, item.items[-1].content))
     return {"der": data, "tbs": encoded(tbs), "signature": signature.content[1:],
@@ -262,16 +265,20 @@ def name_constraints(value):
 
 
 def subject_alt_names(value):
-    """The dNSName entries of the leaf SAN, each a valid DNS name. Other name types
-    are allowed and not read."""
+    """(names, malformed): the valid dNSName entries of the leaf SAN, and whether
+    an entry is not a valid DNS name. webpki skips a malformed entry, except under
+    a dNSName subtree (see validate_chain). Other name types are allowed and not
+    read."""
     node = der(value)
     require(node.tag == 0x30 and node.items, "leaf-san")
-    names = []
+    names, malformed = [], False
     for item in node.items:
         if item.tag == 0x82:
-            require(valid_dns_name(item.content), "leaf-san")
-            names.append(item.content.decode().lower())
-    return names
+            if valid_dns_name(item.content):
+                names.append(item.content.decode().lower())
+            else:
+                malformed = True
+    return names, malformed
 
 
 def in_subtree(name, subtree):
@@ -320,11 +327,14 @@ def check_profile(certificate, role, index=0, count=0):
         require(identifier not in values, "certificate-encoding")
         # libdd-rc reads only the start of the AKI (see authority_key_identifier),
         # so its other bytes have no DER rule.
-        if identifier != "2.5.29.35":
+        # The value of an extension that libdd-rc does not know is not read.
+        if identifier != "2.5.29.35" and identifier in KNOWN_EXTENSIONS:
             der(value, times=False, minimal_integers=False)
         # webpki ignores a policy extension that is not critical, as libdd-rc does.
-        require(identifier not in FORBIDDEN_EXTENSIONS or not critical, "unsupported-constraint")
-        require(identifier in KNOWN_EXTENSIONS or not critical, "critical-extension")
+        # It does not check the extensions of the pinned root (a trust anchor).
+        if role != "anchor":
+            require(identifier not in FORBIDDEN_EXTENSIONS or not critical, "unsupported-constraint")
+            require(identifier in KNOWN_EXTENSIONS or not critical, "critical-extension")
         values[identifier] = (critical, value)
     if "2.5.29.14" in values:
         node = der(values["2.5.29.14"][1])
@@ -340,7 +350,7 @@ def check_profile(certificate, role, index=0, count=0):
         certificate["constraints"] = name_constraints(values["2.5.29.30"][1])
     if role == "leaf":
         require("2.5.29.17" in values, "leaf-san")
-        certificate["names"] = subject_alt_names(values["2.5.29.17"][1])
+        certificate["names"], certificate["malformed_names"] = subject_alt_names(values["2.5.29.17"][1])
     purposes = None
     if "2.5.29.37" in values:
         node = der(values["2.5.29.37"][1])
@@ -356,8 +366,8 @@ def check_profile(certificate, role, index=0, count=0):
         items = list(node.items)
         ca = False
         if items and items[0].tag == 0x01:
-            require(items[0].content == b"\xff", reason)  # DER omits the default FALSE.
-            ca = True
+            # DER leaves out the default FALSE, but webpki accepts it encoded.
+            ca = items[0].content == b"\xff"
             items.pop(0)
         path_length = None
         if items:
@@ -369,6 +379,8 @@ def check_profile(certificate, role, index=0, count=0):
         if "2.5.29.19" in values:
             _, ca, path_length = basic("leaf-basic-constraints")
             require(not ca, "leaf-basic-constraints")
+            # webpki reads a pathLen as one octet, also for the leaf.
+            require(path_length is None or path_length <= MAX_PATH_LENGTH, "leaf-basic-constraints")
         # libdd-rc does not check the keyUsage of the leaf.
         require(purposes is None or CODE_SIGNING_EKU in purposes, "leaf-eku")
     elif role == "intermediate":
@@ -477,6 +489,9 @@ def validate_chain(anchor_der, intermediate_ders, leaf_der, now, issued_at, expi
     anchor = parse_certificate(anchor_der, anchor=True)
     cache, undecoded = {}, None
     for data in intermediate_ders:
+        # libdd-rc caches a byte-identical copy of the leaf as the leaf itself.
+        if data == leaf_der:
+            continue
         try:
             identifier = cache_identifier(data)
         except Reject as rejection:
@@ -511,6 +526,8 @@ def validate_chain(anchor_der, intermediate_ders, leaf_der, now, issued_at, expi
     for item in intermediates + [anchor]:
         if "constraints" in item:
             permitted, excluded = item["constraints"]
+            # webpki rejects a malformed leaf dNSName when a CA has a dNSName subtree.
+            require(not (leaf["malformed_names"] and (permitted is not None or excluded)), "leaf-san")
             for name in leaf["names"]:
                 require(permitted is None or any(in_subtree(name, subtree) for subtree in permitted),
                         "name-constraints-permitted")
@@ -531,7 +548,7 @@ def check_serials(certificate_ders):
     certificate users to tolerate them), and so is a serial with a redundant leading
     octet. Run it after `validate_chain`, which parsed each certificate."""
     for item in certificate_ders:
-        content = der(item, times=False, minimal_integers=False).items[0].items[1].content
+        content = der(item, times=False, minimal_integers=False, set_order=False).items[0].items[1].content
         require(1 <= len(content) <= 20, "certificate-serial")
 
 

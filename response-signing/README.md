@@ -16,7 +16,7 @@ files are removed. The applicable cases of that design are ported to `v1/`.
 | `v1/PROFILE.md` | The normative profile: request, response, verifier rules, chain and certificate rules, signer rules, skip reason, CORS and client state. | Signers and verifiers |
 | `v1/corpus.json` | 278 response cases: 75 accepted and 203 rejected. 68 signer cases. See `v1/README.md`. | Verifiers consume `cases`. Signers consume `signing_cases`. |
 | `chain/` | Generated RC-profile test-CA credentials and roots for chain building, root rotation, leaf and root EKU, and root path length. Also the real us1.staging DC intermediate. See `chain/README.md`. | Signers and verifiers |
-| `rc-detached/feature-flags-v1/` | 718 chain-only cases for the FFE client chain verifier (profile `feature-flags-v1`). libdd-rc gives the verdicts, and CI checks every case against libdd-rc main. See `rc-detached/feature-flags-v1/README.md`. | The Android, iOS and browser chain verifiers |
+| `rc-detached/feature-flags-v1/` | 735 chain-only cases for the FFE client chain verifier (profile `feature-flags-v1`). libdd-rc gives the verdicts, and CI checks every case against libdd-rc main. See `rc-detached/feature-flags-v1/README.md`. | The Android, iOS and browser chain verifiers |
 
 ## Synthetic credentials
 

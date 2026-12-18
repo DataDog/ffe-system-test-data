@@ -438,11 +438,11 @@ def make_rc_ca(label, common_name, parent, not_before, not_after, path_length, c
 
 def make_rc_leaf(label, parent, not_before="2026-10-27T00:00:00", not_after="2026-10-30T00:00:00",
                  names=(RC_HOST,), san=None, san_critical=False, purposes=(CODE_SIGNING_EKU,),
-                 basic=None, basic_critical=True, key=None, extra=(), validity=None):
+                 basic=None, basic_critical=True, key=None, extra=(), validity=None, subject=None):
     """Leaf: critical KU digitalSignature, EKU, SKI, AKI, SAN. No basicConstraints by default.
 
     names gives the SAN dNSName entries. san replaces the whole SAN value. basic
-    adds a critical basicConstraints value.
+    adds a critical basicConstraints value. subject replaces the subject name DER.
     """
     key = key or Key(label)
     extensions = [extension(KEY_USAGE, LEAF_KEY_USAGE, True)]
@@ -456,7 +456,7 @@ def make_rc_leaf(label, parent, not_before="2026-10-27T00:00:00", not_after="202
     if basic is not None:
         extensions.append(extension(BASIC_CONSTRAINTS, basic, basic_critical))
     extensions.extend(extra)
-    return rc_issue(label, key, rc_name(("2.5.4.3", RC_HOST)), parent.key, parent.name,
+    return rc_issue(label, key, subject or rc_name(("2.5.4.3", RC_HOST)), parent.key, parent.name,
                     not_before, not_after, extensions, serial_octets=19, validity=validity)
 
 
@@ -823,6 +823,60 @@ def rc_variants():
               a1_options={"extra": padding})
     add_chain("rc_root_larger_than_4096_bytes", "A noncritical extension pads the pinned root past 4096 bytes.",
               root_options={"extra": padding})
+
+    # Forms that webpki accepts or does not read, so libdd-rc accepts them.
+    bad_name = "bad..example"
+    for name, text, names in [
+        ("rc_san_bad_name_after_host_no_nc", "No nameConstraints in the chain. The leaf SAN has "
+         "DNS:ff-cdn.datad0g.com, then DNS:bad..example (an empty label).", (RC_HOST, bad_name)),
+        ("rc_san_bad_name_before_host_no_nc", "No nameConstraints in the chain. The leaf SAN has DNS:bad..example "
+         "(an empty label), then DNS:ff-cdn.datad0g.com.", (bad_name, RC_HOST)),
+    ]:
+        add(name, text, root, [a1_free, s1], make_rc_leaf("rc-leaf-" + name, a1_free, names=names))
+    add("rc_san_bad_name_after_host", "The leaf SAN has DNS:ff-cdn.datad0g.com, then DNS:bad..example (an empty "
+        "label). A1 has a permitted dNSName subtree.", root, [a1, s1],
+        make_rc_leaf("rc-leaf-bad-name-nc", a1, names=(RC_HOST, bad_name)))
+    false = tlv(0x01, b"\x00")
+    private = oid("1.3.6.1.4.1.99999.2.3")
+    add_chain("rc_leaf_eku_critical_false", "The leaf EKU extension has an explicit critical BOOLEAN FALSE.",
+              leaf_options={"purposes": None, "extra": [
+                  sequence(EXTENDED_KEY_USAGE, false, octet(eku_value((CODE_SIGNING_EKU,))))]})
+    add_chain("rc_a1_unknown_extension_critical_false", "A1 has a private extension with an explicit critical "
+              "BOOLEAN FALSE.", a1_options={"extra": [sequence(private, false, octet(sequence()))]})
+    add_chain("rc_leaf_bc_ca_false_explicit", "The leaf basicConstraints is SEQUENCE { BOOLEAN FALSE }: cA FALSE "
+              "is encoded, not left out.", leaf_options={"basic": sequence(false)})
+    nested = sequence()
+    for _ in range(29):
+        nested = sequence(nested)
+    for name, text, value in [
+        ("rc_leaf_unknown_extension_nonminimal_length", "The leaf has a noncritical private extension whose value "
+         "is 30 81 00 (a nonminimal length).", b"\x30\x81\x00"),
+        ("rc_leaf_unknown_extension_truncated", "The leaf has a noncritical private extension whose value is "
+         "30 05 01 (truncated, not DER).", b"\x30\x05\x01"),
+        ("rc_leaf_unknown_extension_nested_30", "The leaf has a noncritical private extension whose value is a "
+         "SEQUENCE nested 30 levels deep.", nested),
+        ("rc_leaf_unknown_extension_600_nulls", "The leaf has a noncritical private extension whose value is a "
+         "SEQUENCE of 600 NULLs.", sequence(*[b"\x05\x00"] * 600)),
+    ]:
+        add_chain(name, text, leaf_options={"extra": [extension(private, value)]})
+    attributes = sorted([sequence(oid("2.5.4.3"), tlv(0x0C, RC_HOST.encode())),
+                         sequence(oid("2.5.4.10"), tlv(0x0C, b"Synthetic Test"))])
+    add_chain("rc_leaf_subject_set_not_sorted", "The leaf subject has one RDN with two attributes (CN and O) whose "
+              "SET OF is not in DER order.", leaf_options={"subject": sequence(tlv(0x31, b"".join(attributes[::-1])))})
+    add("rc_chain_leaf_copy_first", "The chain header holds a byte-identical copy of the leaf, then A1 and S1.",
+        root, [leaf, a1, s1], leaf)
+    add("rc_chain_leaf_copy_last", "The chain header holds A1, S1, then a byte-identical copy of the leaf.",
+        root, [a1, s1, leaf], leaf)
+    add_chain("rc_root_unknown_critical_extension", "The pinned root has a critical private extension. webpki "
+              "does not check the extensions of a trust anchor.",
+              root_options={"extra": [extension(private, sequence(), True)]})
+    add_chain("rc_root_policy_constraints_critical", "The pinned root has a critical policyConstraints. webpki "
+              "does not check the extensions of a trust anchor.",
+              root_options={"extra": [extension(oid("2.5.29.36"), sequence(tlv(0x80, b"\x00")), True)]})
+    add_chain("rc_leaf_bc_path_length_256", "The leaf basicConstraints is SEQUENCE { INTEGER 256 }: a pathLen "
+              "above 255.", leaf_options={"basic": sequence(integer(256))})
+    add_chain("rc_leaf_bc_path_length_255", "The leaf basicConstraints is SEQUENCE { INTEGER 255 }.",
+              leaf_options={"basic": sequence(integer(255))})
     return out
 
 
