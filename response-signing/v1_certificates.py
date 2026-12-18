@@ -516,6 +516,8 @@ def rc_variants():
     a1_four = make_rc_ca("rc-a1-four", a1_name, s1_four, *window, 0, constraints=nc([host]))
     add("rc_four_intermediates", "Four intermediates (the chain header allows up to six).", root,
         [a1_four, s1_four, s0_four, s00], make_rc_leaf("rc-leaf-four", a1_four))
+    add("rc_chain_root_issues_leaf", "The pinned root issues the leaf, and the chain header is empty (v1 needs 1 "
+        "to 6 intermediates).", root, [], make_rc_leaf("rc-leaf-root-issued", root))
     # nameConstraints on A1.
     for name, text, options in [
         ("rc_nc_not_critical", "The A1 nameConstraints is not critical (RFC 5280 section 4.2.1.10: CAs MUST mark it critical).",
@@ -602,6 +604,9 @@ def rc_variants():
     add("rc_san_request_host_no_nc", "No nameConstraints in the chain, and the leaf SAN is "
         "DNS:preview.ff-cdn.datad0g.com.", root, [a1_free, s1],
         make_rc_leaf("rc-leaf-free-preview", a1_free, names=("preview." + RC_HOST,)))
+    add("rc_san_wildcard_no_nc", "No nameConstraints in the chain, and the leaf SAN is DNS:*.datad0g.com only. "
+        "The site host needs an exact SAN entry.", root, [a1_free, s1],
+        make_rc_leaf("rc-leaf-free-wildcard", a1_free, names=("*." + RC_SITE,)))
     # Leaf basicConstraints and EKU.
     for name, text, options in [
         ("rc_leaf_bc_critical", "The leaf has a critical basicConstraints with cA FALSE.", {"basic": sequence()}),
