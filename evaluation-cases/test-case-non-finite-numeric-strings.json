@@ -1,0 +1,450 @@
+[
+  {
+    "description": "The literal string \"inf\" is not a finite numeric attribute and does not match GT.",
+    "attributes": {
+      "value": "inf"
+    },
+    "defaultValue": "default",
+    "flag": "finite-numeric-string-positive-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "The literal string \"inf\" is not a finite numeric attribute and does not match LT.",
+    "attributes": {
+      "value": "inf"
+    },
+    "defaultValue": "default",
+    "flag": "finite-numeric-string-negative-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "The literal string \"+inf\" is not a finite numeric attribute and does not match GT.",
+    "attributes": {
+      "value": "+inf"
+    },
+    "defaultValue": "default",
+    "flag": "finite-numeric-string-positive-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "The literal string \"+inf\" is not a finite numeric attribute and does not match LT.",
+    "attributes": {
+      "value": "+inf"
+    },
+    "defaultValue": "default",
+    "flag": "finite-numeric-string-negative-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "The literal string \"-inf\" is not a finite numeric attribute and does not match GT.",
+    "attributes": {
+      "value": "-inf"
+    },
+    "defaultValue": "default",
+    "flag": "finite-numeric-string-positive-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "The literal string \"-inf\" is not a finite numeric attribute and does not match LT.",
+    "attributes": {
+      "value": "-inf"
+    },
+    "defaultValue": "default",
+    "flag": "finite-numeric-string-negative-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "The literal string \"INF\" is not a finite numeric attribute and does not match GT.",
+    "attributes": {
+      "value": "INF"
+    },
+    "defaultValue": "default",
+    "flag": "finite-numeric-string-positive-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "The literal string \"INF\" is not a finite numeric attribute and does not match LT.",
+    "attributes": {
+      "value": "INF"
+    },
+    "defaultValue": "default",
+    "flag": "finite-numeric-string-negative-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "The literal string \"infinity\" is not a finite numeric attribute and does not match GT.",
+    "attributes": {
+      "value": "infinity"
+    },
+    "defaultValue": "default",
+    "flag": "finite-numeric-string-positive-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "The literal string \"infinity\" is not a finite numeric attribute and does not match LT.",
+    "attributes": {
+      "value": "infinity"
+    },
+    "defaultValue": "default",
+    "flag": "finite-numeric-string-negative-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "The literal string \"Infinity\" is not a finite numeric attribute and does not match GT.",
+    "attributes": {
+      "value": "Infinity"
+    },
+    "defaultValue": "default",
+    "flag": "finite-numeric-string-positive-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "The literal string \"Infinity\" is not a finite numeric attribute and does not match LT.",
+    "attributes": {
+      "value": "Infinity"
+    },
+    "defaultValue": "default",
+    "flag": "finite-numeric-string-negative-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "The literal string \"+Infinity\" is not a finite numeric attribute and does not match GT.",
+    "attributes": {
+      "value": "+Infinity"
+    },
+    "defaultValue": "default",
+    "flag": "finite-numeric-string-positive-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "The literal string \"+Infinity\" is not a finite numeric attribute and does not match LT.",
+    "attributes": {
+      "value": "+Infinity"
+    },
+    "defaultValue": "default",
+    "flag": "finite-numeric-string-negative-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "The literal string \"-Infinity\" is not a finite numeric attribute and does not match GT.",
+    "attributes": {
+      "value": "-Infinity"
+    },
+    "defaultValue": "default",
+    "flag": "finite-numeric-string-positive-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "The literal string \"-Infinity\" is not a finite numeric attribute and does not match LT.",
+    "attributes": {
+      "value": "-Infinity"
+    },
+    "defaultValue": "default",
+    "flag": "finite-numeric-string-negative-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "The literal string \"NaN\" is not a finite numeric attribute and does not match GT.",
+    "attributes": {
+      "value": "NaN"
+    },
+    "defaultValue": "default",
+    "flag": "finite-numeric-string-positive-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "The literal string \"NaN\" is not a finite numeric attribute and does not match LT.",
+    "attributes": {
+      "value": "NaN"
+    },
+    "defaultValue": "default",
+    "flag": "finite-numeric-string-negative-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "The literal string \"+NaN\" is not a finite numeric attribute and does not match GT.",
+    "attributes": {
+      "value": "+NaN"
+    },
+    "defaultValue": "default",
+    "flag": "finite-numeric-string-positive-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "The literal string \"+NaN\" is not a finite numeric attribute and does not match LT.",
+    "attributes": {
+      "value": "+NaN"
+    },
+    "defaultValue": "default",
+    "flag": "finite-numeric-string-negative-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "The literal string \"-NaN\" is not a finite numeric attribute and does not match GT.",
+    "attributes": {
+      "value": "-NaN"
+    },
+    "defaultValue": "default",
+    "flag": "finite-numeric-string-positive-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "The literal string \"-NaN\" is not a finite numeric attribute and does not match LT.",
+    "attributes": {
+      "value": "-NaN"
+    },
+    "defaultValue": "default",
+    "flag": "finite-numeric-string-negative-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "The literal string \"nan\" is not a finite numeric attribute and does not match GT.",
+    "attributes": {
+      "value": "nan"
+    },
+    "defaultValue": "default",
+    "flag": "finite-numeric-string-positive-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "The literal string \"nan\" is not a finite numeric attribute and does not match LT.",
+    "attributes": {
+      "value": "nan"
+    },
+    "defaultValue": "default",
+    "flag": "finite-numeric-string-negative-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Finite numeric string \"1\" remains coercible for GT.",
+    "attributes": {
+      "value": "1"
+    },
+    "defaultValue": "default",
+    "flag": "finite-numeric-string-positive-flag",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Finite numeric string \"1\" remains coercible for LT.",
+    "attributes": {
+      "value": "1"
+    },
+    "defaultValue": "default",
+    "flag": "finite-numeric-string-negative-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Finite numeric string \"-1\" remains coercible for GT.",
+    "attributes": {
+      "value": "-1"
+    },
+    "defaultValue": "default",
+    "flag": "finite-numeric-string-positive-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Finite numeric string \"-1\" remains coercible for LT.",
+    "attributes": {
+      "value": "-1"
+    },
+    "defaultValue": "default",
+    "flag": "finite-numeric-string-negative-flag",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Finite numeric string \"+1\" remains coercible for GT.",
+    "attributes": {
+      "value": "+1"
+    },
+    "defaultValue": "default",
+    "flag": "finite-numeric-string-positive-flag",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Finite numeric string \"+1\" remains coercible for LT.",
+    "attributes": {
+      "value": "+1"
+    },
+    "defaultValue": "default",
+    "flag": "finite-numeric-string-negative-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Finite numeric string \"0\" remains coercible for GT.",
+    "attributes": {
+      "value": "0"
+    },
+    "defaultValue": "default",
+    "flag": "finite-numeric-string-positive-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Finite numeric string \"0\" remains coercible for LT.",
+    "attributes": {
+      "value": "0"
+    },
+    "defaultValue": "default",
+    "flag": "finite-numeric-string-negative-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  }
+]

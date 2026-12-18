@@ -1,0 +1,178 @@
+[
+  {
+    "description": "An Integer getter accepts a whole NUMERIC rule variation within its range.",
+    "flag": "rules-numeric-whole-accessors",
+    "variationType": "INTEGER",
+    "defaultValue": -99,
+    "targetingKey": "numeric-accessor-subject",
+    "attributes": {},
+    "result": {
+      "value": 3,
+      "reason": "STATIC"
+    },
+    "_skip": [
+      {
+        "platform": "web",
+        "reason": "This consumer exposes one Number getter, not a separate Integer getter."
+      },
+      {
+        "platform": "nodejs",
+        "reason": "This consumer exposes one Number getter, not a separate Integer getter."
+      }
+    ]
+  },
+  {
+    "description": "A Double or Number getter accepts a whole NUMERIC rule variation.",
+    "flag": "rules-numeric-whole-accessors",
+    "variationType": "NUMERIC",
+    "defaultValue": -99.5,
+    "targetingKey": "numeric-accessor-subject",
+    "attributes": {},
+    "result": {
+      "value": 3.0,
+      "reason": "STATIC"
+    }
+  },
+  {
+    "description": "An Integer getter rejects a fractional NUMERIC rule variation with TYPE_MISMATCH.",
+    "flag": "rules-numeric-fractional-accessors",
+    "variationType": "INTEGER",
+    "defaultValue": -99,
+    "targetingKey": "numeric-accessor-subject",
+    "attributes": {},
+    "result": {
+      "value": -99,
+      "reason": "ERROR",
+      "errorCode": "TYPE_MISMATCH"
+    },
+    "_skip": [
+      {
+        "platform": "web",
+        "reason": "This consumer exposes one Number getter, not a separate Integer getter."
+      },
+      {
+        "platform": "nodejs",
+        "reason": "This consumer exposes one Number getter, not a separate Integer getter."
+      }
+    ]
+  },
+  {
+    "description": "A Double or Number getter accepts a finite fractional NUMERIC rule variation.",
+    "flag": "rules-numeric-fractional-accessors",
+    "variationType": "NUMERIC",
+    "defaultValue": -99.5,
+    "targetingKey": "numeric-accessor-subject",
+    "attributes": {},
+    "result": {
+      "value": 2.5,
+      "reason": "STATIC"
+    }
+  },
+  {
+    "description": "A Double or Number getter accepts an exactly representable INTEGER rule variation.",
+    "flag": "rules-integer-whole-accessors",
+    "variationType": "NUMERIC",
+    "defaultValue": -99.5,
+    "targetingKey": "numeric-accessor-subject",
+    "attributes": {},
+    "result": {
+      "value": 3.0,
+      "reason": "STATIC"
+    }
+  },
+  {
+    "description": "A Double or Number getter accepts an exactly representable integer above Number.MAX_SAFE_INTEGER.",
+    "flag": "rules-integer-exact-double-accessor",
+    "variationType": "NUMERIC",
+    "defaultValue": -99.5,
+    "targetingKey": "numeric-accessor-subject",
+    "attributes": {},
+    "result": {
+      "value": 9007199254740992.0,
+      "reason": "STATIC"
+    }
+  },
+  {
+    "description": "A Double or Number getter rejects an INTEGER rule variation that it cannot represent exactly.",
+    "flag": "rules-integer-inexact-double-accessor",
+    "variationType": "NUMERIC",
+    "defaultValue": -99.5,
+    "targetingKey": "numeric-accessor-subject",
+    "attributes": {},
+    "result": {
+      "value": -99.5,
+      "reason": "ERROR",
+      "errorCode": "TYPE_MISMATCH"
+    }
+  },
+  {
+    "description": "A Double or Number getter preserves a large positive finite NUMERIC rule variation.",
+    "flag": "rules-numeric-large-positive-accessors",
+    "variationType": "NUMERIC",
+    "defaultValue": -99.5,
+    "targetingKey": "numeric-accessor-subject",
+    "attributes": {},
+    "result": {
+      "value": 1e300,
+      "reason": "STATIC"
+    }
+  },
+  {
+    "description": "An Integer getter rejects a positive NUMERIC rule variation outside its range with TYPE_MISMATCH.",
+    "flag": "rules-numeric-large-positive-accessors",
+    "variationType": "INTEGER",
+    "defaultValue": -99,
+    "targetingKey": "numeric-accessor-subject",
+    "attributes": {},
+    "result": {
+      "value": -99,
+      "reason": "ERROR",
+      "errorCode": "TYPE_MISMATCH"
+    },
+    "_skip": [
+      {
+        "platform": "web",
+        "reason": "This consumer exposes one Number getter, not a separate Integer getter."
+      },
+      {
+        "platform": "nodejs",
+        "reason": "This consumer exposes one Number getter, not a separate Integer getter."
+      }
+    ]
+  },
+  {
+    "description": "A Double or Number getter preserves a large negative finite NUMERIC rule variation.",
+    "flag": "rules-numeric-large-negative-accessors",
+    "variationType": "NUMERIC",
+    "defaultValue": -99.5,
+    "targetingKey": "numeric-accessor-subject",
+    "attributes": {},
+    "result": {
+      "value": -1e300,
+      "reason": "STATIC"
+    }
+  },
+  {
+    "description": "An Integer getter rejects a negative NUMERIC rule variation outside its range with TYPE_MISMATCH.",
+    "flag": "rules-numeric-large-negative-accessors",
+    "variationType": "INTEGER",
+    "defaultValue": -99,
+    "targetingKey": "numeric-accessor-subject",
+    "attributes": {},
+    "result": {
+      "value": -99,
+      "reason": "ERROR",
+      "errorCode": "TYPE_MISMATCH"
+    },
+    "_skip": [
+      {
+        "platform": "web",
+        "reason": "This consumer exposes one Number getter, not a separate Integer getter."
+      },
+      {
+        "platform": "nodejs",
+        "reason": "This consumer exposes one Number getter, not a separate Integer getter."
+      }
+    ]
+  }
+]

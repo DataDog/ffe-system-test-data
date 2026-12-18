@@ -1,0 +1,144 @@
+[
+  {
+    "description": "UInt64.max is valid in every core component.",
+    "flag": "semver-uint64-core-boundary",
+    "variationType": "STRING",
+    "defaultValue": "fallback",
+    "targetingKey": "version-boundary-subject",
+    "attributes": {
+      "app_version": "18446744073709551615.18446744073709551615.18446744073709551615"
+    },
+    "result": {
+      "value": "matched",
+      "reason": "TARGETING_MATCH"
+    }
+  },
+  {
+    "description": "A subject version with a major core component above UInt64.max does not match.",
+    "flag": "semver-uint64-core-boundary",
+    "variationType": "STRING",
+    "defaultValue": "fallback",
+    "targetingKey": "version-boundary-subject",
+    "attributes": {
+      "app_version": "18446744073709551616.18446744073709551615.18446744073709551615"
+    },
+    "result": {
+      "value": "fallback",
+      "reason": "DEFAULT"
+    }
+  },
+  {
+    "description": "A subject version with a minor core component above UInt64.max does not match.",
+    "flag": "semver-uint64-core-boundary",
+    "variationType": "STRING",
+    "defaultValue": "fallback",
+    "targetingKey": "version-boundary-subject",
+    "attributes": {
+      "app_version": "18446744073709551615.18446744073709551616.18446744073709551615"
+    },
+    "result": {
+      "value": "fallback",
+      "reason": "DEFAULT"
+    }
+  },
+  {
+    "description": "A subject version with a patch core component above UInt64.max does not match.",
+    "flag": "semver-uint64-core-boundary",
+    "variationType": "STRING",
+    "defaultValue": "fallback",
+    "targetingKey": "version-boundary-subject",
+    "attributes": {
+      "app_version": "18446744073709551615.18446744073709551615.18446744073709551616"
+    },
+    "result": {
+      "value": "fallback",
+      "reason": "DEFAULT"
+    }
+  },
+  {
+    "description": "Valid core components above the JavaScript safe-integer range compare exactly.",
+    "flag": "semver-above-safe-integer-core",
+    "variationType": "STRING",
+    "defaultValue": "fallback",
+    "targetingKey": "version-boundary-subject",
+    "attributes": {
+      "app_version": "9007199254740993.9007199254740993.9007199254740993"
+    },
+    "result": {
+      "value": "matched",
+      "reason": "TARGETING_MATCH"
+    }
+  },
+  {
+    "description": "Adjacent large core components remain distinct; they must not be rounded to the configured version.",
+    "flag": "semver-above-safe-integer-core",
+    "variationType": "STRING",
+    "defaultValue": "fallback",
+    "targetingKey": "version-boundary-subject",
+    "attributes": {
+      "app_version": "9007199254740992.9007199254740992.9007199254740992"
+    },
+    "result": {
+      "value": "fallback",
+      "reason": "DEFAULT"
+    }
+  },
+  {
+    "description": "The UInt64 bound applies to core components, not numeric prerelease identifiers.",
+    "flag": "semver-large-numeric-prerelease",
+    "variationType": "STRING",
+    "defaultValue": "fallback",
+    "targetingKey": "version-boundary-subject",
+    "attributes": {
+      "app_version": "1.0.0-18446744073709551616"
+    },
+    "result": {
+      "value": "matched",
+      "reason": "TARGETING_MATCH"
+    }
+  },
+  {
+    "description": "A configured minor core component above UInt64.max produces a flag-scoped parse error.",
+    "flag": "semver-uint64-minor-overflow",
+    "variationType": "STRING",
+    "defaultValue": "fallback",
+    "targetingKey": "version-boundary-subject",
+    "attributes": {
+      "app_version": "1.0.0"
+    },
+    "result": {
+      "value": "fallback",
+      "reason": "ERROR",
+      "errorCode": "PARSE_ERROR"
+    }
+  },
+  {
+    "description": "A configured patch core component above UInt64.max produces a flag-scoped parse error.",
+    "flag": "semver-uint64-patch-overflow",
+    "variationType": "STRING",
+    "defaultValue": "fallback",
+    "targetingKey": "version-boundary-subject",
+    "attributes": {
+      "app_version": "1.0.0"
+    },
+    "result": {
+      "value": "fallback",
+      "reason": "ERROR",
+      "errorCode": "PARSE_ERROR"
+    }
+  },
+  {
+    "description": "A valid neighboring flag remains usable after the invalid configured comparands.",
+    "flag": "semver-uint64-core-boundary",
+    "variationType": "STRING",
+    "defaultValue": "fallback",
+    "targetingKey": "version-boundary-subject",
+    "attributes": {
+      "app_version": "18446744073709551615.18446744073709551615.18446744073709551615"
+    },
+    "result": {
+      "value": "matched",
+      "reason": "TARGETING_MATCH"
+    }
+  }
+]

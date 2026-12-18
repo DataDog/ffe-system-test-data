@@ -6852,6 +6852,965 @@
           "doLog": true
         }
       ]
+    },
+    "targeting-key-one-of-flag": {
+      "key": "targeting-key-one-of-flag",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "matching-rule",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "targetingKey",
+                  "operator": "ONE_OF",
+                  "value": [
+                    "subject-key",
+                    ""
+                  ]
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": [],
+              "reason": "TARGETING_MATCH"
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "targeting-key-not-one-of-flag": {
+      "key": "targeting-key-not-one-of-flag",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "matching-rule",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "targetingKey",
+                  "operator": "NOT_ONE_OF",
+                  "value": [
+                    "subject-key"
+                  ]
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": [],
+              "reason": "TARGETING_MATCH"
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "targeting-key-matches-flag": {
+      "key": "targeting-key-matches-flag",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "matching-rule",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "targetingKey",
+                  "operator": "MATCHES",
+                  "value": "^subject-"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": [],
+              "reason": "TARGETING_MATCH"
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "targeting-key-not-matches-flag": {
+      "key": "targeting-key-not-matches-flag",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "matching-rule",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "targetingKey",
+                  "operator": "NOT_MATCHES",
+                  "value": "^subject-"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": [],
+              "reason": "TARGETING_MATCH"
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "targeting-key-is-null-flag": {
+      "key": "targeting-key-is-null-flag",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "matching-rule",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "targetingKey",
+                  "operator": "IS_NULL",
+                  "value": true
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": [],
+              "reason": "TARGETING_MATCH"
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "targeting-key-is-not-null-flag": {
+      "key": "targeting-key-is-not-null-flag",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "matching-rule",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "targetingKey",
+                  "operator": "IS_NULL",
+                  "value": false
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": [],
+              "reason": "TARGETING_MATCH"
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "targeting-key-id-fallback-flag": {
+      "key": "targeting-key-id-fallback-flag",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "matching-rule",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "id",
+                  "operator": "ONE_OF",
+                  "value": [
+                    "subject-key"
+                  ]
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": [],
+              "reason": "TARGETING_MATCH"
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "finite-numeric-string-positive-flag": {
+      "key": "finite-numeric-string-positive-flag",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "matching-rule",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "GT",
+                  "value": 0
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": [],
+              "reason": "TARGETING_MATCH"
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "finite-numeric-string-negative-flag": {
+      "key": "finite-numeric-string-negative-flag",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "matching-rule",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "value",
+                  "operator": "LT",
+                  "value": 0
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": [],
+              "reason": "TARGETING_MATCH"
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "negative-total-shards-flag": {
+      "key": "negative-total-shards-flag",
+      "enabled": true,
+      "variationType": "STRING",
+      "comment": "This flag is intentionally UFC-schema-invalid: totalShards is negative. The flag must be rejected without poisoning the rest of the configuration.",
+      "variations": {
+        "trap": {
+          "key": "trap",
+          "value": "trap"
+        }
+      },
+      "allocations": [
+        {
+          "key": "malformed-shard-allocation",
+          "rules": [],
+          "splits": [
+            {
+              "variationKey": "trap",
+              "shards": [
+                {
+                  "salt": "negative-total-shards-flag",
+                  "totalShards": -1,
+                  "ranges": [
+                    {
+                      "start": 0,
+                      "end": 1
+                    }
+                  ]
+                }
+              ],
+              "reason": "SPLIT"
+            }
+          ],
+          "doLog": true
+        }
+      ]
+    },
+    "overflow-shard-range-start-flag": {
+      "key": "overflow-shard-range-start-flag",
+      "enabled": true,
+      "variationType": "STRING",
+      "comment": "This flag is intentionally UFC-schema-invalid: The shard range start exceeds the unsigned 32-bit maximum. The flag must be rejected without poisoning the rest of the configuration.",
+      "variations": {
+        "trap": {
+          "key": "trap",
+          "value": "trap"
+        }
+      },
+      "allocations": [
+        {
+          "key": "malformed-shard-allocation",
+          "rules": [],
+          "splits": [
+            {
+              "variationKey": "trap",
+              "shards": [
+                {
+                  "salt": "overflow-shard-range-start-flag",
+                  "totalShards": 4294967295,
+                  "ranges": [
+                    {
+                      "start": 4294967296,
+                      "end": 4294967295
+                    }
+                  ]
+                }
+              ],
+              "reason": "SPLIT"
+            }
+          ],
+          "doLog": true
+        }
+      ]
+    },
+    "overflow-shard-range-end-flag": {
+      "key": "overflow-shard-range-end-flag",
+      "enabled": true,
+      "variationType": "STRING",
+      "comment": "This flag is intentionally UFC-schema-invalid: The shard range end exceeds the unsigned 32-bit maximum. The flag must be rejected without poisoning the rest of the configuration.",
+      "variations": {
+        "trap": {
+          "key": "trap",
+          "value": "trap"
+        }
+      },
+      "allocations": [
+        {
+          "key": "malformed-shard-allocation",
+          "rules": [],
+          "splits": [
+            {
+              "variationKey": "trap",
+              "shards": [
+                {
+                  "salt": "overflow-shard-range-end-flag",
+                  "totalShards": 4294967295,
+                  "ranges": [
+                    {
+                      "start": 0,
+                      "end": 4294967296
+                    }
+                  ]
+                }
+              ],
+              "reason": "SPLIT"
+            }
+          ],
+          "doLog": true
+        }
+      ]
+    },
+    "negative-shard-range-end-flag": {
+      "key": "negative-shard-range-end-flag",
+      "enabled": true,
+      "variationType": "STRING",
+      "comment": "This flag is intentionally UFC-schema-invalid: The shard range end is negative. The flag must be rejected without poisoning the rest of the configuration.",
+      "variations": {
+        "trap": {
+          "key": "trap",
+          "value": "trap"
+        }
+      },
+      "allocations": [
+        {
+          "key": "malformed-shard-allocation",
+          "rules": [],
+          "splits": [
+            {
+              "variationKey": "trap",
+              "shards": [
+                {
+                  "salt": "negative-shard-range-end-flag",
+                  "totalShards": 100,
+                  "ranges": [
+                    {
+                      "start": 0,
+                      "end": -1
+                    }
+                  ]
+                }
+              ],
+              "reason": "SPLIT"
+            }
+          ],
+          "doLog": true
+        }
+      ]
+    },
+    "max-u32-shard-bounds-flag": {
+      "key": "max-u32-shard-bounds-flag",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "trap": {
+          "key": "trap",
+          "value": "trap"
+        },
+        "match": {
+          "key": "match",
+          "value": "match"
+        }
+      },
+      "allocations": [
+        {
+          "key": "empty-range-at-maximum",
+          "rules": [],
+          "splits": [
+            {
+              "variationKey": "trap",
+              "shards": [
+                {
+                  "salt": "max-u32-shard-bounds-flag",
+                  "totalShards": 4294967295,
+                  "ranges": [
+                    {
+                      "start": 4294967295,
+                      "end": 4294967295
+                    }
+                  ]
+                }
+              ],
+              "reason": "SPLIT"
+            }
+          ],
+          "doLog": false
+        },
+        {
+          "key": "full-u32-range",
+          "rules": [],
+          "splits": [
+            {
+              "variationKey": "match",
+              "shards": [
+                {
+                  "salt": "max-u32-shard-bounds-flag",
+                  "totalShards": 4294967295,
+                  "ranges": [
+                    {
+                      "start": 0,
+                      "end": 4294967295
+                    }
+                  ]
+                }
+              ],
+              "reason": "SPLIT"
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "semver-uint64-core-boundary": {
+      "key": "semver-uint64-core-boundary",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "matched": {
+          "key": "matched",
+          "value": "matched"
+        }
+      },
+      "allocations": [
+        {
+          "key": "version-match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "app_version",
+                  "operator": "SEMVER_EQ",
+                  "value": "18446744073709551615.18446744073709551615.18446744073709551615"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "matched",
+              "shards": [],
+              "reason": "TARGETING_MATCH"
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "semver-above-safe-integer-core": {
+      "key": "semver-above-safe-integer-core",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "matched": {
+          "key": "matched",
+          "value": "matched"
+        }
+      },
+      "allocations": [
+        {
+          "key": "version-match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "app_version",
+                  "operator": "SEMVER_EQ",
+                  "value": "9007199254740993.9007199254740993.9007199254740993"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "matched",
+              "shards": [],
+              "reason": "TARGETING_MATCH"
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "semver-large-numeric-prerelease": {
+      "key": "semver-large-numeric-prerelease",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "matched": {
+          "key": "matched",
+          "value": "matched"
+        }
+      },
+      "allocations": [
+        {
+          "key": "version-match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "app_version",
+                  "operator": "SEMVER_EQ",
+                  "value": "1.0.0-18446744073709551616"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "matched",
+              "shards": [],
+              "reason": "TARGETING_MATCH"
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "semver-uint64-minor-overflow": {
+      "key": "semver-uint64-minor-overflow",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "matched": {
+          "key": "matched",
+          "value": "matched"
+        }
+      },
+      "allocations": [
+        {
+          "key": "version-match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "app_version",
+                  "operator": "SEMVER_EQ",
+                  "value": "1.18446744073709551616.0"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "matched",
+              "shards": [],
+              "reason": "TARGETING_MATCH"
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "semver-uint64-patch-overflow": {
+      "key": "semver-uint64-patch-overflow",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "matched": {
+          "key": "matched",
+          "value": "matched"
+        }
+      },
+      "allocations": [
+        {
+          "key": "version-match",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "attribute": "app_version",
+                  "operator": "SEMVER_EQ",
+                  "value": "1.0.18446744073709551616"
+                }
+              ]
+            }
+          ],
+          "splits": [
+            {
+              "variationKey": "matched",
+              "shards": [],
+              "reason": "TARGETING_MATCH"
+            }
+          ],
+          "doLog": false
+        }
+      ]
+    },
+    "unconstrained-shard-without-targeting-key": {
+      "key": "unconstrained-shard-without-targeting-key",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "unconstrained": {
+          "key": "unconstrained",
+          "value": "unconstrained"
+        },
+        "never": {
+          "key": "never",
+          "value": "never"
+        }
+      },
+      "allocations": [
+        {
+          "key": "unconstrained-first",
+          "rules": [],
+          "doLog": false,
+          "splits": [
+            {
+              "variationKey": "unconstrained",
+              "shards": [],
+              "reason": "STATIC"
+            },
+            {
+              "variationKey": "never",
+              "shards": [
+                {
+                  "salt": "unconstrained-shard-dimension",
+                  "totalShards": 100,
+                  "ranges": []
+                }
+              ],
+              "reason": "SPLIT"
+            }
+          ]
+        }
+      ]
+    },
+    "constrained-shard-without-targeting-key": {
+      "key": "constrained-shard-without-targeting-key",
+      "enabled": true,
+      "variationType": "STRING",
+      "variations": {
+        "matched": {
+          "key": "matched",
+          "value": "matched"
+        }
+      },
+      "allocations": [
+        {
+          "key": "constrained",
+          "rules": [],
+          "doLog": false,
+          "splits": [
+            {
+              "variationKey": "matched",
+              "shards": [
+                {
+                  "salt": "constrained-shard-dimension",
+                  "totalShards": 100,
+                  "ranges": [
+                    {
+                      "start": 0,
+                      "end": 50
+                    }
+                  ]
+                }
+              ],
+              "reason": "SPLIT"
+            }
+          ]
+        }
+      ]
+    },
+    "rules-numeric-whole-accessors": {
+      "key": "rules-numeric-whole-accessors",
+      "enabled": true,
+      "variationType": "NUMERIC",
+      "variations": {
+        "value": {
+          "key": "value",
+          "value": 3.0
+        }
+      },
+      "allocations": [
+        {
+          "key": "static-value",
+          "rules": [],
+          "doLog": false,
+          "splits": [
+            {
+              "variationKey": "value",
+              "shards": [],
+              "reason": "STATIC"
+            }
+          ]
+        }
+      ]
+    },
+    "rules-numeric-fractional-accessors": {
+      "key": "rules-numeric-fractional-accessors",
+      "enabled": true,
+      "variationType": "NUMERIC",
+      "variations": {
+        "value": {
+          "key": "value",
+          "value": 2.5
+        }
+      },
+      "allocations": [
+        {
+          "key": "static-value",
+          "rules": [],
+          "doLog": false,
+          "splits": [
+            {
+              "variationKey": "value",
+              "shards": [],
+              "reason": "STATIC"
+            }
+          ]
+        }
+      ]
+    },
+    "rules-integer-whole-accessors": {
+      "key": "rules-integer-whole-accessors",
+      "enabled": true,
+      "variationType": "INTEGER",
+      "variations": {
+        "value": {
+          "key": "value",
+          "value": 3
+        }
+      },
+      "allocations": [
+        {
+          "key": "static-value",
+          "rules": [],
+          "doLog": false,
+          "splits": [
+            {
+              "variationKey": "value",
+              "shards": [],
+              "reason": "STATIC"
+            }
+          ]
+        }
+      ]
+    },
+    "rules-integer-exact-double-accessor": {
+      "key": "rules-integer-exact-double-accessor",
+      "enabled": true,
+      "variationType": "INTEGER",
+      "variations": {
+        "value": {
+          "key": "value",
+          "value": 9007199254740992
+        }
+      },
+      "allocations": [
+        {
+          "key": "static-value",
+          "rules": [],
+          "doLog": false,
+          "splits": [
+            {
+              "variationKey": "value",
+              "shards": [],
+              "reason": "STATIC"
+            }
+          ]
+        }
+      ]
+    },
+    "rules-numeric-large-positive-accessors": {
+      "key": "rules-numeric-large-positive-accessors",
+      "enabled": true,
+      "variationType": "NUMERIC",
+      "variations": {
+        "value": {
+          "key": "value",
+          "value": 1e300
+        }
+      },
+      "allocations": [
+        {
+          "key": "static-value",
+          "rules": [],
+          "doLog": false,
+          "splits": [
+            {
+              "variationKey": "value",
+              "shards": [],
+              "reason": "STATIC"
+            }
+          ]
+        }
+      ]
+    },
+    "rules-numeric-large-negative-accessors": {
+      "key": "rules-numeric-large-negative-accessors",
+      "enabled": true,
+      "variationType": "NUMERIC",
+      "variations": {
+        "value": {
+          "key": "value",
+          "value": -1e300
+        }
+      },
+      "allocations": [
+        {
+          "key": "static-value",
+          "rules": [],
+          "doLog": false,
+          "splits": [
+            {
+              "variationKey": "value",
+              "shards": [],
+              "reason": "STATIC"
+            }
+          ]
+        }
+      ]
+    },
+    "rules-integer-inexact-double-accessor": {
+      "key": "rules-integer-inexact-double-accessor",
+      "enabled": true,
+      "variationType": "INTEGER",
+      "variations": {
+        "value": {
+          "key": "value",
+          "value": 9007199254740993
+        }
+      },
+      "allocations": [
+        {
+          "key": "static-value",
+          "rules": [],
+          "doLog": false,
+          "splits": [
+            {
+              "variationKey": "value",
+              "shards": [],
+              "reason": "STATIC"
+            }
+          ]
+        }
+      ]
     }
   }
 }
