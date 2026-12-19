@@ -69,6 +69,30 @@
       ]
     },
     {
+      "kind": "sdk-only",
+      "rule": "empty chain header",
+      "reason": "The SDKs reject an empty chain header. libdd-rc accepts a leaf that the pinned root issues directly.",
+      "libdd_rc": {
+        "verdict": "accept",
+        "error": "Signature"
+      },
+      "cases": [
+        "v1-rc-profile/rc_chain_root_issues_leaf"
+      ]
+    },
+    {
+      "kind": "sdk-only",
+      "rule": "exact site host",
+      "reason": "The SDKs need a leaf SAN dNSName that equals ff-cdn. + site. libdd-rc (webpki verify_is_valid_for_subject_name) also accepts a wildcard entry that matches the site host.",
+      "libdd_rc": {
+        "verdict": "accept",
+        "error": "Signature"
+      },
+      "cases": [
+        "v1-rc-profile/rc_san_wildcard_no_nc"
+      ]
+    },
+    {
       "kind": "message-layer",
       "rule": "proof times",
       "reason": "The RFC 9421 created and expires parameters must lie inside the leaf validity. libdd-rc checks the chain at one time only.",
