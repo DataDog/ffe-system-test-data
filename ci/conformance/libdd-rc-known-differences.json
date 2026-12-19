@@ -58,6 +58,18 @@
     },
     {
       "kind": "sdk-only",
+      "rule": "strict DER for every sent entry",
+      "reason": "The SDKs read the certificate structure of every chain entry with the strict DER rules, also an entry that is not on the path. libdd-rc parses every entry with x509-parser, which accepts some BER forms, and applies strict DER (webpki) only on the path.",
+      "libdd_rc": {
+        "verdict": "accept",
+        "error": "Signature"
+      },
+      "cases": [
+        "v1-rc-profile/rc_unused_entry_tbs_length_nonminimal"
+      ]
+    },
+    {
+      "kind": "sdk-only",
       "rule": "empty chain header",
       "reason": "The SDKs reject an empty chain header. libdd-rc accepts a leaf that the pinned root issues directly.",
       "libdd_rc": {

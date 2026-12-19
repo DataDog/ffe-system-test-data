@@ -37,6 +37,9 @@ DNS_LABEL = re.compile(r"[A-Za-z0-9_](?:[A-Za-z0-9_-]{0,61}[A-Za-z0-9_])?")
 MAX_CERTIFICATE = 4096
 MAX_BASE64 = 4 * -(-MAX_CERTIFICATE // 3)
 MAX_SAFE_INTEGER = 2 ** 53 - 1
+# jiff Timestamp::MAX (9999-12-30T22:00:00Z). libdd-rc rejects a later Validity time
+# in every sent certificate (`InvalidDer::InvalidTimestamp`).
+MAX_TIME = 253402207200
 # F16: the leaf validity span is at most 120 days and 5 minutes. The limit was
 # 72 hours; it is 120 days until the leaf rotator ships, so that one staging leaf
 # lasts through that work.
@@ -448,11 +451,46 @@ def cache_identifier(data):
     """The SKI under which libdd-rc caches a sent certificate, or None.
 
     libdd-rc caches a certificate only when it has an SKI and an AKI
-    keyIdentifier of 16 to 64 bytes. Other certificates are ignored. A
-    certificate that fails parse_certificate raises its Reject: libdd-rc parses
-    less strictly, caches it, and webpki rejects it on the path.
+    keyIdentifier of 16 to 64 bytes. The cache takes the certificates that the
+    libdd-rc parser (x509-parser and rc-crypto `Certificate::from_der`) accepts,
+    so a later one replaces an earlier one with the same SKI. webpki applies the
+    other rules only on the path. So this reads only what that parser checks,
+    and strict DER (an SDK-only rule): the serial length, each extension at most
+    once, a keyUsage BIT STRING and a notAfter of at most `MAX_TIME`. It does not
+    apply the Time rule, the algorithm rule or the unique-ID rule. It raises
+    Reject when the certificate fails these checks.
     """
-    values = {identifier: value for identifier, _, value in parse_certificate(data)["extensions"]}
+    require(0 < len(data) <= MAX_CERTIFICATE, "certificate-size")
+    bad = "certificate-encoding"
+    root = der(data, times=False, minimal_integers=False)
+    fields = (root.items[0].items or []) if root.items else []
+    offset = 1 if fields and fields[0].tag == 0xA0 else 0
+    require(root.tag == 0x30 and len(root.items) == 3 and len(fields) > offset + 3, bad)
+    require(fields[offset].tag == 0x02 and 1 <= len(fields[offset].content) <= 20, "certificate-serial")
+    validity = fields[offset + 3]
+    if validity.tag == 0x30 and len(validity.items or []) == 2 and validity.items[1].tag == 0x18:
+        # jiff, which libdd-rc uses, cannot hold a later time (`InvalidDer::InvalidTimestamp`).
+        try:
+            not_after = decode_time(0x18, validity.items[1].content, bad)
+        except Reject:
+            not_after = None
+        require(not_after is None or not_after <= MAX_TIME, bad)
+    last = fields[-1]
+    if last.tag != 0xA3 or len(last.items) != 1:
+        return None
+    values = {}
+    for item in last.items[0].items or []:
+        parts = item.items or []
+        require(item.tag == 0x30 and len(parts) >= 2 and parts[0].tag == 0x06 and parts[-1].tag == 0x04, bad)
+        identifier = oid_text(parts[0].content)
+        require(identifier not in values, bad)
+        values[identifier] = parts[-1].content
+    if "2.5.29.15" in values:
+        try:
+            usage = der(values["2.5.29.15"]).tag
+        except Reject:
+            usage = None
+        require(usage == 0x03, bad)
     try:
         node = der(values["2.5.29.14"])
         aki = authority_key_identifier(values["2.5.29.35"])
@@ -469,8 +507,8 @@ def validate_chain(anchor_der, intermediate_ders, leaf_der, now, issued_at, expi
     libdd-rc caches each sent certificate by its SKI (a later one replaces an
     earlier one with the same SKI). From the leaf, it follows each AKI to the
     cached certificate with that SKI, until an AKI is the SKI of the pinned root.
-    So the sent order does not matter, and a certificate that is not on the path
-    is not checked.
+    So the sent order does not matter. A certificate that is not on the path
+    gets only the libdd-rc read (`cache_identifier`) and the SKI and AKI checks.
     """
     leaf = parse_certificate(leaf_der)
     check_profile(leaf, "leaf")
@@ -521,6 +559,18 @@ def validate_chain(anchor_der, intermediate_ders, leaf_der, now, issued_at, expi
         # RFC 5280 section 4.1.2.5: the validity includes notAfter.
         require(item["not_before"] <= now <= item["not_after"], "certificate-time")
         require(item["not_before"] <= issued_at and expires_at <= item["not_after"], "certificate-time")
+    # libdd-rc parses every sent entry before it builds the path, and a parse
+    # error rejects the whole cert push (rc-x509-client
+    # `DeferredVerifierState::add_certs`). So an entry that is not on the path, or
+    # that a later entry replaced, must pass the libdd-rc read in
+    # `cache_identifier`, and needs an SKI and an AKI keyIdentifier of 16 to 64
+    # bytes. Strict DER applies to it too: this is SDK-only, because libdd-rc
+    # reads strict DER only on the path (webpki). The other parse_certificate
+    # rules apply only on the path, as in libdd-rc.
+    on_path = {item["der"] for item in intermediates}
+    for data in intermediate_ders:
+        if data not in on_path:
+            require(cache_identifier(data) is not None, "key-identifier")
     leaf["path"] = [item["der"] for item in path]
     return leaf
 
