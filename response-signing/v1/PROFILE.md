@@ -279,14 +279,17 @@ basicConstraints, EKU codeSigning and a SAN.
   certificate cause a reject. An INTEGER must be in the shortest form only in
   basicConstraints (a nonminimal pathLen causes a reject, as in webpki). As in
   libdd-rc, an INTEGER with a redundant leading octet is accepted in the serial,
-  in a name attribute and in an extension that libdd-rc does not read. As in
-  webpki, the attributes of a name RDN (a SET OF) can be in any order, and an
-  encoded critical FALSE or cA FALSE is accepted, although DER leaves out a
-  default value.
+  in a name attribute, in an extension that libdd-rc does not read, and inside
+  a SAN entry or a nameConstraints base that webpki does not read (for example
+  an otherName). As in webpki, a SET OF can be in any order in a name RDN and
+  inside a SAN entry or a nameConstraints base. Also as in webpki, an encoded
+  critical FALSE or cA FALSE is accepted, although DER leaves out a default
+  value.
 - The value of an extension that libdd-rc does not know is not read. Any bytes
   are accepted there, also bytes that are not DER.
 - **Value types:** as in webpki and x509-parser, a keyUsage value is a BIT
-  STRING, a cRLDistributionPoints value is a SEQUENCE, the SAN of an
+  STRING, a cRLDistributionPoints value is one SEQUENCE (webpki checks only its
+  outer header, so the bytes inside have no DER rule), the SAN of an
   intermediate or the pinned root is a SEQUENCE, the nameConstraints of the
   leaf is a SEQUENCE, and a signed certificate timestamp list
   (`1.3.6.1.4.1.11129.2.4.2`) is an OCTET STRING (`certificate-encoding`).

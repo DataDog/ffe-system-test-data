@@ -274,8 +274,10 @@ def name_constraints(value):
     `[0]` at most once and first, `[1]` at most once, and nothing else. Each
     part is None when it is absent. Each GeneralSubtree has a base and no
     minimum or maximum. A dNSName base has the subtree syntax of valid_dns_name.
+    webpki does not read inside an otherName or a directoryName base, so an INTEGER
+    there can have a redundant leading octet and a SET OF can be in any order.
     """
-    node = der(value)
+    node = der(value, minimal_integers=False, set_order=False)
     parts = list(node.items or [])
 
     def subtrees(tag):
@@ -301,8 +303,9 @@ def name_constraints(value):
 def subject_alt_names(value):
     """The valid dNSName entries of the leaf SAN, in lowercase. webpki skips a
     malformed entry, except under a dNSName subtree (see validate_chain). Other
-    name types are allowed and not read here."""
-    node = der(value)
+    name types are allowed and not read here. As in name_constraints, an INTEGER
+    can have a redundant leading octet and a SET OF can be in any order."""
+    node = der(value, minimal_integers=False, set_order=False)
     require(node.tag == 0x30 and node.items, "leaf-san")
     return [item.content.decode().lower() for item in node.items
             if item.tag == 0x82 and valid_dns_name(item.content)]
@@ -462,8 +465,13 @@ def check_profile(certificate, role, index=0, count=0):
         # for a keyUsage, a SEQUENCE for a cRLDistributionPoints, an issuer SAN and a
         # leaf nameConstraints, and an OCTET STRING for a timestamp list. The readers
         # below check the other values.
-        if identifier in READ_EXTENSIONS:
-            node = der(value, times=False, minimal_integers=False)
+        if identifier == "2.5.29.31":
+            # webpki checks only that a cRLDistributionPoints value is one SEQUENCE
+            # TLV. It does not read inside it, so the inner bytes have no DER rule.
+            span = header(value, 0, len(value)) if value[:1] == b"\x30" else None
+            require(span is not None and span[1] == len(value), "certificate-encoding")
+        elif identifier in READ_EXTENSIONS:
+            node = der(value, times=False, minimal_integers=False, set_order=False)
             require(has_value_type(identifier, node.tag, role), "certificate-encoding")
         # webpki ignores a policy extension that is not critical, as libdd-rc does.
         # It does not check the extensions of the pinned root (a trust anchor).
@@ -486,7 +494,7 @@ def check_profile(certificate, role, index=0, count=0):
     # The SAN entries, not decoded. webpki decodes them only when it needs them: for
     # the name constraints of an issuer above, and for the leaf site host.
     if "2.5.29.17" in values:
-        certificate["san"] = der(values["2.5.29.17"][1]).items or []
+        certificate["san"] = der(values["2.5.29.17"][1], minimal_integers=False, set_order=False).items or []
     if role == "leaf":
         require("2.5.29.17" in values, "leaf-san")
         certificate["names"] = subject_alt_names(values["2.5.29.17"][1])
