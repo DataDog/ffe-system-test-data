@@ -420,12 +420,16 @@ def make_rc_root(label="rc-root-r1", not_before="2026-09-11T00:00:00", not_after
 
 
 def make_rc_ca(label, common_name, parent, not_before, not_after, path_length, constraints=None,
-               constraints_critical=True, purposes=None, extra=(), validity=None):
-    """S1 (constraints None) or A1 (constraints is a nameConstraints value)."""
+               constraints_critical=True, purposes=None, extra=(), validity=None, key_usage=CA_KEY_USAGE,
+               ski_critical=False):
+    """S1 (constraints None) or A1 (constraints is a nameConstraints value).
+
+    key_usage replaces the keyUsage value. ski_critical marks the SKI critical.
+    """
     key = Key(label)
     extensions = [extension(BASIC_CONSTRAINTS, ca_basic_constraints(path_length), True),
-                  extension(KEY_USAGE, CA_KEY_USAGE, True),
-                  extension(SUBJECT_KEY_ID, octet(key.identifier)),
+                  extension(KEY_USAGE, key_usage, True),
+                  extension(SUBJECT_KEY_ID, octet(key.identifier), ski_critical),
                   extension(AUTHORITY_KEY_ID, sequence(tlv(0x80, parent.key.identifier)))]
     if constraints is not None:
         extensions.append(extension(NAME_CONSTRAINTS, constraints, constraints_critical))
@@ -438,18 +442,21 @@ def make_rc_ca(label, common_name, parent, not_before, not_after, path_length, c
 
 def make_rc_leaf(label, parent, not_before="2026-10-27T00:00:00", not_after="2026-10-30T00:00:00",
                  names=(RC_HOST,), san=None, san_critical=False, purposes=(CODE_SIGNING_EKU,),
-                 basic=None, basic_critical=True, key=None, extra=(), validity=None, subject=None):
+                 basic=None, basic_critical=True, key=None, extra=(), validity=None, subject=None,
+                 key_usage=LEAF_KEY_USAGE, ski_critical=False, aki_critical=False):
     """Leaf: critical KU digitalSignature, EKU, SKI, AKI, SAN. No basicConstraints by default.
 
     names gives the SAN dNSName entries. san replaces the whole SAN value. basic
     adds a critical basicConstraints value. subject replaces the subject name DER.
+    key_usage replaces the keyUsage value. ski_critical and aki_critical mark the
+    SKI and the AKI critical.
     """
     key = key or Key(label)
-    extensions = [extension(KEY_USAGE, LEAF_KEY_USAGE, True)]
+    extensions = [extension(KEY_USAGE, key_usage, True)]
     if purposes is not None:
         extensions.append(extension(EXTENDED_KEY_USAGE, eku_value(purposes)))
-    extensions += [extension(SUBJECT_KEY_ID, octet(key.identifier)),
-                   extension(AUTHORITY_KEY_ID, sequence(tlv(0x80, parent.key.identifier)))]
+    extensions += [extension(SUBJECT_KEY_ID, octet(key.identifier), ski_critical),
+                   extension(AUTHORITY_KEY_ID, sequence(tlv(0x80, parent.key.identifier)), aki_critical)]
     value = san if san is not None else (san_value([dns_name(name) for name in names]) if names else None)
     if value is not None:
         extensions.append(extension(SUBJECT_ALT_NAME, value, san_critical))
@@ -939,6 +946,199 @@ def rc_variants():
               "above 255.", leaf_options={"basic": sequence(integer(256))})
     add_chain("rc_leaf_bc_path_length_255", "The leaf basicConstraints is SEQUENCE { INTEGER 255 }.",
               leaf_options={"basic": sequence(integer(255))})
+
+    # webpki name constraints for every GeneralName type. The nameConstraints of each
+    # CA apply to each SAN entry and to the subject (a directoryName) of every
+    # certificate below it.
+    blocked = "blocked." + RC_SITE
+    wildcard_leaf = {"names": (RC_HOST, "*." + blocked)}
+
+    def ip_san(*addresses):
+        return {"san": san_value([host] + [tlv(0x87, bytes(address)) for address in addresses])}
+
+    ten = tlv(0x87, bytes([10, 0, 0, 0, 255, 0, 0, 0]))
+    private = tlv(0x87, bytes([192, 168, 0, 0, 255, 255, 0, 0]))
+    directory = tlv(0xA4, rc_name(("2.5.4.3", RC_HOST)))
+    unknown = tlv(0x89, b"x")
+    for name, text, constraints, leaf_options in [
+        ("rc_nc_wildcard_san_excluded", "The leaf SAN has DNS:*.blocked.datad0g.com. A1 permits DNS:datad0g.com and "
+         "excludes DNS:secret.blocked.datad0g.com, a name that the wildcard covers.",
+         nc([dns_name(RC_SITE)], [dns_name("secret." + blocked)]), wildcard_leaf),
+        ("rc_nc_wildcard_san_excluded_dotted", "The leaf SAN has DNS:*.blocked.datad0g.com. A1 excludes "
+         "DNS:.secret.blocked.datad0g.com (leading dot).",
+         nc([dns_name(RC_SITE)], [dns_name(".secret." + blocked)]), wildcard_leaf),
+        ("rc_nc_wildcard_san_excluded_deeper", "The leaf SAN has DNS:*.blocked.datad0g.com. A1 excludes "
+         "DNS:a.b.blocked.datad0g.com, which the wildcard does not cover.",
+         nc([dns_name(RC_SITE)], [dns_name("a.b." + blocked)]), wildcard_leaf),
+        ("rc_nc_ip_san_excluded", "The leaf SAN has IP 10.0.0.1. A1 excludes IP 10.0.0.0/8.",
+         nc([host], [ten]), ip_san([10, 0, 0, 1])),
+        ("rc_nc_ip_san_outside_excluded", "The leaf SAN has IP 11.0.0.1. A1 excludes IP 10.0.0.0/8.",
+         nc([host], [ten]), ip_san([11, 0, 0, 1])),
+        ("rc_nc_ip_san_outside_permitted", "The leaf SAN has IP 10.0.0.1. A1 permits DNS:ff-cdn.datad0g.com and IP "
+         "192.168.0.0/16.", nc([host, private]), ip_san([10, 0, 0, 1])),
+        ("rc_nc_ip_san_inside_permitted", "The leaf SAN has IP 192.168.1.1. A1 permits DNS:ff-cdn.datad0g.com and IP "
+         "192.168.0.0/16.", nc([host, private]), ip_san([192, 168, 1, 1])),
+        ("rc_nc_ip_subtree_bad_mask", "The leaf SAN has IP 10.0.0.1. The A1 excluded IP subtree has the mask "
+         "0.255.0.0, which is not contiguous.", nc([host], [tlv(0x87, bytes([10, 0, 0, 0, 0, 255, 0, 0]))]),
+         ip_san([10, 0, 0, 1])),
+        ("rc_nc_ip_subtree_bad_length", "The A1 excluded IP subtree has 5 bytes. The leaf SAN has no iPAddress.",
+         nc([host], [tlv(0x87, bytes([10, 0, 0, 0, 255]))]), {}),
+        ("rc_nc_ipv6_san_ipv4_excluded", "The leaf SAN has IP 2001:db8::1. A1 excludes IP 10.0.0.0/8.",
+         nc([host], [ten]), ip_san([0x20, 0x01, 0x0D, 0xB8] + [0] * 11 + [1])),
+        ("rc_nc_uri_san_excluded", "The leaf SAN has a URI. A1 excludes a URI subtree.",
+         nc([host], [tlv(0x86, b"blocked.example")]),
+         {"san": san_value([host, tlv(0x86, b"https://blocked.example/x")])}),
+        ("rc_nc_permitted_directory_name", "A1 permits DNS:ff-cdn.datad0g.com and the leaf subject name. A permitted "
+         "directoryName subtree has no name.", nc([host, directory]), {}),
+        ("rc_nc_excluded_directory_name", "A1 excludes a directoryName subtree. An excluded directoryName subtree has "
+         "every name.", nc([host], [tlv(0xA4, rc_name(("2.5.4.3", "Other")))]), {}),
+        ("rc_nc_rfc822_san_rfc822_subtree", "The leaf SAN has an rfc822Name. A1 excludes an rfc822Name subtree, a "
+         "type that webpki does not support.", nc([host], [tlv(0x81, b"y.example")]),
+         {"san": san_value([host, tlv(0x81, b"a@x.example")])}),
+        ("rc_san_rfc822_entry", "The leaf SAN has DNS:ff-cdn.datad0g.com and an rfc822Name. A1 has dNSName "
+         "subtrees only.", nc([host]), {"san": san_value([host, tlv(0x81, b"a@x.example")])}),
+        ("rc_san_unknown_tag", "The leaf SAN has DNS:ff-cdn.datad0g.com and an entry with the unknown tag 0x89.",
+         nc([host]), {"san": san_value([host, unknown])}),
+        ("rc_san_unknown_tag_after_host_no_nc", "A1 has no nameConstraints. The leaf SAN has DNS:ff-cdn.datad0g.com, "
+         "then an entry with the unknown tag 0x89.", None, {"san": san_value([host, unknown])}),
+        ("rc_san_unknown_tag_before_host_no_nc", "A1 has no nameConstraints. The leaf SAN has an entry with the "
+         "unknown tag 0x89, then DNS:ff-cdn.datad0g.com.", None, {"san": san_value([unknown, host])}),
+        ("rc_nc_unknown_base_tag", "The A1 permitted subtrees have DNS:ff-cdn.datad0g.com and a base with the unknown "
+         "tag 0x89.", nc([host, unknown]), {}),
+        ("rc_nc_two_permitted_fields", "The A1 nameConstraints has two [0] permittedSubtrees fields: "
+         "DNS:other.example, then DNS:ff-cdn.datad0g.com.",
+         sequence(tlv(0xA0, sequence(dns_name("other.example"))), tlv(0xA0, sequence(host))), {}),
+        ("rc_nc_two_permitted_fields_host_first", "The A1 nameConstraints has two [0] permittedSubtrees fields: "
+         "DNS:ff-cdn.datad0g.com, then DNS:other.example.",
+         sequence(tlv(0xA0, sequence(host)), tlv(0xA0, sequence(dns_name("other.example")))), {}),
+        ("rc_nc_excluded_before_permitted", "The A1 nameConstraints has [1] excludedSubtrees before [0] "
+         "permittedSubtrees.", sequence(tlv(0xA1, sequence(dns_name("blocked.example"))), tlv(0xA0, sequence(host))),
+         {}),
+        ("rc_nc_empty_permitted_field", "The A1 nameConstraints has an empty [0] permittedSubtrees field and "
+         "excludes DNS:blocked.example.", sequence(tlv(0xA0, b""), tlv(0xA1, sequence(dns_name("blocked.example")))),
+         {}),
+        ("rc_san_numeric_tld_excluded_only", "The leaf SAN has DNS:ff-cdn.datad0g.com and DNS:a.123 (a last label of "
+         "digits only). A1 has excluded subtrees only.", nc([], [dns_name("blocked.example")]),
+         {"names": (RC_HOST, "a.123")}),
+        ("rc_san_wildcard_one_label_excluded_only", "The leaf SAN has DNS:ff-cdn.datad0g.com and DNS:*.com (one "
+         "label after the wildcard). A1 has excluded subtrees only.", nc([], [dns_name("blocked.example")]),
+         {"names": (RC_HOST, "*.com")}),
+        ("rc_nc_numeric_tld", "The A1 permitted subtrees are DNS:ff-cdn.datad0g.com and DNS:123 (digits only).",
+         nc([host, dns_name("123")]), {}),
+    ]:
+        issuer = a1_with("rc-a1-" + name, constraints=constraints)
+        add(name, text, root, [issuer, s1], make_rc_leaf("rc-leaf-" + name, issuer, **leaf_options))
+    add_chain("rc_nc_on_leaf_excludes_host", "The leaf has a critical nameConstraints that excludes "
+              "DNS:ff-cdn.datad0g.com. libdd-rc does not apply the nameConstraints of the leaf.",
+              leaf_options={"extra": [extension(NAME_CONSTRAINTS, nc([], [host]), True)]})
+    # The nameConstraints of the root and of S1 apply to the intermediates below them.
+    ca_san_of = lambda text: [extension(SUBJECT_ALT_NAME, san_value([dns_name(text)]))]
+    for name, text, root_constraints, a1_san in [
+        ("rc_nc_root_permitted_a1_san_outside", "The pinned root permits DNS:datad0g.com. The A1 SAN is "
+         "DNS:evil.example.", nc([dns_name(RC_SITE)]), "evil.example"),
+        ("rc_nc_root_permitted_a1_san_inside", "The pinned root permits DNS:datad0g.com. The A1 SAN is "
+         "DNS:ca.datad0g.com.", nc([dns_name(RC_SITE)]), "ca." + RC_SITE),
+        ("rc_nc_root_excluded_a1_san", "The pinned root excludes DNS:evil.example. The A1 SAN is DNS:evil.example.",
+         nc([], [dns_name("evil.example")]), "evil.example"),
+        ("rc_nc_root_excluded_directory_name", "The pinned root excludes a directoryName subtree.",
+         nc([], [tlv(0xA4, rc_name(("2.5.4.3", "Other")))]), None),
+    ]:
+        add_chain(name, text, root_options={"extra": [extension(NAME_CONSTRAINTS, root_constraints, True)]},
+                  a1_options={"extra": ca_san_of(a1_san) if a1_san else []})
+    add_chain("rc_intermediate_san_malformed_no_nc_above", "The A1 SAN is DNS:-bad-.example. No CA above A1 has "
+              "nameConstraints.", a1_options={"extra": ca_san_of("-bad-.example")})
+    add_chain("rc_intermediate_san_not_sequence", "The A1 SAN value is an OCTET STRING, not a SEQUENCE.",
+              a1_options={"extra": [extension(SUBJECT_ALT_NAME, octet(b"x"))]})
+    for name, text, a1_san in [
+        ("rc_nc_s1_permitted_a1_san_outside", "S1 permits DNS:datad0g.com. The A1 SAN is DNS:evil.example.",
+         "evil.example"),
+        ("rc_nc_s1_permitted_a1_san_inside", "S1 permits DNS:datad0g.com. The A1 SAN is DNS:ca.datad0g.com.",
+         "ca." + RC_SITE),
+    ]:
+        add_chain(name, text, s1_options={"constraints": nc([dns_name(RC_SITE)])},
+                  a1_options={"extra": ca_san_of(a1_san)})
+
+    # The value type and the critical flag of each extension that webpki reads.
+    crl_points = oid("2.5.29.31")
+    timestamps = oid("1.3.6.1.4.1.11129.2.4.2")
+    null = b"\x05\x00"
+    for name, text, options in [
+        ("rc_leaf_ski_critical", "The leaf subjectKeyIdentifier is critical.", {"ski_critical": True}),
+        ("rc_leaf_aki_critical", "The leaf authorityKeyIdentifier is critical.", {"aki_critical": True}),
+        ("rc_leaf_key_usage_null", "The leaf keyUsage value is NULL, not a BIT STRING.", {"key_usage": null}),
+        ("rc_leaf_crldp_null", "The leaf cRLDistributionPoints value is NULL, not a SEQUENCE.",
+         {"extra": [extension(crl_points, null)]}),
+        ("rc_leaf_crldp_critical", "The leaf has a critical cRLDistributionPoints.",
+         {"extra": [extension(crl_points, sequence(sequence(tlv(0xA0, tlv(0xA0, tlv(0x86, b"http://crl.example/x"))))),
+                              True)]}),
+        ("rc_leaf_sct_critical", "The leaf has a critical signed certificate timestamp list.",
+         {"extra": [extension(timestamps, octet(b"\x00\x00"), True)]}),
+        ("rc_leaf_sct_not_octet_string", "The leaf signed certificate timestamp list value is a SEQUENCE, not an "
+         "OCTET STRING.", {"extra": [extension(timestamps, sequence())]}),
+    ]:
+        add_chain(name, text, leaf_options=options)
+    add_chain("rc_a1_key_usage_null", "The A1 keyUsage value is NULL, not a BIT STRING.",
+              a1_options={"key_usage": null})
+    add_chain("rc_a1_crldp_null", "The A1 cRLDistributionPoints value is NULL, not a SEQUENCE.",
+              a1_options={"extra": [extension(crl_points, null)]})
+    # libdd-rc caches each certificate that it can parse, and a later one replaces an
+    # earlier one with the same SKI. webpki then rejects the later one on the path.
+    a1_ski_critical = make_rc_ca("rc-a1", a1_name, s1, *window, 0, constraints=nc([host]), ski_critical=True)
+    add("rc_chain_same_ski_later_ski_critical", "The chain header holds A1, a second A1 with the same key and a "
+        "critical SKI, then S1.", root, [a1, a1_ski_critical, s1], leaf)
+    a1_parts = children(a1.der)
+    a1_sha384 = mutated(a1, sequence(a1_parts[0], sequence(oid("1.2.840.10045.4.3.3")), a1_parts[2]))
+    add("rc_chain_same_ski_later_algorithm_mismatch", "The chain header holds A1, a copy of A1 whose outer "
+        "signatureAlgorithm is ecdsa-with-SHA384, then S1.", root, [a1, a1_sha384, s1], leaf)
+    # Arms of the malformed-name gate and the path length cap above 255 on S1.
+    host_and_bad = (RC_HOST, bad_name)
+    excl_a1 = a1_with("rc-a1-excl", constraints=nc([], [dns_name("example.com")]))
+    add("rc_san_bad_name_excluded_only", "A1 nameConstraints has an excluded dNSName subtree only. The leaf SAN has "
+        "DNS:ff-cdn.datad0g.com and DNS:bad..example.", root, [excl_a1, s1],
+        make_rc_leaf("rc-leaf-bad-excl", excl_a1, names=host_and_bad))
+    ip_a1 = a1_with("rc-a1-ipnc", constraints=nc([tlv(0x87, bytes(8))]))
+    add("rc_san_bad_name_ip_subtree_only", "A1 nameConstraints has an iPAddress subtree only. The leaf SAN has "
+        "DNS:ff-cdn.datad0g.com and DNS:bad..example.", root, [ip_a1, s1],
+        make_rc_leaf("rc-leaf-bad-ip", ip_a1, names=host_and_bad))
+    root_n = make_rc_root("rc-root-badnc", extra=[extension(NAME_CONSTRAINTS, nc([dns_name(RC_SITE)]), True)])
+    s1_n = make_rc_ca("rc-s1-badrootnc", "Synthetic Attestation S1", root_n, *upper, 1)
+    a1_n = make_rc_ca("rc-a1-badrootnc", a1_name, s1_n, *window, 0)
+    add("rc_san_bad_name_nc_on_root", "The pinned root has a permitted dNSName subtree. The leaf SAN has the host and "
+        "DNS:bad..example.", root_n, [a1_n, s1_n], make_rc_leaf("rc-leaf-bad-rootnc", a1_n, names=host_and_bad))
+    s1_nc = make_rc_ca("rc-s1-badnc", "Synthetic Attestation S1", root, *upper, 1, constraints=nc([dns_name(RC_SITE)]))
+    a1_under = make_rc_ca("rc-a1-under-s1nc", a1_name, s1_nc, *window, 0)
+    add("rc_san_bad_name_nc_on_s1_only", "S1 has a permitted dNSName subtree and A1 has none. The leaf SAN has the host "
+        "and DNS:bad..example.", root, [a1_under, s1_nc], make_rc_leaf("rc-leaf-bad-s1nc", a1_under, names=host_and_bad))
+    add("rc_san_bad_name_only", "No nameConstraints. The leaf SAN is DNS:bad..example only.", root, [a1_free, s1],
+        make_rc_leaf("rc-leaf-badonly", a1_free, names=(bad_name,)))
+    s1_256 = make_rc_ca("rc-s1-256", "Synthetic Attestation S1", root, *upper, 256)
+    a1_256 = make_rc_ca("rc-a1-256", a1_name, s1_256, *window, 0, constraints=nc([host]))
+    add("rc_s1_path_length_256", "S1 basicConstraints pathLen is 256 (above 255).", root, [a1_256, s1_256],
+        make_rc_leaf("rc-leaf-s1-256", a1_256))
+    # libdd-rc does not read inside an otherName or a directoryName (webpki).
+    other_name = tlv(0xA0, oid("1.3.6.1.4.1.99999.3.1") + tlv(0xA0, b"\x02\x02\x00\x01"))
+    add("rc_san_othername_integer_nonminimal", "The leaf SAN has DNS:ff-cdn.datad0g.com and an otherName whose "
+        "value is INTEGER 00 01 (a redundant leading octet).", root, [a1, s1],
+        make_rc_leaf("rc-leaf-othername-integer", a1, san=sequence(other_name, host)))
+    a1_other = a1_with("rc-a1-othername-integer", constraints=nc([host, other_name]))
+    add("rc_nc_othername_integer_nonminimal", "A1 nameConstraints has the host and an otherName subtree whose value "
+        "is INTEGER 00 01 (a redundant leading octet).", root, [a1_other, s1],
+        make_rc_leaf("rc-leaf-nc-othername-integer", a1_other))
+    attr_a = sequence(oid("2.5.4.3"), tlv(0x0C, b"a"))
+    attr_b = sequence(oid("2.5.4.10"), tlv(0x0C, b"b"))
+    unsorted_dir = tlv(0xA4, sequence(tlv(0x31, attr_b + attr_a)))
+    add("rc_san_directory_set_unsorted", "The leaf SAN has DNS:ff-cdn.datad0g.com and a directoryName with one RDN "
+        "whose two attributes are not in DER SET OF order.", root, [a1, s1],
+        make_rc_leaf("rc-leaf-directory-unsorted", a1, san=sequence(unsorted_dir, host)))
+    other_set = tlv(0xA0, oid("1.3.6.1.4.1.99999.3.1") + tlv(0xA0, tlv(0x31, attr_b + attr_a)))
+    a1_set = a1_with("rc-a1-othername-set", constraints=nc([host, other_set]))
+    add("rc_nc_othername_set_unsorted", "A1 nameConstraints has the host and an otherName subtree whose value is a "
+        "SET OF with two items that are not in DER order.", root, [a1_set, s1],
+        make_rc_leaf("rc-leaf-nc-othername-set", a1_set))
+    # webpki checks only the outer SEQUENCE of a cRLDistributionPoints value.
+    add("rc_leaf_crl_points_inner_ber", "The leaf has a noncritical cRLDistributionPoints whose value is a SEQUENCE "
+        "that holds a SEQUENCE with a nonminimal length (30 03 30 81 00).", root, [a1, s1],
+        make_rc_leaf("rc-leaf-crl-points-inner-ber", a1, extra=[extension(oid("2.5.29.31"), b"\x30\x03\x30\x81\x00")]))
     return out
 
 
