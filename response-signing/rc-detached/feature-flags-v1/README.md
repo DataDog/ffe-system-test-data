@@ -12,9 +12,11 @@ RFC 9421 v1 protocol:
 
 libdd-rc is the source of every chain verdict. The chain rules are the "Chain
 and certificate rules" section of `response-signing/v1/PROFILE.md`: what libdd-rc
-main accepts, plus three SDK-only rules (ECDSA P-256 with SHA-256 only, a leaf
-lifetime of at most 120 days and 5 minutes, and at most 6 chain entries of at
-most 4096 bytes each).
+main accepts, plus six SDK-only rules (ECDSA P-256 with SHA-256 only, a leaf
+lifetime of at most 120 days and 5 minutes, at most 6 chain entries of at most
+4096 bytes each, at least 1 chain entry, a leaf SAN entry that equals the site
+host exactly, not a wildcard, and a strict DER certificate structure for every
+chain entry, also one that is not on the path).
 
 The `libdd-rc main` job of `.github/workflows/chain-conformance.yml` runs every
 case through libdd-rc (`ci/conformance/libdd_rc_oracle.py`). It fails on any
@@ -59,8 +61,8 @@ and `cases`. Each case has:
 | `v1-wycheproof-p1363` | 262 | 103 | 159 | Wycheproof ECDSA P-256 SHA-256 P1363 tests as leaf signatures. 70 tests that Wycheproof calls valid are rejects (`signature-high-s`), because v1 accepts only low-s leaf signatures. |
 | `v1-limbo` | 4 | 0 | 4 | x509-limbo chains that reach a rule after the leaf checks. |
 | `v1-fuzz-regressions` | 6 | 0 | 6 | Certificate mutations from fuzzing that an SDK verifier got wrong. |
-| `v1-rc-profile` | 205 | 90 | 115 | The RC certificate profile on an RC-shaped chain (root R1, S1, name-constrained A1, leaf): chain depth, name constraints (dNSName with wildcards, iPAddress, directoryName, URI and unsupported types, the field order, the constraints of the root and S1 on the intermediates below them), the leaf SAN and the site host, DNS name syntax, malformed SAN entries, forms that webpki accepts or does not read (encoded default values, unknown extension values, RDN order, a leaf copy, root extensions), the leaf pathLen, a SAN on a CA, the leaf basicConstraints and EKU, the issuer EKU, the value type and critical flag of each extension that webpki reads, a later same-SKI entry that webpki rejects, strict DER and time forms for each certificate, a time in an extension, and the 4096-byte limit for A1 and the root. |
-| **Total** | **792** | **303** | **489** | |
+| `v1-rc-profile` | 218 | 93 | 125 | The RC certificate profile on an RC-shaped chain (root R1, S1, name-constrained A1, leaf): chain depth, chain entries that are not on the path, name constraints (dNSName with wildcards, iPAddress, directoryName, URI and unsupported types, the field order, the constraints of the root and S1 on the intermediates below them), the leaf SAN and the site host, DNS name syntax, malformed SAN entries, forms that webpki accepts or does not read (encoded default values, unknown extension values, RDN order, a leaf copy, root extensions), the leaf pathLen, a SAN on a CA, the leaf basicConstraints and EKU, the issuer EKU, the value type and critical flag of each extension that webpki reads, a later same-SKI entry that webpki rejects, strict DER and time forms for each certificate, a time in an extension, and the 4096-byte limit for A1 and the root. |
+| **Total** | **805** | **306** | **499** | |
 
 The `v1-rc-profile` chains come from `rc_variants()` in
 `response-signing/v1_certificates.py`. Their keys are synthetic keys derived from

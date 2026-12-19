@@ -523,6 +523,8 @@ def rc_variants():
     a1_four = make_rc_ca("rc-a1-four", a1_name, s1_four, *window, 0, constraints=nc([host]))
     add("rc_four_intermediates", "Four intermediates (the chain header allows up to six).", root,
         [a1_four, s1_four, s0_four, s00], make_rc_leaf("rc-leaf-four", a1_four))
+    add("rc_chain_root_issues_leaf", "The pinned root issues the leaf, and the chain header is empty (v1 needs 1 "
+        "to 6 intermediates).", root, [], make_rc_leaf("rc-leaf-root-issued", root))
     # nameConstraints on A1.
     for name, text, options in [
         ("rc_nc_not_critical", "The A1 nameConstraints is not critical (RFC 5280 section 4.2.1.10: CAs MUST mark it critical).",
@@ -609,6 +611,12 @@ def rc_variants():
     add("rc_san_request_host_no_nc", "No nameConstraints in the chain, and the leaf SAN is "
         "DNS:preview.ff-cdn.datad0g.com.", root, [a1_free, s1],
         make_rc_leaf("rc-leaf-free-preview", a1_free, names=("preview." + RC_HOST,)))
+    add("rc_san_wildcard_no_nc", "No nameConstraints in the chain, and the leaf SAN is DNS:*.datad0g.com only. "
+        "The site host needs an exact SAN entry.", root, [a1_free, s1],
+        make_rc_leaf("rc-leaf-free-wildcard", a1_free, names=("*." + RC_SITE,)))
+    add("rc_san_wildcard_and_host_no_nc", "No nameConstraints in the chain, and the leaf SAN is DNS:ff-cdn.datad0g.com "
+        "and DNS:*.datad0g.com.", root, [a1_free, s1],
+        make_rc_leaf("rc-leaf-free-wildcard-and-host", a1_free, names=(RC_HOST, "*." + RC_SITE)))
     # Leaf basicConstraints and EKU.
     for name, text, options in [
         ("rc_leaf_bc_critical", "The leaf has a critical basicConstraints with cA FALSE.", {"basic": sequence()}),
@@ -784,6 +792,59 @@ def rc_variants():
         add("rc_der_a1_" + form, "A1 " + text + ".", root, [change(a1, s1.key), s1], leaf)
         add("rc_der_s1_" + form, "S1 " + text + ".", root, [a1, change(s1, root.key)], leaf)
         add("rc_der_root_" + form, "The pinned root " + text + ".", change(root, root.key), [a1, s1], leaf)
+    # A sent entry that libdd-rc cannot parse, but that is not on the path.
+    unused = make_rc_ca("rc-unused-ca", "Synthetic Attestation U1", root, *upper, 0)
+    add("rc_unused_entry_trailing_byte", "The chain holds A1, S1 and an unrelated CA under the root. The unrelated "
+        "CA has a 0x00 byte after the certificate.", root, [a1, s1, mutated(unused, unused.der + b"\x00")], leaf)
+    add("rc_duplicate_a1_trailing_byte_after", "The chain holds A1, S1, then a copy of A1 with a 0x00 byte after "
+        "the certificate.", root, [a1, s1, mutated(a1, a1.der + b"\x00")], leaf)
+    no_ski_key = Key("rc-unused-no-ski")
+    no_ski = rc_issue("rc-unused-no-ski", no_ski_key, rc_name(("2.5.4.3", "Synthetic Attestation U2")), root.key,
+                      root.name, *upper, [extension(BASIC_CONSTRAINTS, ca_basic_constraints(0), True),
+                                          extension(KEY_USAGE, CA_KEY_USAGE, True),
+                                          extension(AUTHORITY_KEY_ID, sequence(tlv(0x80, root.key.identifier)))])
+    add("rc_unused_entry_no_ski", "The chain holds A1, S1 and an unrelated CA under the root. The unrelated CA has "
+        "no SKI.", root, [a1, s1, no_ski], leaf)
+    long_serial = rc_issue("rc-unused-serial-21", Key("rc-unused-serial-21"),
+                           rc_name(("2.5.4.3", "Synthetic Attestation U3")), root.key, root.name, *upper,
+                           [extension(BASIC_CONSTRAINTS, ca_basic_constraints(0), True),
+                            extension(KEY_USAGE, CA_KEY_USAGE, True),
+                            extension(SUBJECT_KEY_ID, octet(Key("rc-unused-serial-21").identifier)),
+                            extension(AUTHORITY_KEY_ID, sequence(tlv(0x80, root.key.identifier)))],
+                           serial_octets=21)
+    add("rc_unused_entry_serial_21_bytes", "The chain holds A1, S1 and an unrelated CA under the root. The serial of "
+        "the unrelated CA has 21 content octets.", root, [a1, s1, long_serial], leaf)
+    add("rc_unused_entry_tbs_length_nonminimal", "The chain holds A1, S1 and an unrelated CA under the root. The "
+        "unrelated CA has a nonminimal TBS length, signed again.", root,
+        [a1, s1, resigned(unused, root.key, nonminimal)], leaf)
+    duplicate_ku = make_rc_ca("rc-unused-duplicate-ku", "Synthetic Attestation U4", root, *upper, 0,
+                              extra=[extension(KEY_USAGE, CA_KEY_USAGE, True)])
+    add("rc_unused_entry_duplicate_extension", "The chain holds A1, S1 and an unrelated CA under the root. The "
+        "unrelated CA has the key usage extension twice.", root, [a1, s1, duplicate_ku], leaf)
+    far_end = make_rc_ca("rc-unused-not-after-9999", "Synthetic Attestation U5", root, *upper, 0,
+                         validity=sequence(der_time(upper[0])[0], tlv(0x18, b"99991231235959Z")))
+    add("rc_unused_entry_not_after_9999", "The chain holds A1, S1 and an unrelated CA under the root. The "
+        "unrelated CA has notAfter GeneralizedTime 99991231235959Z, after the last time that libdd-rc reads.",
+        root, [a1, s1, far_end], leaf)
+    usage_null_key = Key("rc-unused-key-usage-null")
+    usage_null = rc_issue("rc-unused-key-usage-null", usage_null_key, rc_name(("2.5.4.3", "Synthetic Attestation U7")),
+                          root.key, root.name, *upper,
+                          [extension(BASIC_CONSTRAINTS, ca_basic_constraints(0), True),
+                           extension(KEY_USAGE, b"\x05\x00", True),
+                           extension(SUBJECT_KEY_ID, octet(usage_null_key.identifier)),
+                           extension(AUTHORITY_KEY_ID, sequence(tlv(0x80, root.key.identifier)))])
+    add("rc_unused_entry_key_usage_null", "The chain holds A1, S1 and an unrelated CA under the root. The keyUsage "
+        "value of the unrelated CA is NULL, not a BIT STRING.", root, [a1, s1, usage_null], leaf)
+    # Rules that libdd-rc applies only on the path (webpki): an entry that is not on the path is accepted.
+    early_start = make_rc_ca("rc-unused-not-before-1960", "Synthetic Attestation U6", root, *upper, 0,
+                             validity=sequence(tlv(0x17, b"600101000000Z"), der_time(upper[1])[0]))
+    add("rc_unused_entry_not_before_1960", "The chain holds A1, S1 and an unrelated CA under the root. The "
+        "unrelated CA has notBefore UTCTime 600101000000Z (1960, before the Unix epoch).", root,
+        [a1, s1, early_start], leaf)
+    sha384 = sequence(oid("1.2.840.10045.4.3.3"))
+    add("rc_unused_entry_ecdsa_sha384", "The chain holds A1, S1 and an unrelated CA under the root. The unrelated "
+        "CA names ecdsa-with-SHA384 as its signature algorithm.", root,
+        [a1, s1, mutated(unused, unused.der.replace(ALGORITHM, sha384))], leaf)
 
     # Time forms in the Validity of each certificate, and a time in an extension.
     def validity(start, end_text):
@@ -831,7 +892,8 @@ def rc_variants():
     add_chain("rc_root_larger_than_4096_bytes", "A noncritical extension pads the pinned root past 4096 bytes.",
               root_options={"extra": padding})
 
-    # Forms that webpki accepts or does not read, so libdd-rc accepts them.
+    # Forms where libdd-rc follows webpki: encoded defaults, unread values, RDN order,
+    # a leaf copy, root extensions, malformed SAN entries, leaf pathLen.
     bad_name = "bad..example"
     for name, text, names in [
         ("rc_san_bad_name_after_host_no_nc", "No nameConstraints in the chain. The leaf SAN has "
