@@ -27,10 +27,22 @@ the RC certificate profile (see "Chain and certificate rules").
   TypeScript verifiers follow the corpus. The SDKs do not embed
   libdd-rc. A chain rule that libdd-rc gets wrong is fixed in libdd-rc; the
   corpus and then the SDKs follow when the libdd-rc pin moves.
-- **SDK-only chain rules.** The SDKs add three rules on top of libdd-rc: every
-  certificate signature is ECDSA P-256 with SHA-256, the leaf lasts at most 120
-  days and 5 minutes, and the proof carries at most 6 chain entries of at most
-  4096 bytes each. No other chain rule differs from libdd-rc.
+- **SDK-only chain rules.** The SDKs add six rules on top of libdd-rc:
+  - Every certificate signature on the path is ECDSA P-256 with SHA-256.
+  - The leaf lasts at most 120 days and 5 minutes.
+  - The proof carries at most 6 chain entries of at most 4096 bytes each.
+  - The chain header holds at least 1 entry. An empty chain header is rejected
+    (`chain-count`), also when the pinned root issued the leaf. libdd-rc accepts
+    a path with no intermediate.
+  - One leaf SAN dNSName equals the expected host exactly. A wildcard entry, for
+    example `*.datad0g.com`, does not match it (`leaf-site-host`). libdd-rc
+    accepts a wildcard that matches the host (webpki
+    `verify_is_valid_for_subject_name`).
+  - Every chain entry has a strict DER certificate structure, also an entry
+    that is not on the path. libdd-rc reads strict DER only on the path
+    (webpki).
+
+  No other chain rule differs from libdd-rc.
 - **Message layer: this profile.** The RFC 9421 rules (the nonce, the body
   digests, low-s, the proof window, the proof times against the leaf validity
   and the covered components) are owned here. For them, this profile and the v1
@@ -248,16 +260,34 @@ every chain case. The rule codes are in `README.md`, and
 S1 (pathLen 1), A1 (pathLen 0, critical nameConstraints) and a leaf with no
 basicConstraints, EKU codeSigning and a SAN.
 
-- `x-datadog-feature-flags-signing-chain` holds 1 to 6 intermediate certificates.
-  Each entry is canonical standard base64 DER of at most 4096 bytes. A `,` without
-  spaces separates the entries.
-- The path is built as libdd-rc builds it. Each entry that has an SKI and an AKI
-  keyIdentifier of 16 to 64 bytes goes into a set keyed by its SKI; a later entry
-  replaces an earlier one with the same SKI. From the leaf, the path follows each
-  AKI to the entry with that SKI, until an AKI is the SKI of the pinned root. So
-  the order of the entries does not matter, a copy of the pinned root is not
-  used, and an entry that is not on the path is not checked. The path has at most
-  6 intermediates (libdd-rc `MAX_INTERMEDIATES`).
+- `x-datadog-feature-flags-signing-chain` holds 1 to 6 intermediate certificates
+  (SDK-only rule, see "Sources of truth"). In a v1 response, an empty header
+  value is `missing-proof` (response rule 7). In the chain-only corpus, a chain
+  with no entries is `chain-count`, also when the pinned root issued the leaf.
+  Each entry is canonical standard base64 DER of at most 4096 bytes. A `,`
+  without spaces separates the entries.
+- Every chain entry, also an entry that is not on the path, must pass the read
+  that libdd-rc applies to a sent certificate. libdd-rc reads every sent
+  certificate before it builds the path, and one read error rejects the whole
+  cert push (rc-x509-client `DeferredVerifierState::add_certs`). The read checks
+  strict DER of the certificate structure (not of the extension values), each
+  extension at most once, a keyUsage, if present, that is a
+  BIT STRING, and a GeneralizedTime notAfter of at most 9999-12-30T22:00:00Z
+  (`certificate-encoding`), then a serial of 1 to 20 content octets
+  (`certificate-serial`). An entry that is not on the path also needs an SKI and
+  an AKI keyIdentifier of 16 to 64 bytes (`key-identifier`). Strict DER for an
+  entry that is not on the path is an SDK-only rule (see "Sources of truth").
+  The read does not apply the **Time** rule, the ECDSA P-256 with SHA-256 rule
+  or the fixed TBS fields (so an issuerUniqueID is accepted there). As in
+  libdd-rc, these rules apply only to the path.
+- The path is built as libdd-rc builds it. Each entry goes into a set keyed by
+  its SKI; a later entry replaces an earlier one with the same SKI. From the
+  leaf, the path follows each AKI to the entry with that SKI, until an AKI is the
+  SKI of the pinned root. So the order of the entries does not matter, and a
+  copy of the pinned root is not used. The other rules below apply only to the
+  path, except the read in the bullet above and the leaf SKI rule (no other
+  entry has the leaf SKI), which apply to every entry. The path has at most 6
+  intermediates (libdd-rc `MAX_INTERMEDIATES`).
 - `x-datadog-feature-flags-signing-certificate` is the leaf, canonical standard
   base64 DER of at most 4096 bytes.
 - Each issuer signature in the chain verifies with the key of the next
@@ -341,10 +371,12 @@ basicConstraints, EKU codeSigning and a SAN.
   ASCII case-insensitive; a subtree that starts with a dot has only the names
   below it.
 - **Site host** (`leaf-site-host`): one leaf SAN entry equals the expected host,
-  ASCII case-insensitive. Other entries are allowed when they are inside the
-  permitted subtrees. See "Expected host".
+  ASCII case-insensitive. A wildcard entry does not match the host (SDK-only
+  rule, see "Sources of truth"). Other entries are allowed when they are inside
+  the permitted subtrees. See "Expected host".
 - **Intermediate `i`:** basicConstraints with cA TRUE, critical or not. A path
-  length, if present, is from `i` to 255. The keyUsage is not checked. The EKU is
+  length, if present, is from `i` to 255. The keyUsage, if present, is a BIT
+  STRING (the read); its bits are not checked. The EKU is
   absent, or it contains codeSigning, as for the leaf. Other OIDs can be in it too.
   anyExtendedKeyUsage alone causes a reject.
 - **Pinned root:** its EKU, basicConstraints and path length are not checked, as
@@ -368,6 +400,10 @@ basicConstraints, EKU codeSigning and a SAN.
 
 When a chain breaks more than one rule, the first failed check gives the rule
 code. `ci/response_signing_certificates.py` `validate_chain` is the reference.
+The chain-only reference (`ci/feature-flags-v1-reference/run.py`) and
+`ci/verify-response-signing-v1-vectors.py` step 6 check that the chain header
+holds 1 to 6 entries (`chain-count`) before `validate_chain`. `validate_chain`
+itself accepts an empty list when the pinned root issued the leaf.
 
 1. Parse the leaf and the pinned root: size (`certificate-size`) and strict DER
    structure (`certificate-encoding`).
@@ -375,8 +411,8 @@ code. `ci/response_signing_certificates.py` `validate_chain` is the reference.
    path order (index 0 issued the leaf), then the pinned root. The path is built
    between the leaf and the root profile: an entry joins the path when it is the
    issuer of the last certificate, and is parsed and checked then. If no entry has
-   the next AKI, the rule code is the parse failure of the first entry that did not
-   parse, else `key-identifier`. A path longer than 6 intermediates is
+   the next AKI, the rule code is the read failure of the first entry that failed
+   the read, else `key-identifier`. A path longer than 6 intermediates is
    `chain-count`. For each certificate:
    1. Extensions: each at most once, strict DER values of known extensions
       (`certificate-encoding`). Except for the root: no critical policy
@@ -401,7 +437,10 @@ code. `ci/response_signing_certificates.py` `validate_chain` is the reference.
    match (`name-constraints-permitted`). Then the site host (`leaf-site-host`).
 6. The leaf lifetime (`leaf-lifetime`), then the time of the leaf and of each
    intermediate (`certificate-time`).
-7. The serial of the leaf, each intermediate on the path and the pinned root
+7. Each chain entry that is not on the path, in header order: the read
+   (`certificate-encoding`, then `certificate-serial`), then the SKI and the AKI
+   (`key-identifier`).
+8. The serial of the leaf, each intermediate on the path and the pinned root
    (`certificate-serial`). `check_serials` is the reference.
 
 ### Expected host
