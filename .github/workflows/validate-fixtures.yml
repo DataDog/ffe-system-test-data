@@ -38,7 +38,7 @@ jobs:
         run: python3 ci/generate-scale-suite.py --check
 
       - name: Evaluate the regex suite with the Rust regex crate
-        run: cargo run --locked --quiet --manifest-path ci/regex-conformance/Cargo.toml -- evaluation-suites/regex 69
+        run: cargo run --locked --quiet --manifest-path ci/regex-conformance/Cargo.toml -- evaluation-suites/regex 461
 
       - name: Test fixture validation
         run: python3 -m unittest discover -s ci -p 'test_*.py'

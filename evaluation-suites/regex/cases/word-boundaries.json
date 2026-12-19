@@ -1,0 +1,257 @@
+[
+  {
+    "description": "\\b uses the Unicode \\w, which includes combining marks and join controls. A combining acute accent (U+0301) alone is a word.",
+    "attributes": {
+      "value": "\u0301"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-boundary-word-alone",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "boundary-word-alone-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\b uses the Unicode \\w, which includes combining marks and join controls. A zero width joiner (U+200D) alone is a word.",
+    "attributes": {
+      "value": "\u200d"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-boundary-word-alone",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "boundary-word-alone-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\b uses the Unicode \\w, which includes combining marks and join controls. A mathematical bold A (U+1D400), outside the Basic Multilingual Plane, alone is a word.",
+    "attributes": {
+      "value": "𝐀"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-boundary-word-alone",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "boundary-word-alone-2",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\b uses the Unicode \\w, also for letters outside the Basic Multilingual Plane. The mathematical bold A (U+1D400) follows the word character x.",
+    "attributes": {
+      "value": "x𝐀"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-boundary-supplementary-letter",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "boundary-supplementary-letter-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\b uses the Unicode \\w, also for letters outside the Basic Multilingual Plane. The mathematical bold A (U+1D400) follows a space.",
+    "attributes": {
+      "value": " 𝐀"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-boundary-supplementary-letter",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "boundary-supplementary-letter-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\b uses the Unicode \\w, which includes combining marks. A combining acute accent (U+0301) is a word character, so there is no boundary before a.",
+    "attributes": {
+      "value": "\u0301a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-boundary-before-letter",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "boundary-before-letter-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\b uses the Unicode \\w, which includes combining marks. A space is not a word character.",
+    "attributes": {
+      "value": " a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-boundary-before-letter",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "boundary-before-letter-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\b uses the Unicode \\w, which includes combining marks. A combining acute accent (U+0301) at the start of the input starts a word.",
+    "attributes": {
+      "value": "\u0301"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-boundary-before-mark",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "boundary-before-mark-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\b uses the Unicode \\w, which includes combining marks. The accent follows the word character e.",
+    "attributes": {
+      "value": "e\u0301"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-boundary-before-mark",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "boundary-before-mark-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\b uses the Unicode \\w, which includes combining marks. The combining acute accent (U+0301) after e is a word character.",
+    "attributes": {
+      "value": "e\u0301"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-boundary-after-letter",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "boundary-after-letter-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\b uses the Unicode \\w, which includes combining marks. ! is not a word character.",
+    "attributes": {
+      "value": "e!"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-boundary-after-letter",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "boundary-after-letter-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\b uses the Unicode \\w, which includes join controls. The zero width joiner (U+200D) after a is a word character.",
+    "attributes": {
+      "value": "a\u200d"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-boundary-join-control",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "boundary-join-control-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\B matches where \\b does not. The combining acute accent (U+0301) after a is a word character.",
+    "attributes": {
+      "value": "a\u0301"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-not-boundary-mark",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "not-boundary-mark-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\< uses the Unicode \\w, which includes combining marks. A combining acute accent (U+0301) alone starts a word.",
+    "attributes": {
+      "value": "\u0301"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-boundary-word-start-mark",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "boundary-word-start-mark-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A combining mark is a word character, so a word starts before it, also when the pattern has the mark itself. The mark alone.",
+    "attributes": {
+      "value": "\u0301"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-boundary-before-literal-mark",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "boundary-before-literal-mark-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\b{x} is not a word boundary of Rust. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-boundary-unknown-name",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "boundary-unknown-name-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A \\b{start needs a closing }. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-boundary-unclosed-name",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "boundary-unclosed-name-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Without the x flag, spaces inside \\b{...} are invalid. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-boundary-spaced-name",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "boundary-spaced-name-0",
+    "variationType": "STRING"
+  }
+]

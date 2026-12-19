@@ -1,0 +1,522 @@
+[
+  {
+    "description": "With the x flag, whitespace and # comments are ignored. The pattern is ab.",
+    "attributes": {
+      "value": "ab"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-comment",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "verbose-comment-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, whitespace and # comments are ignored. The space in the pattern is ignored, so it does not match a space.",
+    "attributes": {
+      "value": "a b"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-comment",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "verbose-comment-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, a # comment ends at a line feed. The pattern is ^admin@example\\.com$.",
+    "attributes": {
+      "value": "admin@example.com"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-multiline-comment",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "verbose-multiline-comment-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, an escaped space is still a space. a, a space, then b.",
+    "attributes": {
+      "value": "a b"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-escaped-space",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "verbose-escaped-space-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, an escaped space is still a space. The pattern needs a space.",
+    "attributes": {
+      "value": "ab"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-escaped-space",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "verbose-escaped-space-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, whitespace and comments are ignored inside a counted repetition. Two a.",
+    "attributes": {
+      "value": "aa"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-repetition-comment",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "verbose-repetition-comment-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, whitespace and comments are ignored inside a counted repetition. One a.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-repetition-comment",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "verbose-repetition-comment-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, whitespace is ignored between a counted repetition and its lazy ?, so the ? does not make the repetition optional. The two a are required.",
+    "attributes": {
+      "value": "bb"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-lazy-counted",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "verbose-lazy-counted-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, whitespace is ignored between a counted repetition and its lazy ?, so the ? does not make the repetition optional. Two a.",
+    "attributes": {
+      "value": "baab"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-lazy-counted",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "verbose-lazy-counted-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, whitespace is ignored inside the braces of a hexadecimal escape. \\x{41} is A.",
+    "attributes": {
+      "value": "A"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-hex-escape",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "verbose-hex-escape-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, whitespace and comments are ignored inside the braces of a Unicode escape. \\u{1F600} is an emoji.",
+    "attributes": {
+      "value": "😀"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-unicode-escape-comment",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "verbose-unicode-escape-comment-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, whitespace is ignored inside the braces of a Unicode class. A Greek letter.",
+    "attributes": {
+      "value": "α"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-property",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "verbose-property-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, whitespace is ignored inside the braces of a special word boundary. a starts a word.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-word-boundary",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "verbose-word-boundary-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, whitespace is ignored inside the braces of a special word boundary. a does not start a word.",
+    "attributes": {
+      "value": "ba"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-word-boundary",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "verbose-word-boundary-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, whitespace is ignored in a class. The space in the class is ignored.",
+    "attributes": {
+      "value": " "
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-class-leading-space",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "verbose-class-leading-space-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, whitespace is ignored in a class. a is in the class.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-class-leading-space",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "verbose-class-leading-space-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, whitespace before ^ in a class is ignored, so ^ still negates the class. b is not a.",
+    "attributes": {
+      "value": "b"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-class-space-before-caret",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "verbose-class-space-before-caret-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, whitespace before ^ in a class is ignored, so ^ still negates the class. The class excludes a.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-class-space-before-caret",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "verbose-class-space-before-caret-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, whitespace after ^ in a class is ignored. The class excludes only a.",
+    "attributes": {
+      "value": " "
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-class-space-after-caret",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "verbose-class-space-after-caret-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, a - before the closing ] is a literal, also after whitespace. A hyphen.",
+    "attributes": {
+      "value": "-"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-class-hyphen-space",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "verbose-class-hyphen-space-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, a - before the closing ] is a literal, also after whitespace. The space is ignored.",
+    "attributes": {
+      "value": " "
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-class-hyphen-space",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "verbose-class-hyphen-space-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, whitespace around the - of a range is ignored. b is in a-c.",
+    "attributes": {
+      "value": "b"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-class-spaced-range",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "verbose-class-spaced-range-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, whitespace around the - of a range is ignored. The - makes a range, so it is not a literal.",
+    "attributes": {
+      "value": "-"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-class-spaced-range",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "verbose-class-spaced-range-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, a leading - after whitespace is a literal. A hyphen.",
+    "attributes": {
+      "value": "-"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-class-space-hyphen",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "verbose-class-space-hyphen-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, a ] after leading whitespace is still a literal. A closing bracket.",
+    "attributes": {
+      "value": "]"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-class-space-bracket",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "verbose-class-space-bracket-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, an escaped space in a class is a space. A space.",
+    "attributes": {
+      "value": " "
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-class-escaped-space",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "verbose-class-escaped-space-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, an escaped space after a letter in a class is a space. A space.",
+    "attributes": {
+      "value": " "
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-class-escaped-space-after",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "verbose-class-escaped-space-after-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, a class of only whitespace is empty, so it is invalid. The flag has a parse error.",
+    "attributes": {
+      "value": " "
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-class-only-spaces",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "verbose-class-only-spaces-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, Rust skips whitespace and a # to look for the ] after a -. It finds a line feed and then ], so the - is a literal. A hyphen.",
+    "attributes": {
+      "value": "-"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-class-hyphen-comment",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "verbose-class-hyphen-comment-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, Rust skips whitespace and a # to look for the ] after a -. It finds x, so - starts the range a-], which is invalid. The flag has a parse error.",
+    "attributes": {
+      "value": "-"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-class-hyphen-comment-text",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "verbose-class-hyphen-comment-text-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, spaces are ignored, and a comment can hold text that looks like a lookahead. The letters without spaces.",
+    "attributes": {
+      "value": "yes"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-spaced-pattern",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "verbose-spaced-pattern-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, spaces are ignored, and a comment can hold text that looks like a lookahead. Spaces in the input are not ignored.",
+    "attributes": {
+      "value": "y e s"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-spaced-pattern",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "verbose-spaced-pattern-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, [[:space:]] still matches a space. A space.",
+    "attributes": {
+      "value": " "
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-posix-space",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "verbose-posix-space-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, white space between \\u and its digits is ignored. A is U+0041.",
+    "attributes": {
+      "value": "A"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-unicode-escape-space",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "verbose-unicode-escape-space-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, white space between ( and ? is ignored, so ( ?i) is a flag group. Both letters are uppercase.",
+    "attributes": {
+      "value": "SS"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-flag-group-space",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "verbose-flag-group-space-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, Rust skips the space after the -, finds ], and so reads the - as a literal. A literal hyphen.",
+    "attributes": {
+      "value": "-"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-class-escape-hyphen",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "verbose-class-escape-hyphen-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the x flag, Rust skips the space after the -, finds ], and so reads the - as a literal. A digit.",
+    "attributes": {
+      "value": "5"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-verbose-class-escape-hyphen",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "verbose-class-escape-hyphen-1",
+    "variationType": "STRING"
+  }
+]
