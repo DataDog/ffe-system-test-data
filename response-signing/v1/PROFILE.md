@@ -271,7 +271,10 @@ basicConstraints, EKU codeSigning and a SAN.
   leaf, the path follows each AKI to the entry with that SKI, until an AKI is the
   SKI of the pinned root. So the order of the entries does not matter, and a
   copy of the pinned root is not used. The other rules below apply only to the
-  path. The path has at most 6 intermediates (libdd-rc `MAX_INTERMEDIATES`).
+  path, with three exceptions that apply to every entry: strict DER, the rule
+  that each extension occurs at most once, and the leaf SKI rule (no other
+  entry has the leaf SKI). The path has at most 6 intermediates (libdd-rc
+  `MAX_INTERMEDIATES`).
 - `x-datadog-feature-flags-signing-certificate` is the leaf, canonical standard
   base64 DER of at most 4096 bytes.
 - Each issuer signature in the chain verifies with the key of the next
