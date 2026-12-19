@@ -607,6 +607,9 @@ def rc_variants():
     add("rc_san_wildcard_no_nc", "No nameConstraints in the chain, and the leaf SAN is DNS:*.datad0g.com only. "
         "The site host needs an exact SAN entry.", root, [a1_free, s1],
         make_rc_leaf("rc-leaf-free-wildcard", a1_free, names=("*." + RC_SITE,)))
+    add("rc_san_wildcard_and_host_no_nc", "No nameConstraints in the chain, and the leaf SAN is DNS:ff-cdn.datad0g.com "
+        "and DNS:*.datad0g.com.", root, [a1_free, s1],
+        make_rc_leaf("rc-leaf-free-wildcard-and-host", a1_free, names=(RC_HOST, "*." + RC_SITE)))
     # Leaf basicConstraints and EKU.
     for name, text, options in [
         ("rc_leaf_bc_critical", "The leaf has a critical basicConstraints with cA FALSE.", {"basic": sequence()}),

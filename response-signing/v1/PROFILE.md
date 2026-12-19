@@ -31,8 +31,9 @@ the RC certificate profile (see "Chain and certificate rules").
   - Every certificate signature is ECDSA P-256 with SHA-256.
   - The leaf lasts at most 120 days and 5 minutes.
   - The proof carries at most 6 chain entries of at most 4096 bytes each.
-  - The chain header holds at least 1 intermediate. A leaf that the pinned root
-    issues directly is rejected (`chain-count`). libdd-rc accepts it.
+  - The chain header holds at least 1 entry. An empty chain header is rejected
+    (`chain-count`), also when the pinned root issued the leaf. libdd-rc accepts
+    a path with no intermediate.
   - One leaf SAN dNSName equals the expected host exactly. A wildcard entry, for
     example `*.datad0g.com`, does not match it (`leaf-site-host`). libdd-rc
     accepts a wildcard that matches the host (webpki
@@ -257,9 +258,11 @@ S1 (pathLen 1), A1 (pathLen 0, critical nameConstraints) and a leaf with no
 basicConstraints, EKU codeSigning and a SAN.
 
 - `x-datadog-feature-flags-signing-chain` holds 1 to 6 intermediate certificates
-  (SDK-only rule, see "Sources of truth"). An empty header is `chain-count`, also
-  when the pinned root issued the leaf. Each entry is canonical standard base64
-  DER of at most 4096 bytes. A `,` without spaces separates the entries.
+  (SDK-only rule, see "Sources of truth"). In a v1 response, an empty header
+  value is `missing-proof` (response rule 7). In the chain-only corpus, a chain
+  with no entries is `chain-count`, also when the pinned root issued the leaf.
+  Each entry is canonical standard base64 DER of at most 4096 bytes. A `,`
+  without spaces separates the entries.
 - The path is built as libdd-rc builds it. Each entry that has an SKI and an AKI
   keyIdentifier of 16 to 64 bytes goes into a set keyed by its SKI; a later entry
   replaces an earlier one with the same SKI. From the leaf, the path follows each
@@ -361,7 +364,10 @@ basicConstraints, EKU codeSigning and a SAN.
 
 When a chain breaks more than one rule, the first failed check gives the rule
 code. `ci/response_signing_certificates.py` `validate_chain` is the reference.
-Before these checks, the chain header must hold 1 to 6 entries (`chain-count`).
+The chain-only reference (`ci/feature-flags-v1-reference/run.py`) and
+`ci/verify-response-signing-v1-vectors.py` step 6 check that the chain header
+holds 1 to 6 entries (`chain-count`) before `validate_chain`. `validate_chain`
+itself accepts an empty list when the pinned root issued the leaf.
 
 1. Parse the leaf and the pinned root: size (`certificate-size`) and strict DER
    structure (`certificate-encoding`).

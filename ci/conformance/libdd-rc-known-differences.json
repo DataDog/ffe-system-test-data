@@ -58,8 +58,8 @@
     },
     {
       "kind": "sdk-only",
-      "rule": "chain header with 1 to 6 entries",
-      "reason": "The SDKs need 1 to 6 intermediates in the chain header, so they reject a leaf that the pinned root issues directly. libdd-rc accepts a path with no intermediate.",
+      "rule": "empty chain header",
+      "reason": "The SDKs reject an empty chain header. libdd-rc accepts a leaf that the pinned root issues directly.",
       "libdd_rc": {
         "verdict": "accept",
         "error": "Signature"
