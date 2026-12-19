@@ -301,21 +301,31 @@ basicConstraints, EKU codeSigning and a SAN.
   (authorityCertIssuer, authorityCertSerialNumber, other bytes) and applies no
   DER rule to it. The AKI of the leaf and of each
   intermediate equals the SKI of its issuer. No other certificate in the chain
-  has the leaf SKI, because libdd-rc selects the leaf by its SKI.
+  has the leaf SKI, because libdd-rc selects the leaf by its SKI. A chain entry
+  that is a byte-identical copy of the leaf is accepted: libdd-rc caches it as
+  the leaf. A copy of the leaf counts as one of the 1 to 6 entries, not as an
+  intermediate.
 - DER is strict, for each certificate: the leaf, each intermediate and the pinned
   root. A nonminimal length, an indefinite length and a byte after the
   certificate cause a reject. An INTEGER must be in the shortest form only in
   basicConstraints (a nonminimal pathLen causes a reject, as in webpki). As in
   libdd-rc, an INTEGER with a redundant leading octet is accepted in the serial,
-  in a name attribute and in an extension that libdd-rc does not read.
+  in a name attribute and in an extension that libdd-rc does not read. As in
+  webpki, the attributes of a name RDN (a SET OF) can be in any order, and an
+  encoded critical FALSE or cA FALSE is accepted, although DER leaves out a
+  default value.
+- The value of an extension that libdd-rc does not know is not read. Any bytes
+  are accepted there, also bytes that are not DER.
 - **Time:** in the Validity of the leaf and of each intermediate, every UTCTime
   is `YYMMDDHHMMSSZ` and every GeneralizedTime is `YYYYMMDDHHMMSSZ`, and a time
   before 1970 causes a reject, as in webpki (`certificate-encoding`). notBefore
   can equal notAfter. The time form inside an extension value and the Validity of
   the pinned root are not checked.
-- A certificate has each extension at most once. Policy mappings, policy
-  constraints and inhibitAnyPolicy cause a reject when they are critical, and
-  are ignored otherwise. An unknown critical extension causes a reject.
+- A certificate has each extension at most once. In the leaf and each
+  intermediate, policy mappings, policy constraints and inhibitAnyPolicy cause a
+  reject when they are critical, and are ignored otherwise. An unknown critical
+  extension causes a reject. webpki does not check the extensions of the pinned
+  root (a trust anchor), so these rules do not apply to it.
 - **Name constraints** (`name-constraints`): libdd-rc applies the
   nameConstraints of each intermediate and of the pinned root, critical or not,
   and ignores those of the leaf. Permitted and excluded subtrees can both be
@@ -326,10 +336,14 @@ basicConstraints, EKU codeSigning and a SAN.
 - **DNS names:** a dNSName in a subtree or in the leaf SAN has at most 253 ASCII
   bytes and labels of 1 to 63 letters, digits, hyphens and `_`, separated by
   dots, with no hyphen first or last in a label. So an empty label
-  (`ff-cdn..datad0g.com`), a trailing dot, a space and a byte above 0x7F cause a
-  reject. A leaf SAN entry can start with a `*` label; a subtree cannot.
+  (`ff-cdn..datad0g.com`), a trailing dot, a space and a byte above 0x7F make a
+  name malformed. A malformed subtree causes a reject. For a malformed leaf SAN
+  entry, see "Leaf SAN". A leaf SAN entry can start with a `*` label; a subtree
+  cannot.
 - **Leaf:** if it has basicConstraints, cA is FALSE. The extension can be
-  critical or not. The keyUsage of the leaf is not checked. If the leaf has an extended key usage (EKU), it contains codeSigning
+  critical or not. A pathLen above 255 causes a reject (see "Path length"). The
+  keyUsage of the leaf is not checked. If the leaf has an extended key usage
+  (EKU), it contains codeSigning
   (`1.3.6.1.5.5.7.3.3`), as libdd-rc and webpki `required_if_present(codeSigning)`
   check it. A leaf without an EKU is accepted. Other OIDs are allowed next to
   codeSigning. An EKU without codeSigning causes a reject, also
@@ -344,8 +358,11 @@ basicConstraints, EKU codeSigning and a SAN.
   `minimum-leaf-not-before`. CRL revocation and the leaf floor are planned to
   bound that window.
 - **Leaf SAN** (`leaf-san`): the leaf has a subjectAltName, critical or not,
-  with one or more entries. Each dNSName entry is a valid DNS name. Entries of
-  another name type are allowed and not read.
+  with one or more entries. Entries of another name type are allowed and not
+  read. webpki skips a malformed dNSName entry (see "DNS names"), except when a
+  CA on the path or the pinned root has a dNSName subtree, permitted or
+  excluded. Then a malformed entry causes a reject (`leaf-san`). A skipped entry
+  is not the site host and is not matched against the subtrees.
 - The SAN of an intermediate and of the pinned root is not checked.
 - **Name constraint match** (`name-constraints-permitted`): for each CA with
   nameConstraints, each leaf dNSName is inside one of its permitted dNSName
@@ -365,7 +382,7 @@ basicConstraints, EKU codeSigning and a SAN.
 - **Pinned root:** its EKU, basicConstraints and path length are not checked, as
   in webpki for a trust anchor.
 - **Path length:** a pathLenConstraint above 255 causes a reject, because webpki
-  reads it as one octet.
+  reads it as one octet. This applies to the leaf and to each intermediate.
 - **Time:** for the leaf and each intermediate: `not_before <= now <= not_after`
   (RFC 5280 section 4.1.2.5 includes notAfter). For the leaf and each
   intermediate, `not_before <= created` and `expires <= not_after` (message
@@ -397,24 +414,27 @@ itself accepts an empty list when the pinned root issued the leaf.
    the next AKI, the rule code is the read failure of the first entry that failed
    the read, else `key-identifier`. A path longer than 6 intermediates is
    `chain-count`. For each certificate:
-   1. Extensions: each at most once, strict DER values (`certificate-encoding`),
-      no critical policy extension (`unsupported-constraint`), no unknown
-      critical extension (`critical-extension`).
+   1. Extensions: each at most once, strict DER values of known extensions
+      (`certificate-encoding`). Except for the root: no critical policy
+      extension (`unsupported-constraint`), no unknown critical extension
+      (`critical-extension`).
    2. The encoding and size of a present SKI and AKI (`key-identifier`).
    3. The nameConstraints of a CA (`name-constraints`), then the leaf SAN
-      (`leaf-san`).
-   4. The role rules. Leaf: basicConstraints, EKU (`leaf-basic-constraints`,
-      `leaf-eku`). Intermediate: basicConstraints, path length, EKU
+      structure (`leaf-san`).
+   4. The role rules. Leaf: basicConstraints and its pathLen, EKU
+      (`leaf-basic-constraints`, `leaf-eku`). Intermediate: basicConstraints,
+      path length, EKU
       (`intermediate-basic-constraints`, `intermediate-path-length`,
       `intermediate-eku`). The root has no role rule.
    5. The required SKI and AKI (`key-identifier`).
-3. No entry in the set has the leaf SKI (`key-identifier`). This check runs before
-   the path is built.
+3. No entry in the set has the leaf SKI (`key-identifier`). A byte-identical copy
+   of the leaf is not in the set. This check runs before the path is built.
 4. Each link, from the leaf up to the pinned root: the issuer signature
    (`chain-link`, or `chain-root` for the root), then the names (`chain-name`, or
    `chain-root`).
-5. The name constraints of each CA (`name-constraints-permitted`), then the site
-   host (`leaf-site-host`).
+5. For each CA with nameConstraints, from the path up to the pinned root: a
+   malformed leaf dNSName under a dNSName subtree (`leaf-san`), then the subtree
+   match (`name-constraints-permitted`). Then the site host (`leaf-site-host`).
 6. The leaf lifetime (`leaf-lifetime`), then the time of the leaf and of each
    intermediate (`certificate-time`).
 7. Each chain entry that is not on the path, in header order: the read
