@@ -824,7 +824,8 @@ def rc_variants():
     add_chain("rc_root_larger_than_4096_bytes", "A noncritical extension pads the pinned root past 4096 bytes.",
               root_options={"extra": padding})
 
-    # Forms that webpki accepts or does not read, so libdd-rc accepts them.
+    # Forms where libdd-rc follows webpki: encoded defaults, unread values, RDN order,
+    # a leaf copy, root extensions, malformed SAN entries, leaf pathLen.
     bad_name = "bad..example"
     for name, text, names in [
         ("rc_san_bad_name_after_host_no_nc", "No nameConstraints in the chain. The leaf SAN has "

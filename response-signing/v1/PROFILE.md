@@ -273,7 +273,8 @@ basicConstraints, EKU codeSigning and a SAN.
   intermediate equals the SKI of its issuer. No other certificate in the chain
   has the leaf SKI, because libdd-rc selects the leaf by its SKI. A chain entry
   that is a byte-identical copy of the leaf is accepted: libdd-rc caches it as
-  the leaf.
+  the leaf. A copy of the leaf counts as one of the 1 to 6 entries, not as an
+  intermediate.
 - DER is strict, for each certificate: the leaf, each intermediate and the pinned
   root. A nonminimal length, an indefinite length and a byte after the
   certificate cause a reject. An INTEGER must be in the shortest form only in
