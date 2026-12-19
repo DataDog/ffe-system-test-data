@@ -28,7 +28,7 @@ the RC certificate profile (see "Chain and certificate rules").
   libdd-rc. A chain rule that libdd-rc gets wrong is fixed in libdd-rc; the
   corpus and then the SDKs follow when the libdd-rc pin moves.
 - **SDK-only chain rules.** The SDKs add four rules on top of libdd-rc: every
-  certificate signature is ECDSA P-256 with SHA-256, the leaf lasts at most 120
+  certificate signature on the path is ECDSA P-256 with SHA-256, the leaf lasts at most 120
   days and 5 minutes, the proof carries at most 6 chain entries of at most
   4096 bytes each, and every chain entry is strict DER, also an entry that is
   not on the path. libdd-rc reads strict DER only on the path (webpki). No other
@@ -253,13 +253,19 @@ basicConstraints, EKU codeSigning and a SAN.
 - `x-datadog-feature-flags-signing-chain` holds 1 to 6 intermediate certificates.
   Each entry is canonical standard base64 DER of at most 4096 bytes. A `,` without
   spaces separates the entries.
-- Every chain entry must parse, also an entry that is not on the path. libdd-rc
-  parses every sent certificate before it builds the path, and one parse error
-  rejects the whole cert push (rc-x509-client `VerifierState::add_certs`). An
-  entry parses when it is strict DER (`certificate-encoding`), has an SKI and an
-  AKI keyIdentifier of 16 to 64 bytes (`key-identifier`), and has a serial of 1
-  to 20 content octets (`certificate-serial`). Strict DER for an entry that is
-  not on the path is an SDK-only rule (see "Sources of truth").
+- Every chain entry, also an entry that is not on the path, must pass the read
+  that libdd-rc applies to a sent certificate. libdd-rc reads every sent
+  certificate before it builds the path, and one read error rejects the whole
+  cert push (rc-x509-client `DeferredVerifierState::add_certs`). The read checks
+  strict DER, each extension at most once, a keyUsage, if present, that is a
+  BIT STRING, and a GeneralizedTime notAfter of at most 9999-12-30T22:00:00Z
+  (`certificate-encoding`), then a serial of 1 to 20 content octets
+  (`certificate-serial`). An entry that is not on the path also needs an SKI and
+  an AKI keyIdentifier of 16 to 64 bytes (`key-identifier`). Strict DER for an
+  entry that is not on the path is an SDK-only rule (see "Sources of truth").
+  The read does not apply the **Time** rule, the ECDSA P-256 with SHA-256 rule
+  or the fixed TBS fields (so an issuerUniqueID is accepted there). As in
+  libdd-rc, these rules apply only to the path.
 - The path is built as libdd-rc builds it. Each entry goes into a set keyed by
   its SKI; a later entry replaces an earlier one with the same SKI. From the
   leaf, the path follows each AKI to the entry with that SKI, until an AKI is the
@@ -366,8 +372,8 @@ code. `ci/response_signing_certificates.py` `validate_chain` is the reference.
    path order (index 0 issued the leaf), then the pinned root. The path is built
    between the leaf and the root profile: an entry joins the path when it is the
    issuer of the last certificate, and is parsed and checked then. If no entry has
-   the next AKI, the rule code is the parse failure of the first entry that did not
-   parse, else `key-identifier`. A path longer than 6 intermediates is
+   the next AKI, the rule code is the read failure of the first entry that failed
+   the read, else `key-identifier`. A path longer than 6 intermediates is
    `chain-count`. For each certificate:
    1. Extensions: each at most once, strict DER values (`certificate-encoding`),
       no critical policy extension (`unsupported-constraint`), no unknown
@@ -389,11 +395,11 @@ code. `ci/response_signing_certificates.py` `validate_chain` is the reference.
    host (`leaf-site-host`).
 6. The leaf lifetime (`leaf-lifetime`), then the time of the leaf and of each
    intermediate (`certificate-time`).
-7. The serial of the leaf, each intermediate on the path and the pinned root
+7. Each chain entry that is not on the path, in header order: the read
+   (`certificate-encoding`, then `certificate-serial`), then the SKI and the AKI
+   (`key-identifier`).
+8. The serial of the leaf, each intermediate on the path and the pinned root
    (`certificate-serial`). `check_serials` is the reference.
-8. Each chain entry that is not on the path, in header order: strict DER
-   (`certificate-encoding`), the SKI and the AKI (`key-identifier`), then the
-   serial (`certificate-serial`).
 
 ### Expected host
 
