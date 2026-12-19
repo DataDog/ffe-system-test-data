@@ -59,7 +59,7 @@
     {
       "kind": "sdk-only",
       "rule": "strict DER for every sent entry",
-      "reason": "The SDKs read every chain entry with the strict DER rules, also an entry that is not on the path. libdd-rc parses every entry with x509-parser, which accepts some BER forms, and applies strict DER (webpki) only on the path.",
+      "reason": "The SDKs read the certificate structure of every chain entry with the strict DER rules, also an entry that is not on the path. libdd-rc parses every entry with x509-parser, which accepts some BER forms, and applies strict DER (webpki) only on the path.",
       "libdd_rc": {
         "verdict": "accept",
         "error": "Signature"

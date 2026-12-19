@@ -38,8 +38,9 @@ the RC certificate profile (see "Chain and certificate rules").
     example `*.datad0g.com`, does not match it (`leaf-site-host`). libdd-rc
     accepts a wildcard that matches the host (webpki
     `verify_is_valid_for_subject_name`).
-  - Every chain entry is strict DER, also an entry that is not on the path.
-    libdd-rc reads strict DER only on the path (webpki).
+  - Every chain entry has a strict DER certificate structure, also an entry
+    that is not on the path. libdd-rc reads strict DER only on the path
+    (webpki).
 
   No other chain rule differs from libdd-rc.
 - **Message layer: this profile.** The RFC 9421 rules (the nonce, the body
@@ -269,7 +270,8 @@ basicConstraints, EKU codeSigning and a SAN.
   that libdd-rc applies to a sent certificate. libdd-rc reads every sent
   certificate before it builds the path, and one read error rejects the whole
   cert push (rc-x509-client `DeferredVerifierState::add_certs`). The read checks
-  strict DER, each extension at most once, a keyUsage, if present, that is a
+  strict DER of the certificate structure (not of the extension values), each
+  extension at most once, a keyUsage, if present, that is a
   BIT STRING, and a GeneralizedTime notAfter of at most 9999-12-30T22:00:00Z
   (`certificate-encoding`), then a serial of 1 to 20 content octets
   (`certificate-serial`). An entry that is not on the path also needs an SKI and
@@ -283,10 +285,9 @@ basicConstraints, EKU codeSigning and a SAN.
   leaf, the path follows each AKI to the entry with that SKI, until an AKI is the
   SKI of the pinned root. So the order of the entries does not matter, and a
   copy of the pinned root is not used. The other rules below apply only to the
-  path, with three exceptions that apply to every entry: strict DER, the rule
-  that each extension occurs at most once, and the leaf SKI rule (no other
-  entry has the leaf SKI). The path has at most 6 intermediates (libdd-rc
-  `MAX_INTERMEDIATES`).
+  path, except the read in the bullet above and the leaf SKI rule (no other
+  entry has the leaf SKI), which apply to every entry. The path has at most 6
+  intermediates (libdd-rc `MAX_INTERMEDIATES`).
 - `x-datadog-feature-flags-signing-certificate` is the leaf, canonical standard
   base64 DER of at most 4096 bytes.
 - Each issuer signature in the chain verifies with the key of the next
@@ -357,7 +358,8 @@ basicConstraints, EKU codeSigning and a SAN.
   rule, see "Sources of truth"). Other entries are allowed when they are inside
   the permitted subtrees. See "Expected host".
 - **Intermediate `i`:** basicConstraints with cA TRUE, critical or not. A path
-  length, if present, is from `i` to 255. The keyUsage is not checked. The EKU is
+  length, if present, is from `i` to 255. The keyUsage, if present, is a BIT
+  STRING (the read); its bits are not checked. The EKU is
   absent, or it contains codeSigning, as for the leaf. Other OIDs can be in it too.
   anyExtendedKeyUsage alone causes a reject.
 - **Pinned root:** its EKU, basicConstraints and path length are not checked, as

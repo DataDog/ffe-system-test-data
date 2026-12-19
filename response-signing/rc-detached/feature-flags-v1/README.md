@@ -15,8 +15,8 @@ and certificate rules" section of `response-signing/v1/PROFILE.md`: what libdd-r
 main accepts, plus six SDK-only rules (ECDSA P-256 with SHA-256 only, a leaf
 lifetime of at most 120 days and 5 minutes, at most 6 chain entries of at most
 4096 bytes each, at least 1 chain entry, a leaf SAN entry that equals the site
-host exactly, not a wildcard, and strict DER for every chain entry, also one
-that is not on the path).
+host exactly, not a wildcard, and a strict DER certificate structure for every
+chain entry, also one that is not on the path).
 
 The `libdd-rc main` job of `.github/workflows/chain-conformance.yml` runs every
 case through libdd-rc (`ci/conformance/libdd_rc_oracle.py`). It fails on any
