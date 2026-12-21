@@ -1,0 +1,952 @@
+[
+  {
+    "description": "\\x with two hexadecimal digits. \\x41 is A.",
+    "attributes": {
+      "value": "A"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-hex",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "escape-hex-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\x with braces takes any number of hexadecimal digits. \\x{1F600} is an emoji.",
+    "attributes": {
+      "value": "😀"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-hex-braced",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "escape-hex-braced-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\u with braces. \\u{41} is A.",
+    "attributes": {
+      "value": "A"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-unicode-braced",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "escape-unicode-braced-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\U with braces. \\U{41} is A.",
+    "attributes": {
+      "value": "A"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-long-unicode-braced",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "escape-long-unicode-braced-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\v is only the vertical tab (U+000B). A vertical tab.",
+    "attributes": {
+      "value": "\u000b"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-vertical-tab",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "escape-vertical-tab-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\v is only the vertical tab (U+000B). A line feed is not a vertical tab.",
+    "attributes": {
+      "value": "\n"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-vertical-tab",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-vertical-tab-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\< matches at the start of a word. foo starts a word.",
+    "attributes": {
+      "value": " foo"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-word-start",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "escape-word-start-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\< matches at the start of a word. foo is inside a word.",
+    "attributes": {
+      "value": "afoo"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-word-start",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-word-start-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\> matches at the end of a word. foo ends the word.",
+    "attributes": {
+      "value": "foo"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-word-end",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "escape-word-end-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\> matches at the end of a word. foo is inside a word.",
+    "attributes": {
+      "value": "foox"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-word-end",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-word-end-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\< and \\> match at the start and the end of a word. foo is a whole word.",
+    "attributes": {
+      "value": "a foo b"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-whole-word",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "escape-whole-word-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\< and \\> match at the start and the end of a word. foo does not start a word.",
+    "attributes": {
+      "value": "afoo"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-whole-word",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-whole-word-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\< and \\> match at the start and the end of a word. foo does not end a word.",
+    "attributes": {
+      "value": "foob"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-whole-word",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-whole-word-2",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\b{start} matches at the start of a word. foo starts a word.",
+    "attributes": {
+      "value": " foo"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-boundary-start",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "escape-boundary-start-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\b{start-half} matches where no word character comes before. a comes before foo.",
+    "attributes": {
+      "value": "afoo"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-boundary-start-half",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-boundary-start-half-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\b{end} matches at the end of a word. foo ends a word.",
+    "attributes": {
+      "value": "foo bar"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-boundary-end",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "escape-boundary-end-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\b{end} matches at the end of a word. foo does not end a word.",
+    "attributes": {
+      "value": "foobar"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-boundary-end",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-boundary-end-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\b{end-half} matches where no word character comes after. ! is not a word character.",
+    "attributes": {
+      "value": "foo!"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-boundary-end-half",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "escape-boundary-end-half-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\b{end-half} matches where no word character comes after. d is a word character.",
+    "attributes": {
+      "value": "food"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-boundary-end-half",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-boundary-end-half-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "An escaped - is a literal. A hyphen.",
+    "attributes": {
+      "value": "-"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-hyphen",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "escape-hyphen-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Rust accepts an escape of any ASCII character that is not a letter or a digit, such as _. An underscore.",
+    "attributes": {
+      "value": "_"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-underscore",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "escape-underscore-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Rust has no \\e escape. The flag has a parse error.",
+    "attributes": {
+      "value": "\u001b"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-escape-character",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-escape-character-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Rust has no \\Z escape. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-end-before-newline",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-end-before-newline-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Rust has no \\Q...\\E quoting. The flag has a parse error.",
+    "attributes": {
+      "value": "."
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-quote",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-quote-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "An escape of a non-ASCII character is invalid. The flag has a parse error.",
+    "attributes": {
+      "value": "é"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-non-ascii",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-non-ascii-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A surrogate code point is not a Unicode scalar value. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-surrogate",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-surrogate-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Rust defines \\d, \\., \\x41 and \\p{L}. A digit, a dot, A and a letter.",
+    "attributes": {
+      "value": "1.AÉ"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-mixed",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "escape-mixed-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\a is the bell (U+0007), and \\f the form feed (U+000C). The bell and the form feed in the input.",
+    "attributes": {
+      "value": "x\u0007y\fz"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-bell-form-feed",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "escape-bell-form-feed-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A braced hexadecimal escape such as \\x{4A} is one character. J is U+004A.",
+    "attributes": {
+      "value": "J"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-hex-braced-letter",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "escape-hex-braced-letter-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A braced escape can have leading zeros, and \\U takes eight digits. A, then 😀 (U+1F600).",
+    "attributes": {
+      "value": "A😀"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-leading-zeros",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "escape-leading-zeros-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Rust has no \\R escape. The flag has a parse error.",
+    "attributes": {
+      "value": "\n"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-line-break",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-line-break-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Rust has no \\h escape. The flag has a parse error.",
+    "attributes": {
+      "value": " "
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-horizontal-space",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-horizontal-space-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Rust has no \\H escape. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-not-horizontal-space",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-not-horizontal-space-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Rust has no \\G escape. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-previous-match-end",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-previous-match-end-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Rust has no \\X escape. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-grapheme",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-grapheme-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Rust has no \\c escape. The flag has a parse error.",
+    "attributes": {
+      "value": "\u0001"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-control",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-control-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Rust has no \\K escape. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-keep-out",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-keep-out-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Rust has no octal escapes, so \\0 is invalid. The flag has a parse error.",
+    "attributes": {
+      "value": "\u0000"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-zero",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-zero-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Rust has no octal escapes. The flag has a parse error.",
+    "attributes": {
+      "value": "\u0001"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-octal",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-octal-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Rust has no backreferences, so \\8 is invalid. The flag has a parse error.",
+    "attributes": {
+      "value": "8"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-backreference-digit",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-backreference-digit-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Rust has no \\R escape, also in a class. The flag has a parse error.",
+    "attributes": {
+      "value": "R"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-class-line-break",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-class-line-break-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Rust has no \\h escape, also in a class. The flag has a parse error.",
+    "attributes": {
+      "value": " "
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-class-horizontal-space",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-class-horizontal-space-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Rust has no \\k escape in a class. The flag has a parse error.",
+    "attributes": {
+      "value": "k"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-class-k",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-class-k-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Rust has no octal escapes, also in a class. The flag has a parse error.",
+    "attributes": {
+      "value": "0"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-class-zero",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-class-zero-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A digit cannot be escaped, also in a class. The flag has a parse error.",
+    "attributes": {
+      "value": "1"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-class-digit",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-class-digit-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\A is an assertion, not a character, so it is invalid in a class. The flag has a parse error.",
+    "attributes": {
+      "value": "A"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-class-text-start",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-class-text-start-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\z is an assertion, not a character, so it is invalid in a class. The flag has a parse error.",
+    "attributes": {
+      "value": "z"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-class-text-end",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-class-text-end-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\B is an assertion, not a character, so it is invalid in a class. The flag has a parse error.",
+    "attributes": {
+      "value": "B"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-class-not-word-boundary",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-class-not-word-boundary-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "An escape of a non-ASCII character is invalid, also in a class. The flag has a parse error.",
+    "attributes": {
+      "value": "é"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-class-non-ascii",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-class-non-ascii-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\< is an assertion, not a character, so it is invalid in a class. The flag has a parse error.",
+    "attributes": {
+      "value": "<"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-class-word-start",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-class-word-start-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\> is an assertion, not a character, so it is invalid in a class. The flag has a parse error.",
+    "attributes": {
+      "value": ">"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-class-word-end",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-class-word-end-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A \\p{ needs a closing }. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-unclosed-property",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-unclosed-property-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A \\x{ needs a closing }. The flag has a parse error.",
+    "attributes": {
+      "value": "J"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-unclosed-hex",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-unclosed-hex-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\x needs two hexadecimal digits. The flag has a parse error.",
+    "attributes": {
+      "value": "x"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-hex-no-digits",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-hex-no-digits-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\x needs two hexadecimal digits, not one. The flag has a parse error.",
+    "attributes": {
+      "value": "\u0004"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-hex-one-digit",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-hex-one-digit-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\u needs four hexadecimal digits, not three. The flag has a parse error.",
+    "attributes": {
+      "value": "A"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-unicode-three-digits",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-unicode-three-digits-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\u needs four hexadecimal digits, and X is not one. The flag has a parse error.",
+    "attributes": {
+      "value": "A"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-unicode-non-hex",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-unicode-non-hex-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\U needs eight hexadecimal digits, not seven. The flag has a parse error.",
+    "attributes": {
+      "value": "A"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-long-unicode-seven-digits",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-long-unicode-seven-digits-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "G is not a hexadecimal digit. The flag has a parse error.",
+    "attributes": {
+      "value": "G1"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-hex-non-hex",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-hex-non-hex-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\x{} needs at least one digit. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-hex-empty-braces",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-hex-empty-braces-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "G is not a hexadecimal digit, also in braces. The flag has a parse error.",
+    "attributes": {
+      "value": "G"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-hex-braced-non-hex",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-hex-braced-non-hex-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\x{110000} is above U+10FFFF, the largest code point. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-hex-above-max",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-hex-above-max-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A surrogate code point (U+DFFF) is not a Unicode scalar value. The flag has a parse error.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-unicode-surrogate",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-unicode-surrogate-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Without the x flag, a space inside \\x{...} is invalid. The flag has a parse error.",
+    "attributes": {
+      "value": "A"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-hex-braced-spaces",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-hex-braced-spaces-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\p needs a property name. The flag has a parse error.",
+    "attributes": {
+      "value": "p"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-escape-property-no-name",
+    "result": {
+      "errorCode": "PARSE_ERROR",
+      "reason": "ERROR",
+      "value": "no-match"
+    },
+    "targetingKey": "escape-property-no-name-0",
+    "variationType": "STRING"
+  }
+]

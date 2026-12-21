@@ -16,7 +16,7 @@ EVALUATION_CASES_DIRECTORY = REPOSITORY_ROOT / "evaluation-cases"
 EVALUATION_SUITES_DIRECTORY = REPOSITORY_ROOT / "evaluation-suites"
 SUITE_NAME_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 CANONICAL_PLATFORMS = frozenset(
-    {"cpp", "dotnet", "golang", "java", "nodejs", "php", "python", "ruby", "rust", "web"}
+    {"android", "cpp", "dotnet", "golang", "ios", "java", "nodejs", "php", "python", "ruby", "rust", "web"}
 )
 VALID_VARIATION_TYPES = frozenset({"BOOLEAN", "INTEGER", "JSON", "NUMERIC", "STRING"})
 VALID_SPLIT_REASONS = frozenset({"TARGETING_MATCH", "SPLIT", "DEFAULT", "STATIC"})

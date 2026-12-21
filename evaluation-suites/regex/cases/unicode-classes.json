@@ -1,0 +1,744 @@
+[
+  {
+    "description": "\\s is the Unicode White_Space property. A no-break space (U+00A0).",
+    "attributes": {
+      "value": "\u00a0"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-space",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "space-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\s is the Unicode White_Space property. A next line (U+0085).",
+    "attributes": {
+      "value": "\u0085"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-space",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "space-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\s is the Unicode White_Space property. A vertical tab (U+000B).",
+    "attributes": {
+      "value": "\u000b"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-space",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "space-2",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\s is the Unicode White_Space property. A line separator (U+2028).",
+    "attributes": {
+      "value": "\u2028"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-space",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "space-3",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\s is the Unicode White_Space property. An ideographic space (U+3000).",
+    "attributes": {
+      "value": "\u3000"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-space",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "space-4",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\s is the Unicode White_Space property. A zero width space (U+200B) is not white space.",
+    "attributes": {
+      "value": "\u200b"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-space",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "space-5",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\s is the Unicode White_Space property. A Mongolian vowel separator (U+180E) is not white space.",
+    "attributes": {
+      "value": "\u180e"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-space",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "space-6",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\s in a class is also the Unicode White_Space property. A no-break space (U+00A0).",
+    "attributes": {
+      "value": "\u00a0"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-space-class",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "space-class-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "[[:space:]] is ASCII-only: tab, line feed, vertical tab, form feed, carriage return and space. A vertical tab (U+000B).",
+    "attributes": {
+      "value": "\u000b"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-posix-space",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "posix-space-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "[[:space:]] is ASCII-only: tab, line feed, vertical tab, form feed, carriage return and space. A form feed (U+000C).",
+    "attributes": {
+      "value": "\f"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-posix-space",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "posix-space-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "[[:space:]] is ASCII-only: tab, line feed, vertical tab, form feed, carriage return and space. A no-break space (U+00A0) is not ASCII.",
+    "attributes": {
+      "value": "\u00a0"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-posix-space",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "posix-space-2",
+    "variationType": "STRING"
+  },
+  {
+    "description": "[[:space:]] is ASCII-only: tab, line feed, vertical tab, form feed, carriage return and space. A next line (U+0085) is not ASCII.",
+    "attributes": {
+      "value": "\u0085"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-posix-space",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "posix-space-3",
+    "variationType": "STRING"
+  },
+  {
+    "description": "[[:space:]] is ASCII-only: tab, line feed, vertical tab, form feed, carriage return and space. An ideographic space (U+3000) is not ASCII.",
+    "attributes": {
+      "value": "\u3000"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-posix-space",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "posix-space-4",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\d is the Unicode Decimal_Number category. An Arabic-Indic digit three (U+0663).",
+    "attributes": {
+      "value": "٣"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-digit",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "digit-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\d is the Unicode Decimal_Number category. A fullwidth digit one (U+FF11).",
+    "attributes": {
+      "value": "１"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-digit",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "digit-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\d is the Unicode Decimal_Number category. A superscript two (U+00B2) is not a decimal number.",
+    "attributes": {
+      "value": "²"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-digit",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "digit-2",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\d in a class is also the Unicode Decimal_Number category. An Arabic-Indic digit three (U+0663).",
+    "attributes": {
+      "value": "٣"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-digit-class",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "digit-class-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "[[:digit:]] is ASCII-only. An Arabic-Indic digit three (U+0663) is not ASCII.",
+    "attributes": {
+      "value": "٣"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-posix-digit",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "posix-digit-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "[[:digit:]] is ASCII-only. An ASCII digit.",
+    "attributes": {
+      "value": "3"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-posix-digit",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "posix-digit-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\w is Unicode: letters, marks, decimal numbers, connector punctuation and join controls. A Latin letter with an accent.",
+    "attributes": {
+      "value": "é"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-word",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "word-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\w is Unicode: letters, marks, decimal numbers, connector punctuation and join controls. A Greek letter.",
+    "attributes": {
+      "value": "α"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-word",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "word-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\w is Unicode: letters, marks, decimal numbers, connector punctuation and join controls. A Cyrillic letter.",
+    "attributes": {
+      "value": "ж"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-word",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "word-2",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\w is Unicode: letters, marks, decimal numbers, connector punctuation and join controls. A Han character.",
+    "attributes": {
+      "value": "中"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-word",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "word-3",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\w is Unicode: letters, marks, decimal numbers, connector punctuation and join controls. An Arabic-Indic digit (U+0663).",
+    "attributes": {
+      "value": "٣"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-word",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "word-4",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\w is Unicode: letters, marks, decimal numbers, connector punctuation and join controls. A combining acute accent (U+0301) is a mark.",
+    "attributes": {
+      "value": "\u0301"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-word",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "word-5",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\w is Unicode: letters, marks, decimal numbers, connector punctuation and join controls. A zero width joiner (U+200D) is a join control.",
+    "attributes": {
+      "value": "\u200d"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-word",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "word-6",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\w is Unicode: letters, marks, decimal numbers, connector punctuation and join controls. An underscore is connector punctuation.",
+    "attributes": {
+      "value": "_"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-word",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "word-7",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\w is Unicode: letters, marks, decimal numbers, connector punctuation and join controls. A hyphen is not a word character.",
+    "attributes": {
+      "value": "-"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-word",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "word-8",
+    "variationType": "STRING"
+  },
+  {
+    "description": "[[:word:]] is ASCII-only: letters, digits and _. An underscore.",
+    "attributes": {
+      "value": "_"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-posix-word",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "posix-word-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "[[:word:]] is ASCII-only: letters, digits and _. A Latin letter with an accent is not ASCII.",
+    "attributes": {
+      "value": "é"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-posix-word",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "posix-word-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "[[:alnum:]] is ASCII-only. A Latin letter with an accent is not ASCII.",
+    "attributes": {
+      "value": "é"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-posix-alnum",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "posix-alnum-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "[[:alnum:]] is ASCII-only. An ASCII letter.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-posix-alnum",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "posix-alnum-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "[[:alpha:]] is ASCII-only. A Latin letter with an accent is not ASCII.",
+    "attributes": {
+      "value": "é"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-posix-alpha",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "posix-alpha-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "[[:^alpha:]] is every character except the ASCII letters. A digit is not a letter.",
+    "attributes": {
+      "value": "1"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-posix-not-alpha",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "posix-not-alpha-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "[[:punct:]] is ASCII punctuation and symbols, and includes _. An underscore.",
+    "attributes": {
+      "value": "_"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-posix-punct",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "posix-punct-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the i flag, [[:upper:]] also matches lowercase ASCII letters. A lowercase letter.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-posix-upper-case-insensitive",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "posix-upper-case-insensitive-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "[[:foo:]] is not an ASCII class name, so it is a class that contains [, :, f and o, then ]. f is in the class.",
+    "attributes": {
+      "value": "f"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-posix-unknown-name",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "posix-unknown-name-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\pL in a class is the Unicode Letter category. A Latin letter with an accent.",
+    "attributes": {
+      "value": "é"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-property-letter-class",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "property-letter-class-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\pN is the Unicode Number category. An ASCII digit.",
+    "attributes": {
+      "value": "5"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-property-number",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "property-number-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\p{sc:Greek} is the Greek script. Rust accepts : between the property and the value. A Greek letter.",
+    "attributes": {
+      "value": "α"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-property-script",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "property-script-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\D matches a character that is not a Unicode digit. ٣ (U+0663) is an Arabic-Indic digit.",
+    "attributes": {
+      "value": "٣"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-not-digit",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "not-digit-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\w matches letters, marks and digits of any script. A combining tilde (U+0303) is a mark.",
+    "attributes": {
+      "value": "man\u0303ana"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-word-plus",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "word-plus-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\w matches letters, marks and digits of any script. Japanese letters.",
+    "attributes": {
+      "value": "日本"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-word-plus",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "word-plus-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\W matches a character that is not a word character. é is a letter.",
+    "attributes": {
+      "value": "é"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-not-word",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "not-word-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\s matches any Unicode white space. A next-line character (U+0085) is white space.",
+    "attributes": {
+      "value": "a\u0085b"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-unicode-space",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "unicode-space-3",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\s matches any Unicode white space. A vertical tab (U+000B) is white space.",
+    "attributes": {
+      "value": "a\u000bb"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-unicode-space",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "unicode-space-4",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\S matches a character that is not white space. A zero-width space (U+200B) is not white space.",
+    "attributes": {
+      "value": "a\u200bb"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-not-space",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "not-space-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "[\\S] matches a character that is not white space. A no-break space (U+00A0) is white space.",
+    "attributes": {
+      "value": "a\u00a0b"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-not-space-class",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "not-space-class-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\p{L} matches letters of any script. ñ is a letter.",
+    "attributes": {
+      "value": "mañana"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-property-letters",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "property-letters-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\P{L} matches characters that are not letters. Digits are not letters.",
+    "attributes": {
+      "value": "42"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-property-not-letters",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "property-not-letters-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\pL is a letter, and \\PL a character that is not a letter. a, then 1.",
+    "attributes": {
+      "value": "a1"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-property-one-letter-pair",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "property-one-letter-pair-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A bracketed POSIX class. The : of the class syntax is not alphanumeric.",
+    "attributes": {
+      "value": ":"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-posix-class",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "posix-class-2",
+    "variationType": "STRING"
+  },
+  {
+    "description": "A bracketed POSIX class. The class is ASCII-only, and é is not ASCII.",
+    "attributes": {
+      "value": "é"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-posix-class",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "posix-class-3",
+    "variationType": "STRING"
+  }
+]

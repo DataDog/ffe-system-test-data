@@ -1,0 +1,310 @@
+[
+  {
+    "description": "Without the s flag, . matches any character except a line feed. A carriage return is not a line feed.",
+    "attributes": {
+      "value": "a\rb"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-line-dot",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "line-dot-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Without the s flag, . matches any character except a line feed. A line feed.",
+    "attributes": {
+      "value": "a\nb"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-line-dot",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "line-dot-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Without the s flag, . matches any character except a line feed. . matches one character, and \\r\\n has two.",
+    "attributes": {
+      "value": "a\r\nb"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-line-dot",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "line-dot-2",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Without the s flag, . matches any character except a line feed. A line separator (U+2028) is not a line feed.",
+    "attributes": {
+      "value": "a\u2028b"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-line-dot",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "line-dot-3",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Without the s flag, . matches a carriage return, and $ matches only at the end of the input. The carriage return is the last character.",
+    "attributes": {
+      "value": "a\r"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-line-dot-end",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "line-dot-end-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Without the s flag, . matches a carriage return, and $ matches only at the end of the input. The line feed after the carriage return is not matched.",
+    "attributes": {
+      "value": "a\r\n"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-line-dot-end",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "line-dot-end-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Without the m flag, $ matches only at the end of the input. The input ends after abc.",
+    "attributes": {
+      "value": "abc"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-line-end",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "line-end-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Without the m flag, $ matches only at the end of the input. A final line feed is not the end of the input.",
+    "attributes": {
+      "value": "abc\n"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-line-end",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "line-end-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Without the m flag, $ matches only at the end of the input. A final carriage return is not the end of the input.",
+    "attributes": {
+      "value": "abc\r"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-line-end",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "line-end-2",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Without the m flag, $ matches only at the end of the input. A final \\r\\n is not the end of the input.",
+    "attributes": {
+      "value": "abc\r\n"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-line-end",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "line-end-3",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the m flag, $ also matches before a line feed, and only a line feed ends a line. A line feed ends the line.",
+    "attributes": {
+      "value": "abc\n"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-line-end-multiline",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "line-end-multiline-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the m flag, $ also matches before a line feed, and only a line feed ends a line. A line feed ends the line.",
+    "attributes": {
+      "value": "abc\nx"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-line-end-multiline",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "line-end-multiline-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the m flag, $ also matches before a line feed, and only a line feed ends a line. The carriage return is between abc and the line feed.",
+    "attributes": {
+      "value": "abc\r\n"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-line-end-multiline",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "line-end-multiline-2",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the m flag, $ also matches before a line feed, and only a line feed ends a line. A carriage return does not end a line.",
+    "attributes": {
+      "value": "abc\rx"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-line-end-multiline",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "line-end-multiline-3",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the m flag, ^ also matches after a line feed, and only a line feed ends a line. abc follows a line feed.",
+    "attributes": {
+      "value": "x\nabc"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-line-start-multiline",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "line-start-multiline-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the m flag, ^ also matches after a line feed, and only a line feed ends a line. abc follows the line feed of \\r\\n.",
+    "attributes": {
+      "value": "x\r\nabc"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-line-start-multiline",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "line-start-multiline-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "With the m flag, ^ also matches after a line feed, and only a line feed ends a line. A carriage return does not end a line.",
+    "attributes": {
+      "value": "x\rabc"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-line-start-multiline",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "line-start-multiline-2",
+    "variationType": "STRING"
+  },
+  {
+    "description": "Without the m flag, ^ matches only at the start of the input. abc follows a line feed, not the start of the input.",
+    "attributes": {
+      "value": "x\nabc"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-line-start",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "line-start-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\z matches only at the end of the input. The input ends after a.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-line-text-end",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "line-text-end-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\z matches only at the end of the input. A final line feed is not the end of the input.",
+    "attributes": {
+      "value": "a\n"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-line-text-end",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "line-text-end-1",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\A matches only at the start of the input. The input starts with a.",
+    "attributes": {
+      "value": "a"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-line-text-start",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "line-text-start-0",
+    "variationType": "STRING"
+  },
+  {
+    "description": "\\A matches only at the start of the input. a follows a line feed, not the start of the input.",
+    "attributes": {
+      "value": "\na"
+    },
+    "defaultValue": "no-match",
+    "flag": "regex-line-text-start",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "no-match"
+    },
+    "targetingKey": "line-text-start-1",
+    "variationType": "STRING"
+  }
+]
