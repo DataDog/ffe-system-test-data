@@ -303,17 +303,6 @@ def name_constraints(value):
     return permitted, excluded
 
 
-def subject_alt_names(value):
-    """The valid dNSName entries of the leaf SAN, in lowercase. webpki skips a
-    malformed entry, except under a dNSName subtree (see validate_chain). Other
-    name types are allowed and not read here. As in name_constraints, an INTEGER
-    can have a redundant leading octet and a SET OF can be in any order."""
-    node = der(value, minimal_integers=False, set_order=False)
-    require(node.tag == 0x30 and node.items, "leaf-san")
-    return [item.content.decode().lower() for item in node.items
-            if item.tag == 0x82 and valid_dns_name(item.content)]
-
-
 def dns_inside(name, subtree, excluded=False):
     """The webpki dNSName constraint, for names in ASCII lowercase: an empty subtree
     has every name, `.x` has the names below x, and `x` has x and the names below
@@ -447,8 +436,6 @@ def authority_key_identifier(value):
 def has_value_type(identifier, tag, role):
     if identifier == "2.5.29.15":
         return tag == 0x03
-    if identifier == "2.5.29.31":
-        return tag == 0x30
     if identifier == "2.5.29.17":
         return role == "leaf" or tag == 0x30
     if identifier == "2.5.29.30":
@@ -497,10 +484,11 @@ def check_profile(certificate, role, index=0, count=0):
     # The SAN entries, not decoded. webpki decodes them only when it needs them: for
     # the name constraints of an issuer above, and for the leaf site host.
     if "2.5.29.17" in values:
-        certificate["san"] = der(values["2.5.29.17"][1], minimal_integers=False, set_order=False).items or []
+        san = der(values["2.5.29.17"][1], minimal_integers=False, set_order=False)
+        certificate["san"] = san.items or []
     if role == "leaf":
-        require("2.5.29.17" in values, "leaf-san")
-        certificate["names"] = subject_alt_names(values["2.5.29.17"][1])
+        # The leaf SAN is a SEQUENCE with one or more entries.
+        require("2.5.29.17" in values and san.tag == 0x30 and san.items, "leaf-san")
     purposes = None
     if "2.5.29.37" in values:
         node = der(values["2.5.29.37"][1])
@@ -713,10 +701,7 @@ def validate_chain(anchor_der, intermediate_ders, leaf_der, now, issued_at, expi
         if "constraints" not in item:
             continue
         for position, certificate in enumerate([leaf] + intermediates[:index]):
-            try:
-                names = [general_name(entry, "name-constraints-permitted") for entry in certificate.get("san", [])]
-            except Reject:
-                raise Reject("name-constraints-permitted")
+            names = [general_name(entry, "name-constraints-permitted") for entry in certificate.get("san", [])]
             names.append(("directory", None))
             # webpki skips a malformed leaf dNSName, except under a dNSName subtree.
             if position == 0 and has_dns_subtree(item["constraints"]):
@@ -727,10 +712,7 @@ def validate_chain(anchor_der, intermediate_ders, leaf_der, now, issued_at, expi
     # not match (an SDK rule).
     host = SITE_HOSTS.get(site)
     for entry in leaf["san"]:
-        try:
-            name = general_name(entry, "leaf-site-host")
-        except Reject:
-            raise Reject("leaf-site-host")
+        name = general_name(entry, "leaf-site-host")
         if host is not None and name == ("dns", host.lower()):
             break
     else:

@@ -978,9 +978,9 @@ def rc_variants():
          "192.168.0.0/16.", nc([host, private]), ip_san([10, 0, 0, 1])),
         ("rc_nc_ip_san_inside_permitted", "The leaf SAN has IP 192.168.1.1. A1 permits DNS:ff-cdn.datad0g.com and IP "
          "192.168.0.0/16.", nc([host, private]), ip_san([192, 168, 1, 1])),
-        ("rc_nc_ip_subtree_bad_mask", "The leaf SAN has IP 10.0.0.1. The A1 excluded IP subtree has the mask "
-         "0.255.0.0, which is not contiguous.", nc([host], [tlv(0x87, bytes([10, 0, 0, 0, 0, 255, 0, 0]))]),
-         ip_san([10, 0, 0, 1])),
+        ("rc_nc_ip_subtree_bad_mask", "The leaf SAN has IP 10.1.0.1. The A1 excluded IP subtree has the mask "
+         "0.255.0.0, which is not contiguous. The address is outside the subtree under a bitwise mask test.",
+         nc([host], [tlv(0x87, bytes([10, 0, 0, 0, 0, 255, 0, 0]))]), ip_san([10, 1, 0, 1])),
         ("rc_nc_ip_subtree_bad_length", "The A1 excluded IP subtree has 5 bytes. The leaf SAN has no iPAddress.",
          nc([host], [tlv(0x87, bytes([10, 0, 0, 0, 255]))]), {}),
         ("rc_nc_ipv6_san_ipv4_excluded", "The leaf SAN has IP 2001:db8::1. A1 excludes IP 10.0.0.0/8.",
