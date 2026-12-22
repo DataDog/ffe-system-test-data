@@ -1,0 +1,284 @@
+[
+  {
+    "description": "ONE_OF resolves the 'subject-key' context targeting key as a rule attribute.",
+    "attributes": {},
+    "defaultValue": "default",
+    "flag": "targeting-key-one-of-flag",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "ONE_OF resolves the 'other-key' context targeting key as a rule attribute.",
+    "attributes": {},
+    "defaultValue": "default",
+    "flag": "targeting-key-one-of-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "other-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "ONE_OF resolves the missing context targeting key as a rule attribute.",
+    "attributes": {},
+    "defaultValue": "default",
+    "flag": "targeting-key-one-of-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": null,
+    "variationType": "STRING"
+  },
+  {
+    "description": "ONE_OF resolves the empty context targeting key as a rule attribute.",
+    "attributes": {},
+    "defaultValue": "default",
+    "flag": "targeting-key-one-of-flag",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "",
+    "variationType": "STRING"
+  },
+  {
+    "description": "NOT_ONE_OF resolves the 'other-key' context targeting key as a rule attribute.",
+    "attributes": {},
+    "defaultValue": "default",
+    "flag": "targeting-key-not-one-of-flag",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "other-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "NOT_ONE_OF resolves the 'subject-key' context targeting key as a rule attribute.",
+    "attributes": {},
+    "defaultValue": "default",
+    "flag": "targeting-key-not-one-of-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "NOT_ONE_OF resolves the missing context targeting key as a rule attribute.",
+    "attributes": {},
+    "defaultValue": "default",
+    "flag": "targeting-key-not-one-of-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": null,
+    "variationType": "STRING"
+  },
+  {
+    "description": "MATCHES resolves the 'subject-key' context targeting key as a rule attribute.",
+    "attributes": {},
+    "defaultValue": "default",
+    "flag": "targeting-key-matches-flag",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "MATCHES resolves the 'other-key' context targeting key as a rule attribute.",
+    "attributes": {},
+    "defaultValue": "default",
+    "flag": "targeting-key-matches-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "other-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "MATCHES resolves the missing context targeting key as a rule attribute.",
+    "attributes": {},
+    "defaultValue": "default",
+    "flag": "targeting-key-matches-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": null,
+    "variationType": "STRING"
+  },
+  {
+    "description": "NOT_MATCHES resolves the 'other-key' context targeting key as a rule attribute.",
+    "attributes": {},
+    "defaultValue": "default",
+    "flag": "targeting-key-not-matches-flag",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "other-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "NOT_MATCHES resolves the 'subject-key' context targeting key as a rule attribute.",
+    "attributes": {},
+    "defaultValue": "default",
+    "flag": "targeting-key-not-matches-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "NOT_MATCHES resolves the missing context targeting key as a rule attribute.",
+    "attributes": {},
+    "defaultValue": "default",
+    "flag": "targeting-key-not-matches-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": null,
+    "variationType": "STRING"
+  },
+  {
+    "description": "IS_NULL resolves the 'subject-key' context targeting key as a rule attribute.",
+    "attributes": {},
+    "defaultValue": "default",
+    "flag": "targeting-key-is-null-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "IS_NULL resolves the missing context targeting key as a rule attribute.",
+    "attributes": {},
+    "defaultValue": "default",
+    "flag": "targeting-key-is-null-flag",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": null,
+    "variationType": "STRING"
+  },
+  {
+    "description": "IS_NULL resolves the empty context targeting key as a rule attribute.",
+    "attributes": {},
+    "defaultValue": "default",
+    "flag": "targeting-key-is-null-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "",
+    "variationType": "STRING"
+  },
+  {
+    "description": "IS_NULL resolves the 'subject-key' context targeting key as a rule attribute.",
+    "attributes": {},
+    "defaultValue": "default",
+    "flag": "targeting-key-is-not-null-flag",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "IS_NULL resolves the missing context targeting key as a rule attribute.",
+    "attributes": {},
+    "defaultValue": "default",
+    "flag": "targeting-key-is-not-null-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": null,
+    "variationType": "STRING"
+  },
+  {
+    "description": "IS_NULL resolves the empty context targeting key as a rule attribute.",
+    "attributes": {},
+    "defaultValue": "default",
+    "flag": "targeting-key-is-not-null-flag",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "",
+    "variationType": "STRING"
+  },
+  {
+    "description": "An explicit id attribute does not replace targetingKey for targetingKey conditions.",
+    "attributes": {
+      "id": "other-key"
+    },
+    "defaultValue": "default",
+    "flag": "targeting-key-one-of-flag",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "An absent id attribute falls back to the context targeting key.",
+    "attributes": {},
+    "defaultValue": "default",
+    "flag": "targeting-key-id-fallback-flag",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "An explicitly empty id attribute takes precedence over the context targeting key.",
+    "attributes": {
+      "id": ""
+    },
+    "defaultValue": "default",
+    "flag": "targeting-key-id-fallback-flag",
+    "result": {
+      "reason": "DEFAULT",
+      "value": "default"
+    },
+    "targetingKey": "subject-key",
+    "variationType": "STRING"
+  },
+  {
+    "description": "An explicit id attribute remains available when the context targeting key is missing.",
+    "attributes": {
+      "id": "subject-key"
+    },
+    "defaultValue": "default",
+    "flag": "targeting-key-id-fallback-flag",
+    "result": {
+      "reason": "TARGETING_MATCH",
+      "value": "match"
+    },
+    "targetingKey": null,
+    "variationType": "STRING"
+  }
+]
