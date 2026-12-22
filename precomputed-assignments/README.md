@@ -235,6 +235,64 @@ All fields prefixed with `_` are control fields, not match fields:
 Test runners in dynamic languages should filter keys starting with `_` to
 separate control from match fields. Typed runners can use the known set.
 
+## Opt-in SDK diagnostic templates
+
+The web-only [SDK diagnostics suite](suites/sdk-diagnostics/README.md) lives in
+`suites/sdk-diagnostics/cases/`. Enable it explicitly. It is outside legacy
+`cases/` discovery and is not imported by `ci/sync-precomputed-fixtures.py`.
+Existing cases, event keys, and default validation/discovery retain their meaning.
+The suite uses an optional versioned root `scenario` and permits empty
+`evaluations` through a separate schema branch. Ordinary cases still require an
+evaluation unless they assert `expectedResponseError`.
+
+`expectations.diagnostics` is an optional exhaustive list of full diagnostic
+envelope templates. `orderedDiagnostics` defaults to false. These templates use
+the following rules, independently of exposure/evaluation subset matchers:
+
+- Literal strings, numbers, and booleans match exactly without type coercion.
+- The exact string `$any` requires a present value that is not null, `""`, `{}`,
+  or `[]`, and is finite if numeric. `false` and `0` pass. Do not use truthiness.
+  It is not a substring or glob; `prefix$any` is a literal string.
+- String values starting with `$` are reserved tokens. Only `$any` is defined.
+  A future literal-escape mechanism may allow literal reserved strings; none is
+  implemented. Templates must not contain null or non-finite numbers.
+- Objects have exactly the template's keys: missing and extra keys fail. `{}`
+  explicitly requires an empty object. Arrays have equal length and are compared
+  positionally; the current diagnostic contract has no arrays.
+- Every captured diagnostic is paired with one template occurrence and vice
+  versa. Find a complete one-to-one matching when unordered; do not greedily
+  consume overlapping templates. Duplicate templates require duplicate events.
+  When `orderedDiagnostics` is true, compare the lists positionally.
+- Comparison is structural, not byte-based: object key order and numeric
+  formatting do not matter (`1` equals `1.0`, but not `true` or `"1"`).
+- An omitted `diagnostics` leaves diagnostics unchecked; `diagnostics: []`
+  requires no diagnostics. Neither `noUnmatchedEvents` nor `orderedEvents`
+  applies to diagnostics.
+- Transport is outside the fixtures. Runners extract envelopes from JSONL lines
+  or a JSON batch's `diagnostics` array and validate the wire contract separately.
+
+`ci/diagnostic_matcher.py` is the Python reference matcher. Its `$any` checks a
+value's own emptiness, not the contents of a nonempty container. Wire validation
+is responsible for nested field types and the diagnostic contract's timing rules.
+
+Diagnostic scenario `wait` steps observe natural delivery as it happens, without
+an SDK flush or drain hook. Runners must not force delivery by simulating page
+exit or close, or by triggering fetches. `timeoutMs` must cover the SDK's normal
+batching, which can take about 30 seconds per batch in the browser. Every wait
+in this suite uses 45000 ms; count and `quiescenceMs` semantics are unchanged.
+Every case keeps `initializationTimeoutMs` explicit; the unset-default path is
+not covered.
+
+Validate the suite explicitly:
+
+```bash
+python3 ci/validate-precomputed-fixtures.py --suite sdk-diagnostics
+```
+
+The diagnostic suite is exempt from obfuscated companions: response encoding
+does not affect lifecycle diagnostics. Its separate directory keeps it outside
+the obfuscation generator; do not put suite paths in the legacy exceptions map.
+
 ## `_skip` and `_include`
 
 Platform filters are always an array of `{platform, reason?}` objects,

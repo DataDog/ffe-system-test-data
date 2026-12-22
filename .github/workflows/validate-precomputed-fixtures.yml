@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/validate-precomputed-fixtures.yml
       - ci/validate-precomputed-fixtures.py
+      - ci/diagnostic_matcher.py
       - ci/test_precomputed*.py
       - ci/precomputed_obfuscation.py
       - ci/sync-precomputed-fixtures.py
@@ -35,6 +36,9 @@ jobs:
 
       - name: Validate precomputed fixtures
         run: python3 ci/validate-precomputed-fixtures.py
+
+      - name: Validate opt-in SDK diagnostic fixtures
+        run: python3 ci/validate-precomputed-fixtures.py --suite sdk-diagnostics
 
       - name: Verify plain and obfuscated fixture parity
         run: python3 ci/precomputed_obfuscation.py --check
