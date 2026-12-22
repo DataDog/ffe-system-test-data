@@ -1,0 +1,134 @@
+name: libdd-rc bump
+
+# Each week, pins libdd-rc main in ci/conformance/libdd-rc-main and runs the
+# oracle. When every verdict still agrees, it opens a draft bump PR. When a
+# verdict changes, the job fails and lists the case IDs.
+# Dependabot does not move a Cargo git dependency that is pinned by `rev`.
+
+on:
+  schedule:
+    - cron: '17 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: libdd-rc-bump
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    # Forks cannot get the write token.
+    if: github.repository == 'DataDog/ffe-system-test-data' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      HARNESS: ci/conformance/libdd-rc-main
+      UPDATE_BRANCH_PREFIX: automation/libdd-rc-bump-
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Find the libdd-rc main commit
+        id: pin
+        run: |
+          current=$(grep -m1 -o 'rev = "[0-9a-f]\{40\}"' "$HARNESS/Cargo.toml" | cut -d'"' -f2)
+          latest=$(git ls-remote https://github.com/DataDog/libdd-rc refs/heads/main | cut -f1)
+          echo "current=$current" >> "$GITHUB_OUTPUT"
+          echo "latest=$latest" >> "$GITHUB_OUTPUT"
+          if [ -z "$latest" ] || [ "$current" = "$latest" ]; then
+            echo "The pin is libdd-rc main $current. Nothing to do."
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+          else
+            echo "libdd-rc main moved from $current to $latest."
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Move the pin
+        if: steps.pin.outputs.changed == 'true'
+        env:
+          CURRENT: ${{ steps.pin.outputs.current }}
+          LATEST: ${{ steps.pin.outputs.latest }}
+        run: |
+          sed -i "s/$CURRENT/$LATEST/g" "$HARNESS/Cargo.toml"
+          rustup toolchain install 1.97.1 --profile minimal
+          cargo +1.97.1 update --manifest-path "$HARNESS/Cargo.toml" \
+            -p rc-x509-trust -p rc-x509-roots -p rc-crypto -p rc-x509-proto
+      - name: Install protoc
+        if: steps.pin.outputs.changed == 'true'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends protobuf-compiler libprotobuf-dev
+      - name: Build the harness
+        # A TrustStore API change fails here. Fix libdd-rc-main/src/main.rs by hand (see the runbook).
+        if: steps.pin.outputs.changed == 'true'
+        run: cargo +1.97.1 build --locked --release --manifest-path "$HARNESS/Cargo.toml"
+      - name: Compare libdd-rc with the corpus
+        # A failure lists each case whose verdict changed. Follow the runbook by hand.
+        if: steps.pin.outputs.changed == 'true'
+        run: |
+          set -o pipefail
+          python3 ci/conformance/libdd_rc_oracle.py "$HARNESS/target/release/libdd-rc-main-adapter" \
+            2>&1 | tee oracle.txt
+      - name: Write the oracle output to the summary
+        if: always() && steps.pin.outputs.changed == 'true'
+        run: |
+          if [ -f oracle.txt ]; then
+            { echo '## libdd-rc oracle'; echo; echo '```'; cat oracle.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      # Get the write token only when there is a pin to propose.
+      - uses: DataDog/dd-octo-sts-action@c85802a58e202b7e764b5441e4378c76043c8108 # v1.0.5
+        id: token
+        if: steps.pin.outputs.changed == 'true'
+        with:
+          scope: DataDog/ffe-system-test-data
+          policy: self.libdd-rc-bump
+      - name: Prepare a draft bump
+        id: prepare
+        if: steps.pin.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          CURRENT: ${{ steps.pin.outputs.current }}
+          LATEST: ${{ steps.pin.outputs.latest }}
+        run: |
+          # Open bump PRs are found by branch, so title edits cannot cause duplicates.
+          existing=$(gh pr list --state open --base main --limit 200 --json headRefName --jq "[.[] | select(.headRefName | startswith(\"$UPDATE_BRANCH_PREFIX\"))] | length")
+          if [ "$existing" != 0 ]; then
+            echo 'A bump PR is already open. Merge or close it before the next bump.'
+            exit 0
+          fi
+          git add -- "$HARNESS/Cargo.toml" "$HARNESS/Cargo.lock"
+          echo "branch=${UPDATE_BRANCH_PREFIX}${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+          echo 'ready=true' >> "$GITHUB_OUTPUT"
+          cat > "$RUNNER_TEMP/libdd-rc-bump-pr.md" <<EOF
+          ## Motivation
+
+          libdd-rc main moved. This PR pins \`ci/conformance/libdd-rc-main\` to the newest commit, so that the corpus follows libdd-rc.
+
+          ## Changes and Decisions
+
+          - The libdd-rc pin moves from \`${CURRENT}\` to \`${LATEST}\` ([compare](https://github.com/DataDog/libdd-rc/compare/${CURRENT}...${LATEST})).
+          - The harness builds and the oracle gives the corpus verdict for every case. No known difference changes.
+          - The SDK jobs of \`chain-conformance\` show whether an SDK verifier needs a fix. See the runbook in \`ci/conformance/README.md\`.
+          EOF
+      - name: Create a signed bump commit
+        if: steps.prepare.outputs.ready == 'true'
+        uses: DataDog/commit-headless@d6afabfd690ea1dbdd7d368acbefd71304928699 # action/v3.4.1
+        with:
+          command: commit
+          token: ${{ steps.token.outputs.token }}
+          branch: ${{ steps.prepare.outputs.branch }}
+          head-sha: ${{ github.sha }}
+          create-branch: true
+          force: false
+          message: 'Pin libdd-rc to main ${{ steps.pin.outputs.latest }}'
+      - name: Open the draft pull request
+        if: steps.prepare.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          UPDATE_BRANCH: ${{ steps.prepare.outputs.branch }}
+          LATEST: ${{ steps.pin.outputs.latest }}
+        run: |
+          gh pr create --draft --base main --head "$UPDATE_BRANCH" \
+            --title "Pin libdd-rc to main ${LATEST:0:8}" --body-file "$RUNNER_TEMP/libdd-rc-bump-pr.md"

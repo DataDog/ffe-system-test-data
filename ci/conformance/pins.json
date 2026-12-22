@@ -1,5 +1,5 @@
 {
-  "_comment": "One place for every pin of ci/conformance. The libdd-rc commit is the rev in ci/conformance/libdd-rc-main/Cargo.toml (main of DataDog/libdd-rc). The SDK entries name branches so that each one can move to main later. expected_key is the corpus key that the branch reads; export_chain_cases.py adds it when it is not feature-flags-v1. source_json adds the SOURCE.json index that the Android and iOS fixture loaders read.",
+  "_comment": "One place for every pin of ci/conformance. The libdd-rc commit is the rev in ci/conformance/libdd-rc-main/Cargo.toml (main of DataDog/libdd-rc). Each SDK entry names the SDK default branch. Name a PR branch only while that SDK PR is open. expected_key is the corpus key that the branch reads; export_chain_cases.py adds it when it is not feature-flags-v1. source_json adds the SOURCE.json index that the Android and iOS fixture loaders read.",
   "libdd_rc": {
     "repository": "DataDog/libdd-rc",
     "ref": "main",
@@ -9,24 +9,21 @@
   "sdks": {
     "browser": {
       "repository": "DataDog/openfeature-js-client",
-      "pull_request": 545,
-      "branch": "leo.romanovsky/response-signing-repin-1cbbae57",
+      "branch": "main",
       "expected_key": "feature-flags-v1",
       "fixture_dir": "packages/browser/test/ffe-response-signing-v1-data/response-signing/rc-detached/feature-flags-v1",
       "source_json": false
     },
     "android": {
       "repository": "DataDog/dd-sdk-android",
-      "pull_request": 4049,
-      "branch": "leo.romanovsky/fflsdk-267/response-signing-20261027",
+      "branch": "develop",
       "expected_key": "feature-flags-v1",
       "fixture_dir": "features/dd-sdk-android-flags/src/test/resources/response-signing-feature-flags-v1",
       "source_json": true
     },
     "ios": {
       "repository": "DataDog/dd-sdk-ios",
-      "pull_request": 3357,
-      "branch": "leo.romanovsky/response-signing-ios-20261027",
+      "branch": "develop",
       "expected_key": "feature-flags-v1",
       "fixture_dir": "DatadogFlags/Fixtures/feature-flags-v1-chain",
       "source_json": true

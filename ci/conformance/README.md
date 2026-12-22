@@ -36,10 +36,18 @@ changes, the corpus follows libdd-rc, and each SDK follows the corpus.
 
 ### What starts the flow
 
-Today, a person starts it by hand. Start it when a libdd-rc main commit changes
-`rc-x509-trust`, `rc-crypto` or `rc-x509-roots`. A weekly job that bumps the
-libdd-rc pin automatically is planned. It comes with the change that moves
-`pins.json` to the SDK default branches.
+The `libdd-rc bump` workflow (`.github/workflows/libdd-rc-bump.yml`) runs each
+Monday. You can also start it from the Actions tab. When libdd-rc main has a new
+commit, the workflow does steps 1 to 7 below:
+
+- If the harness builds and the oracle passes, the workflow opens a draft bump
+  PR. Review the SDK jobs of that PR (see "Read the results").
+- If the build or the oracle fails, the workflow fails and opens no PR. Its
+  summary shows the oracle output with the case IDs. Do the steps below by
+  hand, from step 6.
+
+Dependabot does not move a Cargo git dependency that is pinned by `rev`, so
+the workflow does this work.
 
 ### Bump libdd-rc in this repository
 
